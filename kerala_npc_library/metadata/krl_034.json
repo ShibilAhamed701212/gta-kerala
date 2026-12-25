@@ -1,0 +1,45 @@
+{
+  "id": "krl_034",
+  "batch": 4,
+  "name": "Rijas Muhammed",
+  "malayalam_name": "റിജാസ് മുഹമ്മദ്",
+  "category": "students",
+  "age_group": "young_adult",
+  "age": 20,
+  "occupation": "Polytechnic Student",
+  "gender": "m",
+  "height_m": 1.74,
+  "build": "youth",
+  "skin_hex": "#c1865f",
+  "hair_hex": "#121010",
+  "garment_type": "casual_shirt_trousers",
+  "accessories": [
+    "backpack",
+    "headphones"
+  ],
+  "clothing_description": "Casual Shirt Trousers (solid), top #346158, bottom #27292e, with backpack, headphones",
+  "model_file": "characters/students/krl_034.glb",
+  "texture_references": [
+    "embedded_pbr_maps"
+  ],
+  "animation_references": {
+    "idle": "animations/M_Standing_Idle_001.glb",
+    "walk": "animations/M_Walk_001.glb",
+    "run": "animations/M_Run_001.glb",
+    "turn": "animations/M_Walk_Strafe_Left_002.glb",
+    "talk": "animations/M_Talking_Variations_001.glb",
+    "sit": "animations/M_Sitting_Idle_001.glb",
+    "gesture": "animations/M_Standing_Expressions_001.glb",
+    "look_around": "animations/M_Standing_Idle_Variations_001.glb"
+  },
+  "behaviour_category": "student",
+  "dialogue": [
+    "വർക്ക്‌ഷോപ്പ് ക്ലാസ്സ് കഴിഞ്ഞു.",
+    "ജൂസ് കടയിൽ കേറാം."
+  ],
+  "stats": {
+    "vertices": 6850,
+    "joints": 67,
+    "size_kb": 855.6
+  }
+}

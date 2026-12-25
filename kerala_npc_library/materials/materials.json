@@ -1,0 +1,36 @@
+{
+  "version": "solid2",
+  "garments": [
+    "kasavu_mundu",
+    "mundu",
+    "lungi",
+    "kasavu_saree",
+    "cotton_saree",
+    "churidar",
+    "doctor_coat"
+  ],
+  "pbr_features": [
+    "baseColorTexture",
+    "normalTexture",
+    "metallicRoughnessTexture",
+    "3d_exact_uv_projection",
+    "water_tight_wraps",
+    "calibrated_skin_matching",
+    "logo_erased_shirts"
+  ],
+  "reference_textures": [
+    "churidar_krl_012_diff.jpg",
+    "churidar_norm.jpg",
+    "cotton_saree_norm.jpg",
+    "doctor_coat_krl_077_diff.jpg",
+    "doctor_coat_norm.jpg",
+    "kasavu_mundu_krl_001_diff.jpg",
+    "kasavu_mundu_norm.jpg",
+    "kasavu_saree_krl_002_diff.jpg",
+    "kasavu_saree_norm.jpg",
+    "kurta_mundu_norm.jpg",
+    "lungi_krl_036_diff.jpg",
+    "lungi_norm.jpg",
+    "mundu_norm.jpg"
+  ]
+}

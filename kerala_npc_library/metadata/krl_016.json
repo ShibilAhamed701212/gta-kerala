@@ -1,0 +1,45 @@
+{
+  "id": "krl_016",
+  "batch": 2,
+  "name": "Neha Varma",
+  "malayalam_name": "നേഹ വർമ്മ",
+  "category": "youth",
+  "age_group": "young_adult",
+  "age": 24,
+  "occupation": "Cafe Barista",
+  "gender": "f",
+  "height_m": 1.65,
+  "build": "slim",
+  "skin_hex": "#bc8159",
+  "hair_hex": "#1b1512",
+  "garment_type": "churidar",
+  "accessories": [
+    "watch"
+  ],
+  "clothing_description": "Churidar (solid), top #28646e, bottom #202428, with watch",
+  "model_file": "characters/youth/krl_016.glb",
+  "texture_references": [
+    "churidar_krl_016_diff",
+    "churidar_norm"
+  ],
+  "animation_references": {
+    "idle": "animations/F_Standing_Idle_001.glb",
+    "walk": "animations/F_Walk_002.glb",
+    "run": "animations/F_Run_001.glb",
+    "turn": "animations/F_Walk_Strafe_Left_001.glb",
+    "talk": "animations/F_Talking_Variations_001.glb",
+    "sit": "animations/F_Sitting_Idle_001.glb",
+    "gesture": "animations/F_Talking_Variations_003.glb",
+    "look_around": "animations/F_Standing_Idle_Variations_001.glb"
+  },
+  "behaviour_category": "youth",
+  "dialogue": [
+    "ഐസ്ഡ് കോഫി വേണോ?",
+    "മ്യൂസിക് അടിപൊളിയാ!"
+  ],
+  "stats": {
+    "vertices": 8814,
+    "joints": 67,
+    "size_kb": 3005.5
+  }
+}

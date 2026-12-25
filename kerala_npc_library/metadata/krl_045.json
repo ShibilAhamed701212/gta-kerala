@@ -1,0 +1,45 @@
+{
+  "id": "krl_045",
+  "batch": 5,
+  "name": "Shaji KSRTC",
+  "malayalam_name": "ഷാജി വർഗ്ഗീസ്",
+  "category": "drivers",
+  "age_group": "adult",
+  "age": 47,
+  "occupation": "KSRTC Bus Driver",
+  "gender": "m",
+  "height_m": 1.76,
+  "build": "broad",
+  "skin_hex": "#b77d56",
+  "hair_hex": "#272423",
+  "garment_type": "khaki_uniform",
+  "accessories": [
+    "watch",
+    "sunglasses"
+  ],
+  "clothing_description": "Khaki Uniform (khaki), top #9e8659, bottom #6e5c3d, with watch, sunglasses",
+  "model_file": "characters/drivers/krl_045.glb",
+  "texture_references": [
+    "embedded_pbr_maps"
+  ],
+  "animation_references": {
+    "idle": "animations/M_Standing_Idle_001.glb",
+    "walk": "animations/M_Walk_001.glb",
+    "run": "animations/M_Run_001.glb",
+    "turn": "animations/M_Walk_Strafe_Left_002.glb",
+    "talk": "animations/M_Talking_Variations_001.glb",
+    "sit": "animations/M_Sitting_Idle_001.glb",
+    "gesture": "animations/M_Standing_Expressions_001.glb",
+    "look_around": "animations/M_Standing_Idle_Variations_001.glb"
+  },
+  "behaviour_category": "driver",
+  "dialogue": [
+    "അടുത്ത സ്റ്റോപ്പ് വൈറ്റില!",
+    "മുന്നോട്ട് കേറി നിൽക്കൂ."
+  ],
+  "stats": {
+    "vertices": 6868,
+    "joints": 67,
+    "size_kb": 863.7
+  }
+}

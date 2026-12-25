@@ -1,0 +1,48 @@
+{
+  "id": "krl_029",
+  "batch": 3,
+  "name": "Hanna Mariam",
+  "malayalam_name": "ഹന്നാ മറിയം",
+  "category": "students",
+  "age_group": "young_adult",
+  "age": 20,
+  "occupation": "Medical Student",
+  "gender": "f",
+  "height_m": 1.62,
+  "build": "slim",
+  "skin_hex": "#c58c64",
+  "hair_hex": "#161212",
+  "garment_type": "churidar",
+  "accessories": [
+    "backpack",
+    "glasses",
+    "book",
+    "lanyard"
+  ],
+  "clothing_description": "Churidar (solid), top #5b8ba0, bottom #eef0f2, with backpack, glasses, book, lanyard",
+  "model_file": "characters/students/krl_029.glb",
+  "texture_references": [
+    "churidar_krl_029_diff",
+    "churidar_norm"
+  ],
+  "animation_references": {
+    "idle": "animations/F_Standing_Idle_001.glb",
+    "walk": "animations/F_Walk_002.glb",
+    "run": "animations/F_Run_001.glb",
+    "turn": "animations/F_Walk_Strafe_Left_001.glb",
+    "talk": "animations/F_Talking_Variations_001.glb",
+    "sit": "animations/F_Sitting_Idle_001.glb",
+    "gesture": "animations/F_Talking_Variations_003.glb",
+    "look_around": "animations/F_Standing_Idle_Variations_001.glb"
+  },
+  "behaviour_category": "student",
+  "dialogue": [
+    "ക്ലിനിക്കൽ പോസ്റ്റിംഗിന് പോകണം.",
+    "ഇന്ന് വായ്വ ഉണ്ട്!"
+  ],
+  "stats": {
+    "vertices": 8956,
+    "joints": 67,
+    "size_kb": 3020.2
+  }
+}

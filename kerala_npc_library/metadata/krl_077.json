@@ -1,0 +1,47 @@
+{
+  "id": "krl_077",
+  "batch": 8,
+  "name": "Dr. Vivek Nair",
+  "malayalam_name": "ഡോ. വിവേക് നായർ",
+  "category": "teachers_healthcare",
+  "age_group": "adult",
+  "age": 39,
+  "occupation": "General Physician",
+  "gender": "m",
+  "height_m": 1.78,
+  "build": "average",
+  "skin_hex": "#c58c64",
+  "hair_hex": "#181515",
+  "garment_type": "doctor_coat",
+  "accessories": [
+    "stethoscope",
+    "glasses",
+    "watch"
+  ],
+  "clothing_description": "Doctor Coat (solid), top #f5f7f8, bottom #222831, with stethoscope, glasses, watch",
+  "model_file": "characters/teachers_healthcare/krl_077.glb",
+  "texture_references": [
+    "doctor_coat_krl_077_diff",
+    "doctor_coat_norm"
+  ],
+  "animation_references": {
+    "idle": "animations/M_Standing_Idle_001.glb",
+    "walk": "animations/M_Walk_001.glb",
+    "run": "animations/M_Run_001.glb",
+    "turn": "animations/M_Walk_Strafe_Left_002.glb",
+    "talk": "animations/M_Talking_Variations_001.glb",
+    "sit": "animations/M_Sitting_Idle_001.glb",
+    "gesture": "animations/M_Standing_Expressions_001.glb",
+    "look_around": "animations/M_Standing_Idle_Variations_001.glb"
+  },
+  "behaviour_category": "teacher_healthcare",
+  "dialogue": [
+    "പനി ഉണ്ടോ? ഒന്ന് പരിശോധിക്കാം.",
+    "വെള്ളം ധാരാളം കുടിക്കൂ."
+  ],
+  "stats": {
+    "vertices": 7697,
+    "joints": 67,
+    "size_kb": 972.6
+  }
+}

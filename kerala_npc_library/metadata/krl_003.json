@@ -1,0 +1,47 @@
+{
+  "id": "krl_003",
+  "batch": 1,
+  "name": "Gopalan Nair",
+  "malayalam_name": "ഗോപാലൻ നായർ",
+  "category": "elders",
+  "age_group": "senior",
+  "age": 74,
+  "occupation": "Retired Postman",
+  "gender": "m",
+  "height_m": 1.69,
+  "build": "slim",
+  "skin_hex": "#b27750",
+  "hair_hex": "#d4d2ce",
+  "garment_type": "mundu",
+  "accessories": [
+    "glasses",
+    "cane",
+    "watch"
+  ],
+  "clothing_description": "Mundu (stripes), top #d9e3ec, bottom #f3efe4, with glasses, cane, watch",
+  "model_file": "characters/elders/krl_003.glb",
+  "texture_references": [
+    "mundu_krl_003_diff",
+    "mundu_norm"
+  ],
+  "animation_references": {
+    "idle": "animations/M_Standing_Idle_001.glb",
+    "walk": "animations/M_Walk_001.glb",
+    "run": "animations/M_Run_001.glb",
+    "turn": "animations/M_Walk_Strafe_Left_002.glb",
+    "talk": "animations/M_Talking_Variations_001.glb",
+    "sit": "animations/M_Sitting_Idle_001.glb",
+    "gesture": "animations/M_Standing_Expressions_001.glb",
+    "look_around": "animations/M_Standing_Idle_Variations_001.glb"
+  },
+  "behaviour_category": "elder",
+  "dialogue": [
+    "കത്ത് കൊണ്ടുവന്ന കാലമൊക്കെ പോയി.",
+    "സൂക്ഷിച്ച് വണ്ടി ഓടിക്കൂ."
+  ],
+  "stats": {
+    "vertices": 8190,
+    "joints": 67,
+    "size_kb": 1018.6
+  }
+}

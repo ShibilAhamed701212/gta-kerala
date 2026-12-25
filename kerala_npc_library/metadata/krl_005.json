@@ -1,0 +1,47 @@
+{
+  "id": "krl_005",
+  "batch": 1,
+  "name": "Hameed Haji",
+  "malayalam_name": "ഹമീദ് ഹാജി",
+  "category": "elders",
+  "age_group": "senior",
+  "age": 69,
+  "occupation": "Retired Timber Merchant",
+  "gender": "m",
+  "height_m": 1.73,
+  "build": "broad",
+  "skin_hex": "#c58c64",
+  "hair_hex": "#c2c0bc",
+  "garment_type": "mundu",
+  "accessories": [
+    "glasses",
+    "watch",
+    "thorthu"
+  ],
+  "clothing_description": "Mundu (solid), top #f1f3f5, bottom #f3eee2, with glasses, watch, thorthu",
+  "model_file": "characters/elders/krl_005.glb",
+  "texture_references": [
+    "mundu_krl_005_diff",
+    "mundu_norm"
+  ],
+  "animation_references": {
+    "idle": "animations/M_Standing_Idle_001.glb",
+    "walk": "animations/M_Walk_001.glb",
+    "run": "animations/M_Run_001.glb",
+    "turn": "animations/M_Walk_Strafe_Left_002.glb",
+    "talk": "animations/M_Talking_Variations_001.glb",
+    "sit": "animations/M_Sitting_Idle_001.glb",
+    "gesture": "animations/M_Standing_Expressions_001.glb",
+    "look_around": "animations/M_Standing_Idle_Variations_001.glb"
+  },
+  "behaviour_category": "elder",
+  "dialogue": [
+    "നല്ല കച്ചവടം നടക്കട്ടെ!",
+    "ചായക്കടയിൽ ഒന്ന് ഇരിക്കാം."
+  ],
+  "stats": {
+    "vertices": 8682,
+    "joints": 67,
+    "size_kb": 1323.0
+  }
+}

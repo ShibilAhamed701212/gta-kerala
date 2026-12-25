@@ -1,0 +1,45 @@
+{
+  "id": "krl_050",
+  "batch": 5,
+  "name": "Pradeep Cab",
+  "malayalam_name": "പ്രദീപ് നായർ",
+  "category": "drivers",
+  "age_group": "adult",
+  "age": 33,
+  "occupation": "App Cab Driver",
+  "gender": "m",
+  "height_m": 1.77,
+  "build": "average",
+  "skin_hex": "#a86e49",
+  "hair_hex": "#151212",
+  "garment_type": "casual_shirt_trousers",
+  "accessories": [
+    "watch",
+    "sunglasses"
+  ],
+  "clothing_description": "Casual Shirt Trousers (solid), top #2b3e52, bottom #1f2328, with watch, sunglasses",
+  "model_file": "characters/drivers/krl_050.glb",
+  "texture_references": [
+    "embedded_pbr_maps"
+  ],
+  "animation_references": {
+    "idle": "animations/M_Standing_Idle_001.glb",
+    "walk": "animations/M_Walk_001.glb",
+    "run": "animations/M_Run_001.glb",
+    "turn": "animations/M_Walk_Strafe_Left_002.glb",
+    "talk": "animations/M_Talking_Variations_001.glb",
+    "sit": "animations/M_Sitting_Idle_001.glb",
+    "gesture": "animations/M_Standing_Expressions_001.glb",
+    "look_around": "animations/M_Standing_Idle_Variations_001.glb"
+  },
+  "behaviour_category": "driver",
+  "dialogue": [
+    "ലൊക്കേഷൻ ഷെയർ ചെയ്തോ?",
+    "എ.സി ഓൺ ചെയ്തിട്ടുണ്ട്."
+  ],
+  "stats": {
+    "vertices": 6868,
+    "joints": 67,
+    "size_kb": 854.5
+  }
+}

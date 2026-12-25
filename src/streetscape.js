@@ -1,5 +1,5 @@
 import * as T from '../vendor/three/three.module.min.js'
-import {facade} from './architecture.js?v=4'
+import {facade} from './architecture.js'
 const {hypot,abs,min,max,sin,cos,PI}=Math
 const local=fetch('assets/maps/street-nodes.json').then(r=>r.json()).catch(()=>({}))
 export async function streetNodes(bins,key,x0,z0,size){
@@ -51,7 +51,7 @@ export function fittings(points,b,obs,{segment,ground,clear,prop}){
  if(crossing&&hit.dist>w+.5)continue
  const dist=crossing?0:max(w+(k==='bus_stop'||k==='kiosk'?2.52:1),hit.dist)
  const X=u-dz*dist,Y=Z+dx*dist,angle=Math.atan2(dz,-dx)
- const {box,panel,pipe,v}=facade(new T.Vector2(X,Y),new T.Vector2(X+dx,Y+dz),b)
+ const {box,panel,pipe,v,face}=facade(new T.Vector2(X,Y),new T.Vector2(X+dx,Y+dz),b)
  const base=ground(X,Y)+(dist<=w+1.4?.157:0)
  if(crossing){
  for(let t=-w+.36;t<w-.32;t+=.68){
@@ -91,6 +91,21 @@ export function fittings(points,b,obs,{segment,ground,clear,prop}){
  for(const y of [2.17,2.35])panel('trim',-.06,.13,base+y,base+y+.06,.055,ivory)
  panel('trim',.08,.14,base+2.21,base+2.35,.055,ivory)
  }else cycle(b,v,box,base,k==='motorcycle_parking')
+ }else if(k==='auto_stand'){
+ // Kerala Auto-Rickshaw stand signpost & shade pole
+ pipe(0,0,base-.24,base+2.75,.052,0xf5af14)
+ box('metal',-.58,.58,base+2.20,base+2.74,-.04,.05,0x191b1d)
+ panel('trim',-.53,.53,base+2.25,base+2.69,.054,0xf5af14)
+ box('metal',-.46,.46,base+2.36,base+2.42,.056,.065,0x191b1d)
+ box('metal',-.36,.36,base+2.50,base+2.56,.056,.065,0x191b1d)
+ }else if(k==='vendor_stall'){
+ // Roadside Kerala fruit/vegetable stall with bright tarpaulin canopy
+ for(const tx of [-1.05,1.05])for(const tz of [-.55,.55])pipe(tx,tz,base-.15,base+2.15,.032,0x6e4b2c)
+ box('wood',-1.08,1.08,base+.68,base+.80,-.58,.58,0x855630)
+ box('trim',-1.06,1.06,base+.0,base+.68,-.54,.54,0x4d6b52)
+ face('trim',v(-1.18,base+2.18,-.72),v(1.18,base+2.18,-.72),v(1.18,base+1.82,.78),v(-1.18,base+1.82,.78),0x1d6896,1,1)
+ prop('fruit',v(-.42,base+.80,.06),angle)
+ prop('fruit',v(.42,base+.80,-.08),angle+.8)
  }else{
  const lamp=k==='street_lamp',power=k==='transformer'
  pipe(0,0,base-.31,base+(lamp?6.22:power?5.4:3.3),.069,steel)

@@ -1,0 +1,45 @@
+{
+  "id": "krl_051",
+  "batch": 6,
+  "name": "Radha Auto",
+  "malayalam_name": "രാധാകൃഷ്ണൻ",
+  "category": "drivers",
+  "age_group": "adult",
+  "age": 50,
+  "occupation": "Truck Driver",
+  "gender": "m",
+  "height_m": 1.73,
+  "build": "broad",
+  "skin_hex": "#b27750",
+  "hair_hex": "#3d3a39",
+  "garment_type": "casual_shirt_trousers",
+  "accessories": [
+    "thorthu",
+    "watch"
+  ],
+  "clothing_description": "Casual Shirt Trousers (checks), top #6e8291, bottom #38414a, with thorthu, watch",
+  "model_file": "characters/drivers/krl_051.glb",
+  "texture_references": [
+    "embedded_pbr_maps"
+  ],
+  "animation_references": {
+    "idle": "animations/M_Standing_Idle_001.glb",
+    "walk": "animations/M_Walk_001.glb",
+    "run": "animations/M_Run_001.glb",
+    "turn": "animations/M_Walk_Strafe_Left_002.glb",
+    "talk": "animations/M_Talking_Variations_001.glb",
+    "sit": "animations/M_Sitting_Idle_001.glb",
+    "gesture": "animations/M_Standing_Expressions_001.glb",
+    "look_around": "animations/M_Standing_Idle_Variations_001.glb"
+  },
+  "behaviour_category": "driver",
+  "dialogue": [
+    "കോഴിക്കോട് ലോഡ് ഇറക്കണം.",
+    "രാത്രി വണ്ടി ഓടിക്കുമ്പോൾ സൂക്ഷിക്കണം."
+  ],
+  "stats": {
+    "vertices": 6728,
+    "joints": 67,
+    "size_kb": 874.6
+  }
+}

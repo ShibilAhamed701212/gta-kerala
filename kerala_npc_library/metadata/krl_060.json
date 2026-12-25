@@ -1,0 +1,46 @@
+{
+  "id": "krl_060",
+  "batch": 6,
+  "name": "Sankaran Farmer",
+  "malayalam_name": "ശങ്കരൻ",
+  "category": "farmers",
+  "age_group": "adult",
+  "age": 55,
+  "occupation": "Paddy Farmer",
+  "gender": "m",
+  "height_m": 1.68,
+  "build": "average",
+  "skin_hex": "#ca936c",
+  "hair_hex": "#4f4c49",
+  "garment_type": "mundu",
+  "accessories": [
+    "headwrap",
+    "thorthu"
+  ],
+  "clothing_description": "Mundu (solid), top #dfd6c2, bottom #efe9da, with headwrap, thorthu",
+  "model_file": "characters/farmers/krl_060.glb",
+  "texture_references": [
+    "mundu_krl_060_diff",
+    "mundu_norm"
+  ],
+  "animation_references": {
+    "idle": "animations/M_Standing_Idle_001.glb",
+    "walk": "animations/M_Walk_001.glb",
+    "run": "animations/M_Run_001.glb",
+    "turn": "animations/M_Walk_Strafe_Left_002.glb",
+    "talk": "animations/M_Talking_Variations_001.glb",
+    "sit": "animations/M_Sitting_Idle_001.glb",
+    "gesture": "animations/M_Standing_Expressions_001.glb",
+    "look_around": "animations/M_Standing_Idle_Variations_001.glb"
+  },
+  "behaviour_category": "farmer",
+  "dialogue": [
+    "ഈ തവണ നല്ല കൊയ്ത്താ!",
+    "പാടത്ത് വെള്ളം കയറാതെ നോക്കണം."
+  ],
+  "stats": {
+    "vertices": 8593,
+    "joints": 67,
+    "size_kb": 1316.9
+  }
+}

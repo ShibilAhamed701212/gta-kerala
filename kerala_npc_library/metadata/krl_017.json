@@ -1,0 +1,44 @@
+{
+  "id": "krl_017",
+  "batch": 2,
+  "name": "Rohith Menon",
+  "malayalam_name": "രോഹിത് മേനോൻ",
+  "category": "youth",
+  "age_group": "young_adult",
+  "age": 26,
+  "occupation": "Bike Mechanic",
+  "gender": "m",
+  "height_m": 1.76,
+  "build": "broad",
+  "skin_hex": "#c58c64",
+  "hair_hex": "#121110",
+  "garment_type": "casual_shirt_trousers",
+  "accessories": [
+    "watch"
+  ],
+  "clothing_description": "Casual Shirt Trousers (checks), top #222830, bottom #3d4550, with watch",
+  "model_file": "characters/youth/krl_017.glb",
+  "texture_references": [
+    "embedded_pbr_maps"
+  ],
+  "animation_references": {
+    "idle": "animations/M_Standing_Idle_001.glb",
+    "walk": "animations/M_Walk_001.glb",
+    "run": "animations/M_Run_001.glb",
+    "turn": "animations/M_Walk_Strafe_Left_002.glb",
+    "talk": "animations/M_Talking_Variations_001.glb",
+    "sit": "animations/M_Sitting_Idle_001.glb",
+    "gesture": "animations/M_Standing_Expressions_001.glb",
+    "look_around": "animations/M_Standing_Idle_Variations_001.glb"
+  },
+  "behaviour_category": "youth",
+  "dialogue": [
+    "എൻജിൻ സൗണ്ട് കേട്ടാൽ അറിയാം.",
+    "ടയർ പ്രഷർ നോക്കാം."
+  ],
+  "stats": {
+    "vertices": 6728,
+    "joints": 67,
+    "size_kb": 860.3
+  }
+}

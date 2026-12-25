@@ -1,0 +1,46 @@
+{
+  "id": "krl_065",
+  "batch": 7,
+  "name": "Balan Spice",
+  "malayalam_name": "ബാലൻ",
+  "category": "farmers",
+  "age_group": "adult",
+  "age": 58,
+  "occupation": "Spice Grower",
+  "gender": "m",
+  "height_m": 1.7,
+  "build": "average",
+  "skin_hex": "#c58c64",
+  "hair_hex": "#666360",
+  "garment_type": "mundu",
+  "accessories": [
+    "glasses",
+    "thorthu"
+  ],
+  "clothing_description": "Mundu (solid), top #b8ab8e, bottom #ece6d6, with glasses, thorthu",
+  "model_file": "characters/farmers/krl_065.glb",
+  "texture_references": [
+    "mundu_krl_065_diff",
+    "mundu_norm"
+  ],
+  "animation_references": {
+    "idle": "animations/M_Standing_Idle_001.glb",
+    "walk": "animations/M_Walk_001.glb",
+    "run": "animations/M_Run_001.glb",
+    "turn": "animations/M_Walk_Strafe_Left_002.glb",
+    "talk": "animations/M_Talking_Variations_001.glb",
+    "sit": "animations/M_Sitting_Idle_001.glb",
+    "gesture": "animations/M_Standing_Expressions_001.glb",
+    "look_around": "animations/M_Standing_Idle_Variations_001.glb"
+  },
+  "behaviour_category": "farmer",
+  "dialogue": [
+    "ഇടുക്കി ഏലക്കായയ്ക്ക് ഡിമാൻഡ് ഉണ്ട്.",
+    "ജൈവ വളമാണ് നല്ലത്."
+  ],
+  "stats": {
+    "vertices": 8094,
+    "joints": 67,
+    "size_kb": 1004.7
+  }
+}

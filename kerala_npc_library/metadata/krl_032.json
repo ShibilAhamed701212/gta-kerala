@@ -1,0 +1,46 @@
+{
+  "id": "krl_032",
+  "batch": 4,
+  "name": "Adithya Kumar",
+  "malayalam_name": "ആദിത്യ കുമാർ",
+  "category": "students",
+  "age_group": "young_adult",
+  "age": 21,
+  "occupation": "Marine Engg Cadet",
+  "gender": "m",
+  "height_m": 1.79,
+  "build": "average",
+  "skin_hex": "#ad724c",
+  "hair_hex": "#131111",
+  "garment_type": "school_uniform",
+  "accessories": [
+    "lanyard",
+    "backpack",
+    "watch"
+  ],
+  "clothing_description": "School Uniform (solid), top #f2f4f7, bottom #1d2738, with lanyard, backpack, watch",
+  "model_file": "characters/students/krl_032.glb",
+  "texture_references": [
+    "embedded_pbr_maps"
+  ],
+  "animation_references": {
+    "idle": "animations/M_Standing_Idle_001.glb",
+    "walk": "animations/M_Walk_001.glb",
+    "run": "animations/M_Run_001.glb",
+    "turn": "animations/M_Walk_Strafe_Left_002.glb",
+    "talk": "animations/M_Talking_Variations_001.glb",
+    "sit": "animations/M_Sitting_Idle_001.glb",
+    "gesture": "animations/M_Standing_Expressions_001.glb",
+    "look_around": "animations/M_Standing_Idle_Variations_001.glb"
+  },
+  "behaviour_category": "student",
+  "dialogue": [
+    "പോർട്ട് ട്രെയിനിംഗ് ഉണ്ട് ഇന്ന്.",
+    "യൂണിഫോം അയേൺ ചെയ്തു."
+  ],
+  "stats": {
+    "vertices": 6896,
+    "joints": 67,
+    "size_kb": 863.9
+  }
+}

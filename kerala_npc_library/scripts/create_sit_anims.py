@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
 """Generate verified seated idle animations (M_Sitting_Idle_001.glb, F_Sitting_Idle_001.glb)
-by cloning the exact node hierarchy and track targets from RPM Standing Idle GLBs,
-lowering Hips.y by -0.38m, bending thighs/knees into a natural seated pose, and adding
-gentle breathing spine sway across 60 keyframes."""
+by reading frame-0 rest quaternions from the real RPM Standing Idle GLBs and applying
+smooth relative quaternion deltas for hips, spine, thighs, knees, feet, and arms."""
 
 import json
 import math
@@ -10,16 +9,11 @@ import os
 import struct
 
 
-def quat_from_euler_xyz(rx, ry, rz):
-    cx, sx = math.cos(rx * 0.5), math.sin(rx * 0.5)
-    cy, sy = math.cos(ry * 0.5), math.sin(ry * 0.5)
-    cz, sz = math.cos(rz * 0.5), math.sin(rz * 0.5)
-    return (
-        sx * cy * cz + cx * sy * sz,
-        cx * sy * cz - sx * cy * sz,
-        cx * cy * sz + sx * sy * cz,
-        cx * cy * cz - sx * sy * sz,
-    )
+def quat_from_axis_angle(ax, ay, az, rad):
+    s = math.sin(rad * 0.5)
+    c = math.cos(rad * 0.5)
+    m = math.sqrt(ax * ax + ay * ay + az * az) or 1.0
+    return (ax / m * s, ay / m * s, az / m * s, c)
 
 
 def quat_mul(a, b):
@@ -42,35 +36,53 @@ def read_glb(path):
     with open(path, 'rb') as f:
         magic, ver, length = struct.unpack('<4sII', f.read(12))
         assert magic == b'glTF', f'Bad magic in {path}'
-        clen, ctype = struct.unpack('<II', f.read(8))
+        clen, _ = struct.unpack('<II', f.read(8))
         gltf = json.loads(f.read(clen))
-        blen, btype = struct.unpack('<II', f.read(8))
-        bin_data = bytearray(f.read(blen))
+        blen, _ = struct.unpack('<II', f.read(8))
+        bin_data = f.read(blen)
     return gltf, bin_data
 
 
 def write_glb(path, gltf, bin_data):
-    # Pad JSON with spaces to 4-byte boundary
     js = json.dumps(gltf, separators=(',', ':')).encode('utf-8')
     while len(js) % 4 != 0:
         js += b' '
-    while len(bin_data) % 4 != 0:
-        bin_data += b'\x00'
-    total = 12 + 8 + len(js) + 8 + len(bin_data)
+    buf = bytearray(bin_data)
+    while len(buf) % 4 != 0:
+        buf.append(0)
+    total = 12 + 8 + len(js) + 8 + len(buf)
     with open(path, 'wb') as f:
         f.write(struct.pack('<4sII', b'glTF', 2, total))
         f.write(struct.pack('<II', len(js), 0x4E4F534A))
         f.write(js)
-        f.write(struct.pack('<II', len(bin_data), 0x004E4942))
-        f.write(bin_data)
+        f.write(struct.pack('<II', len(buf), 0x004E4942))
+        f.write(buf)
+
+
+def extract_frame0(gltf, bin_data):
+    nodes = gltf['nodes']
+    anim = gltf['animations'][0]
+    pos = {}
+    rot = {}
+    for ch in anim['channels']:
+        nm = nodes[ch['target']['node']].get('name', '')
+        s = anim['samplers'][ch['sampler']]
+        acc = gltf['accessors'][s['output']]
+        bv = gltf['bufferViews'][acc['bufferView']]
+        off = bv.get('byteOffset', 0) + acc.get('byteOffset', 0)
+        if ch['target']['path'] == 'translation':
+            pos[nm] = struct.unpack_from('<3f', bin_data, off)
+        elif ch['target']['path'] == 'rotation':
+            rot[nm] = quat_norm(struct.unpack_from('<4f', bin_data, off))
+    return pos, rot
 
 
 def build_sitting_glb(src_path, dst_path, hip_drop=0.38, num_frames=60, duration=3.0):
-    gltf, _ = read_glb(src_path)
+    gltf, src_bin = read_glb(src_path)
     nodes = gltf.get('nodes', [])
     node_idx = {n.get('name', ''): i for i, n in enumerate(nodes)}
+    f0_pos, f0_rot = extract_frame0(gltf, src_bin)
 
-    # Build clean binary buffer containing ONLY our animation samplers
     buf = bytearray()
     buffer_views = []
     accessors = []
@@ -79,17 +91,11 @@ def build_sitting_glb(src_path, dst_path, hip_drop=0.38, num_frames=60, duration
         while len(buf) % 4 != 0:
             buf.append(0)
         offset = len(buf)
-        fmt = '<' + ('f' * len(values))
-        raw = struct.pack(fmt, *values)
+        raw = struct.pack('<' + ('f' * len(values)), *values)
         buf.extend(raw)
         bv_idx = len(buffer_views)
         buffer_views.append({'buffer': 0, 'byteOffset': offset, 'byteLength': len(raw)})
-        acc = {
-            'bufferView': bv_idx,
-            'componentType': comp_type,
-            'count': count,
-            'type': acc_type,
-        }
+        acc = {'bufferView': bv_idx, 'componentType': comp_type, 'count': count, 'type': acc_type}
         if with_minmax:
             acc['min'] = [min(values)]
             acc['max'] = [max(values)]
@@ -103,13 +109,14 @@ def build_sitting_glb(src_path, dst_path, hip_drop=0.38, num_frames=60, duration
     samplers = []
     channels = []
 
-    def add_rot_track(name, fn):
+    def add_rot_delta(name, delta_fn):
         if name not in node_idx:
             return
+        base_q = f0_rot.get(name, tuple(nodes[node_idx[name]].get('rotation', [0, 0, 0, 1])))
         vals = []
         for i in range(num_frames):
             t = i / (num_frames - 1)
-            q = quat_norm(fn(t))
+            q = quat_norm(quat_mul(base_q, delta_fn(t)))
             vals.extend(q)
         o_acc = add_accessor(vals, 5126, 'VEC4', num_frames)
         si = len(samplers)
@@ -128,37 +135,36 @@ def build_sitting_glb(src_path, dst_path, hip_drop=0.38, num_frames=60, duration
         samplers.append({'input': t_acc, 'output': o_acc, 'interpolation': 'LINEAR'})
         channels.append({'sampler': si, 'target': {'node': node_idx[name], 'path': 'translation'}})
 
-    # Base hip position from source node
-    hips_base = list(nodes[node_idx['Hips']].get('translation', [0.0, 0.99, 0.0]))
+    hb = f0_pos.get('Hips', (0.0, 0.99, 0.0))
     add_pos_track('Hips', lambda t: (
-        hips_base[0],
-        hips_base[1] - hip_drop + math.sin(t * math.pi * 2) * 0.004,
-        hips_base[2] - 0.04,
+        hb[0],
+        hb[1] - hip_drop + math.sin(t * math.pi * 2) * 0.004,
+        hb[2],
     ))
-    add_rot_track('Hips', lambda t: quat_from_euler_xyz(math.radians(-6), 0, 0))
 
-    # Gentle breathing upper body
-    add_rot_track('Spine', lambda t: quat_from_euler_xyz(math.radians(4 + math.sin(t * math.pi * 2) * 1.4), 0, 0))
-    add_rot_track('Spine1', lambda t: quat_from_euler_xyz(math.radians(3 + math.sin(t * math.pi * 2) * 1.8), 0, 0))
-    add_rot_track('Spine2', lambda t: quat_from_euler_xyz(math.radians(2 + math.sin(t * math.pi * 2) * 1.2), 0, 0))
-    add_rot_track('Neck', lambda t: quat_from_euler_xyz(math.radians(-2), math.radians(math.sin(t * math.pi * 2) * 2.5), 0))
-    add_rot_track('Head', lambda t: quat_from_euler_xyz(math.radians(math.sin(t * math.pi * 2) * 1.2), math.radians(math.sin(t * math.pi * 2 + 0.4) * 3.8), 0))
+    # Gentle breathing upper body using relative deltas over true standing idle pose
+    add_rot_delta('Hips', lambda t: quat_from_axis_angle(1, 0, 0, math.radians(-5)))
+    add_rot_delta('Spine', lambda t: quat_from_axis_angle(1, 0, 0, math.radians(3 + math.sin(t * math.pi * 2) * 1.4)))
+    add_rot_delta('Spine1', lambda t: quat_from_axis_angle(1, 0, 0, math.radians(2 + math.sin(t * math.pi * 2) * 1.6)))
+    add_rot_delta('Spine2', lambda t: quat_from_axis_angle(1, 0, 0, math.radians(1.5 + math.sin(t * math.pi * 2) * 1.1)))
+    add_rot_delta('Neck', lambda t: quat_from_axis_angle(0, 1, 0, math.radians(math.sin(t * math.pi * 2) * 2.5)))
+    add_rot_delta('Head', lambda t: quat_from_axis_angle(0, 1, 0, math.radians(math.sin(t * math.pi * 2 + 0.5) * 3.8)))
 
-    # Seated legs: RPM UpLeg local +Z forward; pitch ~ -82 deg lifts thigh forward, Leg ~ +86 deg bends knee down
-    add_rot_track('LeftUpLeg', lambda t: quat_from_euler_xyz(math.radians(-82), math.radians(6), math.radians(180)))
-    add_rot_track('RightUpLeg', lambda t: quat_from_euler_xyz(math.radians(-82), math.radians(-6), math.radians(180)))
-    add_rot_track('LeftLeg', lambda t: quat_from_euler_xyz(math.radians(86), 0, 0))
-    add_rot_track('RightLeg', lambda t: quat_from_euler_xyz(math.radians(86), 0, 0))
-    add_rot_track('LeftFoot', lambda t: quat_from_euler_xyz(math.radians(-4), 0, 0))
-    add_rot_track('RightFoot', lambda t: quat_from_euler_xyz(math.radians(-4), 0, 0))
+    # RPM UpLeg is flipped 180 deg around Z (rest ~ [0.04, 0, 0.997, 0]), so local +X rotates thigh FORWARD (-Z -> +Z)
+    # Using relative X delta of +82 deg swings both knees forward into a clean chair sit!
+    # RPM Leg local -X bends shin BACK/DOWN behind knee (+84 deg opposite thigh).
+    add_rot_delta('LeftUpLeg', lambda t: quat_from_axis_angle(1, 0, 0, math.radians(82)))
+    add_rot_delta('RightUpLeg', lambda t: quat_from_axis_angle(1, 0, 0, math.radians(82)))
+    add_rot_delta('LeftLeg', lambda t: quat_from_axis_angle(1, 0, 0, math.radians(-84)))
+    add_rot_delta('RightLeg', lambda t: quat_from_axis_angle(1, 0, 0, math.radians(-84)))
+    add_rot_delta('LeftFoot', lambda t: quat_from_axis_angle(1, 0, 0, math.radians(6)))
+    add_rot_delta('RightFoot', lambda t: quat_from_axis_angle(1, 0, 0, math.radians(6)))
 
-    # Relaxed resting arms on lap
-    add_rot_track('LeftShoulder', lambda t: quat_from_euler_xyz(math.radians(4), 0, math.radians(-80)))
-    add_rot_track('RightShoulder', lambda t: quat_from_euler_xyz(math.radians(4), 0, math.radians(80)))
-    add_rot_track('LeftArm', lambda t: quat_from_euler_xyz(math.radians(24), math.radians(6), math.radians(26)))
-    add_rot_track('RightArm', lambda t: quat_from_euler_xyz(math.radians(24), math.radians(-6), math.radians(-26)))
-    add_rot_track('LeftForeArm', lambda t: quat_from_euler_xyz(math.radians(38), math.radians(-16), math.radians(12)))
-    add_rot_track('RightForeArm', lambda t: quat_from_euler_xyz(math.radians(38), math.radians(16), math.radians(-12)))
+    # Relaxed arms resting gently over lap
+    add_rot_delta('LeftArm', lambda t: quat_from_axis_angle(1, 0, 0, math.radians(-22)))
+    add_rot_delta('RightArm', lambda t: quat_from_axis_angle(1, 0, 0, math.radians(-22)))
+    add_rot_delta('LeftForeArm', lambda t: quat_from_axis_angle(0, 0, 1, math.radians(28)))
+    add_rot_delta('RightForeArm', lambda t: quat_from_axis_angle(0, 0, 1, math.radians(-28)))
 
     out_gltf = {
         'asset': {'version': '2.0', 'generator': 'Kerala100 create_sit_anims.py'},

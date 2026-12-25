@@ -1,0 +1,119 @@
+{
+  "id": "gov_airport_shuttle",
+  "name": "CIAL Kochi Airport Shuttle",
+  "category": "government",
+  "profile": "bus",
+  "model_path": "government/gov_airport_shuttle.glb",
+  "dimensions": {
+    "width": 2.45,
+    "height": 2.95,
+    "length": 8.6
+  },
+  "mass_kg": 7400,
+  "cargo_load_kg": 0,
+  "plate": "KL 07 41",
+  "wheels": [
+    {
+      "name": "Wheel_FL",
+      "pos": [
+        -1.0903,
+        0.5,
+        2.666
+      ],
+      "radius": 0.5,
+      "width": 0.29,
+      "steer": true
+    },
+    {
+      "name": "Wheel_FR",
+      "pos": [
+        1.0903,
+        0.5,
+        2.666
+      ],
+      "radius": 0.5,
+      "width": 0.29,
+      "steer": true
+    },
+    {
+      "name": "Wheel_RL",
+      "pos": [
+        -1.0903,
+        0.5,
+        -2.58
+      ],
+      "radius": 0.5,
+      "width": 0.29,
+      "steer": false
+    },
+    {
+      "name": "Wheel_RR",
+      "pos": [
+        1.0903,
+        0.5,
+        -2.58
+      ],
+      "radius": 0.5,
+      "width": 0.29,
+      "steer": false
+    }
+  ],
+  "wheel_radius": 0.5,
+  "physics": {
+    "wheelCount": 4,
+    "driveWheels": "rwd",
+    "steerWheels": [
+      0,
+      1
+    ],
+    "wheelRadius": 0.5,
+    "wheelWidth": 0.29,
+    "suspensionRest": 0.42,
+    "suspensionStiffness": 42.0,
+    "suspensionCompression": 6.5,
+    "suspensionRelaxation": 5.5,
+    "maxSuspensionTravel": 0.28,
+    "maxSuspensionForce": 280000,
+    "frictionSlip": 1.75,
+    "sideFrictionStiffness": 1.55,
+    "maxEngineForce": 18500,
+    "maxBrakeForce": 220,
+    "handbrakeForce": 340,
+    "maxSteerAngle": 0.46,
+    "topSpeedKmh": 92,
+    "reverseSpeedKmh": 18,
+    "idleRpm": 620,
+    "redlineRpm": 2900,
+    "gearRatios": [
+      5.8,
+      3.6,
+      2.35,
+      1.58,
+      1.05,
+      0.78
+    ],
+    "reverseRatio": -4.8,
+    "finalDrive": 4.6,
+    "fuelCapacityL": 180.0,
+    "fuelBurnRate": 0.28,
+    "cogYOffset": 0.25,
+    "bodyRollScale": 1.0,
+    "antiRollAssist": 0.85,
+    "audioProfile": "diesel_bus",
+    "description": "Heavy KSRTC / private bus: long braking distance, wide turning radius, heavy diesel rumble",
+    "hasAirHorn": true
+  },
+  "audio_profile": "diesel_bus",
+  "has_siren": false,
+  "has_air_horn": true,
+  "license": {
+    "spdx": "CC0-1.0",
+    "label": "CC0 1.0 Universal (Public Domain)",
+    "source_url": "https://mint.gg/free-3d-models/airport-shuttle-bus",
+    "attribution_required": false
+  },
+  "stats": {
+    "vertices": 19122,
+    "size_kb": 1165.0
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "id": "krl_074",
+  "batch": 8,
+  "name": "Prashanth Arch",
+  "malayalam_name": "പ്രശാന്ത് വർമ്മ",
+  "category": "professionals",
+  "age_group": "adult",
+  "age": 38,
+  "occupation": "Civil Architect",
+  "gender": "m",
+  "height_m": 1.8,
+  "build": "average",
+  "skin_hex": "#a86e49",
+  "hair_hex": "#1b1918",
+  "garment_type": "casual_shirt_trousers",
+  "accessories": [
+    "glasses",
+    "sunglasses",
+    "watch"
+  ],
+  "clothing_description": "Casual Shirt Trousers (solid), top #343a40, bottom #4f4a40, with glasses, sunglasses, watch",
+  "model_file": "characters/professionals/krl_074.glb",
+  "texture_references": [
+    "embedded_pbr_maps"
+  ],
+  "animation_references": {
+    "idle": "animations/M_Standing_Idle_001.glb",
+    "walk": "animations/M_Walk_001.glb",
+    "run": "animations/M_Run_001.glb",
+    "turn": "animations/M_Walk_Strafe_Left_002.glb",
+    "talk": "animations/M_Talking_Variations_001.glb",
+    "sit": "animations/M_Sitting_Idle_001.glb",
+    "gesture": "animations/M_Standing_Expressions_001.glb",
+    "look_around": "animations/M_Standing_Idle_Variations_001.glb"
+  },
+  "behaviour_category": "professional",
+  "dialogue": [
+    "ചാറ്റൽ മഴ ആയതുകൊണ്ട് ഡ്രൈനേജ് നോക്കാം.",
+    "നാടൻ ശൈലി മനോഹരമാണ്."
+  ],
+  "stats": {
+    "vertices": 7206,
+    "joints": 67,
+    "size_kb": 870.4
+  }
+}

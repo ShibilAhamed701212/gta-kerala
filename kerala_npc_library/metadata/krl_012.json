@@ -1,0 +1,45 @@
+{
+  "id": "krl_012",
+  "batch": 2,
+  "name": "Ananya Nair",
+  "malayalam_name": "അനന്യ നായർ",
+  "category": "youth",
+  "age_group": "young_adult",
+  "age": 22,
+  "occupation": "Graphic Designer",
+  "gender": "f",
+  "height_m": 1.63,
+  "build": "youth",
+  "skin_hex": "#ca936c",
+  "hair_hex": "#171413",
+  "garment_type": "churidar",
+  "accessories": [
+    "watch"
+  ],
+  "clothing_description": "Churidar (floral_border), top #d84f48, bottom #f2e8d4, with watch",
+  "model_file": "characters/youth/krl_012.glb",
+  "texture_references": [
+    "churidar_krl_012_diff",
+    "churidar_norm"
+  ],
+  "animation_references": {
+    "idle": "animations/F_Standing_Idle_001.glb",
+    "walk": "animations/F_Walk_002.glb",
+    "run": "animations/F_Run_001.glb",
+    "turn": "animations/F_Walk_Strafe_Left_001.glb",
+    "talk": "animations/F_Talking_Variations_001.glb",
+    "sit": "animations/F_Sitting_Idle_001.glb",
+    "gesture": "animations/F_Talking_Variations_003.glb",
+    "look_around": "animations/F_Standing_Idle_Variations_001.glb"
+  },
+  "behaviour_category": "youth",
+  "dialogue": [
+    "കഫേയിൽ വെച്ച് കാണാം!",
+    "മഴ നനയാതെ വരൂ."
+  ],
+  "stats": {
+    "vertices": 8814,
+    "joints": 67,
+    "size_kb": 3023.5
+  }
+}

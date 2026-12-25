@@ -1,0 +1,46 @@
+{
+  "id": "krl_083",
+  "batch": 9,
+  "name": "CPO Haridas",
+  "malayalam_name": "സി.പി.ഒ. ഹരിദാസ്",
+  "category": "police",
+  "age_group": "adult",
+  "age": 34,
+  "occupation": "Traffic Police Officer",
+  "gender": "m",
+  "height_m": 1.79,
+  "build": "broad",
+  "skin_hex": "#a16845",
+  "hair_hex": "#161414",
+  "garment_type": "police_uniform",
+  "accessories": [
+    "police_cap",
+    "sunglasses",
+    "watch"
+  ],
+  "clothing_description": "Police Uniform (solid), top #e8edf2, bottom #26384d, with police_cap, sunglasses, watch",
+  "model_file": "characters/police/krl_083.glb",
+  "texture_references": [
+    "embedded_pbr_maps"
+  ],
+  "animation_references": {
+    "idle": "animations/M_Standing_Idle_001.glb",
+    "walk": "animations/M_Walk_001.glb",
+    "run": "animations/M_Run_001.glb",
+    "turn": "animations/M_Walk_Strafe_Left_002.glb",
+    "talk": "animations/M_Talking_Variations_001.glb",
+    "sit": "animations/M_Sitting_Idle_001.glb",
+    "gesture": "animations/M_Standing_Expressions_001.glb",
+    "look_around": "animations/M_Standing_Idle_Variations_001.glb"
+  },
+  "behaviour_category": "police",
+  "dialogue": [
+    "ഹെൽമെറ്റ് എവിടെ?",
+    "സീബ്രാ ക്രോസ്സിംഗ് ശ്രദ്ധിക്കൂ!"
+  ],
+  "stats": {
+    "vertices": 7275,
+    "joints": 67,
+    "size_kb": 882.8
+  }
+}

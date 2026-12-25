@@ -1,0 +1,45 @@
+{
+  "id": "krl_018",
+  "batch": 2,
+  "name": "Aishwarya Pillai",
+  "malayalam_name": "ഐശ്വര്യ പിള്ള",
+  "category": "youth",
+  "age_group": "young_adult",
+  "age": 21,
+  "occupation": "Content Creator",
+  "gender": "f",
+  "height_m": 1.62,
+  "build": "youth",
+  "skin_hex": "#945c3b",
+  "hair_hex": "#181414",
+  "garment_type": "streetwear",
+  "accessories": [
+    "sunglasses",
+    "headphones"
+  ],
+  "clothing_description": "Streetwear (solid), top #e07a5f, bottom #22252b, with sunglasses, headphones",
+  "model_file": "characters/youth/krl_018.glb",
+  "texture_references": [
+    "embedded_pbr_maps"
+  ],
+  "animation_references": {
+    "idle": "animations/F_Standing_Idle_001.glb",
+    "walk": "animations/F_Walk_002.glb",
+    "run": "animations/F_Run_001.glb",
+    "turn": "animations/F_Walk_Strafe_Left_001.glb",
+    "talk": "animations/F_Talking_Variations_001.glb",
+    "sit": "animations/F_Sitting_Idle_001.glb",
+    "gesture": "animations/F_Talking_Variations_003.glb",
+    "look_around": "animations/F_Standing_Idle_Variations_001.glb"
+  },
+  "behaviour_category": "youth",
+  "dialogue": [
+    "റീൽ എടുക്കാൻ നല്ല സ്ഥലമാ!",
+    "കൊച്ചി വൈബ് വേറെ ലെവലാ."
+  ],
+  "stats": {
+    "vertices": 8102,
+    "joints": 67,
+    "size_kb": 2899.6
+  }
+}

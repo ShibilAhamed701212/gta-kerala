@@ -1,0 +1,47 @@
+{
+  "id": "krl_071",
+  "batch": 8,
+  "name": "Nisha Bank",
+  "malayalam_name": "നിഷ മേനോൻ",
+  "category": "professionals",
+  "age_group": "adult",
+  "age": 34,
+  "occupation": "Bank Officer",
+  "gender": "f",
+  "height_m": 1.61,
+  "build": "average",
+  "skin_hex": "#a16845",
+  "hair_hex": "#181414",
+  "garment_type": "kasavu_saree",
+  "accessories": [
+    "glasses",
+    "lanyard",
+    "watch"
+  ],
+  "clothing_description": "Kasavu Saree (kasavu), top #22496b, bottom #f2eadb, with glasses, lanyard, watch",
+  "model_file": "characters/professionals/krl_071.glb",
+  "texture_references": [
+    "kasavu_saree_krl_071_diff",
+    "kasavu_saree_norm"
+  ],
+  "animation_references": {
+    "idle": "animations/F_Standing_Idle_001.glb",
+    "walk": "animations/F_Walk_002.glb",
+    "run": "animations/F_Run_001.glb",
+    "turn": "animations/F_Walk_Strafe_Left_001.glb",
+    "talk": "animations/F_Talking_Variations_001.glb",
+    "sit": "animations/F_Sitting_Idle_001.glb",
+    "gesture": "animations/F_Talking_Variations_003.glb",
+    "look_around": "animations/F_Standing_Idle_Variations_001.glb"
+  },
+  "behaviour_category": "professional",
+  "dialogue": [
+    "അക്കൗണ്ട് വേരിഫിക്കേഷൻ കഴിഞ്ഞു.",
+    "ടോക്കൺ നമ്പർ ശ്രദ്ധിക്കൂ."
+  ],
+  "stats": {
+    "vertices": 9226,
+    "joints": 67,
+    "size_kb": 3050.5
+  }
+}

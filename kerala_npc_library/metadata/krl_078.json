@@ -1,0 +1,47 @@
+{
+  "id": "krl_078",
+  "batch": 8,
+  "name": "Nurse Bindu",
+  "malayalam_name": "ബിന്ദു സിസ്റ്റർ",
+  "category": "teachers_healthcare",
+  "age_group": "adult",
+  "age": 32,
+  "occupation": "Staff Nurse",
+  "gender": "f",
+  "height_m": 1.61,
+  "build": "slim",
+  "skin_hex": "#945c3b",
+  "hair_hex": "#181414",
+  "garment_type": "doctor_coat",
+  "accessories": [
+    "stethoscope",
+    "lanyard",
+    "watch"
+  ],
+  "clothing_description": "Doctor Coat (solid), top #eef5f7, bottom #dfe8ec, with stethoscope, lanyard, watch",
+  "model_file": "characters/teachers_healthcare/krl_078.glb",
+  "texture_references": [
+    "doctor_coat_krl_078_diff",
+    "doctor_coat_norm"
+  ],
+  "animation_references": {
+    "idle": "animations/F_Standing_Idle_001.glb",
+    "walk": "animations/F_Walk_002.glb",
+    "run": "animations/F_Run_001.glb",
+    "turn": "animations/F_Walk_Strafe_Left_001.glb",
+    "talk": "animations/F_Talking_Variations_001.glb",
+    "sit": "animations/F_Sitting_Idle_001.glb",
+    "gesture": "animations/F_Talking_Variations_003.glb",
+    "look_around": "animations/F_Standing_Idle_Variations_001.glb"
+  },
+  "behaviour_category": "teacher_healthcare",
+  "dialogue": [
+    "മരുന്ന് കൃത്യസമയത്ത് കഴിക്കണം.",
+    "റിപ്പോർട്ട് ഡോക്ടറെ കാണിക്കാം."
+  ],
+  "stats": {
+    "vertices": 8779,
+    "joints": 67,
+    "size_kb": 3018.1
+  }
+}

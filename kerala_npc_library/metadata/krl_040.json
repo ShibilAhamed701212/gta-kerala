@@ -1,0 +1,46 @@
+{
+  "id": "krl_040",
+  "batch": 4,
+  "name": "Deepa Pharmacist",
+  "malayalam_name": "ദീപ രാജ്",
+  "category": "shopkeepers",
+  "age_group": "adult",
+  "age": 37,
+  "occupation": "Pharmacy Owner",
+  "gender": "f",
+  "height_m": 1.61,
+  "build": "average",
+  "skin_hex": "#bc8159",
+  "hair_hex": "#181414",
+  "garment_type": "churidar",
+  "accessories": [
+    "glasses",
+    "lanyard"
+  ],
+  "clothing_description": "Churidar (solid), top #287a6b, bottom #eef3f2, with glasses, lanyard",
+  "model_file": "characters/shopkeepers/krl_040.glb",
+  "texture_references": [
+    "churidar_krl_040_diff",
+    "churidar_norm"
+  ],
+  "animation_references": {
+    "idle": "animations/F_Standing_Idle_001.glb",
+    "walk": "animations/F_Walk_002.glb",
+    "run": "animations/F_Run_001.glb",
+    "turn": "animations/F_Walk_Strafe_Left_001.glb",
+    "talk": "animations/F_Talking_Variations_001.glb",
+    "sit": "animations/F_Sitting_Idle_001.glb",
+    "gesture": "animations/F_Talking_Variations_003.glb",
+    "look_around": "animations/F_Standing_Idle_Variations_001.glb"
+  },
+  "behaviour_category": "shopkeeper",
+  "dialogue": [
+    "കുറിപ്പടി കാണിക്കൂ.",
+    "രാവിലെയും രാത്രിയും കഴിക്കണം."
+  ],
+  "stats": {
+    "vertices": 8836,
+    "joints": 67,
+    "size_kb": 3011.5
+  }
+}

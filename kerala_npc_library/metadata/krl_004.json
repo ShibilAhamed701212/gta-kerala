@@ -1,0 +1,45 @@
+{
+  "id": "krl_004",
+  "batch": 1,
+  "name": "Kunjamma Mathew",
+  "malayalam_name": "കുഞ്ഞമ്മ മാത്യു",
+  "category": "elders",
+  "age_group": "senior",
+  "age": 66,
+  "occupation": "Retired Nurse",
+  "gender": "f",
+  "height_m": 1.58,
+  "build": "elder",
+  "skin_hex": "#bc8159",
+  "hair_hex": "#9c9a97",
+  "garment_type": "cotton_saree",
+  "accessories": [
+    "glasses"
+  ],
+  "clothing_description": "Cotton Saree (floral_border), top #e2d8f0, bottom #dfd2ec, with glasses",
+  "model_file": "characters/elders/krl_004.glb",
+  "texture_references": [
+    "cotton_saree_krl_004_diff",
+    "cotton_saree_norm"
+  ],
+  "animation_references": {
+    "idle": "animations/F_Standing_Idle_001.glb",
+    "walk": "animations/F_Walk_002.glb",
+    "run": "animations/F_Run_001.glb",
+    "turn": "animations/F_Walk_Strafe_Left_001.glb",
+    "talk": "animations/F_Talking_Variations_001.glb",
+    "sit": "animations/F_Sitting_Idle_001.glb",
+    "gesture": "animations/F_Talking_Variations_003.glb",
+    "look_around": "animations/F_Standing_Idle_Variations_001.glb"
+  },
+  "behaviour_category": "elder",
+  "dialogue": [
+    "മഴ വരുന്നതിനു മുൻപ് വീട്ടിൽ പോകാം.",
+    "ആരോഗ്യം ശ്രദ്ധിക്കണം കേട്ടോ."
+  ],
+  "stats": {
+    "vertices": 9104,
+    "joints": 67,
+    "size_kb": 3040.5
+  }
+}

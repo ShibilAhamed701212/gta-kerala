@@ -1,0 +1,46 @@
+{
+  "id": "krl_052",
+  "batch": 6,
+  "name": "Raghavan Coastal",
+  "malayalam_name": "രാഘവൻ",
+  "category": "fishermen",
+  "age_group": "adult",
+  "age": 48,
+  "occupation": "Senior Fisherman",
+  "gender": "m",
+  "height_m": 1.71,
+  "build": "broad",
+  "skin_hex": "#bc8159",
+  "hair_hex": "#2c2928",
+  "garment_type": "lungi",
+  "accessories": [
+    "headwrap",
+    "thorthu"
+  ],
+  "clothing_description": "Lungi (checks), top #4a5258, bottom #2a4d69, with headwrap, thorthu",
+  "model_file": "characters/fishermen/krl_052.glb",
+  "texture_references": [
+    "lungi_krl_052_diff",
+    "lungi_norm"
+  ],
+  "animation_references": {
+    "idle": "animations/M_Standing_Idle_001.glb",
+    "walk": "animations/M_Walk_001.glb",
+    "run": "animations/M_Run_001.glb",
+    "turn": "animations/M_Walk_Strafe_Left_002.glb",
+    "talk": "animations/M_Talking_Variations_001.glb",
+    "sit": "animations/M_Sitting_Idle_001.glb",
+    "gesture": "animations/M_Standing_Expressions_001.glb",
+    "look_around": "animations/M_Standing_Idle_Variations_001.glb"
+  },
+  "behaviour_category": "fisherman",
+  "dialogue": [
+    "ഇന്ന് നല്ല ചാള കിട്ടി!",
+    "കടലിൽ കാറ്റ് ശക്തമാണ്."
+  ],
+  "stats": {
+    "vertices": 8495,
+    "joints": 67,
+    "size_kb": 1311.3
+  }
+}

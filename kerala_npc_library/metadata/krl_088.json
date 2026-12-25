@@ -1,0 +1,44 @@
+{
+  "id": "krl_088",
+  "batch": 9,
+  "name": "Santhosh Plumber",
+  "malayalam_name": "സന്തോഷ്",
+  "category": "workers",
+  "age_group": "adult",
+  "age": 42,
+  "occupation": "Plumber",
+  "gender": "m",
+  "height_m": 1.71,
+  "build": "average",
+  "skin_hex": "#bc8159",
+  "hair_hex": "#22201f",
+  "garment_type": "worker_gear",
+  "accessories": [
+    "thorthu"
+  ],
+  "clothing_description": "Worker Gear (solid), top #3d6380, bottom #2b2e33, with thorthu",
+  "model_file": "characters/workers/krl_088.glb",
+  "texture_references": [
+    "embedded_pbr_maps"
+  ],
+  "animation_references": {
+    "idle": "animations/M_Standing_Idle_001.glb",
+    "walk": "animations/M_Walk_001.glb",
+    "run": "animations/M_Run_001.glb",
+    "turn": "animations/M_Walk_Strafe_Left_002.glb",
+    "talk": "animations/M_Talking_Variations_001.glb",
+    "sit": "animations/M_Sitting_Idle_001.glb",
+    "gesture": "animations/M_Standing_Expressions_001.glb",
+    "look_around": "animations/M_Standing_Idle_Variations_001.glb"
+  },
+  "behaviour_category": "worker",
+  "dialogue": [
+    "പൈപ്പ് ലീക്ക് കണ്ടുപിടിച്ചു.",
+    "വാൽവ് ഒന്ന് അടക്കൂ."
+  ],
+  "stats": {
+    "vertices": 6678,
+    "joints": 67,
+    "size_kb": 853.4
+  }
+}

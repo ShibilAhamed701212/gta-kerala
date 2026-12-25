@@ -1,0 +1,44 @@
+{
+  "id": "krl_091",
+  "batch": 10,
+  "name": "Kichu",
+  "malayalam_name": "കിച്ചു",
+  "category": "children",
+  "age_group": "child",
+  "age": 10,
+  "occupation": "Primary School Boy",
+  "gender": "m",
+  "height_m": 1.36,
+  "build": "child",
+  "skin_hex": "#8b5435",
+  "hair_hex": "#141212",
+  "garment_type": "school_uniform",
+  "accessories": [
+    "backpack"
+  ],
+  "clothing_description": "School Uniform (solid), top #eef2f5, bottom #223859, with backpack",
+  "model_file": "characters/children/krl_091.glb",
+  "texture_references": [
+    "embedded_pbr_maps"
+  ],
+  "animation_references": {
+    "idle": "animations/M_Standing_Idle_001.glb",
+    "walk": "animations/M_Walk_001.glb",
+    "run": "animations/M_Run_001.glb",
+    "turn": "animations/M_Walk_Strafe_Left_002.glb",
+    "talk": "animations/M_Talking_Variations_001.glb",
+    "sit": "animations/M_Sitting_Idle_001.glb",
+    "gesture": "animations/M_Standing_Expressions_001.glb",
+    "look_around": "animations/M_Standing_Idle_Variations_001.glb"
+  },
+  "behaviour_category": "child",
+  "dialogue": [
+    "സ്കൂൾ ബസ് പോയോ?",
+    "വീട്ടിൽ പോയിട്ട് കളിക്കാം!"
+  ],
+  "stats": {
+    "vertices": 6774,
+    "joints": 67,
+    "size_kb": 857.8
+  }
+}

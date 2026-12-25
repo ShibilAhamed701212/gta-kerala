@@ -1,0 +1,46 @@
+{
+  "id": "krl_099",
+  "batch": 10,
+  "name": "Swami Krishnan",
+  "malayalam_name": "സ്വാമി കൃഷ്ണൻ",
+  "category": "community_figures",
+  "age_group": "senior",
+  "age": 61,
+  "occupation": "Temple Trustee",
+  "gender": "m",
+  "height_m": 1.7,
+  "build": "slim",
+  "skin_hex": "#b27750",
+  "hair_hex": "#969390",
+  "garment_type": "kasavu_mundu",
+  "accessories": [
+    "thorthu",
+    "glasses"
+  ],
+  "clothing_description": "Kasavu Mundu (kasavu), top #d97a29, bottom #f5f0e2, with thorthu, glasses",
+  "model_file": "characters/community_figures/krl_099.glb",
+  "texture_references": [
+    "kasavu_mundu_krl_099_diff",
+    "kasavu_mundu_norm"
+  ],
+  "animation_references": {
+    "idle": "animations/M_Standing_Idle_001.glb",
+    "walk": "animations/M_Walk_001.glb",
+    "run": "animations/M_Run_001.glb",
+    "turn": "animations/M_Walk_Strafe_Left_002.glb",
+    "talk": "animations/M_Talking_Variations_001.glb",
+    "sit": "animations/M_Sitting_Idle_001.glb",
+    "gesture": "animations/M_Standing_Expressions_001.glb",
+    "look_around": "animations/M_Standing_Idle_Variations_001.glb"
+  },
+  "behaviour_category": "community_figure",
+  "dialogue": [
+    "ഉത്സവം ഭംഗിയായി നടത്താം!",
+    "ക്ഷേത്രത്തിലേക്ക് സ്വാഗതം."
+  ],
+  "stats": {
+    "vertices": 8094,
+    "joints": 67,
+    "size_kb": 1010.0
+  }
+}

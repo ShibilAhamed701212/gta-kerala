@@ -1,0 +1,45 @@
+{
+  "id": "krl_030",
+  "batch": 3,
+  "name": "Basil Joy",
+  "malayalam_name": "ബേസിൽ ജോയ്",
+  "category": "students",
+  "age_group": "young_adult",
+  "age": 19,
+  "occupation": "Arts College Student",
+  "gender": "m",
+  "height_m": 1.76,
+  "build": "youth",
+  "skin_hex": "#945c3b",
+  "hair_hex": "#141212",
+  "garment_type": "casual_shirt_trousers",
+  "accessories": [
+    "backpack",
+    "headphones"
+  ],
+  "clothing_description": "Casual Shirt Trousers (checks), top #82392f, bottom #28303b, with backpack, headphones",
+  "model_file": "characters/students/krl_030.glb",
+  "texture_references": [
+    "embedded_pbr_maps"
+  ],
+  "animation_references": {
+    "idle": "animations/M_Standing_Idle_001.glb",
+    "walk": "animations/M_Walk_001.glb",
+    "run": "animations/M_Run_001.glb",
+    "turn": "animations/M_Walk_Strafe_Left_002.glb",
+    "talk": "animations/M_Talking_Variations_001.glb",
+    "sit": "animations/M_Sitting_Idle_001.glb",
+    "gesture": "animations/M_Standing_Expressions_001.glb",
+    "look_around": "animations/M_Standing_Idle_Variations_001.glb"
+  },
+  "behaviour_category": "student",
+  "dialogue": [
+    "ഫെസ്റ്റ് പ്രാക്ടീസിന് ആൾക്കാർ കുറവാ!",
+    "ബസ് ഇപ്പോൾ വരും."
+  ],
+  "stats": {
+    "vertices": 6850,
+    "joints": 67,
+    "size_kb": 872.5
+  }
+}

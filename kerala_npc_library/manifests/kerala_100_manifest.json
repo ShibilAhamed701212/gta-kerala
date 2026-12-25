@@ -1,0 +1,4568 @@
+{
+  "title": "PROJECT: KERALA 100 — Complete 3D NPC Character Library",
+  "total_planned": 100,
+  "total_built": 100,
+  "category_counts": {
+    "elders": 10,
+    "youth": 15,
+    "students": 10,
+    "shopkeepers": 8,
+    "drivers": 8,
+    "fishermen": 8,
+    "farmers": 8,
+    "professionals": 8,
+    "teachers_healthcare": 6,
+    "police": 4,
+    "workers": 5,
+    "children": 5,
+    "community_figures": 5
+  },
+  "characters": [
+    {
+      "id": "krl_001",
+      "batch": 1,
+      "name": "Chacko Varghese",
+      "malayalam_name": "ചാക്കോ വർഗ്ഗീസ്",
+      "category": "elders",
+      "age_group": "senior",
+      "age": 71,
+      "occupation": "Retired Village Elder",
+      "gender": "m",
+      "height_m": 1.72,
+      "build": "elder",
+      "skin_hex": "#9d6442",
+      "hair_hex": "#c9c7c4",
+      "garment_type": "kasavu_mundu",
+      "accessories": [
+        "glasses",
+        "cane",
+        "thorthu"
+      ],
+      "clothing_description": "Kasavu Mundu (kasavu), top #f5f0e3, bottom #f5efe1, with glasses, cane, thorthu",
+      "model_file": "characters/elders/krl_001.glb",
+      "texture_references": [
+        "kasavu_mundu_krl_001_diff",
+        "kasavu_mundu_norm"
+      ],
+      "animation_references": {
+        "idle": "animations/M_Standing_Idle_001.glb",
+        "walk": "animations/M_Walk_001.glb",
+        "run": "animations/M_Run_001.glb",
+        "turn": "animations/M_Walk_Strafe_Left_002.glb",
+        "talk": "animations/M_Talking_Variations_001.glb",
+        "sit": "animations/M_Sitting_Idle_001.glb",
+        "gesture": "animations/M_Standing_Expressions_001.glb",
+        "look_around": "animations/M_Standing_Idle_Variations_001.glb"
+      },
+      "behaviour_category": "elder",
+      "dialogue": [
+        "രാവിലെ നല്ല ചൂട് ചായ കിട്ടിയോ?",
+        "പണ്ടത്തെ കൊച്ചി പോലല്ല ഇന്ന്!"
+      ],
+      "stats": {
+        "vertices": 8678,
+        "joints": 67,
+        "size_kb": 1324.7
+      }
+    },
+    {
+      "id": "krl_002",
+      "batch": 1,
+      "name": "Meenakshi Amma",
+      "malayalam_name": "മീനാക്ഷി അമ്മ",
+      "category": "elders",
+      "age_group": "senior",
+      "age": 68,
+      "occupation": "Senior Homemaker",
+      "gender": "f",
+      "height_m": 1.56,
+      "build": "elder",
+      "skin_hex": "#a86e49",
+      "hair_hex": "#b7b5b2",
+      "garment_type": "kasavu_saree",
+      "accessories": [
+        "glasses",
+        "mullappoo"
+      ],
+      "clothing_description": "Kasavu Saree (kasavu), top #21593c, bottom #f5efe0, with glasses, mullappoo",
+      "model_file": "characters/elders/krl_002.glb",
+      "texture_references": [
+        "kasavu_saree_krl_002_diff",
+        "kasavu_saree_norm"
+      ],
+      "animation_references": {
+        "idle": "animations/F_Standing_Idle_001.glb",
+        "walk": "animations/F_Walk_002.glb",
+        "run": "animations/F_Run_001.glb",
+        "turn": "animations/F_Walk_Strafe_Left_001.glb",
+        "talk": "animations/F_Talking_Variations_001.glb",
+        "sit": "animations/F_Sitting_Idle_001.glb",
+        "gesture": "animations/F_Talking_Variations_003.glb",
+        "look_around": "animations/F_Standing_Idle_Variations_001.glb"
+      },
+      "behaviour_category": "elder",
+      "dialogue": [
+        "സുഖമാണോ മോനേ?",
+        "അമ്പലത്തിൽ തൊഴുതിട്ട് വരാം."
+      ],
+      "stats": {
+        "vertices": 9170,
+        "joints": 67,
+        "size_kb": 3056.3
+      }
+    },
+    {
+      "id": "krl_003",
+      "batch": 1,
+      "name": "Gopalan Nair",
+      "malayalam_name": "ഗോപാലൻ നായർ",
+      "category": "elders",
+      "age_group": "senior",
+      "age": 74,
+      "occupation": "Retired Postman",
+      "gender": "m",
+      "height_m": 1.69,
+      "build": "slim",
+      "skin_hex": "#b27750",
+      "hair_hex": "#d4d2ce",
+      "garment_type": "mundu",
+      "accessories": [
+        "glasses",
+        "cane",
+        "watch"
+      ],
+      "clothing_description": "Mundu (stripes), top #d9e3ec, bottom #f3efe4, with glasses, cane, watch",
+      "model_file": "characters/elders/krl_003.glb",
+      "texture_references": [
+        "mundu_krl_003_diff",
+        "mundu_norm"
+      ],
+      "animation_references": {
+        "idle": "animations/M_Standing_Idle_001.glb",
+        "walk": "animations/M_Walk_001.glb",
+        "run": "animations/M_Run_001.glb",
+        "turn": "animations/M_Walk_Strafe_Left_002.glb",
+        "talk": "animations/M_Talking_Variations_001.glb",
+        "sit": "animations/M_Sitting_Idle_001.glb",
+        "gesture": "animations/M_Standing_Expressions_001.glb",
+        "look_around": "animations/M_Standing_Idle_Variations_001.glb"
+      },
+      "behaviour_category": "elder",
+      "dialogue": [
+        "കത്ത് കൊണ്ടുവന്ന കാലമൊക്കെ പോയി.",
+        "സൂക്ഷിച്ച് വണ്ടി ഓടിക്കൂ."
+      ],
+      "stats": {
+        "vertices": 8190,
+        "joints": 67,
+        "size_kb": 1018.6
+      }
+    },
+    {
+      "id": "krl_004",
+      "batch": 1,
+      "name": "Kunjamma Mathew",
+      "malayalam_name": "കുഞ്ഞമ്മ മാത്യു",
+      "category": "elders",
+      "age_group": "senior",
+      "age": 66,
+      "occupation": "Retired Nurse",
+      "gender": "f",
+      "height_m": 1.58,
+      "build": "elder",
+      "skin_hex": "#bc8159",
+      "hair_hex": "#9c9a97",
+      "garment_type": "cotton_saree",
+      "accessories": [
+        "glasses"
+      ],
+      "clothing_description": "Cotton Saree (floral_border), top #e2d8f0, bottom #dfd2ec, with glasses",
+      "model_file": "characters/elders/krl_004.glb",
+      "texture_references": [
+        "cotton_saree_krl_004_diff",
+        "cotton_saree_norm"
+      ],
+      "animation_references": {
+        "idle": "animations/F_Standing_Idle_001.glb",
+        "walk": "animations/F_Walk_002.glb",
+        "run": "animations/F_Run_001.glb",
+        "turn": "animations/F_Walk_Strafe_Left_001.glb",
+        "talk": "animations/F_Talking_Variations_001.glb",
+        "sit": "animations/F_Sitting_Idle_001.glb",
+        "gesture": "animations/F_Talking_Variations_003.glb",
+        "look_around": "animations/F_Standing_Idle_Variations_001.glb"
+      },
+      "behaviour_category": "elder",
+      "dialogue": [
+        "മഴ വരുന്നതിനു മുൻപ് വീട്ടിൽ പോകാം.",
+        "ആരോഗ്യം ശ്രദ്ധിക്കണം കേട്ടോ."
+      ],
+      "stats": {
+        "vertices": 9104,
+        "joints": 67,
+        "size_kb": 3040.5
+      }
+    },
+    {
+      "id": "krl_005",
+      "batch": 1,
+      "name": "Hameed Haji",
+      "malayalam_name": "ഹമീദ് ഹാജി",
+      "category": "elders",
+      "age_group": "senior",
+      "age": 69,
+      "occupation": "Retired Timber Merchant",
+      "gender": "m",
+      "height_m": 1.73,
+      "build": "broad",
+      "skin_hex": "#c58c64",
+      "hair_hex": "#c2c0bc",
+      "garment_type": "mundu",
+      "accessories": [
+        "glasses",
+        "watch",
+        "thorthu"
+      ],
+      "clothing_description": "Mundu (solid), top #f1f3f5, bottom #f3eee2, with glasses, watch, thorthu",
+      "model_file": "characters/elders/krl_005.glb",
+      "texture_references": [
+        "mundu_krl_005_diff",
+        "mundu_norm"
+      ],
+      "animation_references": {
+        "idle": "animations/M_Standing_Idle_001.glb",
+        "walk": "animations/M_Walk_001.glb",
+        "run": "animations/M_Run_001.glb",
+        "turn": "animations/M_Walk_Strafe_Left_002.glb",
+        "talk": "animations/M_Talking_Variations_001.glb",
+        "sit": "animations/M_Sitting_Idle_001.glb",
+        "gesture": "animations/M_Standing_Expressions_001.glb",
+        "look_around": "animations/M_Standing_Idle_Variations_001.glb"
+      },
+      "behaviour_category": "elder",
+      "dialogue": [
+        "നല്ല കച്ചവടം നടക്കട്ടെ!",
+        "ചായക്കടയിൽ ഒന്ന് ഇരിക്കാം."
+      ],
+      "stats": {
+        "vertices": 8682,
+        "joints": 67,
+        "size_kb": 1323.0
+      }
+    },
+    {
+      "id": "krl_006",
+      "batch": 1,
+      "name": "Sarada Teacher",
+      "malayalam_name": "ശാരദ ടീച്ചർ",
+      "category": "elders",
+      "age_group": "senior",
+      "age": 67,
+      "occupation": "Retired Schoolmistress",
+      "gender": "f",
+      "height_m": 1.57,
+      "build": "average",
+      "skin_hex": "#945c3b",
+      "hair_hex": "#a7a4a1",
+      "garment_type": "kasavu_saree",
+      "accessories": [
+        "glasses",
+        "book"
+      ],
+      "clothing_description": "Kasavu Saree (kasavu), top #6b1d28, bottom #f6f0e2, with glasses, book",
+      "model_file": "characters/elders/krl_006.glb",
+      "texture_references": [
+        "kasavu_saree_krl_006_diff",
+        "kasavu_saree_norm"
+      ],
+      "animation_references": {
+        "idle": "animations/F_Standing_Idle_001.glb",
+        "walk": "animations/F_Walk_002.glb",
+        "run": "animations/F_Run_001.glb",
+        "turn": "animations/F_Walk_Strafe_Left_001.glb",
+        "talk": "animations/F_Talking_Variations_001.glb",
+        "sit": "animations/F_Sitting_Idle_001.glb",
+        "gesture": "animations/F_Talking_Variations_003.glb",
+        "look_around": "animations/F_Standing_Idle_Variations_001.glb"
+      },
+      "behaviour_category": "elder",
+      "dialogue": [
+        "നന്നായി പഠിക്കണം, കേട്ടല്ലോ?",
+        "കുട്ടികളെയൊക്കെ കാണാൻ സന്തോഷം."
+      ],
+      "stats": {
+        "vertices": 9128,
+        "joints": 67,
+        "size_kb": 3046.4
+      }
+    },
+    {
+      "id": "krl_007",
+      "batch": 1,
+      "name": "Damodaran Achari",
+      "malayalam_name": "ദാമോദരൻ ആചാരി",
+      "category": "elders",
+      "age_group": "senior",
+      "age": 72,
+      "occupation": "Master Carpenter",
+      "gender": "m",
+      "height_m": 1.66,
+      "build": "slim",
+      "skin_hex": "#8b5435",
+      "hair_hex": "#bcbab7",
+      "garment_type": "mundu",
+      "accessories": [
+        "thorthu",
+        "cane"
+      ],
+      "clothing_description": "Mundu (solid), top #dfd6c2, bottom #eae4d4, with thorthu, cane",
+      "model_file": "characters/elders/krl_007.glb",
+      "texture_references": [
+        "mundu_krl_007_diff",
+        "mundu_norm"
+      ],
+      "animation_references": {
+        "idle": "animations/M_Standing_Idle_001.glb",
+        "walk": "animations/M_Walk_001.glb",
+        "run": "animations/M_Run_001.glb",
+        "turn": "animations/M_Walk_Strafe_Left_002.glb",
+        "talk": "animations/M_Talking_Variations_001.glb",
+        "sit": "animations/M_Sitting_Idle_001.glb",
+        "gesture": "animations/M_Standing_Expressions_001.glb",
+        "look_around": "animations/M_Standing_Idle_Variations_001.glb"
+      },
+      "behaviour_category": "elder",
+      "dialogue": [
+        "തേക്ക് മരത്തിന് നല്ല ഉറപ്പാണ്.",
+        "പണി തീരാറായി."
+      ],
+      "stats": {
+        "vertices": 7802,
+        "joints": 67,
+        "size_kb": 994.5
+      }
+    },
+    {
+      "id": "krl_008",
+      "batch": 1,
+      "name": "Fathima Umma",
+      "malayalam_name": "ഫാത്തിമ ഉമ്മ",
+      "category": "elders",
+      "age_group": "senior",
+      "age": 70,
+      "occupation": "Elder Matriarch",
+      "gender": "f",
+      "height_m": 1.55,
+      "build": "elder",
+      "skin_hex": "#ad724c",
+      "hair_hex": "#b0aeab",
+      "garment_type": "cotton_saree",
+      "accessories": [
+        "glasses"
+      ],
+      "clothing_description": "Cotton Saree (floral_border), top #275966, bottom #214d58, with glasses",
+      "model_file": "characters/elders/krl_008.glb",
+      "texture_references": [
+        "cotton_saree_krl_008_diff",
+        "cotton_saree_norm"
+      ],
+      "animation_references": {
+        "idle": "animations/F_Standing_Idle_001.glb",
+        "walk": "animations/F_Walk_002.glb",
+        "run": "animations/F_Run_001.glb",
+        "turn": "animations/F_Walk_Strafe_Left_001.glb",
+        "talk": "animations/F_Talking_Variations_001.glb",
+        "sit": "animations/F_Sitting_Idle_001.glb",
+        "gesture": "animations/F_Talking_Variations_003.glb",
+        "look_around": "animations/F_Standing_Idle_Variations_001.glb"
+      },
+      "behaviour_category": "elder",
+      "dialogue": [
+        "ഭക്ഷണം കഴിച്ചോ മക്കളേ?",
+        "വെയിലിൽ അധികം നടക്കണ്ട."
+      ],
+      "stats": {
+        "vertices": 9104,
+        "joints": 67,
+        "size_kb": 3022.5
+      }
+    },
+    {
+      "id": "krl_009",
+      "batch": 1,
+      "name": "Vasudevan Menon",
+      "malayalam_name": "വാസുദേവൻ മേനോൻ",
+      "category": "elders",
+      "age_group": "senior",
+      "age": 75,
+      "occupation": "Retired Bank Manager",
+      "gender": "m",
+      "height_m": 1.71,
+      "build": "elder",
+      "skin_hex": "#b77d56",
+      "hair_hex": "#d9d7d4",
+      "garment_type": "kurta_mundu",
+      "accessories": [
+        "glasses",
+        "cane",
+        "watch"
+      ],
+      "clothing_description": "Kurta Mundu (kasavu), top #f0e7d0, bottom #f4efe0, with glasses, cane, watch",
+      "model_file": "characters/elders/krl_009.glb",
+      "texture_references": [
+        "kurta_mundu_krl_009_diff",
+        "kurta_mundu_norm"
+      ],
+      "animation_references": {
+        "idle": "animations/M_Standing_Idle_001.glb",
+        "walk": "animations/M_Walk_001.glb",
+        "run": "animations/M_Run_001.glb",
+        "turn": "animations/M_Walk_Strafe_Left_002.glb",
+        "talk": "animations/M_Talking_Variations_001.glb",
+        "sit": "animations/M_Sitting_Idle_001.glb",
+        "gesture": "animations/M_Standing_Expressions_001.glb",
+        "look_around": "animations/M_Standing_Idle_Variations_001.glb"
+      },
+      "behaviour_category": "elder",
+      "dialogue": [
+        "പത്രം വായിച്ചോ ഇന്ന്?",
+        "വൈകിട്ട് നടക്കാൻ പോകണം."
+      ],
+      "stats": {
+        "vertices": 8728,
+        "joints": 67,
+        "size_kb": 1323.4
+      }
+    },
+    {
+      "id": "krl_010",
+      "batch": 1,
+      "name": "Rosamma Thomas",
+      "malayalam_name": "റോസമ്മ തോമസ്",
+      "category": "elders",
+      "age_group": "senior",
+      "age": 65,
+      "occupation": "Garden Homemaker",
+      "gender": "f",
+      "height_m": 1.59,
+      "build": "average",
+      "skin_hex": "#c1865f",
+      "hair_hex": "#8b8885",
+      "garment_type": "cotton_saree",
+      "accessories": [
+        "glasses"
+      ],
+      "clothing_description": "Cotton Saree (floral_border), top #c46c54, bottom #eee6d6, with glasses",
+      "model_file": "characters/elders/krl_010.glb",
+      "texture_references": [
+        "cotton_saree_krl_010_diff",
+        "cotton_saree_norm"
+      ],
+      "animation_references": {
+        "idle": "animations/F_Standing_Idle_001.glb",
+        "walk": "animations/F_Walk_002.glb",
+        "run": "animations/F_Run_001.glb",
+        "turn": "animations/F_Walk_Strafe_Left_001.glb",
+        "talk": "animations/F_Talking_Variations_001.glb",
+        "sit": "animations/F_Sitting_Idle_001.glb",
+        "gesture": "animations/F_Talking_Variations_003.glb",
+        "look_around": "animations/F_Standing_Idle_Variations_001.glb"
+      },
+      "behaviour_category": "elder",
+      "dialogue": [
+        "പൂന്തോട്ടത്തിൽ നല്ല മഴ കിട്ടി.",
+        "ചായ കുടിച്ചിട്ട് പോകാം."
+      ],
+      "stats": {
+        "vertices": 9104,
+        "joints": 67,
+        "size_kb": 3049.8
+      }
+    },
+    {
+      "id": "krl_011",
+      "batch": 2,
+      "name": "Nikhil Raj",
+      "malayalam_name": "നിഖിൽ രാജ്",
+      "category": "youth",
+      "age_group": "young_adult",
+      "age": 24,
+      "occupation": "Kochi Street Rider",
+      "gender": "m",
+      "height_m": 1.8,
+      "build": "youth",
+      "skin_hex": "#a16845",
+      "hair_hex": "#141212",
+      "garment_type": "streetwear",
+      "accessories": [
+        "sunglasses",
+        "watch"
+      ],
+      "clothing_description": "Streetwear (solid), top #b9262a, bottom #1b1c20, with sunglasses, watch",
+      "model_file": "characters/youth/krl_011.glb",
+      "texture_references": [
+        "embedded_pbr_maps"
+      ],
+      "animation_references": {
+        "idle": "animations/M_Standing_Idle_001.glb",
+        "walk": "animations/M_Walk_001.glb",
+        "run": "animations/M_Run_001.glb",
+        "turn": "animations/M_Walk_Strafe_Left_002.glb",
+        "talk": "animations/M_Talking_Variations_001.glb",
+        "sit": "animations/M_Sitting_Idle_001.glb",
+        "gesture": "animations/M_Standing_Expressions_001.glb",
+        "look_around": "animations/M_Standing_Idle_Variations_001.glb"
+      },
+      "behaviour_category": "youth",
+      "dialogue": [
+        "റൈഡിന് ഇറങ്ങുന്നോ?",
+        "ഇന്ന് ബ്രോഡ്‌വേയിൽ തിരക്കാണ്."
+      ],
+      "stats": {
+        "vertices": 7406,
+        "joints": 67,
+        "size_kb": 1168.5
+      }
+    },
+    {
+      "id": "krl_012",
+      "batch": 2,
+      "name": "Ananya Nair",
+      "malayalam_name": "അനന്യ നായർ",
+      "category": "youth",
+      "age_group": "young_adult",
+      "age": 22,
+      "occupation": "Graphic Designer",
+      "gender": "f",
+      "height_m": 1.63,
+      "build": "youth",
+      "skin_hex": "#ca936c",
+      "hair_hex": "#171413",
+      "garment_type": "churidar",
+      "accessories": [
+        "watch"
+      ],
+      "clothing_description": "Churidar (floral_border), top #d84f48, bottom #f2e8d4, with watch",
+      "model_file": "characters/youth/krl_012.glb",
+      "texture_references": [
+        "churidar_krl_012_diff",
+        "churidar_norm"
+      ],
+      "animation_references": {
+        "idle": "animations/F_Standing_Idle_001.glb",
+        "walk": "animations/F_Walk_002.glb",
+        "run": "animations/F_Run_001.glb",
+        "turn": "animations/F_Walk_Strafe_Left_001.glb",
+        "talk": "animations/F_Talking_Variations_001.glb",
+        "sit": "animations/F_Sitting_Idle_001.glb",
+        "gesture": "animations/F_Talking_Variations_003.glb",
+        "look_around": "animations/F_Standing_Idle_Variations_001.glb"
+      },
+      "behaviour_category": "youth",
+      "dialogue": [
+        "കഫേയിൽ വെച്ച് കാണാം!",
+        "മഴ നനയാതെ വരൂ."
+      ],
+      "stats": {
+        "vertices": 8814,
+        "joints": 67,
+        "size_kb": 3023.5
+      }
+    },
+    {
+      "id": "krl_013",
+      "batch": 2,
+      "name": "Ameer Salman",
+      "malayalam_name": "അമീർ സൽമാൻ",
+      "category": "youth",
+      "age_group": "young_adult",
+      "age": 25,
+      "occupation": "Freelance Photographer",
+      "gender": "m",
+      "height_m": 1.78,
+      "build": "average",
+      "skin_hex": "#9d6442",
+      "hair_hex": "#121010",
+      "garment_type": "casual_shirt_trousers",
+      "accessories": [
+        "sunglasses",
+        "watch",
+        "backpack"
+      ],
+      "clothing_description": "Casual Shirt Trousers (solid), top #2f4d3b, bottom #26292e, with sunglasses, watch, backpack",
+      "model_file": "characters/youth/krl_013.glb",
+      "texture_references": [
+        "embedded_pbr_maps"
+      ],
+      "animation_references": {
+        "idle": "animations/M_Standing_Idle_001.glb",
+        "walk": "animations/M_Walk_001.glb",
+        "run": "animations/M_Run_001.glb",
+        "turn": "animations/M_Walk_Strafe_Left_002.glb",
+        "talk": "animations/M_Talking_Variations_001.glb",
+        "sit": "animations/M_Sitting_Idle_001.glb",
+        "gesture": "animations/M_Standing_Expressions_001.glb",
+        "look_around": "animations/M_Standing_Idle_Variations_001.glb"
+      },
+      "behaviour_category": "youth",
+      "dialogue": [
+        "ഫോർട്ട് കൊച്ചിയിൽ നല്ല ലൈറ്റാ!",
+        "ഒരു ഷോട്ട് എടുക്കട്ടെ?"
+      ],
+      "stats": {
+        "vertices": 6964,
+        "joints": 67,
+        "size_kb": 859.6
+      }
+    },
+    {
+      "id": "krl_014",
+      "batch": 2,
+      "name": "Divya Krishnan",
+      "malayalam_name": "ദിവ്യ കൃഷ്ണൻ",
+      "category": "youth",
+      "age_group": "young_adult",
+      "age": 23,
+      "occupation": "Boutique Stylist",
+      "gender": "f",
+      "height_m": 1.64,
+      "build": "slim",
+      "skin_hex": "#a86e49",
+      "hair_hex": "#131010",
+      "garment_type": "kasavu_saree",
+      "accessories": [
+        "mullappoo",
+        "watch"
+      ],
+      "clothing_description": "Kasavu Saree (kasavu), top #8c1e34, bottom #f6f0e2, with mullappoo, watch",
+      "model_file": "characters/youth/krl_014.glb",
+      "texture_references": [
+        "kasavu_saree_krl_014_diff",
+        "kasavu_saree_norm"
+      ],
+      "animation_references": {
+        "idle": "animations/F_Standing_Idle_001.glb",
+        "walk": "animations/F_Walk_002.glb",
+        "run": "animations/F_Run_001.glb",
+        "turn": "animations/F_Walk_Strafe_Left_001.glb",
+        "talk": "animations/F_Talking_Variations_001.glb",
+        "sit": "animations/F_Sitting_Idle_001.glb",
+        "gesture": "animations/F_Talking_Variations_003.glb",
+        "look_around": "animations/F_Standing_Idle_Variations_001.glb"
+      },
+      "behaviour_category": "youth",
+      "dialogue": [
+        "ഓണം കളക്ഷൻ എത്തിയിട്ടുണ്ട്!",
+        "സെറ്റ് മുണ്ട് സൂപ്പർ അല്ലേ?"
+      ],
+      "stats": {
+        "vertices": 9220,
+        "joints": 67,
+        "size_kb": 3060.3
+      }
+    },
+    {
+      "id": "krl_015",
+      "batch": 2,
+      "name": "Jithu Sebastian",
+      "malayalam_name": "ജിത്തു സെബാസ്റ്റ്യൻ",
+      "category": "youth",
+      "age_group": "young_adult",
+      "age": 22,
+      "occupation": "Local Footballer",
+      "gender": "m",
+      "height_m": 1.81,
+      "build": "youth",
+      "skin_hex": "#b27750",
+      "hair_hex": "#151212",
+      "garment_type": "streetwear",
+      "accessories": [
+        "watch"
+      ],
+      "clothing_description": "Streetwear (jersey), top #c92127, bottom #f0eadb, with watch",
+      "model_file": "characters/youth/krl_015.glb",
+      "texture_references": [
+        "embedded_pbr_maps"
+      ],
+      "animation_references": {
+        "idle": "animations/M_Standing_Idle_001.glb",
+        "walk": "animations/M_Walk_001.glb",
+        "run": "animations/M_Run_001.glb",
+        "turn": "animations/M_Walk_Strafe_Left_002.glb",
+        "talk": "animations/M_Talking_Variations_001.glb",
+        "sit": "animations/M_Sitting_Idle_001.glb",
+        "gesture": "animations/M_Standing_Expressions_001.glb",
+        "look_around": "animations/M_Standing_Idle_Variations_001.glb"
+      },
+      "behaviour_category": "youth",
+      "dialogue": [
+        "വൈകിട്ട് സെവൻസ് കളിക്കാൻ വാ!",
+        "ഇന്ന് നമ്മൾ ജയിക്കും!"
+      ],
+      "stats": {
+        "vertices": 7266,
+        "joints": 67,
+        "size_kb": 1174.2
+      }
+    },
+    {
+      "id": "krl_016",
+      "batch": 2,
+      "name": "Neha Varma",
+      "malayalam_name": "നേഹ വർമ്മ",
+      "category": "youth",
+      "age_group": "young_adult",
+      "age": 24,
+      "occupation": "Cafe Barista",
+      "gender": "f",
+      "height_m": 1.65,
+      "build": "slim",
+      "skin_hex": "#bc8159",
+      "hair_hex": "#1b1512",
+      "garment_type": "churidar",
+      "accessories": [
+        "watch"
+      ],
+      "clothing_description": "Churidar (solid), top #28646e, bottom #202428, with watch",
+      "model_file": "characters/youth/krl_016.glb",
+      "texture_references": [
+        "churidar_krl_016_diff",
+        "churidar_norm"
+      ],
+      "animation_references": {
+        "idle": "animations/F_Standing_Idle_001.glb",
+        "walk": "animations/F_Walk_002.glb",
+        "run": "animations/F_Run_001.glb",
+        "turn": "animations/F_Walk_Strafe_Left_001.glb",
+        "talk": "animations/F_Talking_Variations_001.glb",
+        "sit": "animations/F_Sitting_Idle_001.glb",
+        "gesture": "animations/F_Talking_Variations_003.glb",
+        "look_around": "animations/F_Standing_Idle_Variations_001.glb"
+      },
+      "behaviour_category": "youth",
+      "dialogue": [
+        "ഐസ്ഡ് കോഫി വേണോ?",
+        "മ്യൂസിക് അടിപൊളിയാ!"
+      ],
+      "stats": {
+        "vertices": 8814,
+        "joints": 67,
+        "size_kb": 3005.5
+      }
+    },
+    {
+      "id": "krl_017",
+      "batch": 2,
+      "name": "Rohith Menon",
+      "malayalam_name": "രോഹിത് മേനോൻ",
+      "category": "youth",
+      "age_group": "young_adult",
+      "age": 26,
+      "occupation": "Bike Mechanic",
+      "gender": "m",
+      "height_m": 1.76,
+      "build": "broad",
+      "skin_hex": "#c58c64",
+      "hair_hex": "#121110",
+      "garment_type": "casual_shirt_trousers",
+      "accessories": [
+        "watch"
+      ],
+      "clothing_description": "Casual Shirt Trousers (checks), top #222830, bottom #3d4550, with watch",
+      "model_file": "characters/youth/krl_017.glb",
+      "texture_references": [
+        "embedded_pbr_maps"
+      ],
+      "animation_references": {
+        "idle": "animations/M_Standing_Idle_001.glb",
+        "walk": "animations/M_Walk_001.glb",
+        "run": "animations/M_Run_001.glb",
+        "turn": "animations/M_Walk_Strafe_Left_002.glb",
+        "talk": "animations/M_Talking_Variations_001.glb",
+        "sit": "animations/M_Sitting_Idle_001.glb",
+        "gesture": "animations/M_Standing_Expressions_001.glb",
+        "look_around": "animations/M_Standing_Idle_Variations_001.glb"
+      },
+      "behaviour_category": "youth",
+      "dialogue": [
+        "എൻജിൻ സൗണ്ട് കേട്ടാൽ അറിയാം.",
+        "ടയർ പ്രഷർ നോക്കാം."
+      ],
+      "stats": {
+        "vertices": 6728,
+        "joints": 67,
+        "size_kb": 860.3
+      }
+    },
+    {
+      "id": "krl_018",
+      "batch": 2,
+      "name": "Aishwarya Pillai",
+      "malayalam_name": "ഐശ്വര്യ പിള്ള",
+      "category": "youth",
+      "age_group": "young_adult",
+      "age": 21,
+      "occupation": "Content Creator",
+      "gender": "f",
+      "height_m": 1.62,
+      "build": "youth",
+      "skin_hex": "#945c3b",
+      "hair_hex": "#181414",
+      "garment_type": "streetwear",
+      "accessories": [
+        "sunglasses",
+        "headphones"
+      ],
+      "clothing_description": "Streetwear (solid), top #e07a5f, bottom #22252b, with sunglasses, headphones",
+      "model_file": "characters/youth/krl_018.glb",
+      "texture_references": [
+        "embedded_pbr_maps"
+      ],
+      "animation_references": {
+        "idle": "animations/F_Standing_Idle_001.glb",
+        "walk": "animations/F_Walk_002.glb",
+        "run": "animations/F_Run_001.glb",
+        "turn": "animations/F_Walk_Strafe_Left_001.glb",
+        "talk": "animations/F_Talking_Variations_001.glb",
+        "sit": "animations/F_Sitting_Idle_001.glb",
+        "gesture": "animations/F_Talking_Variations_003.glb",
+        "look_around": "animations/F_Standing_Idle_Variations_001.glb"
+      },
+      "behaviour_category": "youth",
+      "dialogue": [
+        "റീൽ എടുക്കാൻ നല്ല സ്ഥലമാ!",
+        "കൊച്ചി വൈബ് വേറെ ലെവലാ."
+      ],
+      "stats": {
+        "vertices": 8102,
+        "joints": 67,
+        "size_kb": 2899.6
+      }
+    },
+    {
+      "id": "krl_019",
+      "batch": 2,
+      "name": "Vishnu Prasad",
+      "malayalam_name": "വിഷ്ണു പ്രസാദ്",
+      "category": "youth",
+      "age_group": "young_adult",
+      "age": 23,
+      "occupation": "Delivery Partner",
+      "gender": "m",
+      "height_m": 1.74,
+      "build": "average",
+      "skin_hex": "#8b5435",
+      "hair_hex": "#151312",
+      "garment_type": "casual_shirt_trousers",
+      "accessories": [
+        "backpack",
+        "watch"
+      ],
+      "clothing_description": "Casual Shirt Trousers (solid), top #d9761c, bottom #1e2126, with backpack, watch",
+      "model_file": "characters/youth/krl_019.glb",
+      "texture_references": [
+        "embedded_pbr_maps"
+      ],
+      "animation_references": {
+        "idle": "animations/M_Standing_Idle_001.glb",
+        "walk": "animations/M_Walk_001.glb",
+        "run": "animations/M_Run_001.glb",
+        "turn": "animations/M_Walk_Strafe_Left_002.glb",
+        "talk": "animations/M_Talking_Variations_001.glb",
+        "sit": "animations/M_Sitting_Idle_001.glb",
+        "gesture": "animations/M_Standing_Expressions_001.glb",
+        "look_around": "animations/M_Standing_Idle_Variations_001.glb"
+      },
+      "behaviour_category": "youth",
+      "dialogue": [
+        "ഓർഡർ ലേറ്റാവാതെ എത്തിക്കണം!",
+        "ട്രാഫിക് ബ്ലോക്ക് ഉണ്ട്."
+      ],
+      "stats": {
+        "vertices": 6824,
+        "joints": 67,
+        "size_kb": 858.4
+      }
+    },
+    {
+      "id": "krl_020",
+      "batch": 2,
+      "name": "Mariyam Sulfikar",
+      "malayalam_name": "മറിയം സുൽഫിക്കർ",
+      "category": "youth",
+      "age_group": "young_adult",
+      "age": 24,
+      "occupation": "Architect Intern",
+      "gender": "f",
+      "height_m": 1.64,
+      "build": "slim",
+      "skin_hex": "#ad724c",
+      "hair_hex": "#141110",
+      "garment_type": "churidar",
+      "accessories": [
+        "glasses",
+        "backpack"
+      ],
+      "clothing_description": "Churidar (stripes), top #b89448, bottom #f2ebdc, with glasses, backpack",
+      "model_file": "characters/youth/krl_020.glb",
+      "texture_references": [
+        "churidar_krl_020_diff",
+        "churidar_norm"
+      ],
+      "animation_references": {
+        "idle": "animations/F_Standing_Idle_001.glb",
+        "walk": "animations/F_Walk_002.glb",
+        "run": "animations/F_Run_001.glb",
+        "turn": "animations/F_Walk_Strafe_Left_001.glb",
+        "talk": "animations/F_Talking_Variations_001.glb",
+        "sit": "animations/F_Sitting_Idle_001.glb",
+        "gesture": "animations/F_Talking_Variations_003.glb",
+        "look_around": "animations/F_Standing_Idle_Variations_001.glb"
+      },
+      "behaviour_category": "youth",
+      "dialogue": [
+        "ലേറ്ററൈറ്റ് ഭിത്തികൾ സൂപ്പർ ആകും.",
+        "സൈറ്റ് വിസിറ്റിന് പോകുവാ."
+      ],
+      "stats": {
+        "vertices": 8860,
+        "joints": 67,
+        "size_kb": 3032.4
+      }
+    },
+    {
+      "id": "krl_021",
+      "batch": 3,
+      "name": "Akshay Babu",
+      "malayalam_name": "അക്ഷയ് ബാബു",
+      "category": "youth",
+      "age_group": "young_adult",
+      "age": 25,
+      "occupation": "Gym Trainer",
+      "gender": "m",
+      "height_m": 1.83,
+      "build": "broad",
+      "skin_hex": "#b77d56",
+      "hair_hex": "#121010",
+      "garment_type": "streetwear",
+      "accessories": [
+        "sunglasses",
+        "watch"
+      ],
+      "clothing_description": "Streetwear (solid), top #1f2328, bottom #33363b, with sunglasses, watch",
+      "model_file": "characters/youth/krl_021.glb",
+      "texture_references": [
+        "embedded_pbr_maps"
+      ],
+      "animation_references": {
+        "idle": "animations/M_Standing_Idle_001.glb",
+        "walk": "animations/M_Walk_001.glb",
+        "run": "animations/M_Run_001.glb",
+        "turn": "animations/M_Walk_Strafe_Left_002.glb",
+        "talk": "animations/M_Talking_Variations_001.glb",
+        "sit": "animations/M_Sitting_Idle_001.glb",
+        "gesture": "animations/M_Standing_Expressions_001.glb",
+        "look_around": "animations/M_Standing_Idle_Variations_001.glb"
+      },
+      "behaviour_category": "youth",
+      "dialogue": [
+        "വർക്ക്‌ഔട്ട് മിസ്സാക്കല്ലേ!",
+        "ഡയറ്റ് ഫോളോ ചെയ്യണം."
+      ],
+      "stats": {
+        "vertices": 7406,
+        "joints": 67,
+        "size_kb": 1168.1
+      }
+    },
+    {
+      "id": "krl_022",
+      "batch": 3,
+      "name": "Sneha George",
+      "malayalam_name": "സ്നേഹ ജോർജ്",
+      "category": "youth",
+      "age_group": "young_adult",
+      "age": 22,
+      "occupation": "Dance Choreographer",
+      "gender": "f",
+      "height_m": 1.61,
+      "build": "youth",
+      "skin_hex": "#c1865f",
+      "hair_hex": "#181414",
+      "garment_type": "churidar",
+      "accessories": [
+        "watch"
+      ],
+      "clothing_description": "Churidar (floral_border), top #9e2e5c, bottom #f5e8dc, with watch",
+      "model_file": "characters/youth/krl_022.glb",
+      "texture_references": [
+        "churidar_krl_022_diff",
+        "churidar_norm"
+      ],
+      "animation_references": {
+        "idle": "animations/F_Standing_Idle_001.glb",
+        "walk": "animations/F_Walk_002.glb",
+        "run": "animations/F_Run_001.glb",
+        "turn": "animations/F_Walk_Strafe_Left_001.glb",
+        "talk": "animations/F_Talking_Variations_001.glb",
+        "sit": "animations/F_Sitting_Idle_001.glb",
+        "gesture": "animations/F_Talking_Variations_003.glb",
+        "look_around": "animations/F_Standing_Idle_Variations_001.glb"
+      },
+      "behaviour_category": "youth",
+      "dialogue": [
+        "സ്റ്റെപ്പ് ഒന്നുകൂടി പ്രാക്ടീസ് ചെയ്യാം!",
+        "കലോത്സവം വരുന്നുണ്ടല്ലോ."
+      ],
+      "stats": {
+        "vertices": 14432,
+        "joints": 67,
+        "size_kb": 3412.5
+      }
+    },
+    {
+      "id": "krl_023",
+      "batch": 3,
+      "name": "Farhan Niyas",
+      "malayalam_name": "ഫർഹാൻ നിയാസ്",
+      "category": "youth",
+      "age_group": "young_adult",
+      "age": 24,
+      "occupation": "DJ & Event Host",
+      "gender": "m",
+      "height_m": 1.79,
+      "build": "average",
+      "skin_hex": "#a16845",
+      "hair_hex": "#111010",
+      "garment_type": "streetwear",
+      "accessories": [
+        "sunglasses",
+        "headphones",
+        "watch"
+      ],
+      "clothing_description": "Streetwear (stripes), top #1c3b57, bottom #1d1f23, with sunglasses, headphones, watch",
+      "model_file": "characters/youth/krl_023.glb",
+      "texture_references": [
+        "embedded_pbr_maps"
+      ],
+      "animation_references": {
+        "idle": "animations/M_Standing_Idle_001.glb",
+        "walk": "animations/M_Walk_001.glb",
+        "run": "animations/M_Run_001.glb",
+        "turn": "animations/M_Walk_Strafe_Left_002.glb",
+        "talk": "animations/M_Talking_Variations_001.glb",
+        "sit": "animations/M_Sitting_Idle_001.glb",
+        "gesture": "animations/M_Standing_Expressions_001.glb",
+        "look_around": "animations/M_Standing_Idle_Variations_001.glb"
+      },
+      "behaviour_category": "youth",
+      "dialogue": [
+        "സൗണ്ട് ചെക്ക് റെഡിയാണോ?",
+        "രാത്രി പരിപാടി പൊളിക്കും!"
+      ],
+      "stats": {
+        "vertices": 6944,
+        "joints": 67,
+        "size_kb": 863.4
+      }
+    },
+    {
+      "id": "krl_024",
+      "batch": 3,
+      "name": "Reshma Suresh",
+      "malayalam_name": "രേഷ്മ സുരേഷ്",
+      "category": "youth",
+      "age_group": "young_adult",
+      "age": 25,
+      "occupation": "Travel Vlogger",
+      "gender": "f",
+      "height_m": 1.66,
+      "build": "youth",
+      "skin_hex": "#ca936c",
+      "hair_hex": "#161212",
+      "garment_type": "streetwear",
+      "accessories": [
+        "backpack",
+        "sunglasses"
+      ],
+      "clothing_description": "Streetwear (solid), top #3a7563, bottom #2d3238, with backpack, sunglasses",
+      "model_file": "characters/youth/krl_024.glb",
+      "texture_references": [
+        "embedded_pbr_maps"
+      ],
+      "animation_references": {
+        "idle": "animations/F_Standing_Idle_001.glb",
+        "walk": "animations/F_Walk_002.glb",
+        "run": "animations/F_Run_001.glb",
+        "turn": "animations/F_Walk_Strafe_Left_001.glb",
+        "talk": "animations/F_Talking_Variations_001.glb",
+        "sit": "animations/F_Sitting_Idle_001.glb",
+        "gesture": "animations/F_Talking_Variations_003.glb",
+        "look_around": "animations/F_Standing_Idle_Variations_001.glb"
+      },
+      "behaviour_category": "youth",
+      "dialogue": [
+        "മൂന്നാറിലേക്ക് റോഡ് ട്രിപ്പ് പോകാം!",
+        "ഹൗസ് ബോട്ട് ബുക്ക് ചെയ്തു."
+      ],
+      "stats": {
+        "vertices": 13880,
+        "joints": 67,
+        "size_kb": 3300.1
+      }
+    },
+    {
+      "id": "krl_025",
+      "batch": 3,
+      "name": "Aravind Sankar",
+      "malayalam_name": "അരവിന്ദ് ശങ്കർ",
+      "category": "youth",
+      "age_group": "young_adult",
+      "age": 23,
+      "occupation": "Music Guitarist",
+      "gender": "m",
+      "height_m": 1.77,
+      "build": "slim",
+      "skin_hex": "#9d6442",
+      "hair_hex": "#161313",
+      "garment_type": "casual_shirt_trousers",
+      "accessories": [
+        "headphones",
+        "watch"
+      ],
+      "clothing_description": "Casual Shirt Trousers (solid), top #dfd3bb, bottom #31373d, with headphones, watch",
+      "model_file": "characters/youth/krl_025.glb",
+      "texture_references": [
+        "embedded_pbr_maps"
+      ],
+      "animation_references": {
+        "idle": "animations/M_Standing_Idle_001.glb",
+        "walk": "animations/M_Walk_001.glb",
+        "run": "animations/M_Run_001.glb",
+        "turn": "animations/M_Walk_Strafe_Left_002.glb",
+        "talk": "animations/M_Talking_Variations_001.glb",
+        "sit": "animations/M_Sitting_Idle_001.glb",
+        "gesture": "animations/M_Standing_Expressions_001.glb",
+        "look_around": "animations/M_Standing_Idle_Variations_001.glb"
+      },
+      "behaviour_category": "youth",
+      "dialogue": [
+        "പുതിയ പാട്ട് കമ്പോസ് ചെയ്യുവാ.",
+        "ഈവനിംഗ് ജാമിംഗിന് വാ."
+      ],
+      "stats": {
+        "vertices": 6804,
+        "joints": 67,
+        "size_kb": 859.5
+      }
+    },
+    {
+      "id": "krl_026",
+      "batch": 3,
+      "name": "Akhil Mohan",
+      "malayalam_name": "അഖിൽ മോഹൻ",
+      "category": "students",
+      "age_group": "young_adult",
+      "age": 20,
+      "occupation": "Engineering Student",
+      "gender": "m",
+      "height_m": 1.77,
+      "build": "youth",
+      "skin_hex": "#a86e49",
+      "hair_hex": "#141212",
+      "garment_type": "casual_shirt_trousers",
+      "accessories": [
+        "backpack",
+        "headphones",
+        "watch"
+      ],
+      "clothing_description": "Casual Shirt Trousers (stripes), top #dfd6c2, bottom #3f4938, with backpack, headphones, watch",
+      "model_file": "characters/students/krl_026.glb",
+      "texture_references": [
+        "embedded_pbr_maps"
+      ],
+      "animation_references": {
+        "idle": "animations/M_Standing_Idle_001.glb",
+        "walk": "animations/M_Walk_001.glb",
+        "run": "animations/M_Run_001.glb",
+        "turn": "animations/M_Walk_Strafe_Left_002.glb",
+        "talk": "animations/M_Talking_Variations_001.glb",
+        "sit": "animations/M_Sitting_Idle_001.glb",
+        "gesture": "animations/M_Standing_Expressions_001.glb",
+        "look_around": "animations/M_Standing_Idle_Variations_001.glb"
+      },
+      "behaviour_category": "student",
+      "dialogue": [
+        "കോളേജിൽ ലേറ്റായി!",
+        "ചായ കുടിച്ചിട്ട് ലാബിൽ പോകാം."
+      ],
+      "stats": {
+        "vertices": 6900,
+        "joints": 67,
+        "size_kb": 871.7
+      }
+    },
+    {
+      "id": "krl_027",
+      "batch": 3,
+      "name": "Devika Menon",
+      "malayalam_name": "ദേവിക മേനോൻ",
+      "category": "students",
+      "age_group": "young_adult",
+      "age": 19,
+      "occupation": "Literature Student",
+      "gender": "f",
+      "height_m": 1.6,
+      "build": "slim",
+      "skin_hex": "#b27750",
+      "hair_hex": "#151212",
+      "garment_type": "churidar",
+      "accessories": [
+        "backpack",
+        "book"
+      ],
+      "clothing_description": "Churidar (floral_border), top #e8d7bd, bottom #d9cbb3, with backpack, book",
+      "model_file": "characters/students/krl_027.glb",
+      "texture_references": [
+        "churidar_krl_027_diff",
+        "churidar_norm"
+      ],
+      "animation_references": {
+        "idle": "animations/F_Standing_Idle_001.glb",
+        "walk": "animations/F_Walk_002.glb",
+        "run": "animations/F_Run_001.glb",
+        "turn": "animations/F_Walk_Strafe_Left_001.glb",
+        "talk": "animations/F_Talking_Variations_001.glb",
+        "sit": "animations/F_Sitting_Idle_001.glb",
+        "gesture": "animations/F_Talking_Variations_003.glb",
+        "look_around": "animations/F_Standing_Idle_Variations_001.glb"
+      },
+      "behaviour_category": "student",
+      "dialogue": [
+        "നോട്ട്സ് കോപ്പി എടുക്കാൻ പോകാം!",
+        "ലൈബ്രറിയിൽ കാണാം."
+      ],
+      "stats": {
+        "vertices": 8884,
+        "joints": 67,
+        "size_kb": 3028.9
+      }
+    },
+    {
+      "id": "krl_028",
+      "batch": 3,
+      "name": "Midhun Das",
+      "malayalam_name": "മിഥുൻ ദാസ്",
+      "category": "students",
+      "age_group": "young_adult",
+      "age": 21,
+      "occupation": "Computer Science Student",
+      "gender": "m",
+      "height_m": 1.75,
+      "build": "slim",
+      "skin_hex": "#bc8159",
+      "hair_hex": "#171312",
+      "garment_type": "streetwear",
+      "accessories": [
+        "backpack",
+        "glasses",
+        "lanyard"
+      ],
+      "clothing_description": "Streetwear (solid), top #2b476e, bottom #202328, with backpack, glasses, lanyard",
+      "model_file": "characters/students/krl_028.glb",
+      "texture_references": [
+        "embedded_pbr_maps"
+      ],
+      "animation_references": {
+        "idle": "animations/M_Standing_Idle_001.glb",
+        "walk": "animations/M_Walk_001.glb",
+        "run": "animations/M_Run_001.glb",
+        "turn": "animations/M_Walk_Strafe_Left_002.glb",
+        "talk": "animations/M_Talking_Variations_001.glb",
+        "sit": "animations/M_Sitting_Idle_001.glb",
+        "gesture": "animations/M_Standing_Expressions_001.glb",
+        "look_around": "animations/M_Standing_Idle_Variations_001.glb"
+      },
+      "behaviour_category": "student",
+      "dialogue": [
+        "പ്രോജക്റ്റ് സബ്മിഷൻ നാളെയാ!",
+        "കാന്റീനിൽ പഴംപൊരി തീർന്നിട്ടില്ല."
+      ],
+      "stats": {
+        "vertices": 7184,
+        "joints": 67,
+        "size_kb": 869.0
+      }
+    },
+    {
+      "id": "krl_029",
+      "batch": 3,
+      "name": "Hanna Mariam",
+      "malayalam_name": "ഹന്നാ മറിയം",
+      "category": "students",
+      "age_group": "young_adult",
+      "age": 20,
+      "occupation": "Medical Student",
+      "gender": "f",
+      "height_m": 1.62,
+      "build": "slim",
+      "skin_hex": "#c58c64",
+      "hair_hex": "#161212",
+      "garment_type": "churidar",
+      "accessories": [
+        "backpack",
+        "glasses",
+        "book",
+        "lanyard"
+      ],
+      "clothing_description": "Churidar (solid), top #5b8ba0, bottom #eef0f2, with backpack, glasses, book, lanyard",
+      "model_file": "characters/students/krl_029.glb",
+      "texture_references": [
+        "churidar_krl_029_diff",
+        "churidar_norm"
+      ],
+      "animation_references": {
+        "idle": "animations/F_Standing_Idle_001.glb",
+        "walk": "animations/F_Walk_002.glb",
+        "run": "animations/F_Run_001.glb",
+        "turn": "animations/F_Walk_Strafe_Left_001.glb",
+        "talk": "animations/F_Talking_Variations_001.glb",
+        "sit": "animations/F_Sitting_Idle_001.glb",
+        "gesture": "animations/F_Talking_Variations_003.glb",
+        "look_around": "animations/F_Standing_Idle_Variations_001.glb"
+      },
+      "behaviour_category": "student",
+      "dialogue": [
+        "ക്ലിനിക്കൽ പോസ്റ്റിംഗിന് പോകണം.",
+        "ഇന്ന് വായ്വ ഉണ്ട്!"
+      ],
+      "stats": {
+        "vertices": 8956,
+        "joints": 67,
+        "size_kb": 3020.2
+      }
+    },
+    {
+      "id": "krl_030",
+      "batch": 3,
+      "name": "Basil Joy",
+      "malayalam_name": "ബേസിൽ ജോയ്",
+      "category": "students",
+      "age_group": "young_adult",
+      "age": 19,
+      "occupation": "Arts College Student",
+      "gender": "m",
+      "height_m": 1.76,
+      "build": "youth",
+      "skin_hex": "#945c3b",
+      "hair_hex": "#141212",
+      "garment_type": "casual_shirt_trousers",
+      "accessories": [
+        "backpack",
+        "headphones"
+      ],
+      "clothing_description": "Casual Shirt Trousers (checks), top #82392f, bottom #28303b, with backpack, headphones",
+      "model_file": "characters/students/krl_030.glb",
+      "texture_references": [
+        "embedded_pbr_maps"
+      ],
+      "animation_references": {
+        "idle": "animations/M_Standing_Idle_001.glb",
+        "walk": "animations/M_Walk_001.glb",
+        "run": "animations/M_Run_001.glb",
+        "turn": "animations/M_Walk_Strafe_Left_002.glb",
+        "talk": "animations/M_Talking_Variations_001.glb",
+        "sit": "animations/M_Sitting_Idle_001.glb",
+        "gesture": "animations/M_Standing_Expressions_001.glb",
+        "look_around": "animations/M_Standing_Idle_Variations_001.glb"
+      },
+      "behaviour_category": "student",
+      "dialogue": [
+        "ഫെസ്റ്റ് പ്രാക്ടീസിന് ആൾക്കാർ കുറവാ!",
+        "ബസ് ഇപ്പോൾ വരും."
+      ],
+      "stats": {
+        "vertices": 6850,
+        "joints": 67,
+        "size_kb": 872.5
+      }
+    },
+    {
+      "id": "krl_031",
+      "batch": 4,
+      "name": "Malavika Nair",
+      "malayalam_name": "മാളവിക നായർ",
+      "category": "students",
+      "age_group": "young_adult",
+      "age": 20,
+      "occupation": "Commerce Student",
+      "gender": "f",
+      "height_m": 1.61,
+      "build": "youth",
+      "skin_hex": "#8b5435",
+      "hair_hex": "#151212",
+      "garment_type": "churidar",
+      "accessories": [
+        "backpack",
+        "watch"
+      ],
+      "clothing_description": "Churidar (solid), top #c95c68, bottom #f4ebd9, with backpack, watch",
+      "model_file": "characters/students/krl_031.glb",
+      "texture_references": [
+        "churidar_krl_031_diff",
+        "churidar_norm"
+      ],
+      "animation_references": {
+        "idle": "animations/F_Standing_Idle_001.glb",
+        "walk": "animations/F_Walk_002.glb",
+        "run": "animations/F_Run_001.glb",
+        "turn": "animations/F_Walk_Strafe_Left_001.glb",
+        "talk": "animations/F_Talking_Variations_001.glb",
+        "sit": "animations/F_Sitting_Idle_001.glb",
+        "gesture": "animations/F_Talking_Variations_003.glb",
+        "look_around": "animations/F_Standing_Idle_Variations_001.glb"
+      },
+      "behaviour_category": "student",
+      "dialogue": [
+        "സെമിനാർ സ്ലൈഡ്സ് തയ്യാറായി.",
+        "ഹോസ്റ്റൽ ബസ് പോയോ?"
+      ],
+      "stats": {
+        "vertices": 14528,
+        "joints": 67,
+        "size_kb": 3421.5
+      }
+    },
+    {
+      "id": "krl_032",
+      "batch": 4,
+      "name": "Adithya Kumar",
+      "malayalam_name": "ആദിത്യ കുമാർ",
+      "category": "students",
+      "age_group": "young_adult",
+      "age": 21,
+      "occupation": "Marine Engg Cadet",
+      "gender": "m",
+      "height_m": 1.79,
+      "build": "average",
+      "skin_hex": "#ad724c",
+      "hair_hex": "#131111",
+      "garment_type": "school_uniform",
+      "accessories": [
+        "lanyard",
+        "backpack",
+        "watch"
+      ],
+      "clothing_description": "School Uniform (solid), top #f2f4f7, bottom #1d2738, with lanyard, backpack, watch",
+      "model_file": "characters/students/krl_032.glb",
+      "texture_references": [
+        "embedded_pbr_maps"
+      ],
+      "animation_references": {
+        "idle": "animations/M_Standing_Idle_001.glb",
+        "walk": "animations/M_Walk_001.glb",
+        "run": "animations/M_Run_001.glb",
+        "turn": "animations/M_Walk_Strafe_Left_002.glb",
+        "talk": "animations/M_Talking_Variations_001.glb",
+        "sit": "animations/M_Sitting_Idle_001.glb",
+        "gesture": "animations/M_Standing_Expressions_001.glb",
+        "look_around": "animations/M_Standing_Idle_Variations_001.glb"
+      },
+      "behaviour_category": "student",
+      "dialogue": [
+        "പോർട്ട് ട്രെയിനിംഗ് ഉണ്ട് ഇന്ന്.",
+        "യൂണിഫോം അയേൺ ചെയ്തു."
+      ],
+      "stats": {
+        "vertices": 6896,
+        "joints": 67,
+        "size_kb": 863.9
+      }
+    },
+    {
+      "id": "krl_033",
+      "batch": 4,
+      "name": "Shilpa Vincent",
+      "malayalam_name": "ശിൽപ്പ വിൻസെന്റ്",
+      "category": "students",
+      "age_group": "young_adult",
+      "age": 19,
+      "occupation": "Fine Arts Student",
+      "gender": "f",
+      "height_m": 1.59,
+      "build": "slim",
+      "skin_hex": "#b77d56",
+      "hair_hex": "#181414",
+      "garment_type": "streetwear",
+      "accessories": [
+        "backpack",
+        "book"
+      ],
+      "clothing_description": "Streetwear (solid), top #c98d28, bottom #2a3441, with backpack, book",
+      "model_file": "characters/students/krl_033.glb",
+      "texture_references": [
+        "embedded_pbr_maps"
+      ],
+      "animation_references": {
+        "idle": "animations/F_Standing_Idle_001.glb",
+        "walk": "animations/F_Walk_002.glb",
+        "run": "animations/F_Run_001.glb",
+        "turn": "animations/F_Walk_Strafe_Left_001.glb",
+        "talk": "animations/F_Talking_Variations_001.glb",
+        "sit": "animations/F_Sitting_Idle_001.glb",
+        "gesture": "animations/F_Talking_Variations_003.glb",
+        "look_around": "animations/F_Standing_Idle_Variations_001.glb"
+      },
+      "behaviour_category": "student",
+      "dialogue": [
+        "സ്കെച്ച് ബുക്ക് മറന്നിട്ടില്ല.",
+        "ഫോർട്ട് കൊച്ചി വരയ്ക്കാം."
+      ],
+      "stats": {
+        "vertices": 8146,
+        "joints": 67,
+        "size_kb": 2904.4
+      }
+    },
+    {
+      "id": "krl_034",
+      "batch": 4,
+      "name": "Rijas Muhammed",
+      "malayalam_name": "റിജാസ് മുഹമ്മദ്",
+      "category": "students",
+      "age_group": "young_adult",
+      "age": 20,
+      "occupation": "Polytechnic Student",
+      "gender": "m",
+      "height_m": 1.74,
+      "build": "youth",
+      "skin_hex": "#c1865f",
+      "hair_hex": "#121010",
+      "garment_type": "casual_shirt_trousers",
+      "accessories": [
+        "backpack",
+        "headphones"
+      ],
+      "clothing_description": "Casual Shirt Trousers (solid), top #346158, bottom #27292e, with backpack, headphones",
+      "model_file": "characters/students/krl_034.glb",
+      "texture_references": [
+        "embedded_pbr_maps"
+      ],
+      "animation_references": {
+        "idle": "animations/M_Standing_Idle_001.glb",
+        "walk": "animations/M_Walk_001.glb",
+        "run": "animations/M_Run_001.glb",
+        "turn": "animations/M_Walk_Strafe_Left_002.glb",
+        "talk": "animations/M_Talking_Variations_001.glb",
+        "sit": "animations/M_Sitting_Idle_001.glb",
+        "gesture": "animations/M_Standing_Expressions_001.glb",
+        "look_around": "animations/M_Standing_Idle_Variations_001.glb"
+      },
+      "behaviour_category": "student",
+      "dialogue": [
+        "വർക്ക്‌ഷോപ്പ് ക്ലാസ്സ് കഴിഞ്ഞു.",
+        "ജൂസ് കടയിൽ കേറാം."
+      ],
+      "stats": {
+        "vertices": 6850,
+        "joints": 67,
+        "size_kb": 855.6
+      }
+    },
+    {
+      "id": "krl_035",
+      "batch": 4,
+      "name": "Keerthi Suresh",
+      "malayalam_name": "കീർത്തി സുരേഷ്",
+      "category": "students",
+      "age_group": "young_adult",
+      "age": 21,
+      "occupation": "Law Student",
+      "gender": "f",
+      "height_m": 1.63,
+      "build": "average",
+      "skin_hex": "#a16845",
+      "hair_hex": "#151212",
+      "garment_type": "churidar",
+      "accessories": [
+        "backpack",
+        "glasses",
+        "book"
+      ],
+      "clothing_description": "Churidar (solid), top #2d3b54, bottom #eef0f2, with backpack, glasses, book",
+      "model_file": "characters/students/krl_035.glb",
+      "texture_references": [
+        "churidar_krl_035_diff",
+        "churidar_norm"
+      ],
+      "animation_references": {
+        "idle": "animations/F_Standing_Idle_001.glb",
+        "walk": "animations/F_Walk_002.glb",
+        "run": "animations/F_Run_001.glb",
+        "turn": "animations/F_Walk_Strafe_Left_001.glb",
+        "talk": "animations/F_Talking_Variations_001.glb",
+        "sit": "animations/F_Sitting_Idle_001.glb",
+        "gesture": "animations/F_Talking_Variations_003.glb",
+        "look_around": "animations/F_Standing_Idle_Variations_001.glb"
+      },
+      "behaviour_category": "student",
+      "dialogue": [
+        "മൂട്ട് കോർട്ട് നാളെയാ!",
+        "വായിക്കാൻ ഒരുപാടുണ്ട്."
+      ],
+      "stats": {
+        "vertices": 8884,
+        "joints": 67,
+        "size_kb": 3013.9
+      }
+    },
+    {
+      "id": "krl_036",
+      "batch": 4,
+      "name": "Kannan Chettan",
+      "malayalam_name": "കണ്ണൻ ചേട്ടൻ",
+      "category": "shopkeepers",
+      "age_group": "adult",
+      "age": 46,
+      "occupation": "Local Tea Shop Owner",
+      "gender": "m",
+      "height_m": 1.71,
+      "build": "broad",
+      "skin_hex": "#ca936c",
+      "hair_hex": "#191616",
+      "garment_type": "lungi",
+      "accessories": [
+        "thorthu",
+        "watch"
+      ],
+      "clothing_description": "Lungi (checks), top #4a4e54, bottom #8f3f36, with thorthu, watch",
+      "model_file": "characters/shopkeepers/krl_036.glb",
+      "texture_references": [
+        "lungi_krl_036_diff",
+        "lungi_norm"
+      ],
+      "animation_references": {
+        "idle": "animations/M_Standing_Idle_001.glb",
+        "walk": "animations/M_Walk_001.glb",
+        "run": "animations/M_Run_001.glb",
+        "turn": "animations/M_Walk_Strafe_Left_002.glb",
+        "talk": "animations/M_Talking_Variations_001.glb",
+        "sit": "animations/M_Sitting_Idle_001.glb",
+        "gesture": "animations/M_Standing_Expressions_001.glb",
+        "look_around": "animations/M_Standing_Idle_Variations_001.glb"
+      },
+      "behaviour_category": "shopkeeper",
+      "dialogue": [
+        "ചൂട് ചായയും പഴംപൊരിയും റെഡി!",
+        "എന്താ വേണ്ടേ മോനേ?"
+      ],
+      "stats": {
+        "vertices": 8246,
+        "joints": 67,
+        "size_kb": 1305.2
+      }
+    },
+    {
+      "id": "krl_037",
+      "batch": 4,
+      "name": "Leela Amma",
+      "malayalam_name": "ലീല അമ്മ",
+      "category": "shopkeepers",
+      "age_group": "adult",
+      "age": 51,
+      "occupation": "Spice & Grocery Owner",
+      "gender": "f",
+      "height_m": 1.58,
+      "build": "average",
+      "skin_hex": "#9d6442",
+      "hair_hex": "#231f1e",
+      "garment_type": "cotton_saree",
+      "accessories": [
+        "glasses"
+      ],
+      "clothing_description": "Cotton Saree (floral_border), top #a64d27, bottom #e8d7bd, with glasses",
+      "model_file": "characters/shopkeepers/krl_037.glb",
+      "texture_references": [
+        "cotton_saree_krl_037_diff",
+        "cotton_saree_norm"
+      ],
+      "animation_references": {
+        "idle": "animations/F_Standing_Idle_001.glb",
+        "walk": "animations/F_Walk_002.glb",
+        "run": "animations/F_Run_001.glb",
+        "turn": "animations/F_Walk_Strafe_Left_001.glb",
+        "talk": "animations/F_Talking_Variations_001.glb",
+        "sit": "animations/F_Sitting_Idle_001.glb",
+        "gesture": "animations/F_Talking_Variations_003.glb",
+        "look_around": "animations/F_Standing_Idle_Variations_001.glb"
+      },
+      "behaviour_category": "shopkeeper",
+      "dialogue": [
+        "നല്ല കുരുമുളകും ഏലക്കായും ഉണ്ട്.",
+        "ബാക്കി പൈസ ഇതാ."
+      ],
+      "stats": {
+        "vertices": 9104,
+        "joints": 67,
+        "size_kb": 3047.4
+      }
+    },
+    {
+      "id": "krl_038",
+      "batch": 4,
+      "name": "Rafi Bakery",
+      "malayalam_name": "റാഫി",
+      "category": "shopkeepers",
+      "age_group": "adult",
+      "age": 39,
+      "occupation": "Bakery Owner",
+      "gender": "m",
+      "height_m": 1.73,
+      "build": "average",
+      "skin_hex": "#a86e49",
+      "hair_hex": "#181515",
+      "garment_type": "casual_shirt_trousers",
+      "accessories": [
+        "watch"
+      ],
+      "clothing_description": "Casual Shirt Trousers (solid), top #d4e2ea, bottom #2b323b, with watch",
+      "model_file": "characters/shopkeepers/krl_038.glb",
+      "texture_references": [
+        "embedded_pbr_maps"
+      ],
+      "animation_references": {
+        "idle": "animations/M_Standing_Idle_001.glb",
+        "walk": "animations/M_Walk_001.glb",
+        "run": "animations/M_Run_001.glb",
+        "turn": "animations/M_Walk_Strafe_Left_002.glb",
+        "talk": "animations/M_Talking_Variations_001.glb",
+        "sit": "animations/M_Sitting_Idle_001.glb",
+        "gesture": "animations/M_Standing_Expressions_001.glb",
+        "look_around": "animations/M_Standing_Idle_Variations_001.glb"
+      },
+      "behaviour_category": "shopkeeper",
+      "dialogue": [
+        "ഫ്രഷ് പഫ്‌സും കട്ട്‌ലറ്റും ഉണ്ട്!",
+        "പാക്കിങ് ഇപ്പൊ ശരിയാക്കാം."
+      ],
+      "stats": {
+        "vertices": 6728,
+        "joints": 67,
+        "size_kb": 855.4
+      }
+    },
+    {
+      "id": "krl_039",
+      "batch": 4,
+      "name": "Soman Textiles",
+      "malayalam_name": "സോമൻ നായർ",
+      "category": "shopkeepers",
+      "age_group": "adult",
+      "age": 54,
+      "occupation": "Textile Shop Owner",
+      "gender": "m",
+      "height_m": 1.7,
+      "build": "broad",
+      "skin_hex": "#b27750",
+      "hair_hex": "#42403f",
+      "garment_type": "mundu",
+      "accessories": [
+        "glasses",
+        "watch"
+      ],
+      "clothing_description": "Mundu (solid), top #ede6d4, bottom #f4efe2, with glasses, watch",
+      "model_file": "characters/shopkeepers/krl_039.glb",
+      "texture_references": [
+        "mundu_krl_039_diff",
+        "mundu_norm"
+      ],
+      "animation_references": {
+        "idle": "animations/M_Standing_Idle_001.glb",
+        "walk": "animations/M_Walk_001.glb",
+        "run": "animations/M_Run_001.glb",
+        "turn": "animations/M_Walk_Strafe_Left_002.glb",
+        "talk": "animations/M_Talking_Variations_001.glb",
+        "sit": "animations/M_Sitting_Idle_001.glb",
+        "gesture": "animations/M_Standing_Expressions_001.glb",
+        "look_around": "animations/M_Standing_Idle_Variations_001.glb"
+      },
+      "behaviour_category": "shopkeeper",
+      "dialogue": [
+        "കസവ് സാരി ഇവിടെ നോക്കൂ!",
+        "വില കുറച്ച് തരാം."
+      ],
+      "stats": {
+        "vertices": 8682,
+        "joints": 67,
+        "size_kb": 1319.5
+      }
+    },
+    {
+      "id": "krl_040",
+      "batch": 4,
+      "name": "Deepa Pharmacist",
+      "malayalam_name": "ദീപ രാജ്",
+      "category": "shopkeepers",
+      "age_group": "adult",
+      "age": 37,
+      "occupation": "Pharmacy Owner",
+      "gender": "f",
+      "height_m": 1.61,
+      "build": "average",
+      "skin_hex": "#bc8159",
+      "hair_hex": "#181414",
+      "garment_type": "churidar",
+      "accessories": [
+        "glasses",
+        "lanyard"
+      ],
+      "clothing_description": "Churidar (solid), top #287a6b, bottom #eef3f2, with glasses, lanyard",
+      "model_file": "characters/shopkeepers/krl_040.glb",
+      "texture_references": [
+        "churidar_krl_040_diff",
+        "churidar_norm"
+      ],
+      "animation_references": {
+        "idle": "animations/F_Standing_Idle_001.glb",
+        "walk": "animations/F_Walk_002.glb",
+        "run": "animations/F_Run_001.glb",
+        "turn": "animations/F_Walk_Strafe_Left_001.glb",
+        "talk": "animations/F_Talking_Variations_001.glb",
+        "sit": "animations/F_Sitting_Idle_001.glb",
+        "gesture": "animations/F_Talking_Variations_003.glb",
+        "look_around": "animations/F_Standing_Idle_Variations_001.glb"
+      },
+      "behaviour_category": "shopkeeper",
+      "dialogue": [
+        "കുറിപ്പടി കാണിക്കൂ.",
+        "രാവിലെയും രാത്രിയും കഴിക്കണം."
+      ],
+      "stats": {
+        "vertices": 8836,
+        "joints": 67,
+        "size_kb": 3011.5
+      }
+    },
+    {
+      "id": "krl_041",
+      "batch": 5,
+      "name": "Varghese Hardware",
+      "malayalam_name": "വർഗ്ഗീസ് പോൾ",
+      "category": "shopkeepers",
+      "age_group": "adult",
+      "age": 49,
+      "occupation": "Hardware Store Owner",
+      "gender": "m",
+      "height_m": 1.74,
+      "build": "broad",
+      "skin_hex": "#c58c64",
+      "hair_hex": "#2b2827",
+      "garment_type": "casual_shirt_trousers",
+      "accessories": [
+        "watch"
+      ],
+      "clothing_description": "Casual Shirt Trousers (checks), top #886e4c, bottom #3c4045, with watch",
+      "model_file": "characters/shopkeepers/krl_041.glb",
+      "texture_references": [
+        "embedded_pbr_maps"
+      ],
+      "animation_references": {
+        "idle": "animations/M_Standing_Idle_001.glb",
+        "walk": "animations/M_Walk_001.glb",
+        "run": "animations/M_Run_001.glb",
+        "turn": "animations/M_Walk_Strafe_Left_002.glb",
+        "talk": "animations/M_Talking_Variations_001.glb",
+        "sit": "animations/M_Sitting_Idle_001.glb",
+        "gesture": "animations/M_Standing_Expressions_001.glb",
+        "look_around": "animations/M_Standing_Idle_Variations_001.glb"
+      },
+      "behaviour_category": "shopkeeper",
+      "dialogue": [
+        "പെയിന്റും ബ്രഷും ഇവിടെയുണ്ട്.",
+        "ബിൽ എഴുതിത്തരാം."
+      ],
+      "stats": {
+        "vertices": 6728,
+        "joints": 67,
+        "size_kb": 871.3
+      }
+    },
+    {
+      "id": "krl_042",
+      "batch": 5,
+      "name": "Amina Fruit Stall",
+      "malayalam_name": "ആമിന ബീവി",
+      "category": "shopkeepers",
+      "age_group": "adult",
+      "age": 44,
+      "occupation": "Fruit Vendor",
+      "gender": "f",
+      "height_m": 1.59,
+      "build": "average",
+      "skin_hex": "#945c3b",
+      "hair_hex": "#201c1c",
+      "garment_type": "cotton_saree",
+      "accessories": [],
+      "clothing_description": "Cotton Saree (floral_border), top #2f6d52, bottom #35785b",
+      "model_file": "characters/shopkeepers/krl_042.glb",
+      "texture_references": [
+        "cotton_saree_krl_042_diff",
+        "cotton_saree_norm"
+      ],
+      "animation_references": {
+        "idle": "animations/F_Standing_Idle_001.glb",
+        "walk": "animations/F_Walk_002.glb",
+        "run": "animations/F_Run_001.glb",
+        "turn": "animations/F_Walk_Strafe_Left_001.glb",
+        "talk": "animations/F_Talking_Variations_001.glb",
+        "sit": "animations/F_Sitting_Idle_001.glb",
+        "gesture": "animations/F_Talking_Variations_003.glb",
+        "look_around": "animations/F_Standing_Idle_Variations_001.glb"
+      },
+      "behaviour_category": "shopkeeper",
+      "dialogue": [
+        "നല്ല നേന്ത്രപ്പഴം ഉണ്ട്!",
+        "ഒരു കിലോ ആക്കട്ടെ?"
+      ],
+      "stats": {
+        "vertices": 9104,
+        "joints": 67,
+        "size_kb": 3035.1
+      }
+    },
+    {
+      "id": "krl_043",
+      "batch": 5,
+      "name": "Suresh Electronics",
+      "malayalam_name": "സുരേഷ് കുമാർ",
+      "category": "shopkeepers",
+      "age_group": "adult",
+      "age": 36,
+      "occupation": "Mobile Repair Shop",
+      "gender": "m",
+      "height_m": 1.75,
+      "build": "slim",
+      "skin_hex": "#8b5435",
+      "hair_hex": "#151313",
+      "garment_type": "casual_shirt_trousers",
+      "accessories": [
+        "glasses",
+        "watch"
+      ],
+      "clothing_description": "Casual Shirt Trousers (solid), top #344c63, bottom #23262b, with glasses, watch",
+      "model_file": "characters/shopkeepers/krl_043.glb",
+      "texture_references": [
+        "embedded_pbr_maps"
+      ],
+      "animation_references": {
+        "idle": "animations/M_Standing_Idle_001.glb",
+        "walk": "animations/M_Walk_001.glb",
+        "run": "animations/M_Run_001.glb",
+        "turn": "animations/M_Walk_Strafe_Left_002.glb",
+        "talk": "animations/M_Talking_Variations_001.glb",
+        "sit": "animations/M_Sitting_Idle_001.glb",
+        "gesture": "animations/M_Standing_Expressions_001.glb",
+        "look_around": "animations/M_Standing_Idle_Variations_001.glb"
+      },
+      "behaviour_category": "shopkeeper",
+      "dialogue": [
+        "ഡിസ്പ്ലേ അര മണിക്കൂറിൽ ശരിയാക്കാം.",
+        "ചാർജർ ചെക്ക് ചെയ്യാം."
+      ],
+      "stats": {
+        "vertices": 7066,
+        "joints": 67,
+        "size_kb": 864.2
+      }
+    },
+    {
+      "id": "krl_044",
+      "batch": 5,
+      "name": "Sajeev Auto",
+      "malayalam_name": "സജീവ് കുമാർ",
+      "category": "drivers",
+      "age_group": "adult",
+      "age": 43,
+      "occupation": "Auto-Rickshaw Driver",
+      "gender": "m",
+      "height_m": 1.72,
+      "build": "average",
+      "skin_hex": "#ad724c",
+      "hair_hex": "#1e1b1a",
+      "garment_type": "khaki_uniform",
+      "accessories": [
+        "thorthu",
+        "watch"
+      ],
+      "clothing_description": "Khaki Uniform (khaki), top #a89062, bottom #7e6a46, with thorthu, watch",
+      "model_file": "characters/drivers/krl_044.glb",
+      "texture_references": [
+        "embedded_pbr_maps"
+      ],
+      "animation_references": {
+        "idle": "animations/M_Standing_Idle_001.glb",
+        "walk": "animations/M_Walk_001.glb",
+        "run": "animations/M_Run_001.glb",
+        "turn": "animations/M_Walk_Strafe_Left_002.glb",
+        "talk": "animations/M_Talking_Variations_001.glb",
+        "sit": "animations/M_Sitting_Idle_001.glb",
+        "gesture": "animations/M_Standing_Expressions_001.glb",
+        "look_around": "animations/M_Standing_Idle_Variations_001.glb"
+      },
+      "behaviour_category": "driver",
+      "dialogue": [
+        "എങ്ങോട്ടാ ചേട്ടാ പോകേണ്ടത്?",
+        "മീറ്റർ ഇട്ടോളാം, കയറൂ!"
+      ],
+      "stats": {
+        "vertices": 6728,
+        "joints": 67,
+        "size_kb": 862.2
+      }
+    },
+    {
+      "id": "krl_045",
+      "batch": 5,
+      "name": "Shaji KSRTC",
+      "malayalam_name": "ഷാജി വർഗ്ഗീസ്",
+      "category": "drivers",
+      "age_group": "adult",
+      "age": 47,
+      "occupation": "KSRTC Bus Driver",
+      "gender": "m",
+      "height_m": 1.76,
+      "build": "broad",
+      "skin_hex": "#b77d56",
+      "hair_hex": "#272423",
+      "garment_type": "khaki_uniform",
+      "accessories": [
+        "watch",
+        "sunglasses"
+      ],
+      "clothing_description": "Khaki Uniform (khaki), top #9e8659, bottom #6e5c3d, with watch, sunglasses",
+      "model_file": "characters/drivers/krl_045.glb",
+      "texture_references": [
+        "embedded_pbr_maps"
+      ],
+      "animation_references": {
+        "idle": "animations/M_Standing_Idle_001.glb",
+        "walk": "animations/M_Walk_001.glb",
+        "run": "animations/M_Run_001.glb",
+        "turn": "animations/M_Walk_Strafe_Left_002.glb",
+        "talk": "animations/M_Talking_Variations_001.glb",
+        "sit": "animations/M_Sitting_Idle_001.glb",
+        "gesture": "animations/M_Standing_Expressions_001.glb",
+        "look_around": "animations/M_Standing_Idle_Variations_001.glb"
+      },
+      "behaviour_category": "driver",
+      "dialogue": [
+        "അടുത്ത സ്റ്റോപ്പ് വൈറ്റില!",
+        "മുന്നോട്ട് കേറി നിൽക്കൂ."
+      ],
+      "stats": {
+        "vertices": 6868,
+        "joints": 67,
+        "size_kb": 863.7
+      }
+    },
+    {
+      "id": "krl_046",
+      "batch": 5,
+      "name": "Noushad Auto",
+      "malayalam_name": "നൗഷാദ്",
+      "category": "drivers",
+      "age_group": "adult",
+      "age": 38,
+      "occupation": "Auto-Rickshaw Driver",
+      "gender": "m",
+      "height_m": 1.7,
+      "build": "slim",
+      "skin_hex": "#c1865f",
+      "hair_hex": "#151312",
+      "garment_type": "khaki_uniform",
+      "accessories": [
+        "thorthu"
+      ],
+      "clothing_description": "Khaki Uniform (khaki), top #b09665, bottom #7e6945, with thorthu",
+      "model_file": "characters/drivers/krl_046.glb",
+      "texture_references": [
+        "embedded_pbr_maps"
+      ],
+      "animation_references": {
+        "idle": "animations/M_Standing_Idle_001.glb",
+        "walk": "animations/M_Walk_001.glb",
+        "run": "animations/M_Run_001.glb",
+        "turn": "animations/M_Walk_Strafe_Left_002.glb",
+        "talk": "animations/M_Talking_Variations_001.glb",
+        "sit": "animations/M_Sitting_Idle_001.glb",
+        "gesture": "animations/M_Standing_Expressions_001.glb",
+        "look_around": "animations/M_Standing_Idle_Variations_001.glb"
+      },
+      "behaviour_category": "driver",
+      "dialogue": [
+        "ഷോർട്ട് കട്ട് പിടിക്കാം!",
+        "റെയിൽവേ സ്റ്റേഷനിലേക്ക് അഞ്ചു മിനിറ്റ്."
+      ],
+      "stats": {
+        "vertices": 6678,
+        "joints": 67,
+        "size_kb": 859.9
+      }
+    },
+    {
+      "id": "krl_047",
+      "batch": 5,
+      "name": "Manoj Taxi",
+      "malayalam_name": "മനോജ് പിള്ള",
+      "category": "drivers",
+      "age_group": "adult",
+      "age": 41,
+      "occupation": "Tourist Taxi Driver",
+      "gender": "m",
+      "height_m": 1.75,
+      "build": "average",
+      "skin_hex": "#a16845",
+      "hair_hex": "#181515",
+      "garment_type": "casual_shirt_trousers",
+      "accessories": [
+        "sunglasses",
+        "watch"
+      ],
+      "clothing_description": "Casual Shirt Trousers (solid), top #eef1f5, bottom #29303b, with sunglasses, watch",
+      "model_file": "characters/drivers/krl_047.glb",
+      "texture_references": [
+        "embedded_pbr_maps"
+      ],
+      "animation_references": {
+        "idle": "animations/M_Standing_Idle_001.glb",
+        "walk": "animations/M_Walk_001.glb",
+        "run": "animations/M_Run_001.glb",
+        "turn": "animations/M_Walk_Strafe_Left_002.glb",
+        "talk": "animations/M_Talking_Variations_001.glb",
+        "sit": "animations/M_Sitting_Idle_001.glb",
+        "gesture": "animations/M_Standing_Expressions_001.glb",
+        "look_around": "animations/M_Standing_Idle_Variations_001.glb"
+      },
+      "behaviour_category": "driver",
+      "dialogue": [
+        "എയർപോർട്ട് പിക്കപ്പ് ഉണ്ടോ?",
+        "മൂന്നാർ യാത്രയ്ക്ക് വണ്ടി റെഡി."
+      ],
+      "stats": {
+        "vertices": 6868,
+        "joints": 67,
+        "size_kb": 861.8
+      }
+    },
+    {
+      "id": "krl_048",
+      "batch": 5,
+      "name": "Sudheer Bus Cond",
+      "malayalam_name": "സുധീർ ബാബു",
+      "category": "drivers",
+      "age_group": "adult",
+      "age": 35,
+      "occupation": "Bus Conductor",
+      "gender": "m",
+      "height_m": 1.71,
+      "build": "slim",
+      "skin_hex": "#ca936c",
+      "hair_hex": "#161414",
+      "garment_type": "khaki_uniform",
+      "accessories": [
+        "lanyard",
+        "watch"
+      ],
+      "clothing_description": "Khaki Uniform (khaki), top #a48d5e, bottom #756342, with lanyard, watch",
+      "model_file": "characters/drivers/krl_048.glb",
+      "texture_references": [
+        "embedded_pbr_maps"
+      ],
+      "animation_references": {
+        "idle": "animations/M_Standing_Idle_001.glb",
+        "walk": "animations/M_Walk_001.glb",
+        "run": "animations/M_Run_001.glb",
+        "turn": "animations/M_Walk_Strafe_Left_002.glb",
+        "talk": "animations/M_Talking_Variations_001.glb",
+        "sit": "animations/M_Sitting_Idle_001.glb",
+        "gesture": "animations/M_Standing_Expressions_001.glb",
+        "look_around": "animations/M_Standing_Idle_Variations_001.glb"
+      },
+      "behaviour_category": "driver",
+      "dialogue": [
+        "ടിക്കറ്റ്, ടിക്കറ്റ്!",
+        "ബാക്കി പൈസ ഇറങ്ങുമ്പോൾ വാങ്ങൂ."
+      ],
+      "stats": {
+        "vertices": 6800,
+        "joints": 67,
+        "size_kb": 862.2
+      }
+    },
+    {
+      "id": "krl_049",
+      "batch": 5,
+      "name": "Binu Auto",
+      "malayalam_name": "ബിനു മാത്യു",
+      "category": "drivers",
+      "age_group": "adult",
+      "age": 45,
+      "occupation": "Night Auto Driver",
+      "gender": "m",
+      "height_m": 1.69,
+      "build": "average",
+      "skin_hex": "#9d6442",
+      "hair_hex": "#2d2a29",
+      "garment_type": "khaki_uniform",
+      "accessories": [
+        "thorthu",
+        "glasses"
+      ],
+      "clothing_description": "Khaki Uniform (khaki), top #998258, bottom #6a593b, with thorthu, glasses",
+      "model_file": "characters/drivers/krl_049.glb",
+      "texture_references": [
+        "embedded_pbr_maps"
+      ],
+      "animation_references": {
+        "idle": "animations/M_Standing_Idle_001.glb",
+        "walk": "animations/M_Walk_001.glb",
+        "run": "animations/M_Run_001.glb",
+        "turn": "animations/M_Walk_Strafe_Left_002.glb",
+        "talk": "animations/M_Talking_Variations_001.glb",
+        "sit": "animations/M_Sitting_Idle_001.glb",
+        "gesture": "animations/M_Standing_Expressions_001.glb",
+        "look_around": "animations/M_Standing_Idle_Variations_001.glb"
+      },
+      "behaviour_category": "driver",
+      "dialogue": [
+        "രാത്രി സവാരി റെഡി!",
+        "പേടി വേണ്ട, വീട്ടിൽ എത്തിക്കാം."
+      ],
+      "stats": {
+        "vertices": 7016,
+        "joints": 67,
+        "size_kb": 872.6
+      }
+    },
+    {
+      "id": "krl_050",
+      "batch": 5,
+      "name": "Pradeep Cab",
+      "malayalam_name": "പ്രദീപ് നായർ",
+      "category": "drivers",
+      "age_group": "adult",
+      "age": 33,
+      "occupation": "App Cab Driver",
+      "gender": "m",
+      "height_m": 1.77,
+      "build": "average",
+      "skin_hex": "#a86e49",
+      "hair_hex": "#151212",
+      "garment_type": "casual_shirt_trousers",
+      "accessories": [
+        "watch",
+        "sunglasses"
+      ],
+      "clothing_description": "Casual Shirt Trousers (solid), top #2b3e52, bottom #1f2328, with watch, sunglasses",
+      "model_file": "characters/drivers/krl_050.glb",
+      "texture_references": [
+        "embedded_pbr_maps"
+      ],
+      "animation_references": {
+        "idle": "animations/M_Standing_Idle_001.glb",
+        "walk": "animations/M_Walk_001.glb",
+        "run": "animations/M_Run_001.glb",
+        "turn": "animations/M_Walk_Strafe_Left_002.glb",
+        "talk": "animations/M_Talking_Variations_001.glb",
+        "sit": "animations/M_Sitting_Idle_001.glb",
+        "gesture": "animations/M_Standing_Expressions_001.glb",
+        "look_around": "animations/M_Standing_Idle_Variations_001.glb"
+      },
+      "behaviour_category": "driver",
+      "dialogue": [
+        "ലൊക്കേഷൻ ഷെയർ ചെയ്തോ?",
+        "എ.സി ഓൺ ചെയ്തിട്ടുണ്ട്."
+      ],
+      "stats": {
+        "vertices": 6868,
+        "joints": 67,
+        "size_kb": 854.5
+      }
+    },
+    {
+      "id": "krl_051",
+      "batch": 6,
+      "name": "Radha Auto",
+      "malayalam_name": "രാധാകൃഷ്ണൻ",
+      "category": "drivers",
+      "age_group": "adult",
+      "age": 50,
+      "occupation": "Truck Driver",
+      "gender": "m",
+      "height_m": 1.73,
+      "build": "broad",
+      "skin_hex": "#b27750",
+      "hair_hex": "#3d3a39",
+      "garment_type": "casual_shirt_trousers",
+      "accessories": [
+        "thorthu",
+        "watch"
+      ],
+      "clothing_description": "Casual Shirt Trousers (checks), top #6e8291, bottom #38414a, with thorthu, watch",
+      "model_file": "characters/drivers/krl_051.glb",
+      "texture_references": [
+        "embedded_pbr_maps"
+      ],
+      "animation_references": {
+        "idle": "animations/M_Standing_Idle_001.glb",
+        "walk": "animations/M_Walk_001.glb",
+        "run": "animations/M_Run_001.glb",
+        "turn": "animations/M_Walk_Strafe_Left_002.glb",
+        "talk": "animations/M_Talking_Variations_001.glb",
+        "sit": "animations/M_Sitting_Idle_001.glb",
+        "gesture": "animations/M_Standing_Expressions_001.glb",
+        "look_around": "animations/M_Standing_Idle_Variations_001.glb"
+      },
+      "behaviour_category": "driver",
+      "dialogue": [
+        "കോഴിക്കോട് ലോഡ് ഇറക്കണം.",
+        "രാത്രി വണ്ടി ഓടിക്കുമ്പോൾ സൂക്ഷിക്കണം."
+      ],
+      "stats": {
+        "vertices": 6728,
+        "joints": 67,
+        "size_kb": 874.6
+      }
+    },
+    {
+      "id": "krl_052",
+      "batch": 6,
+      "name": "Raghavan Coastal",
+      "malayalam_name": "രാഘവൻ",
+      "category": "fishermen",
+      "age_group": "adult",
+      "age": 48,
+      "occupation": "Senior Fisherman",
+      "gender": "m",
+      "height_m": 1.71,
+      "build": "broad",
+      "skin_hex": "#bc8159",
+      "hair_hex": "#2c2928",
+      "garment_type": "lungi",
+      "accessories": [
+        "headwrap",
+        "thorthu"
+      ],
+      "clothing_description": "Lungi (checks), top #4a5258, bottom #2a4d69, with headwrap, thorthu",
+      "model_file": "characters/fishermen/krl_052.glb",
+      "texture_references": [
+        "lungi_krl_052_diff",
+        "lungi_norm"
+      ],
+      "animation_references": {
+        "idle": "animations/M_Standing_Idle_001.glb",
+        "walk": "animations/M_Walk_001.glb",
+        "run": "animations/M_Run_001.glb",
+        "turn": "animations/M_Walk_Strafe_Left_002.glb",
+        "talk": "animations/M_Talking_Variations_001.glb",
+        "sit": "animations/M_Sitting_Idle_001.glb",
+        "gesture": "animations/M_Standing_Expressions_001.glb",
+        "look_around": "animations/M_Standing_Idle_Variations_001.glb"
+      },
+      "behaviour_category": "fisherman",
+      "dialogue": [
+        "ഇന്ന് നല്ല ചാള കിട്ടി!",
+        "കടലിൽ കാറ്റ് ശക്തമാണ്."
+      ],
+      "stats": {
+        "vertices": 8495,
+        "joints": 67,
+        "size_kb": 1311.3
+      }
+    },
+    {
+      "id": "krl_053",
+      "batch": 6,
+      "name": "Antony Boatman",
+      "malayalam_name": "ആന്റണി",
+      "category": "fishermen",
+      "age_group": "adult",
+      "age": 42,
+      "occupation": "Fishing Boat Captain",
+      "gender": "m",
+      "height_m": 1.75,
+      "build": "broad",
+      "skin_hex": "#c58c64",
+      "hair_hex": "#1a1717",
+      "garment_type": "lungi",
+      "accessories": [
+        "headwrap"
+      ],
+      "clothing_description": "Lungi (checks), top #356078, bottom #8a3e32, with headwrap",
+      "model_file": "characters/fishermen/krl_053.glb",
+      "texture_references": [
+        "lungi_krl_053_diff",
+        "lungi_norm"
+      ],
+      "animation_references": {
+        "idle": "animations/M_Standing_Idle_001.glb",
+        "walk": "animations/M_Walk_001.glb",
+        "run": "animations/M_Run_001.glb",
+        "turn": "animations/M_Walk_Strafe_Left_002.glb",
+        "talk": "animations/M_Talking_Variations_001.glb",
+        "sit": "animations/M_Sitting_Idle_001.glb",
+        "gesture": "animations/M_Standing_Expressions_001.glb",
+        "look_around": "animations/M_Standing_Idle_Variations_001.glb"
+      },
+      "behaviour_category": "fisherman",
+      "dialogue": [
+        "വല ഇറക്കാൻ സമയമായി.",
+        "ചീനവല കയറ്റൂ!"
+      ],
+      "stats": {
+        "vertices": 7957,
+        "joints": 67,
+        "size_kb": 999.4
+      }
+    },
+    {
+      "id": "krl_054",
+      "batch": 6,
+      "name": "Vijayan Fish",
+      "malayalam_name": "വിജയൻ",
+      "category": "fishermen",
+      "age_group": "adult",
+      "age": 36,
+      "occupation": "Harbour Worker",
+      "gender": "m",
+      "height_m": 1.73,
+      "build": "average",
+      "skin_hex": "#945c3b",
+      "hair_hex": "#151313",
+      "garment_type": "lungi",
+      "accessories": [
+        "thorthu"
+      ],
+      "clothing_description": "Lungi (checks), top #2f3d47, bottom #35614c, with thorthu",
+      "model_file": "characters/fishermen/krl_054.glb",
+      "texture_references": [
+        "lungi_krl_054_diff",
+        "lungi_norm"
+      ],
+      "animation_references": {
+        "idle": "animations/M_Standing_Idle_001.glb",
+        "walk": "animations/M_Walk_001.glb",
+        "run": "animations/M_Run_001.glb",
+        "turn": "animations/M_Walk_Strafe_Left_002.glb",
+        "talk": "animations/M_Talking_Variations_001.glb",
+        "sit": "animations/M_Sitting_Idle_001.glb",
+        "gesture": "animations/M_Standing_Expressions_001.glb",
+        "look_around": "animations/M_Standing_Idle_Variations_001.glb"
+      },
+      "behaviour_category": "fisherman",
+      "dialogue": [
+        "അയിലയും കരിമീനും ഫ്രഷ് ആ!",
+        "ഐസ് ബോക്സ് ഇങ്ങെടുക്ക്."
+      ],
+      "stats": {
+        "vertices": 8196,
+        "joints": 67,
+        "size_kb": 1298.0
+      }
+    },
+    {
+      "id": "krl_055",
+      "batch": 6,
+      "name": "Marykkutty",
+      "malayalam_name": "മേരിക്കുട്ടി",
+      "category": "fishermen",
+      "age_group": "adult",
+      "age": 46,
+      "occupation": "Coastal Fish Vendor",
+      "gender": "f",
+      "height_m": 1.58,
+      "build": "average",
+      "skin_hex": "#8b5435",
+      "hair_hex": "#201c1c",
+      "garment_type": "cotton_saree",
+      "accessories": [],
+      "clothing_description": "Cotton Saree (floral_border), top #2d5c73, bottom #234a5e",
+      "model_file": "characters/fishermen/krl_055.glb",
+      "texture_references": [
+        "cotton_saree_krl_055_diff",
+        "cotton_saree_norm"
+      ],
+      "animation_references": {
+        "idle": "animations/F_Standing_Idle_001.glb",
+        "walk": "animations/F_Walk_002.glb",
+        "run": "animations/F_Run_001.glb",
+        "turn": "animations/F_Walk_Strafe_Left_001.glb",
+        "talk": "animations/F_Talking_Variations_001.glb",
+        "sit": "animations/F_Sitting_Idle_001.glb",
+        "gesture": "animations/F_Talking_Variations_003.glb",
+        "look_around": "animations/F_Standing_Idle_Variations_001.glb"
+      },
+      "behaviour_category": "fisherman",
+      "dialogue": [
+        "കരിമീൻ വേണോ ചേച്ചീ?",
+        "രാവിലെ പിടിച്ച മീനാ!"
+      ],
+      "stats": {
+        "vertices": 9104,
+        "joints": 67,
+        "size_kb": 3023.1
+      }
+    },
+    {
+      "id": "krl_056",
+      "batch": 6,
+      "name": "Xavier Netter",
+      "malayalam_name": "സേവ്യർ",
+      "category": "fishermen",
+      "age_group": "adult",
+      "age": 53,
+      "occupation": "Net Mender",
+      "gender": "m",
+      "height_m": 1.68,
+      "build": "slim",
+      "skin_hex": "#ad724c",
+      "hair_hex": "#4a4745",
+      "garment_type": "lungi",
+      "accessories": [
+        "headwrap",
+        "thorthu"
+      ],
+      "clothing_description": "Lungi (checks), top #786855, bottom #523428, with headwrap, thorthu",
+      "model_file": "characters/fishermen/krl_056.glb",
+      "texture_references": [
+        "lungi_krl_056_diff",
+        "lungi_norm"
+      ],
+      "animation_references": {
+        "idle": "animations/M_Standing_Idle_001.glb",
+        "walk": "animations/M_Walk_001.glb",
+        "run": "animations/M_Run_001.glb",
+        "turn": "animations/M_Walk_Strafe_Left_002.glb",
+        "talk": "animations/M_Talking_Variations_001.glb",
+        "sit": "animations/M_Sitting_Idle_001.glb",
+        "gesture": "animations/M_Standing_Expressions_001.glb",
+        "look_around": "animations/M_Standing_Idle_Variations_001.glb"
+      },
+      "behaviour_category": "fisherman",
+      "dialogue": [
+        "വല തുന്നാൻ കുറച്ച് സമയമെടുക്കും.",
+        "മഴയ്ക്ക് മുന്നേ തീർക്കണം."
+      ],
+      "stats": {
+        "vertices": 7957,
+        "joints": 67,
+        "size_kb": 997.2
+      }
+    },
+    {
+      "id": "krl_057",
+      "batch": 6,
+      "name": "Sali Backwater",
+      "malayalam_name": "സാലി",
+      "category": "fishermen",
+      "age_group": "adult",
+      "age": 34,
+      "occupation": "Backwater Oarsman",
+      "gender": "m",
+      "height_m": 1.74,
+      "build": "average",
+      "skin_hex": "#b77d56",
+      "hair_hex": "#141212",
+      "garment_type": "lungi",
+      "accessories": [
+        "thorthu"
+      ],
+      "clothing_description": "Lungi (stripes), top #8f3a2e, bottom #2d4e5e, with thorthu",
+      "model_file": "characters/fishermen/krl_057.glb",
+      "texture_references": [
+        "lungi_krl_057_diff",
+        "lungi_norm"
+      ],
+      "animation_references": {
+        "idle": "animations/M_Standing_Idle_001.glb",
+        "walk": "animations/M_Walk_001.glb",
+        "run": "animations/M_Run_001.glb",
+        "turn": "animations/M_Walk_Strafe_Left_002.glb",
+        "talk": "animations/M_Talking_Variations_001.glb",
+        "sit": "animations/M_Sitting_Idle_001.glb",
+        "gesture": "animations/M_Standing_Expressions_001.glb",
+        "look_around": "animations/M_Standing_Idle_Variations_001.glb"
+      },
+      "behaviour_category": "fisherman",
+      "dialogue": [
+        "വള്ളത്തിൽ കയറൂ, കായൽ കാണാം!",
+        "ആലപ്പുഴ കായൽ ഭംഗിയല്ലേ?"
+      ],
+      "stats": {
+        "vertices": 8196,
+        "joints": 67,
+        "size_kb": 1290.6
+      }
+    },
+    {
+      "id": "krl_058",
+      "batch": 6,
+      "name": "Thresiamma",
+      "malayalam_name": "ത്രേസ്യാമ്മ",
+      "category": "fishermen",
+      "age_group": "adult",
+      "age": 50,
+      "occupation": "Dried Fish Seller",
+      "gender": "f",
+      "height_m": 1.56,
+      "build": "average",
+      "skin_hex": "#c1865f",
+      "hair_hex": "#383433",
+      "garment_type": "cotton_saree",
+      "accessories": [],
+      "clothing_description": "Cotton Saree (floral_border), top #8f523a, bottom #e8d8c2",
+      "model_file": "characters/fishermen/krl_058.glb",
+      "texture_references": [
+        "cotton_saree_krl_058_diff",
+        "cotton_saree_norm"
+      ],
+      "animation_references": {
+        "idle": "animations/F_Standing_Idle_001.glb",
+        "walk": "animations/F_Walk_002.glb",
+        "run": "animations/F_Run_001.glb",
+        "turn": "animations/F_Walk_Strafe_Left_001.glb",
+        "talk": "animations/F_Talking_Variations_001.glb",
+        "sit": "animations/F_Sitting_Idle_001.glb",
+        "gesture": "animations/F_Talking_Variations_003.glb",
+        "look_around": "animations/F_Standing_Idle_Variations_001.glb"
+      },
+      "behaviour_category": "fisherman",
+      "dialogue": [
+        "നല്ല ഉണക്കമീൻ ഉണ്ട്!",
+        "വില പേശണ്ട, നല്ല സാധനമാ."
+      ],
+      "stats": {
+        "vertices": 9104,
+        "joints": 67,
+        "size_kb": 3039.1
+      }
+    },
+    {
+      "id": "krl_059",
+      "batch": 6,
+      "name": "Joseph Pier",
+      "malayalam_name": "ജോസഫ്",
+      "category": "fishermen",
+      "age_group": "adult",
+      "age": 40,
+      "occupation": "Pier Deckhand",
+      "gender": "m",
+      "height_m": 1.76,
+      "build": "broad",
+      "skin_hex": "#a16845",
+      "hair_hex": "#1b1918",
+      "garment_type": "lungi",
+      "accessories": [
+        "headwrap",
+        "watch"
+      ],
+      "clothing_description": "Lungi (checks), top #4a5d47, bottom #354961, with headwrap, watch",
+      "model_file": "characters/fishermen/krl_059.glb",
+      "texture_references": [
+        "lungi_krl_059_diff",
+        "lungi_norm"
+      ],
+      "animation_references": {
+        "idle": "animations/M_Standing_Idle_001.glb",
+        "walk": "animations/M_Walk_001.glb",
+        "run": "animations/M_Run_001.glb",
+        "turn": "animations/M_Walk_Strafe_Left_002.glb",
+        "talk": "animations/M_Talking_Variations_001.glb",
+        "sit": "animations/M_Sitting_Idle_001.glb",
+        "gesture": "animations/M_Standing_Expressions_001.glb",
+        "look_around": "animations/M_Standing_Idle_Variations_001.glb"
+      },
+      "behaviour_category": "fisherman",
+      "dialogue": [
+        "കയർ മുറുക്കി കെട്ടൂ!",
+        "വള്ളം അടുത്തു."
+      ],
+      "stats": {
+        "vertices": 8545,
+        "joints": 67,
+        "size_kb": 1310.5
+      }
+    },
+    {
+      "id": "krl_060",
+      "batch": 6,
+      "name": "Sankaran Farmer",
+      "malayalam_name": "ശങ്കരൻ",
+      "category": "farmers",
+      "age_group": "adult",
+      "age": 55,
+      "occupation": "Paddy Farmer",
+      "gender": "m",
+      "height_m": 1.68,
+      "build": "average",
+      "skin_hex": "#ca936c",
+      "hair_hex": "#4f4c49",
+      "garment_type": "mundu",
+      "accessories": [
+        "headwrap",
+        "thorthu"
+      ],
+      "clothing_description": "Mundu (solid), top #dfd6c2, bottom #efe9da, with headwrap, thorthu",
+      "model_file": "characters/farmers/krl_060.glb",
+      "texture_references": [
+        "mundu_krl_060_diff",
+        "mundu_norm"
+      ],
+      "animation_references": {
+        "idle": "animations/M_Standing_Idle_001.glb",
+        "walk": "animations/M_Walk_001.glb",
+        "run": "animations/M_Run_001.glb",
+        "turn": "animations/M_Walk_Strafe_Left_002.glb",
+        "talk": "animations/M_Talking_Variations_001.glb",
+        "sit": "animations/M_Sitting_Idle_001.glb",
+        "gesture": "animations/M_Standing_Expressions_001.glb",
+        "look_around": "animations/M_Standing_Idle_Variations_001.glb"
+      },
+      "behaviour_category": "farmer",
+      "dialogue": [
+        "ഈ തവണ നല്ല കൊയ്ത്താ!",
+        "പാടത്ത് വെള്ളം കയറാതെ നോക്കണം."
+      ],
+      "stats": {
+        "vertices": 8593,
+        "joints": 67,
+        "size_kb": 1316.9
+      }
+    },
+    {
+      "id": "krl_061",
+      "batch": 7,
+      "name": "Narayani Amma",
+      "malayalam_name": "നാരായണി അമ്മ",
+      "category": "farmers",
+      "age_group": "adult",
+      "age": 52,
+      "occupation": "Agricultural Worker",
+      "gender": "f",
+      "height_m": 1.55,
+      "build": "slim",
+      "skin_hex": "#9d6442",
+      "hair_hex": "#33302e",
+      "garment_type": "cotton_saree",
+      "accessories": [
+        "headwrap"
+      ],
+      "clothing_description": "Cotton Saree (floral_border), top #5d7a3e, bottom #d6c8ad, with headwrap",
+      "model_file": "characters/farmers/krl_061.glb",
+      "texture_references": [
+        "cotton_saree_krl_061_diff",
+        "cotton_saree_norm"
+      ],
+      "animation_references": {
+        "idle": "animations/F_Standing_Idle_001.glb",
+        "walk": "animations/F_Walk_002.glb",
+        "run": "animations/F_Run_001.glb",
+        "turn": "animations/F_Walk_Strafe_Left_001.glb",
+        "talk": "animations/F_Talking_Variations_001.glb",
+        "sit": "animations/F_Sitting_Idle_001.glb",
+        "gesture": "animations/F_Talking_Variations_003.glb",
+        "look_around": "animations/F_Standing_Idle_Variations_001.glb"
+      },
+      "behaviour_category": "farmer",
+      "dialogue": [
+        "ഞാറു നടാൻ സമയമായി!",
+        "മഴ നനഞ്ഞ് പണിയെടുക്കാം."
+      ],
+      "stats": {
+        "vertices": 9403,
+        "joints": 67,
+        "size_kb": 3059.2
+      }
+    },
+    {
+      "id": "krl_062",
+      "batch": 7,
+      "name": "Kuttappan",
+      "malayalam_name": "കുട്ടപ്പൻ",
+      "category": "farmers",
+      "age_group": "adult",
+      "age": 49,
+      "occupation": "Coconut Climber",
+      "gender": "m",
+      "height_m": 1.69,
+      "build": "broad",
+      "skin_hex": "#a86e49",
+      "hair_hex": "#282524",
+      "garment_type": "lungi",
+      "accessories": [
+        "thorthu",
+        "headwrap"
+      ],
+      "clothing_description": "Lungi (checks), top #635341, bottom #42593b, with thorthu, headwrap",
+      "model_file": "characters/farmers/krl_062.glb",
+      "texture_references": [
+        "lungi_krl_062_diff",
+        "lungi_norm"
+      ],
+      "animation_references": {
+        "idle": "animations/M_Standing_Idle_001.glb",
+        "walk": "animations/M_Walk_001.glb",
+        "run": "animations/M_Run_001.glb",
+        "turn": "animations/M_Walk_Strafe_Left_002.glb",
+        "talk": "animations/M_Talking_Variations_001.glb",
+        "sit": "animations/M_Sitting_Idle_001.glb",
+        "gesture": "animations/M_Standing_Expressions_001.glb",
+        "look_around": "animations/M_Standing_Idle_Variations_001.glb"
+      },
+      "behaviour_category": "farmer",
+      "dialogue": [
+        "തേങ്ങ ഇടാൻ കയറുവാ!",
+        "മാറി നിൽക്കണേ താഴെ."
+      ],
+      "stats": {
+        "vertices": 7957,
+        "joints": 67,
+        "size_kb": 998.2
+      }
+    },
+    {
+      "id": "krl_063",
+      "batch": 7,
+      "name": "Mathew Rubber",
+      "malayalam_name": "മാത്യു വർഗ്ഗീസ്",
+      "category": "farmers",
+      "age_group": "adult",
+      "age": 47,
+      "occupation": "Rubber Tapper",
+      "gender": "m",
+      "height_m": 1.72,
+      "build": "average",
+      "skin_hex": "#b27750",
+      "hair_hex": "#262322",
+      "garment_type": "lungi",
+      "accessories": [
+        "thorthu"
+      ],
+      "clothing_description": "Lungi (checks), top #4a5449, bottom #6e342d, with thorthu",
+      "model_file": "characters/farmers/krl_063.glb",
+      "texture_references": [
+        "lungi_krl_063_diff",
+        "lungi_norm"
+      ],
+      "animation_references": {
+        "idle": "animations/M_Standing_Idle_001.glb",
+        "walk": "animations/M_Walk_001.glb",
+        "run": "animations/M_Run_001.glb",
+        "turn": "animations/M_Walk_Strafe_Left_002.glb",
+        "talk": "animations/M_Talking_Variations_001.glb",
+        "sit": "animations/M_Sitting_Idle_001.glb",
+        "gesture": "animations/M_Standing_Expressions_001.glb",
+        "look_around": "animations/M_Standing_Idle_Variations_001.glb"
+      },
+      "behaviour_category": "farmer",
+      "dialogue": [
+        "വെളുപ്പിന് ടാപ്പിംഗ് കഴിഞ്ഞു.",
+        "പാൽ ഷീറ്റാക്കാൻ വയ്ക്കുവാ."
+      ],
+      "stats": {
+        "vertices": 8196,
+        "joints": 67,
+        "size_kb": 1297.8
+      }
+    },
+    {
+      "id": "krl_064",
+      "batch": 7,
+      "name": "Parvathi Devi",
+      "malayalam_name": "പാർവതി ദേവി",
+      "category": "farmers",
+      "age_group": "adult",
+      "age": 44,
+      "occupation": "Tea Estate Worker",
+      "gender": "f",
+      "height_m": 1.57,
+      "build": "slim",
+      "skin_hex": "#bc8159",
+      "hair_hex": "#1f1c1c",
+      "garment_type": "cotton_saree",
+      "accessories": [
+        "headwrap",
+        "thorthu"
+      ],
+      "clothing_description": "Cotton Saree (floral_border), top #3a6646, bottom #e3d5bc, with headwrap, thorthu",
+      "model_file": "characters/farmers/krl_064.glb",
+      "texture_references": [
+        "cotton_saree_krl_064_diff",
+        "cotton_saree_norm"
+      ],
+      "animation_references": {
+        "idle": "animations/F_Standing_Idle_001.glb",
+        "walk": "animations/F_Walk_002.glb",
+        "run": "animations/F_Run_001.glb",
+        "turn": "animations/F_Walk_Strafe_Left_001.glb",
+        "talk": "animations/F_Talking_Variations_001.glb",
+        "sit": "animations/F_Sitting_Idle_001.glb",
+        "gesture": "animations/F_Talking_Variations_003.glb",
+        "look_around": "animations/F_Standing_Idle_Variations_001.glb"
+      },
+      "behaviour_category": "farmer",
+      "dialogue": [
+        "മൂന്നാർ തേയില നല്ല വാസനയാ!",
+        "കൊളുന്ത് നുള്ളാൻ പോകുവാ."
+      ],
+      "stats": {
+        "vertices": 9403,
+        "joints": 67,
+        "size_kb": 3059.8
+      }
+    },
+    {
+      "id": "krl_065",
+      "batch": 7,
+      "name": "Balan Spice",
+      "malayalam_name": "ബാലൻ",
+      "category": "farmers",
+      "age_group": "adult",
+      "age": 58,
+      "occupation": "Spice Grower",
+      "gender": "m",
+      "height_m": 1.7,
+      "build": "average",
+      "skin_hex": "#c58c64",
+      "hair_hex": "#666360",
+      "garment_type": "mundu",
+      "accessories": [
+        "glasses",
+        "thorthu"
+      ],
+      "clothing_description": "Mundu (solid), top #b8ab8e, bottom #ece6d6, with glasses, thorthu",
+      "model_file": "characters/farmers/krl_065.glb",
+      "texture_references": [
+        "mundu_krl_065_diff",
+        "mundu_norm"
+      ],
+      "animation_references": {
+        "idle": "animations/M_Standing_Idle_001.glb",
+        "walk": "animations/M_Walk_001.glb",
+        "run": "animations/M_Run_001.glb",
+        "turn": "animations/M_Walk_Strafe_Left_002.glb",
+        "talk": "animations/M_Talking_Variations_001.glb",
+        "sit": "animations/M_Sitting_Idle_001.glb",
+        "gesture": "animations/M_Standing_Expressions_001.glb",
+        "look_around": "animations/M_Standing_Idle_Variations_001.glb"
+      },
+      "behaviour_category": "farmer",
+      "dialogue": [
+        "ഇടുക്കി ഏലക്കായയ്ക്ക് ഡിമാൻഡ് ഉണ്ട്.",
+        "ജൈവ വളമാണ് നല്ലത്."
+      ],
+      "stats": {
+        "vertices": 8094,
+        "joints": 67,
+        "size_kb": 1004.7
+      }
+    },
+    {
+      "id": "krl_066",
+      "batch": 7,
+      "name": "Shobhana",
+      "malayalam_name": "ശോഭന",
+      "category": "farmers",
+      "age_group": "adult",
+      "age": 42,
+      "occupation": "Vegetable Grower",
+      "gender": "f",
+      "height_m": 1.58,
+      "build": "average",
+      "skin_hex": "#945c3b",
+      "hair_hex": "#1c1818",
+      "garment_type": "cotton_saree",
+      "accessories": [],
+      "clothing_description": "Cotton Saree (floral_border), top #8f3f52, bottom #e8d8c2",
+      "model_file": "characters/farmers/krl_066.glb",
+      "texture_references": [
+        "cotton_saree_krl_066_diff",
+        "cotton_saree_norm"
+      ],
+      "animation_references": {
+        "idle": "animations/F_Standing_Idle_001.glb",
+        "walk": "animations/F_Walk_002.glb",
+        "run": "animations/F_Run_001.glb",
+        "turn": "animations/F_Walk_Strafe_Left_001.glb",
+        "talk": "animations/F_Talking_Variations_001.glb",
+        "sit": "animations/F_Sitting_Idle_001.glb",
+        "gesture": "animations/F_Talking_Variations_003.glb",
+        "look_around": "animations/F_Standing_Idle_Variations_001.glb"
+      },
+      "behaviour_category": "farmer",
+      "dialogue": [
+        "നാടൻ ചീരയും വഴുതനങ്ങയും ഉണ്ട്.",
+        "തോട്ടത്തിൽ നിന്ന് നേരെ കൊണ്ടുവന്നതാ."
+      ],
+      "stats": {
+        "vertices": 9104,
+        "joints": 67,
+        "size_kb": 3039.0
+      }
+    },
+    {
+      "id": "krl_067",
+      "batch": 7,
+      "name": "Ibrahim Banana",
+      "malayalam_name": "ഇബ്രാഹിം",
+      "category": "farmers",
+      "age_group": "adult",
+      "age": 45,
+      "occupation": "Banana Planter",
+      "gender": "m",
+      "height_m": 1.74,
+      "build": "broad",
+      "skin_hex": "#8b5435",
+      "hair_hex": "#22201f",
+      "garment_type": "lungi",
+      "accessories": [
+        "thorthu"
+      ],
+      "clothing_description": "Lungi (checks), top #d4d8dc, bottom #2c4f69, with thorthu",
+      "model_file": "characters/farmers/krl_067.glb",
+      "texture_references": [
+        "lungi_krl_067_diff",
+        "lungi_norm"
+      ],
+      "animation_references": {
+        "idle": "animations/M_Standing_Idle_001.glb",
+        "walk": "animations/M_Walk_001.glb",
+        "run": "animations/M_Run_001.glb",
+        "turn": "animations/M_Walk_Strafe_Left_002.glb",
+        "talk": "animations/M_Talking_Variations_001.glb",
+        "sit": "animations/M_Sitting_Idle_001.glb",
+        "gesture": "animations/M_Standing_Expressions_001.glb",
+        "look_around": "animations/M_Standing_Idle_Variations_001.glb"
+      },
+      "behaviour_category": "farmer",
+      "dialogue": [
+        "നേന്ത്രക്കുലയ്ക്ക് നല്ല തൂക്കമുണ്ട്!",
+        "ഓണത്തിനാ കച്ചവടം."
+      ],
+      "stats": {
+        "vertices": 8196,
+        "joints": 67,
+        "size_kb": 1307.8
+      }
+    },
+    {
+      "id": "krl_068",
+      "batch": 7,
+      "name": "Arjun Nair IT",
+      "malayalam_name": "അർജുൻ നായർ",
+      "category": "professionals",
+      "age_group": "young_adult",
+      "age": 29,
+      "occupation": "Software Engineer",
+      "gender": "m",
+      "height_m": 1.78,
+      "build": "average",
+      "skin_hex": "#ad724c",
+      "hair_hex": "#151212",
+      "garment_type": "casual_shirt_trousers",
+      "accessories": [
+        "lanyard",
+        "watch",
+        "backpack"
+      ],
+      "clothing_description": "Casual Shirt Trousers (solid), top #547aa5, bottom #21262d, with lanyard, watch, backpack",
+      "model_file": "characters/professionals/krl_068.glb",
+      "texture_references": [
+        "embedded_pbr_maps"
+      ],
+      "animation_references": {
+        "idle": "animations/M_Standing_Idle_001.glb",
+        "walk": "animations/M_Walk_001.glb",
+        "run": "animations/M_Run_001.glb",
+        "turn": "animations/M_Walk_Strafe_Left_002.glb",
+        "talk": "animations/M_Talking_Variations_001.glb",
+        "sit": "animations/M_Sitting_Idle_001.glb",
+        "gesture": "animations/M_Standing_Expressions_001.glb",
+        "look_around": "animations/M_Standing_Idle_Variations_001.glb"
+      },
+      "behaviour_category": "professional",
+      "dialogue": [
+        "ഇൻഫോപാർക്കിൽ മീറ്റിംഗ് ഉണ്ട്.",
+        "വർക്ക് ഫ്രം ഹോം കഴിഞ്ഞു."
+      ],
+      "stats": {
+        "vertices": 6896,
+        "joints": 67,
+        "size_kb": 860.1
+      }
+    },
+    {
+      "id": "krl_069",
+      "batch": 7,
+      "name": "Meera Raj IT",
+      "malayalam_name": "മീര രാജ്",
+      "category": "professionals",
+      "age_group": "young_adult",
+      "age": 28,
+      "occupation": "Product Manager",
+      "gender": "f",
+      "height_m": 1.63,
+      "build": "slim",
+      "skin_hex": "#b77d56",
+      "hair_hex": "#161212",
+      "garment_type": "churidar",
+      "accessories": [
+        "lanyard",
+        "glasses",
+        "watch"
+      ],
+      "clothing_description": "Churidar (solid), top #2d586e, bottom #eef0f2, with lanyard, glasses, watch",
+      "model_file": "characters/professionals/krl_069.glb",
+      "texture_references": [
+        "churidar_krl_069_diff",
+        "churidar_norm"
+      ],
+      "animation_references": {
+        "idle": "animations/F_Standing_Idle_001.glb",
+        "walk": "animations/F_Walk_002.glb",
+        "run": "animations/F_Run_001.glb",
+        "turn": "animations/F_Walk_Strafe_Left_001.glb",
+        "talk": "animations/F_Talking_Variations_001.glb",
+        "sit": "animations/F_Sitting_Idle_001.glb",
+        "gesture": "animations/F_Talking_Variations_003.glb",
+        "look_around": "animations/F_Standing_Idle_Variations_001.glb"
+      },
+      "behaviour_category": "professional",
+      "dialogue": [
+        "ഡെമോ 4 മണിക്കാണ്.",
+        "കോഫി കുടിക്കാം!"
+      ],
+      "stats": {
+        "vertices": 8886,
+        "joints": 67,
+        "size_kb": 3019.2
+      }
+    },
+    {
+      "id": "krl_070",
+      "batch": 7,
+      "name": "Thomas Advocate",
+      "malayalam_name": "തോമസ് മാത്യു",
+      "category": "professionals",
+      "age_group": "adult",
+      "age": 44,
+      "occupation": "High Court Advocate",
+      "gender": "m",
+      "height_m": 1.76,
+      "build": "average",
+      "skin_hex": "#c1865f",
+      "hair_hex": "#292625",
+      "garment_type": "casual_shirt_trousers",
+      "accessories": [
+        "glasses",
+        "watch",
+        "book"
+      ],
+      "clothing_description": "Casual Shirt Trousers (solid), top #f4f6f8, bottom #1c1e21, with glasses, watch, book",
+      "model_file": "characters/professionals/krl_070.glb",
+      "texture_references": [
+        "embedded_pbr_maps"
+      ],
+      "animation_references": {
+        "idle": "animations/M_Standing_Idle_001.glb",
+        "walk": "animations/M_Walk_001.glb",
+        "run": "animations/M_Run_001.glb",
+        "turn": "animations/M_Walk_Strafe_Left_002.glb",
+        "talk": "animations/M_Talking_Variations_001.glb",
+        "sit": "animations/M_Sitting_Idle_001.glb",
+        "gesture": "animations/M_Standing_Expressions_001.glb",
+        "look_around": "animations/M_Standing_Idle_Variations_001.glb"
+      },
+      "behaviour_category": "professional",
+      "dialogue": [
+        "കോടതിയിലേക്ക് ലേറ്റായി.",
+        "ഫയലുകൾ എടുത്തു."
+      ],
+      "stats": {
+        "vertices": 7090,
+        "joints": 67,
+        "size_kb": 871.6
+      }
+    },
+    {
+      "id": "krl_071",
+      "batch": 8,
+      "name": "Nisha Bank",
+      "malayalam_name": "നിഷ മേനോൻ",
+      "category": "professionals",
+      "age_group": "adult",
+      "age": 34,
+      "occupation": "Bank Officer",
+      "gender": "f",
+      "height_m": 1.61,
+      "build": "average",
+      "skin_hex": "#a16845",
+      "hair_hex": "#181414",
+      "garment_type": "kasavu_saree",
+      "accessories": [
+        "glasses",
+        "lanyard",
+        "watch"
+      ],
+      "clothing_description": "Kasavu Saree (kasavu), top #22496b, bottom #f2eadb, with glasses, lanyard, watch",
+      "model_file": "characters/professionals/krl_071.glb",
+      "texture_references": [
+        "kasavu_saree_krl_071_diff",
+        "kasavu_saree_norm"
+      ],
+      "animation_references": {
+        "idle": "animations/F_Standing_Idle_001.glb",
+        "walk": "animations/F_Walk_002.glb",
+        "run": "animations/F_Run_001.glb",
+        "turn": "animations/F_Walk_Strafe_Left_001.glb",
+        "talk": "animations/F_Talking_Variations_001.glb",
+        "sit": "animations/F_Sitting_Idle_001.glb",
+        "gesture": "animations/F_Talking_Variations_003.glb",
+        "look_around": "animations/F_Standing_Idle_Variations_001.glb"
+      },
+      "behaviour_category": "professional",
+      "dialogue": [
+        "അക്കൗണ്ട് വേരിഫിക്കേഷൻ കഴിഞ്ഞു.",
+        "ടോക്കൺ നമ്പർ ശ്രദ്ധിക്കൂ."
+      ],
+      "stats": {
+        "vertices": 9226,
+        "joints": 67,
+        "size_kb": 3050.5
+      }
+    },
+    {
+      "id": "krl_072",
+      "batch": 8,
+      "name": "Gautham CA",
+      "malayalam_name": "ഗൗതം കൃഷ്ണ",
+      "category": "professionals",
+      "age_group": "adult",
+      "age": 33,
+      "occupation": "Chartered Accountant",
+      "gender": "m",
+      "height_m": 1.77,
+      "build": "slim",
+      "skin_hex": "#ca936c",
+      "hair_hex": "#161313",
+      "garment_type": "casual_shirt_trousers",
+      "accessories": [
+        "glasses",
+        "watch"
+      ],
+      "clothing_description": "Casual Shirt Trousers (solid), top #e9edf0, bottom #2a2e35, with glasses, watch",
+      "model_file": "characters/professionals/krl_072.glb",
+      "texture_references": [
+        "embedded_pbr_maps"
+      ],
+      "animation_references": {
+        "idle": "animations/M_Standing_Idle_001.glb",
+        "walk": "animations/M_Walk_001.glb",
+        "run": "animations/M_Run_001.glb",
+        "turn": "animations/M_Walk_Strafe_Left_002.glb",
+        "talk": "animations/M_Talking_Variations_001.glb",
+        "sit": "animations/M_Sitting_Idle_001.glb",
+        "gesture": "animations/M_Standing_Expressions_001.glb",
+        "look_around": "animations/M_Standing_Idle_Variations_001.glb"
+      },
+      "behaviour_category": "professional",
+      "dialogue": [
+        "ടാക്സ് ഫയലിംഗ് ലാസ്റ്റ് ഡേറ്റ് അടുത്തു.",
+        "എല്ലാം ഓക്കേ ആണ്."
+      ],
+      "stats": {
+        "vertices": 7066,
+        "joints": 67,
+        "size_kb": 870.2
+      }
+    },
+    {
+      "id": "krl_073",
+      "batch": 8,
+      "name": "Sajna HR",
+      "malayalam_name": "സജ്ന അബ്ദുള്ള",
+      "category": "professionals",
+      "age_group": "adult",
+      "age": 31,
+      "occupation": "HR Executive",
+      "gender": "f",
+      "height_m": 1.64,
+      "build": "average",
+      "skin_hex": "#9d6442",
+      "hair_hex": "#141111",
+      "garment_type": "churidar",
+      "accessories": [
+        "lanyard",
+        "watch"
+      ],
+      "clothing_description": "Churidar (solid), top #6b2c4e, bottom #f2e8dc, with lanyard, watch",
+      "model_file": "characters/professionals/krl_073.glb",
+      "texture_references": [
+        "churidar_krl_073_diff",
+        "churidar_norm"
+      ],
+      "animation_references": {
+        "idle": "animations/F_Standing_Idle_001.glb",
+        "walk": "animations/F_Walk_002.glb",
+        "run": "animations/F_Run_001.glb",
+        "turn": "animations/F_Walk_Strafe_Left_001.glb",
+        "talk": "animations/F_Talking_Variations_001.glb",
+        "sit": "animations/F_Sitting_Idle_001.glb",
+        "gesture": "animations/F_Talking_Variations_003.glb",
+        "look_around": "animations/F_Standing_Idle_Variations_001.glb"
+      },
+      "behaviour_category": "professional",
+      "dialogue": [
+        "ഇന്റർവ്യൂ ഷെഡ്യൂൾ ചെയ്തു.",
+        "വെൽക്കം ടു കൊച്ചി ഓഫീസ്!"
+      ],
+      "stats": {
+        "vertices": 14504,
+        "joints": 67,
+        "size_kb": 3412.4
+      }
+    },
+    {
+      "id": "krl_074",
+      "batch": 8,
+      "name": "Prashanth Arch",
+      "malayalam_name": "പ്രശാന്ത് വർമ്മ",
+      "category": "professionals",
+      "age_group": "adult",
+      "age": 38,
+      "occupation": "Civil Architect",
+      "gender": "m",
+      "height_m": 1.8,
+      "build": "average",
+      "skin_hex": "#a86e49",
+      "hair_hex": "#1b1918",
+      "garment_type": "casual_shirt_trousers",
+      "accessories": [
+        "glasses",
+        "sunglasses",
+        "watch"
+      ],
+      "clothing_description": "Casual Shirt Trousers (solid), top #343a40, bottom #4f4a40, with glasses, sunglasses, watch",
+      "model_file": "characters/professionals/krl_074.glb",
+      "texture_references": [
+        "embedded_pbr_maps"
+      ],
+      "animation_references": {
+        "idle": "animations/M_Standing_Idle_001.glb",
+        "walk": "animations/M_Walk_001.glb",
+        "run": "animations/M_Run_001.glb",
+        "turn": "animations/M_Walk_Strafe_Left_002.glb",
+        "talk": "animations/M_Talking_Variations_001.glb",
+        "sit": "animations/M_Sitting_Idle_001.glb",
+        "gesture": "animations/M_Standing_Expressions_001.glb",
+        "look_around": "animations/M_Standing_Idle_Variations_001.glb"
+      },
+      "behaviour_category": "professional",
+      "dialogue": [
+        "ചാറ്റൽ മഴ ആയതുകൊണ്ട് ഡ്രൈനേജ് നോക്കാം.",
+        "നാടൻ ശൈലി മനോഹരമാണ്."
+      ],
+      "stats": {
+        "vertices": 7206,
+        "joints": 67,
+        "size_kb": 870.4
+      }
+    },
+    {
+      "id": "krl_075",
+      "batch": 8,
+      "name": "Vidya Journalist",
+      "malayalam_name": "വിദ്യ ലാൽ",
+      "category": "professionals",
+      "age_group": "young_adult",
+      "age": 29,
+      "occupation": "News Reporter",
+      "gender": "f",
+      "height_m": 1.62,
+      "build": "slim",
+      "skin_hex": "#b27750",
+      "hair_hex": "#171313",
+      "garment_type": "churidar",
+      "accessories": [
+        "lanyard",
+        "backpack"
+      ],
+      "clothing_description": "Churidar (solid), top #b83227, bottom #23262b, with lanyard, backpack",
+      "model_file": "characters/professionals/krl_075.glb",
+      "texture_references": [
+        "churidar_krl_075_diff",
+        "churidar_norm"
+      ],
+      "animation_references": {
+        "idle": "animations/F_Standing_Idle_001.glb",
+        "walk": "animations/F_Walk_002.glb",
+        "run": "animations/F_Run_001.glb",
+        "turn": "animations/F_Walk_Strafe_Left_001.glb",
+        "talk": "animations/F_Talking_Variations_001.glb",
+        "sit": "animations/F_Sitting_Idle_001.glb",
+        "gesture": "animations/F_Talking_Variations_003.glb",
+        "look_around": "animations/F_Standing_Idle_Variations_001.glb"
+      },
+      "behaviour_category": "professional",
+      "dialogue": [
+        "ലൈവ് റിപ്പോർട്ടിന് സമയമായി!",
+        "കൃത്യമായ വിവരം വേണം."
+      ],
+      "stats": {
+        "vertices": 8932,
+        "joints": 67,
+        "size_kb": 3013.8
+      }
+    },
+    {
+      "id": "krl_076",
+      "batch": 8,
+      "name": "Latha Teacher",
+      "malayalam_name": "ലത ടീച്ചർ",
+      "category": "teachers_healthcare",
+      "age_group": "adult",
+      "age": 43,
+      "occupation": "High School Teacher",
+      "gender": "f",
+      "height_m": 1.6,
+      "build": "average",
+      "skin_hex": "#bc8159",
+      "hair_hex": "#211d1c",
+      "garment_type": "kasavu_saree",
+      "accessories": [
+        "glasses",
+        "mullappoo",
+        "book"
+      ],
+      "clothing_description": "Kasavu Saree (kasavu), top #1e4d35, bottom #f5efe0, with glasses, mullappoo, book",
+      "model_file": "characters/teachers_healthcare/krl_076.glb",
+      "texture_references": [
+        "kasavu_saree_krl_076_diff",
+        "kasavu_saree_norm"
+      ],
+      "animation_references": {
+        "idle": "animations/F_Standing_Idle_001.glb",
+        "walk": "animations/F_Walk_002.glb",
+        "run": "animations/F_Run_001.glb",
+        "turn": "animations/F_Walk_Strafe_Left_001.glb",
+        "talk": "animations/F_Talking_Variations_001.glb",
+        "sit": "animations/F_Sitting_Idle_001.glb",
+        "gesture": "animations/F_Talking_Variations_003.glb",
+        "look_around": "animations/F_Standing_Idle_Variations_001.glb"
+      },
+      "behaviour_category": "teacher_healthcare",
+      "dialogue": [
+        "ക്ലാസ്സിൽ നിശബ്ദത പാലിക്കൂ!",
+        "നാളെ ടെസ്റ്റ് ഉണ്ട്."
+      ],
+      "stats": {
+        "vertices": 9194,
+        "joints": 67,
+        "size_kb": 3058.0
+      }
+    },
+    {
+      "id": "krl_077",
+      "batch": 8,
+      "name": "Dr. Vivek Nair",
+      "malayalam_name": "ഡോ. വിവേക് നായർ",
+      "category": "teachers_healthcare",
+      "age_group": "adult",
+      "age": 39,
+      "occupation": "General Physician",
+      "gender": "m",
+      "height_m": 1.78,
+      "build": "average",
+      "skin_hex": "#c58c64",
+      "hair_hex": "#181515",
+      "garment_type": "doctor_coat",
+      "accessories": [
+        "stethoscope",
+        "glasses",
+        "watch"
+      ],
+      "clothing_description": "Doctor Coat (solid), top #f5f7f8, bottom #222831, with stethoscope, glasses, watch",
+      "model_file": "characters/teachers_healthcare/krl_077.glb",
+      "texture_references": [
+        "doctor_coat_krl_077_diff",
+        "doctor_coat_norm"
+      ],
+      "animation_references": {
+        "idle": "animations/M_Standing_Idle_001.glb",
+        "walk": "animations/M_Walk_001.glb",
+        "run": "animations/M_Run_001.glb",
+        "turn": "animations/M_Walk_Strafe_Left_002.glb",
+        "talk": "animations/M_Talking_Variations_001.glb",
+        "sit": "animations/M_Sitting_Idle_001.glb",
+        "gesture": "animations/M_Standing_Expressions_001.glb",
+        "look_around": "animations/M_Standing_Idle_Variations_001.glb"
+      },
+      "behaviour_category": "teacher_healthcare",
+      "dialogue": [
+        "പനി ഉണ്ടോ? ഒന്ന് പരിശോധിക്കാം.",
+        "വെള്ളം ധാരാളം കുടിക്കൂ."
+      ],
+      "stats": {
+        "vertices": 7697,
+        "joints": 67,
+        "size_kb": 972.6
+      }
+    },
+    {
+      "id": "krl_078",
+      "batch": 8,
+      "name": "Nurse Bindu",
+      "malayalam_name": "ബിന്ദു സിസ്റ്റർ",
+      "category": "teachers_healthcare",
+      "age_group": "adult",
+      "age": 32,
+      "occupation": "Staff Nurse",
+      "gender": "f",
+      "height_m": 1.61,
+      "build": "slim",
+      "skin_hex": "#945c3b",
+      "hair_hex": "#181414",
+      "garment_type": "doctor_coat",
+      "accessories": [
+        "stethoscope",
+        "lanyard",
+        "watch"
+      ],
+      "clothing_description": "Doctor Coat (solid), top #eef5f7, bottom #dfe8ec, with stethoscope, lanyard, watch",
+      "model_file": "characters/teachers_healthcare/krl_078.glb",
+      "texture_references": [
+        "doctor_coat_krl_078_diff",
+        "doctor_coat_norm"
+      ],
+      "animation_references": {
+        "idle": "animations/F_Standing_Idle_001.glb",
+        "walk": "animations/F_Walk_002.glb",
+        "run": "animations/F_Run_001.glb",
+        "turn": "animations/F_Walk_Strafe_Left_001.glb",
+        "talk": "animations/F_Talking_Variations_001.glb",
+        "sit": "animations/F_Sitting_Idle_001.glb",
+        "gesture": "animations/F_Talking_Variations_003.glb",
+        "look_around": "animations/F_Standing_Idle_Variations_001.glb"
+      },
+      "behaviour_category": "teacher_healthcare",
+      "dialogue": [
+        "മരുന്ന് കൃത്യസമയത്ത് കഴിക്കണം.",
+        "റിപ്പോർട്ട് ഡോക്ടറെ കാണിക്കാം."
+      ],
+      "stats": {
+        "vertices": 8779,
+        "joints": 67,
+        "size_kb": 3018.1
+      }
+    },
+    {
+      "id": "krl_079",
+      "batch": 8,
+      "name": "Prof. Kurian",
+      "malayalam_name": "പ്രൊഫ. കുര്യൻ",
+      "category": "teachers_healthcare",
+      "age_group": "adult",
+      "age": 56,
+      "occupation": "College Professor",
+      "gender": "m",
+      "height_m": 1.74,
+      "build": "average",
+      "skin_hex": "#8b5435",
+      "hair_hex": "#7d7a77",
+      "garment_type": "casual_shirt_trousers",
+      "accessories": [
+        "glasses",
+        "book",
+        "watch"
+      ],
+      "clothing_description": "Casual Shirt Trousers (solid), top #ebe2ce, bottom #35373b, with glasses, book, watch",
+      "model_file": "characters/teachers_healthcare/krl_079.glb",
+      "texture_references": [
+        "embedded_pbr_maps"
+      ],
+      "animation_references": {
+        "idle": "animations/M_Standing_Idle_001.glb",
+        "walk": "animations/M_Walk_001.glb",
+        "run": "animations/M_Run_001.glb",
+        "turn": "animations/M_Walk_Strafe_Left_002.glb",
+        "talk": "animations/M_Talking_Variations_001.glb",
+        "sit": "animations/M_Sitting_Idle_001.glb",
+        "gesture": "animations/M_Standing_Expressions_001.glb",
+        "look_around": "animations/M_Standing_Idle_Variations_001.glb"
+      },
+      "behaviour_category": "teacher_healthcare",
+      "dialogue": [
+        "നല്ല ചോദ്യം, നമുക്ക് ചർച്ച ചെയ്യാം.",
+        "അറ്റൻഡൻസ് പ്രധാനമാണ്."
+      ],
+      "stats": {
+        "vertices": 7090,
+        "joints": 67,
+        "size_kb": 872.1
+      }
+    },
+    {
+      "id": "krl_080",
+      "batch": 8,
+      "name": "Dr. Fathima Beevi",
+      "malayalam_name": "ഡോ. ഫാത്തിമ ബീവി",
+      "category": "teachers_healthcare",
+      "age_group": "adult",
+      "age": 36,
+      "occupation": "Pediatrician",
+      "gender": "f",
+      "height_m": 1.62,
+      "build": "average",
+      "skin_hex": "#ad724c",
+      "hair_hex": "#171313",
+      "garment_type": "doctor_coat",
+      "accessories": [
+        "stethoscope",
+        "glasses"
+      ],
+      "clothing_description": "Doctor Coat (solid), top #f4f7f7, bottom #1f5a66, with stethoscope, glasses",
+      "model_file": "characters/teachers_healthcare/krl_080.glb",
+      "texture_references": [
+        "doctor_coat_krl_080_diff",
+        "doctor_coat_norm"
+      ],
+      "animation_references": {
+        "idle": "animations/F_Standing_Idle_001.glb",
+        "walk": "animations/F_Walk_002.glb",
+        "run": "animations/F_Run_001.glb",
+        "turn": "animations/F_Walk_Strafe_Left_001.glb",
+        "talk": "animations/F_Talking_Variations_001.glb",
+        "sit": "animations/F_Sitting_Idle_001.glb",
+        "gesture": "animations/F_Talking_Variations_003.glb",
+        "look_around": "animations/F_Standing_Idle_Variations_001.glb"
+      },
+      "behaviour_category": "teacher_healthcare",
+      "dialogue": [
+        "പേടിക്കണ്ട മോളേ, ഇപ്പൊ ശരിയാവും.",
+        "വാക്സിനേഷൻ റെക്കോർഡ് നോക്കാം."
+      ],
+      "stats": {
+        "vertices": 14613,
+        "joints": 67,
+        "size_kb": 3416.8
+      }
+    },
+    {
+      "id": "krl_081",
+      "batch": 9,
+      "name": "Asha Worker Suma",
+      "malayalam_name": "സുമ",
+      "category": "teachers_healthcare",
+      "age_group": "adult",
+      "age": 38,
+      "occupation": "ASHA Health Worker",
+      "gender": "f",
+      "height_m": 1.58,
+      "build": "average",
+      "skin_hex": "#b77d56",
+      "hair_hex": "#1e1a1a",
+      "garment_type": "cotton_saree",
+      "accessories": [
+        "book",
+        "lanyard"
+      ],
+      "clothing_description": "Cotton Saree (floral_border), top #2f6b99, bottom #2b618c, with book, lanyard",
+      "model_file": "characters/teachers_healthcare/krl_081.glb",
+      "texture_references": [
+        "cotton_saree_krl_081_diff",
+        "cotton_saree_norm"
+      ],
+      "animation_references": {
+        "idle": "animations/F_Standing_Idle_001.glb",
+        "walk": "animations/F_Walk_002.glb",
+        "run": "animations/F_Run_001.glb",
+        "turn": "animations/F_Walk_Strafe_Left_001.glb",
+        "talk": "animations/F_Talking_Variations_001.glb",
+        "sit": "animations/F_Sitting_Idle_001.glb",
+        "gesture": "animations/F_Talking_Variations_003.glb",
+        "look_around": "animations/F_Standing_Idle_Variations_001.glb"
+      },
+      "behaviour_category": "teacher_healthcare",
+      "dialogue": [
+        "വീട്ടിൽ ആർക്കെങ്കിലും പനിയുണ്ടോ?",
+        "പൾസ് പോളിയോ ക്യാമ്പ് ഉണ്ട്."
+      ],
+      "stats": {
+        "vertices": 9200,
+        "joints": 67,
+        "size_kb": 3041.9
+      }
+    },
+    {
+      "id": "krl_082",
+      "batch": 9,
+      "name": "SI Rajesh Kumar",
+      "malayalam_name": "എസ്.ഐ. രാജേഷ്",
+      "category": "police",
+      "age_group": "adult",
+      "age": 42,
+      "occupation": "Kerala Police SI",
+      "gender": "m",
+      "height_m": 1.82,
+      "build": "broad",
+      "skin_hex": "#c1865f",
+      "hair_hex": "#181515",
+      "garment_type": "police_uniform",
+      "accessories": [
+        "police_cap",
+        "sunglasses",
+        "watch"
+      ],
+      "clothing_description": "Police Uniform (khaki), top #a89062, bottom #7d6945, with police_cap, sunglasses, watch",
+      "model_file": "characters/police/krl_082.glb",
+      "texture_references": [
+        "embedded_pbr_maps"
+      ],
+      "animation_references": {
+        "idle": "animations/M_Standing_Idle_001.glb",
+        "walk": "animations/M_Walk_001.glb",
+        "run": "animations/M_Run_001.glb",
+        "turn": "animations/M_Walk_Strafe_Left_002.glb",
+        "talk": "animations/M_Talking_Variations_001.glb",
+        "sit": "animations/M_Sitting_Idle_001.glb",
+        "gesture": "animations/M_Standing_Expressions_001.glb",
+        "look_around": "animations/M_Standing_Idle_Variations_001.glb"
+      },
+      "behaviour_category": "police",
+      "dialogue": [
+        "ലൈസൻസ് എവിടെ?",
+        "നിയമം പാലിക്കൂ, വേഗത കുറയ്കൂ!"
+      ],
+      "stats": {
+        "vertices": 7275,
+        "joints": 67,
+        "size_kb": 885.6
+      }
+    },
+    {
+      "id": "krl_083",
+      "batch": 9,
+      "name": "CPO Haridas",
+      "malayalam_name": "സി.പി.ഒ. ഹരിദാസ്",
+      "category": "police",
+      "age_group": "adult",
+      "age": 34,
+      "occupation": "Traffic Police Officer",
+      "gender": "m",
+      "height_m": 1.79,
+      "build": "broad",
+      "skin_hex": "#a16845",
+      "hair_hex": "#161414",
+      "garment_type": "police_uniform",
+      "accessories": [
+        "police_cap",
+        "sunglasses",
+        "watch"
+      ],
+      "clothing_description": "Police Uniform (solid), top #e8edf2, bottom #26384d, with police_cap, sunglasses, watch",
+      "model_file": "characters/police/krl_083.glb",
+      "texture_references": [
+        "embedded_pbr_maps"
+      ],
+      "animation_references": {
+        "idle": "animations/M_Standing_Idle_001.glb",
+        "walk": "animations/M_Walk_001.glb",
+        "run": "animations/M_Run_001.glb",
+        "turn": "animations/M_Walk_Strafe_Left_002.glb",
+        "talk": "animations/M_Talking_Variations_001.glb",
+        "sit": "animations/M_Sitting_Idle_001.glb",
+        "gesture": "animations/M_Standing_Expressions_001.glb",
+        "look_around": "animations/M_Standing_Idle_Variations_001.glb"
+      },
+      "behaviour_category": "police",
+      "dialogue": [
+        "ഹെൽമെറ്റ് എവിടെ?",
+        "സീബ്രാ ക്രോസ്സിംഗ് ശ്രദ്ധിക്കൂ!"
+      ],
+      "stats": {
+        "vertices": 7275,
+        "joints": 67,
+        "size_kb": 882.8
+      }
+    },
+    {
+      "id": "krl_084",
+      "batch": 9,
+      "name": "WCPO Soumya",
+      "malayalam_name": "സൗമ്യ പോലീസ്",
+      "category": "police",
+      "age_group": "adult",
+      "age": 31,
+      "occupation": "Kerala Police Officer",
+      "gender": "f",
+      "height_m": 1.66,
+      "build": "average",
+      "skin_hex": "#ca936c",
+      "hair_hex": "#161212",
+      "garment_type": "police_uniform",
+      "accessories": [
+        "police_cap",
+        "watch"
+      ],
+      "clothing_description": "Police Uniform (khaki), top #a89062, bottom #7d6945, with police_cap, watch",
+      "model_file": "characters/police/krl_084.glb",
+      "texture_references": [
+        "embedded_pbr_maps"
+      ],
+      "animation_references": {
+        "idle": "animations/F_Standing_Idle_001.glb",
+        "walk": "animations/F_Walk_002.glb",
+        "run": "animations/F_Run_001.glb",
+        "turn": "animations/F_Walk_Strafe_Left_001.glb",
+        "talk": "animations/F_Talking_Variations_001.glb",
+        "sit": "animations/F_Sitting_Idle_001.glb",
+        "gesture": "animations/F_Talking_Variations_003.glb",
+        "look_around": "animations/F_Standing_Idle_Variations_001.glb"
+      },
+      "behaviour_category": "police",
+      "dialogue": [
+        "എന്താണ് പ്രശ്നം? ധൈര്യമായി പറയൂ.",
+        "സേഫ്റ്റി ഫസ്റ്റ്!"
+      ],
+      "stats": {
+        "vertices": 8483,
+        "joints": 67,
+        "size_kb": 2935.0
+      }
+    },
+    {
+      "id": "krl_085",
+      "batch": 9,
+      "name": "Guard Balakrishnan",
+      "malayalam_name": "ബാലകൃഷ്ണൻ",
+      "category": "police",
+      "age_group": "adult",
+      "age": 55,
+      "occupation": "Security Guard",
+      "gender": "m",
+      "height_m": 1.72,
+      "build": "average",
+      "skin_hex": "#9d6442",
+      "hair_hex": "#595653",
+      "garment_type": "khaki_uniform",
+      "accessories": [
+        "police_cap",
+        "watch"
+      ],
+      "clothing_description": "Khaki Uniform (solid), top #466a8f, bottom #253140, with police_cap, watch",
+      "model_file": "characters/police/krl_085.glb",
+      "texture_references": [
+        "embedded_pbr_maps"
+      ],
+      "animation_references": {
+        "idle": "animations/M_Standing_Idle_001.glb",
+        "walk": "animations/M_Walk_001.glb",
+        "run": "animations/M_Run_001.glb",
+        "turn": "animations/M_Walk_Strafe_Left_002.glb",
+        "talk": "animations/M_Talking_Variations_001.glb",
+        "sit": "animations/M_Sitting_Idle_001.glb",
+        "gesture": "animations/M_Standing_Expressions_001.glb",
+        "look_around": "animations/M_Standing_Idle_Variations_001.glb"
+      },
+      "behaviour_category": "police",
+      "dialogue": [
+        "വിസിറ്റർ രജിസ്റ്ററിൽ ഒപ്പിടൂ.",
+        "പാർക്കിംഗ് അപ്പുറത്താണ്."
+      ],
+      "stats": {
+        "vertices": 7135,
+        "joints": 67,
+        "size_kb": 871.9
+      }
+    },
+    {
+      "id": "krl_086",
+      "batch": 9,
+      "name": "Ramesh Mason",
+      "malayalam_name": "രമേശ്",
+      "category": "workers",
+      "age_group": "adult",
+      "age": 39,
+      "occupation": "Construction Mason",
+      "gender": "m",
+      "height_m": 1.73,
+      "build": "broad",
+      "skin_hex": "#a86e49",
+      "hair_hex": "#181515",
+      "garment_type": "worker_gear",
+      "accessories": [
+        "hardhat",
+        "thorthu"
+      ],
+      "clothing_description": "Worker Gear (solid), top #d9721e, bottom #3c4045, with hardhat, thorthu",
+      "model_file": "characters/workers/krl_086.glb",
+      "texture_references": [
+        "embedded_pbr_maps"
+      ],
+      "animation_references": {
+        "idle": "animations/M_Standing_Idle_001.glb",
+        "walk": "animations/M_Walk_001.glb",
+        "run": "animations/M_Run_001.glb",
+        "turn": "animations/M_Walk_Strafe_Left_002.glb",
+        "talk": "animations/M_Talking_Variations_001.glb",
+        "sit": "animations/M_Sitting_Idle_001.glb",
+        "gesture": "animations/M_Standing_Expressions_001.glb",
+        "look_around": "animations/M_Standing_Idle_Variations_001.glb"
+      },
+      "behaviour_category": "worker",
+      "dialogue": [
+        "സിമന്റ് കൂട്ട് റെഡിയായി!",
+        "സേഫ്റ്റി ഹെൽമെറ്റ് മറക്കണ്ട."
+      ],
+      "stats": {
+        "vertices": 7087,
+        "joints": 67,
+        "size_kb": 874.3
+      }
+    },
+    {
+      "id": "krl_087",
+      "batch": 9,
+      "name": "Shibu Electrician",
+      "malayalam_name": "ഷിബു",
+      "category": "workers",
+      "age_group": "adult",
+      "age": 34,
+      "occupation": "KSEB Lineman",
+      "gender": "m",
+      "height_m": 1.75,
+      "build": "average",
+      "skin_hex": "#b27750",
+      "hair_hex": "#151313",
+      "garment_type": "worker_gear",
+      "accessories": [
+        "hardhat",
+        "watch"
+      ],
+      "clothing_description": "Worker Gear (solid), top #c9a61c, bottom #29323d, with hardhat, watch",
+      "model_file": "characters/workers/krl_087.glb",
+      "texture_references": [
+        "embedded_pbr_maps"
+      ],
+      "animation_references": {
+        "idle": "animations/M_Standing_Idle_001.glb",
+        "walk": "animations/M_Walk_001.glb",
+        "run": "animations/M_Run_001.glb",
+        "turn": "animations/M_Walk_Strafe_Left_002.glb",
+        "talk": "animations/M_Talking_Variations_001.glb",
+        "sit": "animations/M_Sitting_Idle_001.glb",
+        "gesture": "animations/M_Standing_Expressions_001.glb",
+        "look_around": "animations/M_Standing_Idle_Variations_001.glb"
+      },
+      "behaviour_category": "worker",
+      "dialogue": [
+        "ലൈൻ കട്ട് ചെയ്തിട്ടുണ്ട്, പേടിക്കണ്ട.",
+        "കണക്ഷൻ ഇപ്പൊ ശരിയാക്കാം."
+      ],
+      "stats": {
+        "vertices": 7137,
+        "joints": 67,
+        "size_kb": 873.0
+      }
+    },
+    {
+      "id": "krl_088",
+      "batch": 9,
+      "name": "Santhosh Plumber",
+      "malayalam_name": "സന്തോഷ്",
+      "category": "workers",
+      "age_group": "adult",
+      "age": 42,
+      "occupation": "Plumber",
+      "gender": "m",
+      "height_m": 1.71,
+      "build": "average",
+      "skin_hex": "#bc8159",
+      "hair_hex": "#22201f",
+      "garment_type": "worker_gear",
+      "accessories": [
+        "thorthu"
+      ],
+      "clothing_description": "Worker Gear (solid), top #3d6380, bottom #2b2e33, with thorthu",
+      "model_file": "characters/workers/krl_088.glb",
+      "texture_references": [
+        "embedded_pbr_maps"
+      ],
+      "animation_references": {
+        "idle": "animations/M_Standing_Idle_001.glb",
+        "walk": "animations/M_Walk_001.glb",
+        "run": "animations/M_Run_001.glb",
+        "turn": "animations/M_Walk_Strafe_Left_002.glb",
+        "talk": "animations/M_Talking_Variations_001.glb",
+        "sit": "animations/M_Sitting_Idle_001.glb",
+        "gesture": "animations/M_Standing_Expressions_001.glb",
+        "look_around": "animations/M_Standing_Idle_Variations_001.glb"
+      },
+      "behaviour_category": "worker",
+      "dialogue": [
+        "പൈപ്പ് ലീക്ക് കണ്ടുപിടിച്ചു.",
+        "വാൽവ് ഒന്ന് അടക്കൂ."
+      ],
+      "stats": {
+        "vertices": 6678,
+        "joints": 67,
+        "size_kb": 853.4
+      }
+    },
+    {
+      "id": "krl_089",
+      "batch": 9,
+      "name": "Kamala Worker",
+      "malayalam_name": "കമല",
+      "category": "workers",
+      "age_group": "adult",
+      "age": 44,
+      "occupation": "Road Maintenance Worker",
+      "gender": "f",
+      "height_m": 1.56,
+      "build": "average",
+      "skin_hex": "#c58c64",
+      "hair_hex": "#24201f",
+      "garment_type": "cotton_saree",
+      "accessories": [
+        "headwrap",
+        "thorthu"
+      ],
+      "clothing_description": "Cotton Saree (solid), top #e08b22, bottom #c76f1c, with headwrap, thorthu",
+      "model_file": "characters/workers/krl_089.glb",
+      "texture_references": [
+        "cotton_saree_krl_089_diff",
+        "cotton_saree_norm"
+      ],
+      "animation_references": {
+        "idle": "animations/F_Standing_Idle_001.glb",
+        "walk": "animations/F_Walk_002.glb",
+        "run": "animations/F_Run_001.glb",
+        "turn": "animations/F_Walk_Strafe_Left_001.glb",
+        "talk": "animations/F_Talking_Variations_001.glb",
+        "sit": "animations/F_Sitting_Idle_001.glb",
+        "gesture": "animations/F_Talking_Variations_003.glb",
+        "look_around": "animations/F_Standing_Idle_Variations_001.glb"
+      },
+      "behaviour_category": "worker",
+      "dialogue": [
+        "വെയിൽ മൂത്തു, കുറച്ചു വെള്ളം കുടിക്കാം.",
+        "പണി വൈകുന്നേരം തീരും."
+      ],
+      "stats": {
+        "vertices": 9403,
+        "joints": 67,
+        "size_kb": 3049.4
+      }
+    },
+    {
+      "id": "krl_090",
+      "batch": 9,
+      "name": "Unni Painter",
+      "malayalam_name": "ഉണ്ണി",
+      "category": "workers",
+      "age_group": "adult",
+      "age": 31,
+      "occupation": "House Painter",
+      "gender": "m",
+      "height_m": 1.72,
+      "build": "slim",
+      "skin_hex": "#945c3b",
+      "hair_hex": "#171414",
+      "garment_type": "worker_gear",
+      "accessories": [
+        "headwrap"
+      ],
+      "clothing_description": "Worker Gear (solid), top #e2ded5, bottom #52575e, with headwrap",
+      "model_file": "characters/workers/krl_090.glb",
+      "texture_references": [
+        "embedded_pbr_maps"
+      ],
+      "animation_references": {
+        "idle": "animations/M_Standing_Idle_001.glb",
+        "walk": "animations/M_Walk_001.glb",
+        "run": "animations/M_Run_001.glb",
+        "turn": "animations/M_Walk_Strafe_Left_002.glb",
+        "talk": "animations/M_Talking_Variations_001.glb",
+        "sit": "animations/M_Sitting_Idle_001.glb",
+        "gesture": "animations/M_Standing_Expressions_001.glb",
+        "look_around": "animations/M_Standing_Idle_Variations_001.glb"
+      },
+      "behaviour_category": "worker",
+      "dialogue": [
+        "സെക്കൻഡ് കോട്ട് അടിക്കുവാ.",
+        "മഴ വരാതിരുന്നാൽ മതി!"
+      ],
+      "stats": {
+        "vertices": 6977,
+        "joints": 67,
+        "size_kb": 867.9
+      }
+    },
+    {
+      "id": "krl_091",
+      "batch": 10,
+      "name": "Kichu",
+      "malayalam_name": "കിച്ചു",
+      "category": "children",
+      "age_group": "child",
+      "age": 10,
+      "occupation": "Primary School Boy",
+      "gender": "m",
+      "height_m": 1.36,
+      "build": "child",
+      "skin_hex": "#8b5435",
+      "hair_hex": "#141212",
+      "garment_type": "school_uniform",
+      "accessories": [
+        "backpack"
+      ],
+      "clothing_description": "School Uniform (solid), top #eef2f5, bottom #223859, with backpack",
+      "model_file": "characters/children/krl_091.glb",
+      "texture_references": [
+        "embedded_pbr_maps"
+      ],
+      "animation_references": {
+        "idle": "animations/M_Standing_Idle_001.glb",
+        "walk": "animations/M_Walk_001.glb",
+        "run": "animations/M_Run_001.glb",
+        "turn": "animations/M_Walk_Strafe_Left_002.glb",
+        "talk": "animations/M_Talking_Variations_001.glb",
+        "sit": "animations/M_Sitting_Idle_001.glb",
+        "gesture": "animations/M_Standing_Expressions_001.glb",
+        "look_around": "animations/M_Standing_Idle_Variations_001.glb"
+      },
+      "behaviour_category": "child",
+      "dialogue": [
+        "സ്കൂൾ ബസ് പോയോ?",
+        "വീട്ടിൽ പോയിട്ട് കളിക്കാം!"
+      ],
+      "stats": {
+        "vertices": 6774,
+        "joints": 67,
+        "size_kb": 857.8
+      }
+    },
+    {
+      "id": "krl_092",
+      "batch": 10,
+      "name": "Malutty",
+      "malayalam_name": "മാളൂട്ടി",
+      "category": "children",
+      "age_group": "child",
+      "age": 11,
+      "occupation": "School Girl",
+      "gender": "f",
+      "height_m": 1.39,
+      "build": "child",
+      "skin_hex": "#ad724c",
+      "hair_hex": "#151212",
+      "garment_type": "school_uniform",
+      "accessories": [
+        "backpack",
+        "mullappoo"
+      ],
+      "clothing_description": "School Uniform (solid), top #eef2f5, bottom #254f7a, with backpack, mullappoo",
+      "model_file": "characters/children/krl_092.glb",
+      "texture_references": [
+        "embedded_pbr_maps"
+      ],
+      "animation_references": {
+        "idle": "animations/F_Standing_Idle_001.glb",
+        "walk": "animations/F_Walk_002.glb",
+        "run": "animations/F_Run_001.glb",
+        "turn": "animations/F_Walk_Strafe_Left_001.glb",
+        "talk": "animations/F_Talking_Variations_001.glb",
+        "sit": "animations/F_Sitting_Idle_001.glb",
+        "gesture": "animations/F_Talking_Variations_003.glb",
+        "look_around": "animations/F_Standing_Idle_Variations_001.glb"
+      },
+      "behaviour_category": "child",
+      "dialogue": [
+        "ഐസ്ക്രീം വാങ്ങിത്തരുമോ?",
+        "ഇന്ന് ഡ്രോയിംഗ് ക്ലാസ്സ് ഉണ്ട്!"
+      ],
+      "stats": {
+        "vertices": 8188,
+        "joints": 67,
+        "size_kb": 2918.3
+      }
+    },
+    {
+      "id": "krl_093",
+      "batch": 10,
+      "name": "Appu",
+      "malayalam_name": "അപ്പു",
+      "category": "children",
+      "age_group": "teen",
+      "age": 13,
+      "occupation": "Teen School Boy",
+      "gender": "m",
+      "height_m": 1.52,
+      "build": "child",
+      "skin_hex": "#b77d56",
+      "hair_hex": "#161313",
+      "garment_type": "school_uniform",
+      "accessories": [
+        "backpack",
+        "watch"
+      ],
+      "clothing_description": "School Uniform (solid), top #e8edf2, bottom #3a4149, with backpack, watch",
+      "model_file": "characters/children/krl_093.glb",
+      "texture_references": [
+        "embedded_pbr_maps"
+      ],
+      "animation_references": {
+        "idle": "animations/M_Standing_Idle_001.glb",
+        "walk": "animations/M_Walk_001.glb",
+        "run": "animations/M_Run_001.glb",
+        "turn": "animations/M_Walk_Strafe_Left_002.glb",
+        "talk": "animations/M_Talking_Variations_001.glb",
+        "sit": "animations/M_Sitting_Idle_001.glb",
+        "gesture": "animations/M_Standing_Expressions_001.glb",
+        "look_around": "animations/M_Standing_Idle_Variations_001.glb"
+      },
+      "behaviour_category": "child",
+      "dialogue": [
+        "ക്രിക്കറ്റ് കളിക്കാൻ വാ!",
+        "ഹോംവർക്ക് കഴിഞ്ഞിട്ടില്ല."
+      ],
+      "stats": {
+        "vertices": 7362,
+        "joints": 67,
+        "size_kb": 1172.5
+      }
+    },
+    {
+      "id": "krl_094",
+      "batch": 10,
+      "name": "Diya Mol",
+      "malayalam_name": "ദിയ മോൾ",
+      "category": "children",
+      "age_group": "child",
+      "age": 12,
+      "occupation": "School Girl",
+      "gender": "f",
+      "height_m": 1.44,
+      "build": "child",
+      "skin_hex": "#c1865f",
+      "hair_hex": "#151212",
+      "garment_type": "school_uniform",
+      "accessories": [
+        "backpack",
+        "book"
+      ],
+      "clothing_description": "School Uniform (solid), top #f2f5f7, bottom #5e2330, with backpack, book",
+      "model_file": "characters/children/krl_094.glb",
+      "texture_references": [
+        "embedded_pbr_maps"
+      ],
+      "animation_references": {
+        "idle": "animations/F_Standing_Idle_001.glb",
+        "walk": "animations/F_Walk_002.glb",
+        "run": "animations/F_Run_001.glb",
+        "turn": "animations/F_Walk_Strafe_Left_001.glb",
+        "talk": "animations/F_Talking_Variations_001.glb",
+        "sit": "animations/F_Sitting_Idle_001.glb",
+        "gesture": "animations/F_Talking_Variations_003.glb",
+        "look_around": "animations/F_Standing_Idle_Variations_001.glb"
+      },
+      "behaviour_category": "child",
+      "dialogue": [
+        "അമ്മ വരാറായി.",
+        "പൂച്ചക്കുട്ടിയെ കണ്ടോ?"
+      ],
+      "stats": {
+        "vertices": 8146,
+        "joints": 67,
+        "size_kb": 2915.0
+      }
+    },
+    {
+      "id": "krl_095",
+      "batch": 10,
+      "name": "Aadhi Teen",
+      "malayalam_name": "ആദി",
+      "category": "children",
+      "age_group": "teen",
+      "age": 15,
+      "occupation": "High School Teen",
+      "gender": "m",
+      "height_m": 1.59,
+      "build": "youth",
+      "skin_hex": "#a16845",
+      "hair_hex": "#141212",
+      "garment_type": "streetwear",
+      "accessories": [
+        "backpack",
+        "headphones"
+      ],
+      "clothing_description": "Streetwear (jersey), top #2b5876, bottom #212428, with backpack, headphones",
+      "model_file": "characters/children/krl_095.glb",
+      "texture_references": [
+        "embedded_pbr_maps"
+      ],
+      "animation_references": {
+        "idle": "animations/M_Standing_Idle_001.glb",
+        "walk": "animations/M_Walk_001.glb",
+        "run": "animations/M_Run_001.glb",
+        "turn": "animations/M_Walk_Strafe_Left_002.glb",
+        "talk": "animations/M_Talking_Variations_001.glb",
+        "sit": "animations/M_Sitting_Idle_001.glb",
+        "gesture": "animations/M_Standing_Expressions_001.glb",
+        "look_around": "animations/M_Standing_Idle_Variations_001.glb"
+      },
+      "behaviour_category": "child",
+      "dialogue": [
+        "ഫുട്ബോൾ മാച്ച് കണ്ടോ?",
+        "പുതിയ ഫോൺ കിട്ടി!"
+      ],
+      "stats": {
+        "vertices": 6850,
+        "joints": 67,
+        "size_kb": 858.3
+      }
+    },
+    {
+      "id": "krl_096",
+      "batch": 10,
+      "name": "Keshavan Ward",
+      "malayalam_name": "കേശവൻ നായർ",
+      "category": "community_figures",
+      "age_group": "adult",
+      "age": 58,
+      "occupation": "Local Ward Member",
+      "gender": "m",
+      "height_m": 1.72,
+      "build": "broad",
+      "skin_hex": "#ca936c",
+      "hair_hex": "#6e6b68",
+      "garment_type": "kasavu_mundu",
+      "accessories": [
+        "glasses",
+        "watch"
+      ],
+      "clothing_description": "Kasavu Mundu (kasavu), top #f7f5ee, bottom #f5f0e3, with glasses, watch",
+      "model_file": "characters/community_figures/krl_096.glb",
+      "texture_references": [
+        "kasavu_mundu_krl_096_diff",
+        "kasavu_mundu_norm"
+      ],
+      "animation_references": {
+        "idle": "animations/M_Standing_Idle_001.glb",
+        "walk": "animations/M_Walk_001.glb",
+        "run": "animations/M_Run_001.glb",
+        "turn": "animations/M_Walk_Strafe_Left_002.glb",
+        "talk": "animations/M_Talking_Variations_001.glb",
+        "sit": "animations/M_Sitting_Idle_001.glb",
+        "gesture": "animations/M_Standing_Expressions_001.glb",
+        "look_around": "animations/M_Standing_Idle_Variations_001.glb"
+      },
+      "behaviour_category": "community_figure",
+      "dialogue": [
+        "റോഡ് പണി അടുത്ത ആഴ്ച തുടങ്ങും!",
+        "പരാതിയുണ്ടെങ്കിൽ എന്നോട് പറയൂ."
+      ],
+      "stats": {
+        "vertices": 8682,
+        "joints": 67,
+        "size_kb": 1320.7
+      }
+    },
+    {
+      "id": "krl_097",
+      "batch": 10,
+      "name": "Fr. Antony",
+      "malayalam_name": "ഫാ. ആന്റണി",
+      "category": "community_figures",
+      "age_group": "adult",
+      "age": 52,
+      "occupation": "Parish Priest",
+      "gender": "m",
+      "height_m": 1.75,
+      "build": "average",
+      "skin_hex": "#9d6442",
+      "hair_hex": "#4c4a48",
+      "garment_type": "kurta_mundu",
+      "accessories": [
+        "glasses",
+        "book"
+      ],
+      "clothing_description": "Kurta Mundu (solid), top #f2f3f5, bottom #f0f1f3, with glasses, book",
+      "model_file": "characters/community_figures/krl_097.glb",
+      "texture_references": [
+        "kurta_mundu_krl_097_diff",
+        "kurta_mundu_norm"
+      ],
+      "animation_references": {
+        "idle": "animations/M_Standing_Idle_001.glb",
+        "walk": "animations/M_Walk_001.glb",
+        "run": "animations/M_Run_001.glb",
+        "turn": "animations/M_Walk_Strafe_Left_002.glb",
+        "talk": "animations/M_Talking_Variations_001.glb",
+        "sit": "animations/M_Sitting_Idle_001.glb",
+        "gesture": "animations/M_Standing_Expressions_001.glb",
+        "look_around": "animations/M_Standing_Idle_Variations_001.glb"
+      },
+      "behaviour_category": "community_figure",
+      "dialogue": [
+        "സമാധാനവും നന്മയും ഉണ്ടാകട്ടെ.",
+        "പെരുന്നാളിന് എല്ലാവരും വരണം."
+      ],
+      "stats": {
+        "vertices": 8118,
+        "joints": 67,
+        "size_kb": 1008.6
+      }
+    },
+    {
+      "id": "krl_098",
+      "batch": 10,
+      "name": "Ustad Rasheed",
+      "malayalam_name": "ഉസ്താദ് റഷീദ്",
+      "category": "community_figures",
+      "age_group": "adult",
+      "age": 49,
+      "occupation": "Community Scholar",
+      "gender": "m",
+      "height_m": 1.73,
+      "build": "average",
+      "skin_hex": "#a86e49",
+      "hair_hex": "#33312f",
+      "garment_type": "kurta_mundu",
+      "accessories": [
+        "glasses",
+        "book"
+      ],
+      "clothing_description": "Kurta Mundu (solid), top #edeae0, bottom #f4efe2, with glasses, book",
+      "model_file": "characters/community_figures/krl_098.glb",
+      "texture_references": [
+        "kurta_mundu_krl_098_diff",
+        "kurta_mundu_norm"
+      ],
+      "animation_references": {
+        "idle": "animations/M_Standing_Idle_001.glb",
+        "walk": "animations/M_Walk_001.glb",
+        "run": "animations/M_Run_001.glb",
+        "turn": "animations/M_Walk_Strafe_Left_002.glb",
+        "talk": "animations/M_Talking_Variations_001.glb",
+        "sit": "animations/M_Sitting_Idle_001.glb",
+        "gesture": "animations/M_Standing_Expressions_001.glb",
+        "look_around": "animations/M_Standing_Idle_Variations_001.glb"
+      },
+      "behaviour_category": "community_figure",
+      "dialogue": [
+        "നാടിന്റെ ഐക്യമാണ് വലുത്.",
+        "എല്ലാവർക്കും നമസ്കാരം."
+      ],
+      "stats": {
+        "vertices": 8656,
+        "joints": 67,
+        "size_kb": 1318.5
+      }
+    },
+    {
+      "id": "krl_099",
+      "batch": 10,
+      "name": "Swami Krishnan",
+      "malayalam_name": "സ്വാമി കൃഷ്ണൻ",
+      "category": "community_figures",
+      "age_group": "senior",
+      "age": 61,
+      "occupation": "Temple Trustee",
+      "gender": "m",
+      "height_m": 1.7,
+      "build": "slim",
+      "skin_hex": "#b27750",
+      "hair_hex": "#969390",
+      "garment_type": "kasavu_mundu",
+      "accessories": [
+        "thorthu",
+        "glasses"
+      ],
+      "clothing_description": "Kasavu Mundu (kasavu), top #d97a29, bottom #f5f0e2, with thorthu, glasses",
+      "model_file": "characters/community_figures/krl_099.glb",
+      "texture_references": [
+        "kasavu_mundu_krl_099_diff",
+        "kasavu_mundu_norm"
+      ],
+      "animation_references": {
+        "idle": "animations/M_Standing_Idle_001.glb",
+        "walk": "animations/M_Walk_001.glb",
+        "run": "animations/M_Run_001.glb",
+        "turn": "animations/M_Walk_Strafe_Left_002.glb",
+        "talk": "animations/M_Talking_Variations_001.glb",
+        "sit": "animations/M_Sitting_Idle_001.glb",
+        "gesture": "animations/M_Standing_Expressions_001.glb",
+        "look_around": "animations/M_Standing_Idle_Variations_001.glb"
+      },
+      "behaviour_category": "community_figure",
+      "dialogue": [
+        "ഉത്സവം ഭംഗിയായി നടത്താം!",
+        "ക്ഷേത്രത്തിലേക്ക് സ്വാഗതം."
+      ],
+      "stats": {
+        "vertices": 8094,
+        "joints": 67,
+        "size_kb": 1010.0
+      }
+    },
+    {
+      "id": "krl_100",
+      "batch": 10,
+      "name": "Valsala Chechi",
+      "malayalam_name": "വത്സല ചേച്ചി",
+      "category": "community_figures",
+      "age_group": "adult",
+      "age": 48,
+      "occupation": "Kudumbashree President",
+      "gender": "f",
+      "height_m": 1.6,
+      "build": "average",
+      "skin_hex": "#bc8159",
+      "hair_hex": "#24201f",
+      "garment_type": "kasavu_saree",
+      "accessories": [
+        "glasses",
+        "book",
+        "lanyard"
+      ],
+      "clothing_description": "Kasavu Saree (kasavu), top #21593c, bottom #f5efe0, with glasses, book, lanyard",
+      "model_file": "characters/community_figures/krl_100.glb",
+      "texture_references": [
+        "kasavu_saree_krl_100_diff",
+        "kasavu_saree_norm"
+      ],
+      "animation_references": {
+        "idle": "animations/F_Standing_Idle_001.glb",
+        "walk": "animations/F_Walk_002.glb",
+        "run": "animations/F_Run_001.glb",
+        "turn": "animations/F_Walk_Strafe_Left_001.glb",
+        "talk": "animations/F_Talking_Variations_001.glb",
+        "sit": "animations/F_Sitting_Idle_001.glb",
+        "gesture": "animations/F_Talking_Variations_003.glb",
+        "look_around": "animations/F_Standing_Idle_Variations_001.glb"
+      },
+      "behaviour_category": "community_figure",
+      "dialogue": [
+        "കുടുംബശ്രീ മീറ്റിംഗ് മൂന്നു മണിക്കാണ്!",
+        "എല്ലാവരും സഹകരിക്കണം."
+      ],
+      "stats": {
+        "vertices": 9200,
+        "joints": 67,
+        "size_kb": 3050.2
+      }
+    }
+  ]
+}

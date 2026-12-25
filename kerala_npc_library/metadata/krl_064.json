@@ -1,0 +1,46 @@
+{
+  "id": "krl_064",
+  "batch": 7,
+  "name": "Parvathi Devi",
+  "malayalam_name": "പാർവതി ദേവി",
+  "category": "farmers",
+  "age_group": "adult",
+  "age": 44,
+  "occupation": "Tea Estate Worker",
+  "gender": "f",
+  "height_m": 1.57,
+  "build": "slim",
+  "skin_hex": "#bc8159",
+  "hair_hex": "#1f1c1c",
+  "garment_type": "cotton_saree",
+  "accessories": [
+    "headwrap",
+    "thorthu"
+  ],
+  "clothing_description": "Cotton Saree (floral_border), top #3a6646, bottom #e3d5bc, with headwrap, thorthu",
+  "model_file": "characters/farmers/krl_064.glb",
+  "texture_references": [
+    "cotton_saree_krl_064_diff",
+    "cotton_saree_norm"
+  ],
+  "animation_references": {
+    "idle": "animations/F_Standing_Idle_001.glb",
+    "walk": "animations/F_Walk_002.glb",
+    "run": "animations/F_Run_001.glb",
+    "turn": "animations/F_Walk_Strafe_Left_001.glb",
+    "talk": "animations/F_Talking_Variations_001.glb",
+    "sit": "animations/F_Sitting_Idle_001.glb",
+    "gesture": "animations/F_Talking_Variations_003.glb",
+    "look_around": "animations/F_Standing_Idle_Variations_001.glb"
+  },
+  "behaviour_category": "farmer",
+  "dialogue": [
+    "മൂന്നാർ തേയില നല്ല വാസനയാ!",
+    "കൊളുന്ത് നുള്ളാൻ പോകുവാ."
+  ],
+  "stats": {
+    "vertices": 9403,
+    "joints": 67,
+    "size_kb": 3059.8
+  }
+}

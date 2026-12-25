@@ -1,0 +1,46 @@
+{
+  "id": "krl_098",
+  "batch": 10,
+  "name": "Ustad Rasheed",
+  "malayalam_name": "ഉസ്താദ് റഷീദ്",
+  "category": "community_figures",
+  "age_group": "adult",
+  "age": 49,
+  "occupation": "Community Scholar",
+  "gender": "m",
+  "height_m": 1.73,
+  "build": "average",
+  "skin_hex": "#a86e49",
+  "hair_hex": "#33312f",
+  "garment_type": "kurta_mundu",
+  "accessories": [
+    "glasses",
+    "book"
+  ],
+  "clothing_description": "Kurta Mundu (solid), top #edeae0, bottom #f4efe2, with glasses, book",
+  "model_file": "characters/community_figures/krl_098.glb",
+  "texture_references": [
+    "kurta_mundu_krl_098_diff",
+    "kurta_mundu_norm"
+  ],
+  "animation_references": {
+    "idle": "animations/M_Standing_Idle_001.glb",
+    "walk": "animations/M_Walk_001.glb",
+    "run": "animations/M_Run_001.glb",
+    "turn": "animations/M_Walk_Strafe_Left_002.glb",
+    "talk": "animations/M_Talking_Variations_001.glb",
+    "sit": "animations/M_Sitting_Idle_001.glb",
+    "gesture": "animations/M_Standing_Expressions_001.glb",
+    "look_around": "animations/M_Standing_Idle_Variations_001.glb"
+  },
+  "behaviour_category": "community_figure",
+  "dialogue": [
+    "നാടിന്റെ ഐക്യമാണ് വലുത്.",
+    "എല്ലാവർക്കും നമസ്കാരം."
+  ],
+  "stats": {
+    "vertices": 8656,
+    "joints": 67,
+    "size_kb": 1318.5
+  }
+}

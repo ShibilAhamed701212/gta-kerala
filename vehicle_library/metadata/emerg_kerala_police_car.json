@@ -1,0 +1,118 @@
+{
+  "id": "emerg_kerala_police_car",
+  "name": "Kerala Police Patrol Car",
+  "category": "emergency",
+  "profile": "emergency",
+  "model_path": "emergency/emerg_kerala_police_car.glb",
+  "dimensions": {
+    "width": 1.78,
+    "height": 1.62,
+    "length": 4.35
+  },
+  "mass_kg": 1420,
+  "cargo_load_kg": 0,
+  "plate": "KL 07 83",
+  "wheels": [
+    {
+      "name": "Wheel_FL",
+      "pos": [
+        -0.7921,
+        0.36,
+        1.305
+      ],
+      "radius": 0.36,
+      "width": 0.23,
+      "steer": true
+    },
+    {
+      "name": "Wheel_FR",
+      "pos": [
+        0.7921,
+        0.36,
+        1.305
+      ],
+      "radius": 0.36,
+      "width": 0.23,
+      "steer": true
+    },
+    {
+      "name": "Wheel_RL",
+      "pos": [
+        -0.7921,
+        0.36,
+        -1.3485
+      ],
+      "radius": 0.36,
+      "width": 0.23,
+      "steer": false
+    },
+    {
+      "name": "Wheel_RR",
+      "pos": [
+        0.7921,
+        0.36,
+        -1.3485
+      ],
+      "radius": 0.36,
+      "width": 0.23,
+      "steer": false
+    }
+  ],
+  "wheel_radius": 0.36,
+  "physics": {
+    "wheelCount": 4,
+    "driveWheels": "awd",
+    "steerWheels": [
+      0,
+      1
+    ],
+    "wheelRadius": 0.36,
+    "wheelWidth": 0.23,
+    "suspensionRest": 0.32,
+    "suspensionStiffness": 38.0,
+    "suspensionCompression": 4.8,
+    "suspensionRelaxation": 4.1,
+    "maxSuspensionTravel": 0.22,
+    "maxSuspensionForce": 110000,
+    "frictionSlip": 2.45,
+    "sideFrictionStiffness": 2.1,
+    "maxEngineForce": 6800,
+    "maxBrakeForce": 96,
+    "handbrakeForce": 155,
+    "maxSteerAngle": 0.56,
+    "topSpeedKmh": 155,
+    "reverseSpeedKmh": 36,
+    "idleRpm": 850,
+    "redlineRpm": 6200,
+    "gearRatios": [
+      3.5,
+      2.1,
+      1.38,
+      0.98,
+      0.78
+    ],
+    "reverseRatio": -3.1,
+    "finalDrive": 3.9,
+    "fuelCapacityL": 65.0,
+    "fuelBurnRate": 0.12,
+    "cogYOffset": -0.02,
+    "bodyRollScale": 0.9,
+    "antiRollAssist": 0.8,
+    "audioProfile": "modern_car",
+    "hasSiren": true,
+    "description": "Kerala Police / 108 Ambulance / Fire engine: high-grip pursuit response & siren beacons"
+  },
+  "audio_profile": "modern_car",
+  "has_siren": true,
+  "has_air_horn": false,
+  "license": {
+    "spdx": "CC0-1.0",
+    "label": "CC0 1.0 Universal (Public Domain)",
+    "source_url": "https://mint.gg/free-3d-models/indian-police-car",
+    "attribution_required": false
+  },
+  "stats": {
+    "vertices": 18314,
+    "size_kb": 1118.3
+  }
+}

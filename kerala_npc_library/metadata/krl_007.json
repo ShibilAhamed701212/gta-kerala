@@ -1,0 +1,46 @@
+{
+  "id": "krl_007",
+  "batch": 1,
+  "name": "Damodaran Achari",
+  "malayalam_name": "ദാമോദരൻ ആചാരി",
+  "category": "elders",
+  "age_group": "senior",
+  "age": 72,
+  "occupation": "Master Carpenter",
+  "gender": "m",
+  "height_m": 1.66,
+  "build": "slim",
+  "skin_hex": "#8b5435",
+  "hair_hex": "#bcbab7",
+  "garment_type": "mundu",
+  "accessories": [
+    "thorthu",
+    "cane"
+  ],
+  "clothing_description": "Mundu (solid), top #dfd6c2, bottom #eae4d4, with thorthu, cane",
+  "model_file": "characters/elders/krl_007.glb",
+  "texture_references": [
+    "mundu_krl_007_diff",
+    "mundu_norm"
+  ],
+  "animation_references": {
+    "idle": "animations/M_Standing_Idle_001.glb",
+    "walk": "animations/M_Walk_001.glb",
+    "run": "animations/M_Run_001.glb",
+    "turn": "animations/M_Walk_Strafe_Left_002.glb",
+    "talk": "animations/M_Talking_Variations_001.glb",
+    "sit": "animations/M_Sitting_Idle_001.glb",
+    "gesture": "animations/M_Standing_Expressions_001.glb",
+    "look_around": "animations/M_Standing_Idle_Variations_001.glb"
+  },
+  "behaviour_category": "elder",
+  "dialogue": [
+    "തേക്ക് മരത്തിന് നല്ല ഉറപ്പാണ്.",
+    "പണി തീരാറായി."
+  ],
+  "stats": {
+    "vertices": 7802,
+    "joints": 67,
+    "size_kb": 994.5
+  }
+}

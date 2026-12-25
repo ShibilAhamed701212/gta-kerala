@@ -44,9 +44,9 @@ export function cameraPass(renderer,camera,scene){
  }
  c+=glow*.018;
  float l=dot(c,vec3(.2126,.7152,.0722));
- c=mix(vec3(l),c,.86);
- c*=mix(vec3(.93,1.,1.06),vec3(1.05,1.,.93),smoothstep(.05,.9,l));
- c*=1.-.34*dot(v-.5,v-.5);
+ c=mix(vec3(l),c,.96);
+ c*=mix(vec3(.95,1.,1.04),vec3(1.04,1.,.94),smoothstep(.05,.9,l));
+ c*=1.-.22*dot(v-.5,v-.5);
  gl_FragColor=vec4(c,1.);
  #include <tonemapping_fragment>
  #include <colorspace_fragment>
@@ -83,10 +83,10 @@ export function finishes(mats){
  layer(mats.walls,`
  vec2 p=localUV*3.;
  float streak=stain(p*vec2(7.,.48));
- float damp=1.-smoothstep(.0,1.5,localUV.y*3.-streak*.74);
- float drip=smoothstep(.55,.81,streak)*(.2+stain(p*.72));
- outgoingLight*=mix(vec3(1.),vec3(.36,.41,.31),clamp(damp*.47+drip*.36,0.,1.));
- outgoingLight*=.69+.46*stain(p*.56)+.14*grain(p*54.);
+ float damp=1.-smoothstep(.0,1.25,localUV.y*3.-streak*.68);
+ float drip=smoothstep(.60,.85,streak)*(.16+stain(p*.65));
+ outgoingLight*=mix(vec3(1.),vec3(.48,.46,.39),clamp(damp*.36+drip*.26,0.,1.));
+ outgoingLight*=.79+.32*stain(p*.56)+.10*grain(p*54.);
  `)
  layer(mats.trim,`
  vec2 p=wp.xz+wp.y*vec2(.4,.84);

@@ -1,0 +1,46 @@
+{
+  "id": "krl_006",
+  "batch": 1,
+  "name": "Sarada Teacher",
+  "malayalam_name": "ശാരദ ടീച്ചർ",
+  "category": "elders",
+  "age_group": "senior",
+  "age": 67,
+  "occupation": "Retired Schoolmistress",
+  "gender": "f",
+  "height_m": 1.57,
+  "build": "average",
+  "skin_hex": "#945c3b",
+  "hair_hex": "#a7a4a1",
+  "garment_type": "kasavu_saree",
+  "accessories": [
+    "glasses",
+    "book"
+  ],
+  "clothing_description": "Kasavu Saree (kasavu), top #6b1d28, bottom #f6f0e2, with glasses, book",
+  "model_file": "characters/elders/krl_006.glb",
+  "texture_references": [
+    "kasavu_saree_krl_006_diff",
+    "kasavu_saree_norm"
+  ],
+  "animation_references": {
+    "idle": "animations/F_Standing_Idle_001.glb",
+    "walk": "animations/F_Walk_002.glb",
+    "run": "animations/F_Run_001.glb",
+    "turn": "animations/F_Walk_Strafe_Left_001.glb",
+    "talk": "animations/F_Talking_Variations_001.glb",
+    "sit": "animations/F_Sitting_Idle_001.glb",
+    "gesture": "animations/F_Talking_Variations_003.glb",
+    "look_around": "animations/F_Standing_Idle_Variations_001.glb"
+  },
+  "behaviour_category": "elder",
+  "dialogue": [
+    "നന്നായി പഠിക്കണം, കേട്ടല്ലോ?",
+    "കുട്ടികളെയൊക്കെ കാണാൻ സന്തോഷം."
+  ],
+  "stats": {
+    "vertices": 9128,
+    "joints": 67,
+    "size_kb": 3046.4
+  }
+}

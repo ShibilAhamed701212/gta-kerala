@@ -1,0 +1,47 @@
+{
+  "id": "krl_001",
+  "batch": 1,
+  "name": "Chacko Varghese",
+  "malayalam_name": "ചാക്കോ വർഗ്ഗീസ്",
+  "category": "elders",
+  "age_group": "senior",
+  "age": 71,
+  "occupation": "Retired Village Elder",
+  "gender": "m",
+  "height_m": 1.72,
+  "build": "elder",
+  "skin_hex": "#9d6442",
+  "hair_hex": "#c9c7c4",
+  "garment_type": "kasavu_mundu",
+  "accessories": [
+    "glasses",
+    "cane",
+    "thorthu"
+  ],
+  "clothing_description": "Kasavu Mundu (kasavu), top #f5f0e3, bottom #f5efe1, with glasses, cane, thorthu",
+  "model_file": "characters/elders/krl_001.glb",
+  "texture_references": [
+    "kasavu_mundu_krl_001_diff",
+    "kasavu_mundu_norm"
+  ],
+  "animation_references": {
+    "idle": "animations/M_Standing_Idle_001.glb",
+    "walk": "animations/M_Walk_001.glb",
+    "run": "animations/M_Run_001.glb",
+    "turn": "animations/M_Walk_Strafe_Left_002.glb",
+    "talk": "animations/M_Talking_Variations_001.glb",
+    "sit": "animations/M_Sitting_Idle_001.glb",
+    "gesture": "animations/M_Standing_Expressions_001.glb",
+    "look_around": "animations/M_Standing_Idle_Variations_001.glb"
+  },
+  "behaviour_category": "elder",
+  "dialogue": [
+    "രാവിലെ നല്ല ചൂട് ചായ കിട്ടിയോ?",
+    "പണ്ടത്തെ കൊച്ചി പോലല്ല ഇന്ന്!"
+  ],
+  "stats": {
+    "vertices": 8678,
+    "joints": 67,
+    "size_kb": 1324.7
+  }
+}

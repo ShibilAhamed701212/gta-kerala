@@ -1,0 +1,45 @@
+{
+  "id": "krl_092",
+  "batch": 10,
+  "name": "Malutty",
+  "malayalam_name": "മാളൂട്ടി",
+  "category": "children",
+  "age_group": "child",
+  "age": 11,
+  "occupation": "School Girl",
+  "gender": "f",
+  "height_m": 1.39,
+  "build": "child",
+  "skin_hex": "#ad724c",
+  "hair_hex": "#151212",
+  "garment_type": "school_uniform",
+  "accessories": [
+    "backpack",
+    "mullappoo"
+  ],
+  "clothing_description": "School Uniform (solid), top #eef2f5, bottom #254f7a, with backpack, mullappoo",
+  "model_file": "characters/children/krl_092.glb",
+  "texture_references": [
+    "embedded_pbr_maps"
+  ],
+  "animation_references": {
+    "idle": "animations/F_Standing_Idle_001.glb",
+    "walk": "animations/F_Walk_002.glb",
+    "run": "animations/F_Run_001.glb",
+    "turn": "animations/F_Walk_Strafe_Left_001.glb",
+    "talk": "animations/F_Talking_Variations_001.glb",
+    "sit": "animations/F_Sitting_Idle_001.glb",
+    "gesture": "animations/F_Talking_Variations_003.glb",
+    "look_around": "animations/F_Standing_Idle_Variations_001.glb"
+  },
+  "behaviour_category": "child",
+  "dialogue": [
+    "ഐസ്ക്രീം വാങ്ങിത്തരുമോ?",
+    "ഇന്ന് ഡ്രോയിംഗ് ക്ലാസ്സ് ഉണ്ട്!"
+  ],
+  "stats": {
+    "vertices": 8188,
+    "joints": 67,
+    "size_kb": 2918.3
+  }
+}

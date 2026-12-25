@@ -1,0 +1,46 @@
+{
+  "id": "krl_096",
+  "batch": 10,
+  "name": "Keshavan Ward",
+  "malayalam_name": "കേശവൻ നായർ",
+  "category": "community_figures",
+  "age_group": "adult",
+  "age": 58,
+  "occupation": "Local Ward Member",
+  "gender": "m",
+  "height_m": 1.72,
+  "build": "broad",
+  "skin_hex": "#ca936c",
+  "hair_hex": "#6e6b68",
+  "garment_type": "kasavu_mundu",
+  "accessories": [
+    "glasses",
+    "watch"
+  ],
+  "clothing_description": "Kasavu Mundu (kasavu), top #f7f5ee, bottom #f5f0e3, with glasses, watch",
+  "model_file": "characters/community_figures/krl_096.glb",
+  "texture_references": [
+    "kasavu_mundu_krl_096_diff",
+    "kasavu_mundu_norm"
+  ],
+  "animation_references": {
+    "idle": "animations/M_Standing_Idle_001.glb",
+    "walk": "animations/M_Walk_001.glb",
+    "run": "animations/M_Run_001.glb",
+    "turn": "animations/M_Walk_Strafe_Left_002.glb",
+    "talk": "animations/M_Talking_Variations_001.glb",
+    "sit": "animations/M_Sitting_Idle_001.glb",
+    "gesture": "animations/M_Standing_Expressions_001.glb",
+    "look_around": "animations/M_Standing_Idle_Variations_001.glb"
+  },
+  "behaviour_category": "community_figure",
+  "dialogue": [
+    "റോഡ് പണി അടുത്ത ആഴ്ച തുടങ്ങും!",
+    "പരാതിയുണ്ടെങ്കിൽ എന്നോട് പറയൂ."
+  ],
+  "stats": {
+    "vertices": 8682,
+    "joints": 67,
+    "size_kb": 1320.7
+  }
+}

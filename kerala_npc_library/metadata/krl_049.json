@@ -1,0 +1,45 @@
+{
+  "id": "krl_049",
+  "batch": 5,
+  "name": "Binu Auto",
+  "malayalam_name": "ബിനു മാത്യു",
+  "category": "drivers",
+  "age_group": "adult",
+  "age": 45,
+  "occupation": "Night Auto Driver",
+  "gender": "m",
+  "height_m": 1.69,
+  "build": "average",
+  "skin_hex": "#9d6442",
+  "hair_hex": "#2d2a29",
+  "garment_type": "khaki_uniform",
+  "accessories": [
+    "thorthu",
+    "glasses"
+  ],
+  "clothing_description": "Khaki Uniform (khaki), top #998258, bottom #6a593b, with thorthu, glasses",
+  "model_file": "characters/drivers/krl_049.glb",
+  "texture_references": [
+    "embedded_pbr_maps"
+  ],
+  "animation_references": {
+    "idle": "animations/M_Standing_Idle_001.glb",
+    "walk": "animations/M_Walk_001.glb",
+    "run": "animations/M_Run_001.glb",
+    "turn": "animations/M_Walk_Strafe_Left_002.glb",
+    "talk": "animations/M_Talking_Variations_001.glb",
+    "sit": "animations/M_Sitting_Idle_001.glb",
+    "gesture": "animations/M_Standing_Expressions_001.glb",
+    "look_around": "animations/M_Standing_Idle_Variations_001.glb"
+  },
+  "behaviour_category": "driver",
+  "dialogue": [
+    "രാത്രി സവാരി റെഡി!",
+    "പേടി വേണ്ട, വീട്ടിൽ എത്തിക്കാം."
+  ],
+  "stats": {
+    "vertices": 7016,
+    "joints": 67,
+    "size_kb": 872.6
+  }
+}

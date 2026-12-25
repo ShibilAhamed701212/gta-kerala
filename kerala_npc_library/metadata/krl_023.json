@@ -1,0 +1,46 @@
+{
+  "id": "krl_023",
+  "batch": 3,
+  "name": "Farhan Niyas",
+  "malayalam_name": "ഫർഹാൻ നിയാസ്",
+  "category": "youth",
+  "age_group": "young_adult",
+  "age": 24,
+  "occupation": "DJ & Event Host",
+  "gender": "m",
+  "height_m": 1.79,
+  "build": "average",
+  "skin_hex": "#a16845",
+  "hair_hex": "#111010",
+  "garment_type": "streetwear",
+  "accessories": [
+    "sunglasses",
+    "headphones",
+    "watch"
+  ],
+  "clothing_description": "Streetwear (stripes), top #1c3b57, bottom #1d1f23, with sunglasses, headphones, watch",
+  "model_file": "characters/youth/krl_023.glb",
+  "texture_references": [
+    "embedded_pbr_maps"
+  ],
+  "animation_references": {
+    "idle": "animations/M_Standing_Idle_001.glb",
+    "walk": "animations/M_Walk_001.glb",
+    "run": "animations/M_Run_001.glb",
+    "turn": "animations/M_Walk_Strafe_Left_002.glb",
+    "talk": "animations/M_Talking_Variations_001.glb",
+    "sit": "animations/M_Sitting_Idle_001.glb",
+    "gesture": "animations/M_Standing_Expressions_001.glb",
+    "look_around": "animations/M_Standing_Idle_Variations_001.glb"
+  },
+  "behaviour_category": "youth",
+  "dialogue": [
+    "സൗണ്ട് ചെക്ക് റെഡിയാണോ?",
+    "രാത്രി പരിപാടി പൊളിക്കും!"
+  ],
+  "stats": {
+    "vertices": 6944,
+    "joints": 67,
+    "size_kb": 863.4
+  }
+}

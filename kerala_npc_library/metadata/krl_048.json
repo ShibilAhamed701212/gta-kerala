@@ -1,0 +1,45 @@
+{
+  "id": "krl_048",
+  "batch": 5,
+  "name": "Sudheer Bus Cond",
+  "malayalam_name": "സുധീർ ബാബു",
+  "category": "drivers",
+  "age_group": "adult",
+  "age": 35,
+  "occupation": "Bus Conductor",
+  "gender": "m",
+  "height_m": 1.71,
+  "build": "slim",
+  "skin_hex": "#ca936c",
+  "hair_hex": "#161414",
+  "garment_type": "khaki_uniform",
+  "accessories": [
+    "lanyard",
+    "watch"
+  ],
+  "clothing_description": "Khaki Uniform (khaki), top #a48d5e, bottom #756342, with lanyard, watch",
+  "model_file": "characters/drivers/krl_048.glb",
+  "texture_references": [
+    "embedded_pbr_maps"
+  ],
+  "animation_references": {
+    "idle": "animations/M_Standing_Idle_001.glb",
+    "walk": "animations/M_Walk_001.glb",
+    "run": "animations/M_Run_001.glb",
+    "turn": "animations/M_Walk_Strafe_Left_002.glb",
+    "talk": "animations/M_Talking_Variations_001.glb",
+    "sit": "animations/M_Sitting_Idle_001.glb",
+    "gesture": "animations/M_Standing_Expressions_001.glb",
+    "look_around": "animations/M_Standing_Idle_Variations_001.glb"
+  },
+  "behaviour_category": "driver",
+  "dialogue": [
+    "ടിക്കറ്റ്, ടിക്കറ്റ്!",
+    "ബാക്കി പൈസ ഇറങ്ങുമ്പോൾ വാങ്ങൂ."
+  ],
+  "stats": {
+    "vertices": 6800,
+    "joints": 67,
+    "size_kb": 862.2
+  }
+}

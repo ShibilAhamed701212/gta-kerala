@@ -1,0 +1,94 @@
+{
+  "id": "moto_re_classic",
+  "name": "Royal Enfield Classic 350",
+  "category": "motorcycles",
+  "profile": "motorcycle",
+  "model_path": "motorcycles/moto_re_classic.glb",
+  "dimensions": {
+    "width": 0.82,
+    "height": 1.12,
+    "length": 2.16
+  },
+  "mass_kg": 198,
+  "cargo_load_kg": 0,
+  "plate": "KL 07 19",
+  "wheels": [
+    {
+      "name": "Wheel_F",
+      "pos": [
+        0.0,
+        0.31,
+        0.7344
+      ],
+      "radius": 0.31,
+      "width": 0.11,
+      "steer": true
+    },
+    {
+      "name": "Wheel_R",
+      "pos": [
+        0.0,
+        0.31,
+        -0.7128
+      ],
+      "radius": 0.31,
+      "width": 0.11,
+      "steer": false
+    }
+  ],
+  "wheel_radius": 0.31,
+  "physics": {
+    "wheelCount": 2,
+    "driveWheels": "rwd",
+    "steerWheels": [
+      0
+    ],
+    "wheelRadius": 0.31,
+    "wheelWidth": 0.11,
+    "suspensionRest": 0.22,
+    "suspensionStiffness": 46.0,
+    "suspensionCompression": 5.2,
+    "suspensionRelaxation": 4.6,
+    "maxSuspensionTravel": 0.16,
+    "maxSuspensionForce": 14000,
+    "frictionSlip": 2.45,
+    "sideFrictionStiffness": 2.2,
+    "maxEngineForce": 1450,
+    "maxBrakeForce": 34,
+    "handbrakeForce": 50,
+    "maxSteerAngle": 0.62,
+    "topSpeedKmh": 128,
+    "reverseSpeedKmh": 12,
+    "idleRpm": 1100,
+    "redlineRpm": 7200,
+    "gearRatios": [
+      3.2,
+      2.15,
+      1.52,
+      1.18,
+      0.94
+    ],
+    "reverseRatio": -2.5,
+    "finalDrive": 3.4,
+    "fuelCapacityL": 13.5,
+    "fuelBurnRate": 0.025,
+    "cogYOffset": 0.02,
+    "leanAngleMax": 0.48,
+    "gyroStabilize": 1.0,
+    "audioProfile": "bullet_thumper",
+    "description": "2-wheel Indian motorcycle: agile leaning physics, gyro balance assist, thumping exhaust"
+  },
+  "audio_profile": "bullet_thumper",
+  "has_siren": false,
+  "has_air_horn": false,
+  "license": {
+    "spdx": "CC0-1.0",
+    "label": "CC0 1.0 Universal (Public Domain)",
+    "source_url": "https://mint.gg/free-3d-models/black-cruiser-motorcycle",
+    "attribution_required": false
+  },
+  "stats": {
+    "vertices": 18207,
+    "size_kb": 1137.4
+  }
+}

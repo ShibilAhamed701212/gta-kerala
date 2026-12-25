@@ -1,0 +1,46 @@
+{
+  "id": "krl_056",
+  "batch": 6,
+  "name": "Xavier Netter",
+  "malayalam_name": "സേവ്യർ",
+  "category": "fishermen",
+  "age_group": "adult",
+  "age": 53,
+  "occupation": "Net Mender",
+  "gender": "m",
+  "height_m": 1.68,
+  "build": "slim",
+  "skin_hex": "#ad724c",
+  "hair_hex": "#4a4745",
+  "garment_type": "lungi",
+  "accessories": [
+    "headwrap",
+    "thorthu"
+  ],
+  "clothing_description": "Lungi (checks), top #786855, bottom #523428, with headwrap, thorthu",
+  "model_file": "characters/fishermen/krl_056.glb",
+  "texture_references": [
+    "lungi_krl_056_diff",
+    "lungi_norm"
+  ],
+  "animation_references": {
+    "idle": "animations/M_Standing_Idle_001.glb",
+    "walk": "animations/M_Walk_001.glb",
+    "run": "animations/M_Run_001.glb",
+    "turn": "animations/M_Walk_Strafe_Left_002.glb",
+    "talk": "animations/M_Talking_Variations_001.glb",
+    "sit": "animations/M_Sitting_Idle_001.glb",
+    "gesture": "animations/M_Standing_Expressions_001.glb",
+    "look_around": "animations/M_Standing_Idle_Variations_001.glb"
+  },
+  "behaviour_category": "fisherman",
+  "dialogue": [
+    "വല തുന്നാൻ കുറച്ച് സമയമെടുക്കും.",
+    "മഴയ്ക്ക് മുന്നേ തീർക്കണം."
+  ],
+  "stats": {
+    "vertices": 7957,
+    "joints": 67,
+    "size_kb": 997.2
+  }
+}

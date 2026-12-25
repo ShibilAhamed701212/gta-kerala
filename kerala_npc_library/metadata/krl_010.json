@@ -1,0 +1,45 @@
+{
+  "id": "krl_010",
+  "batch": 1,
+  "name": "Rosamma Thomas",
+  "malayalam_name": "റോസമ്മ തോമസ്",
+  "category": "elders",
+  "age_group": "senior",
+  "age": 65,
+  "occupation": "Garden Homemaker",
+  "gender": "f",
+  "height_m": 1.59,
+  "build": "average",
+  "skin_hex": "#c1865f",
+  "hair_hex": "#8b8885",
+  "garment_type": "cotton_saree",
+  "accessories": [
+    "glasses"
+  ],
+  "clothing_description": "Cotton Saree (floral_border), top #c46c54, bottom #eee6d6, with glasses",
+  "model_file": "characters/elders/krl_010.glb",
+  "texture_references": [
+    "cotton_saree_krl_010_diff",
+    "cotton_saree_norm"
+  ],
+  "animation_references": {
+    "idle": "animations/F_Standing_Idle_001.glb",
+    "walk": "animations/F_Walk_002.glb",
+    "run": "animations/F_Run_001.glb",
+    "turn": "animations/F_Walk_Strafe_Left_001.glb",
+    "talk": "animations/F_Talking_Variations_001.glb",
+    "sit": "animations/F_Sitting_Idle_001.glb",
+    "gesture": "animations/F_Talking_Variations_003.glb",
+    "look_around": "animations/F_Standing_Idle_Variations_001.glb"
+  },
+  "behaviour_category": "elder",
+  "dialogue": [
+    "പൂന്തോട്ടത്തിൽ നല്ല മഴ കിട്ടി.",
+    "ചായ കുടിച്ചിട്ട് പോകാം."
+  ],
+  "stats": {
+    "vertices": 9104,
+    "joints": 67,
+    "size_kb": 3049.8
+  }
+}

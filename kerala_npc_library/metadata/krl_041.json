@@ -1,0 +1,44 @@
+{
+  "id": "krl_041",
+  "batch": 5,
+  "name": "Varghese Hardware",
+  "malayalam_name": "വർഗ്ഗീസ് പോൾ",
+  "category": "shopkeepers",
+  "age_group": "adult",
+  "age": 49,
+  "occupation": "Hardware Store Owner",
+  "gender": "m",
+  "height_m": 1.74,
+  "build": "broad",
+  "skin_hex": "#c58c64",
+  "hair_hex": "#2b2827",
+  "garment_type": "casual_shirt_trousers",
+  "accessories": [
+    "watch"
+  ],
+  "clothing_description": "Casual Shirt Trousers (checks), top #886e4c, bottom #3c4045, with watch",
+  "model_file": "characters/shopkeepers/krl_041.glb",
+  "texture_references": [
+    "embedded_pbr_maps"
+  ],
+  "animation_references": {
+    "idle": "animations/M_Standing_Idle_001.glb",
+    "walk": "animations/M_Walk_001.glb",
+    "run": "animations/M_Run_001.glb",
+    "turn": "animations/M_Walk_Strafe_Left_002.glb",
+    "talk": "animations/M_Talking_Variations_001.glb",
+    "sit": "animations/M_Sitting_Idle_001.glb",
+    "gesture": "animations/M_Standing_Expressions_001.glb",
+    "look_around": "animations/M_Standing_Idle_Variations_001.glb"
+  },
+  "behaviour_category": "shopkeeper",
+  "dialogue": [
+    "പെയിന്റും ബ്രഷും ഇവിടെയുണ്ട്.",
+    "ബിൽ എഴുതിത്തരാം."
+  ],
+  "stats": {
+    "vertices": 6728,
+    "joints": 67,
+    "size_kb": 871.3
+  }
+}

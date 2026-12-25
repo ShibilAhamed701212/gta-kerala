@@ -6,6 +6,14 @@ import {
   loadKeralaGLBCharacter,
   GLBCharacterController,
 } from '../kerala-characters/glb-character-system.js';
+import {
+  Kerala100WorldManager,
+  KERALA_CATEGORIES,
+} from '../kerala_npc_library/runtime/kerala-npc-library.js?v=solid3';
+import {
+  KeralaVehicleAssetCache,
+  VEHICLE_CATEGORIES,
+} from '../vehicle_library/runtime/kerala-vehicle-loader.js?v=veh2';
 
 const AVATARS = [
   { id: 'sera_hero', name: 'Sera · Kochi Street Legend (Sculpted GLB)', glbPreset: 'sera_hero' },
@@ -171,6 +179,8 @@ class KeralaOpenWorld {
     this.activeAvatar = localStorage.getItem('kerala.avatar.v3') || 'sera_hero';
     this.customHero = null;
     this.glbAssetMgr = new GLBAssetManager(this.T, './kerala-characters/');
+    this.k100Mgr = new Kerala100WorldManager(this.T, this.api, './kerala_npc_library/');
+    this.vehCache = new KeralaVehicleAssetCache(this.T, './vehicle_library/', 16);
     this.glbHeroCtrl = null;
     this.glbHeroData = null;
     this.weapon = 'fists'; // 'fists' | 'lathi'
@@ -218,15 +228,39 @@ class KeralaOpenWorld {
     this.buildBeacon();
     this.applyAmbientCGPBR();
     this.bindDrivableFerrari();
+    this.upgradeStreetVehiclesToGLB();
     this.loadDistrictAssets(this.api.getIdx());
     // Step clear of curb streetlight pole if initial Market Road spawn landed inside it
     if (this.api.getIdx() === 7 && this.api.player.position.x > -135.8 && this.api.player.position.x < -134.0) {
       this.api.player.position.x = -136.6;
     }
     if (this.activeAvatar !== 'hero_mundu') this.switchAvatar(this.activeAvatar, false);
+    this.spawnKerala100Crowd();
     this.updateGtaHud();
     this.startLoop();
     window.KERALA_OW = this;
+  }
+
+  async spawnKerala100Crowd() {
+    const spots = [
+      { x: -136.4, z: 10.5, categories: ['shopkeepers', 'elders'], yaw: 1.5 },
+      { x: -135.8, z: -4.2, categories: ['youth', 'students'], yaw: 0.4 },
+      { x: -136.2, z: -18.5, categories: ['drivers', 'workers'], yaw: 1.9 },
+      { x: -135.9, z: -31.0, categories: ['teachers_healthcare', 'professionals'], yaw: 0.8 },
+      { x: -73.6, z: 8.0, categories: ['shopkeepers', 'farmers'], yaw: -1.6 },
+      { x: -73.8, z: -8.5, categories: ['police'], yaw: -1.4 },
+      { x: -74.0, z: -24.0, categories: ['community_figures', 'elders'], yaw: -1.8 },
+      { x: -73.5, z: -42.0, categories: ['youth', 'children'], yaw: -1.5 },
+      { x: -136.0, z: 24.0, categories: ['fishermen', 'farmers'], yaw: 1.3 },
+      { x: -135.9, z: -48.0, categories: ['students', 'youth'], yaw: 1.7 },
+      { x: -73.8, z: 22.0, categories: ['professionals', 'teachers_healthcare'], yaw: -1.3 },
+      { x: -73.6, z: -58.0, categories: ['workers', 'drivers'], yaw: -1.5 },
+    ];
+    try {
+      await this.k100Mgr.spawnDistrictCrowd(spots);
+    } catch (e) {
+      console.warn('Kerala 100 crowd spawn skipped:', e);
+    }
   }
 
   // Bind real scanned ambientCG 1K-JPG PBR maps directly into active streetMat shader uniforms!
@@ -255,6 +289,48 @@ class KeralaOpenWorld {
         this.streamer.loadTexture('assets/textures/roof/RoofingTiles013A_Color.jpg', true, 1, 1),
       ]);
     } catch {}
+  }
+
+  // Replace primitive box parkedAuto, compact, and patrol vehicles with real CC0 Indian GLBs!
+  async upgradeStreetVehiclesToGLB() {
+    const swaps = [
+      [this.api.parkedAuto, 'auto_bajaj_re'],
+      [this.api.compact, 'retro_ambassador_mk4'],
+      [this.api.patrol, 'emerg_kerala_police_car'],
+    ];
+    for (const [car, vid] of swaps) {
+      if (!car) continue;
+      try {
+        await this.applyCC0VehicleToSlot(car, vid);
+      } catch (e) {
+        console.warn('CC0 vehicle swap skipped:', vid, e);
+      }
+    }
+  }
+
+  async applyCC0VehicleToSlot(car, vid) {
+    const inst = await this.vehCache.instantiate(vid);
+    // Remove previous custom GLB skin if switching repeatedly
+    if (car._keralaGLB) {
+      car.chassis.remove(car._keralaGLB);
+      car._keralaGLB = null;
+    }
+    for (const child of car.chassis.children) {
+      if (!car.beamCones?.includes(child) && !car.flares?.includes(child)) child.visible = false;
+    }
+    for (const w of car.wheels || []) {
+      let p = w;
+      while (p.parent && p.parent !== car.root) p = p.parent;
+      if (p !== car.chassis) p.visible = false;
+    }
+    car.hideDriver = true;
+    inst.root.position.set(0, -0.04, 0);
+    car.chassis.add(inst.root);
+    car._keralaGLB = inst.root;
+    car.glbWheels = inst.wheels.map(w => w.spinPivot);
+    car.glbFrontSteers = inst.wheels.filter(w => w.meta.steer).map(w => w.steerPivot);
+    inst.setLights({ headlightsOn: true, siren: !!inst.meta.has_siren, time: 0.2 });
+    return inst;
   }
 
   // Replace boxy privateCar geometry with real photorealistic Draco ferrari.glb — 100% DRIVABLE!
@@ -335,9 +411,11 @@ class KeralaOpenWorld {
     if (packGroup) packGroup.visible = false;
     if (packStraps) packStraps.visible = false;
 
-    if (def.glbPreset) {
+    if (def.glbPreset || id.startsWith('krl_')) {
       try {
-        const ch = await loadKeralaGLBCharacter(this.T, this.glbAssetMgr, def.glbPreset);
+        const ch = id.startsWith('krl_')
+          ? await this.k100Mgr.cache.loadCharacter(id)
+          : await loadKeralaGLBCharacter(this.T, this.glbAssetMgr, def.glbPreset);
         ch.root.traverse(o => {
           if (o.isMesh || o.isSkinnedMesh) {
             o.layers.enable(3);
@@ -356,7 +434,7 @@ class KeralaOpenWorld {
         if (this.api.lathiMesh) this.api.lathiMesh.visible = false;
         if (notify) {
           this.audio.play('ui', 0.25);
-          this.api.notify('Character · ' + def.name);
+          this.api.notify('Character · ' + (ch.meta?.name || def.name));
         }
       } catch (e) {
         console.warn('GLB avatar load failed, keeping fallback:', e);
@@ -939,18 +1017,23 @@ class KeralaOpenWorld {
     if (journey) {
       const bar = document.createElement('div');
       bar.id = 'owBar';
-      bar.innerHTML = `<button id="owAvatars" title="Switch Kerala Character">Characters</button><button id="owMissions" title="Playable Missions (J)">Missions</button><button id="owEnter" title="Enter Kochi Safe House">Safe House</button>`;
+      bar.innerHTML = `<button id="owAvatars" title="Switch Kerala Character">Characters</button><button id="owGarage" title="Browse & Drive 56 Indian Vehicles">Garage (56)</button><button id="owMissions" title="Playable Missions (J)">Missions</button><button id="owEnter" title="Enter Kochi Safe House">Safe House</button>`;
       journey.appendChild(bar);
+      document.getElementById('owGarage').onclick = () => this.openGaragePanel();
       document.getElementById('owAvatars').onclick = () => this.openAvatarPanel();
       document.getElementById('owMissions').onclick = () => this.openMissionsPanel();
       document.getElementById('owEnter').onclick = () => this.toggleInterior();
     }
   }
 
-  openAvatarPanel() {
+  async openAvatarPanel() {
     const html =
       `<small>AUTHENTIC KERALA CHARACTERS</small><h2>Choose Character</h2>` +
       AVATARS.map(a => `<button class="item ${this.activeAvatar === a.id ? 'active' : ''}" data-av="${a.id}">${a.name}</button>`).join('') +
+      `<hr style="border:0;border-top:1px solid #ffffff22;margin:10px 0">` +
+      `<small>KERALA 100 NPC LIBRARY (100 UNIQUE GLBs)</small>` +
+      `<select id="k100OwCat" style="width:100%;margin:6px 0;padding:6px;border-radius:6px;background:#10221d;color:#fff;border:1px solid #fff3">${KERALA_CATEGORIES.map(c => `<option value="${c.id}">${c.label}</option>`).join('')}</select>` +
+      `<div id="k100OwList" style="max-height:210px;overflow-y:auto;display:flex;flex-direction:column;gap:3px"></div>` +
       `<p><small>G / Click: Attack · 1/2: Fists/Lathi · E: Drive/Enter · J: Missions · T: Malayalam</small></p>`;
     this.api.openPanel(html);
     document.querySelectorAll('[data-av]').forEach(b => {
@@ -959,6 +1042,60 @@ class KeralaOpenWorld {
         this.openAvatarPanel();
       };
     });
+    try {
+      const m = await this.k100Mgr.cache.loadManifest();
+      const catEl = document.getElementById('k100OwCat');
+      const listEl = document.getElementById('k100OwList');
+      const paint = () => {
+        if (!catEl || !listEl) return;
+        const cat = catEl.value;
+        listEl.innerHTML = m.characters
+          .filter(c => cat === 'all' || c.category === cat)
+          .map(c => `<button class="item ${this.activeAvatar === c.id ? 'active' : ''}" data-k100="${c.id}">${c.id} · ${c.name} <small>${c.occupation}</small></button>`)
+          .join('');
+        listEl.querySelectorAll('[data-k100]').forEach(b => {
+          b.onclick = () => { this.switchAvatar(b.dataset.k100, true); this.api.hidePanel(); };
+        });
+      };
+      catEl.onchange = paint;
+      paint();
+    } catch {}
+  }
+
+  async openGaragePanel() {
+    const html =
+      `<small>CC0 1.0 · REAL-SCALE GLB FLEET</small><h2>Kerala Garage (56)</h2>` +
+      `<a class="item" href="vehicle_library/showroom.html" style="display:block;text-align:center;background:#ffe3ab;color:#14322e;font-weight:600;margin-bottom:6px;text-decoration:none">Open Rapier3D Showroom & Test Track ↗</a>` +
+      `<select id="owVehCat" style="width:100%;margin:4px 0 6px;padding:6px;border-radius:6px;background:#10221d;color:#fff;border:1px solid #fff3">${VEHICLE_CATEGORIES.map(c => `<option value="${c.id}">${c.label}</option>`).join('')}</select>` +
+      `<div id="owVehList" style="max-height:240px;overflow-y:auto;display:flex;flex-direction:column;gap:3px"></div>`;
+    this.api.openPanel(html);
+    try {
+      const m = await this.vehCache.loadManifest();
+      const catEl = document.getElementById('owVehCat');
+      const listEl = document.getElementById('owVehList');
+      const paint = () => {
+        const cat = catEl.value;
+        listEl.innerHTML = m.vehicles
+          .filter(v => cat === 'all' || v.category === cat)
+          .map(v => `<button class="item" data-vid="${v.id}">${v.name} <small>${v.wheels.length}W · ${v.mass_kg}kg</small></button>`)
+          .join('');
+        listEl.querySelectorAll('[data-vid]').forEach(b => {
+          b.onclick = async () => {
+            const vid = b.dataset.vid;
+            const slot = this.api.getDriving?.() || this.api.compact;
+            if (slot) {
+              await this.applyCC0VehicleToSlot(slot, vid);
+              this.api.notify(`Loaded ${b.textContent.split(' ')[0]} — press E nearby to drive!`);
+            }
+            this.api.hidePanel();
+          };
+        });
+      };
+      catEl.onchange = paint;
+      paint();
+    } catch (e) {
+      console.warn('Garage load failed:', e);
+    }
   }
 
   openMissionsPanel() {
@@ -1134,6 +1271,9 @@ class KeralaOpenWorld {
         a.wrap.rotation.y = Math.sin(now * 0.0004 + a.phase) * 0.45;
       }
       for (const m of this.mixers) m.update(dt);
+      if (this.k100Mgr && !this.inInterior) {
+        this.k100Mgr.update(dt, this.api.cam, this.api.player?.position);
+      }
 
       this.updateMissionHUD(dt);
       hudTick += dt;

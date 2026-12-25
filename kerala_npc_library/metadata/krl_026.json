@@ -1,0 +1,46 @@
+{
+  "id": "krl_026",
+  "batch": 3,
+  "name": "Akhil Mohan",
+  "malayalam_name": "അഖിൽ മോഹൻ",
+  "category": "students",
+  "age_group": "young_adult",
+  "age": 20,
+  "occupation": "Engineering Student",
+  "gender": "m",
+  "height_m": 1.77,
+  "build": "youth",
+  "skin_hex": "#a86e49",
+  "hair_hex": "#141212",
+  "garment_type": "casual_shirt_trousers",
+  "accessories": [
+    "backpack",
+    "headphones",
+    "watch"
+  ],
+  "clothing_description": "Casual Shirt Trousers (stripes), top #dfd6c2, bottom #3f4938, with backpack, headphones, watch",
+  "model_file": "characters/students/krl_026.glb",
+  "texture_references": [
+    "embedded_pbr_maps"
+  ],
+  "animation_references": {
+    "idle": "animations/M_Standing_Idle_001.glb",
+    "walk": "animations/M_Walk_001.glb",
+    "run": "animations/M_Run_001.glb",
+    "turn": "animations/M_Walk_Strafe_Left_002.glb",
+    "talk": "animations/M_Talking_Variations_001.glb",
+    "sit": "animations/M_Sitting_Idle_001.glb",
+    "gesture": "animations/M_Standing_Expressions_001.glb",
+    "look_around": "animations/M_Standing_Idle_Variations_001.glb"
+  },
+  "behaviour_category": "student",
+  "dialogue": [
+    "കോളേജിൽ ലേറ്റായി!",
+    "ചായ കുടിച്ചിട്ട് ലാബിൽ പോകാം."
+  ],
+  "stats": {
+    "vertices": 6900,
+    "joints": 67,
+    "size_kb": 871.7
+  }
+}

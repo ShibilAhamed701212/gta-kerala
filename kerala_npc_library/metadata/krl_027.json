@@ -1,0 +1,46 @@
+{
+  "id": "krl_027",
+  "batch": 3,
+  "name": "Devika Menon",
+  "malayalam_name": "ദേവിക മേനോൻ",
+  "category": "students",
+  "age_group": "young_adult",
+  "age": 19,
+  "occupation": "Literature Student",
+  "gender": "f",
+  "height_m": 1.6,
+  "build": "slim",
+  "skin_hex": "#b27750",
+  "hair_hex": "#151212",
+  "garment_type": "churidar",
+  "accessories": [
+    "backpack",
+    "book"
+  ],
+  "clothing_description": "Churidar (floral_border), top #e8d7bd, bottom #d9cbb3, with backpack, book",
+  "model_file": "characters/students/krl_027.glb",
+  "texture_references": [
+    "churidar_krl_027_diff",
+    "churidar_norm"
+  ],
+  "animation_references": {
+    "idle": "animations/F_Standing_Idle_001.glb",
+    "walk": "animations/F_Walk_002.glb",
+    "run": "animations/F_Run_001.glb",
+    "turn": "animations/F_Walk_Strafe_Left_001.glb",
+    "talk": "animations/F_Talking_Variations_001.glb",
+    "sit": "animations/F_Sitting_Idle_001.glb",
+    "gesture": "animations/F_Talking_Variations_003.glb",
+    "look_around": "animations/F_Standing_Idle_Variations_001.glb"
+  },
+  "behaviour_category": "student",
+  "dialogue": [
+    "നോട്ട്സ് കോപ്പി എടുക്കാൻ പോകാം!",
+    "ലൈബ്രറിയിൽ കാണാം."
+  ],
+  "stats": {
+    "vertices": 8884,
+    "joints": 67,
+    "size_kb": 3028.9
+  }
+}

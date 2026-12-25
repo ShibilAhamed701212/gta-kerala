@@ -1,0 +1,46 @@
+{
+  "id": "krl_002",
+  "batch": 1,
+  "name": "Meenakshi Amma",
+  "malayalam_name": "മീനാക്ഷി അമ്മ",
+  "category": "elders",
+  "age_group": "senior",
+  "age": 68,
+  "occupation": "Senior Homemaker",
+  "gender": "f",
+  "height_m": 1.56,
+  "build": "elder",
+  "skin_hex": "#a86e49",
+  "hair_hex": "#b7b5b2",
+  "garment_type": "kasavu_saree",
+  "accessories": [
+    "glasses",
+    "mullappoo"
+  ],
+  "clothing_description": "Kasavu Saree (kasavu), top #21593c, bottom #f5efe0, with glasses, mullappoo",
+  "model_file": "characters/elders/krl_002.glb",
+  "texture_references": [
+    "kasavu_saree_krl_002_diff",
+    "kasavu_saree_norm"
+  ],
+  "animation_references": {
+    "idle": "animations/F_Standing_Idle_001.glb",
+    "walk": "animations/F_Walk_002.glb",
+    "run": "animations/F_Run_001.glb",
+    "turn": "animations/F_Walk_Strafe_Left_001.glb",
+    "talk": "animations/F_Talking_Variations_001.glb",
+    "sit": "animations/F_Sitting_Idle_001.glb",
+    "gesture": "animations/F_Talking_Variations_003.glb",
+    "look_around": "animations/F_Standing_Idle_Variations_001.glb"
+  },
+  "behaviour_category": "elder",
+  "dialogue": [
+    "സുഖമാണോ മോനേ?",
+    "അമ്പലത്തിൽ തൊഴുതിട്ട് വരാം."
+  ],
+  "stats": {
+    "vertices": 9170,
+    "joints": 67,
+    "size_kb": 3056.3
+  }
+}

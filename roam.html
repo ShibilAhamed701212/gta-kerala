@@ -33,7 +33,7 @@ footer>div{max-width:66vw;text-shadow:0 2px 7px #0009}#place{font-size:clamp(24p
 @media(max-width:610px){header button,#atlas{font-size:11px;padding:8px 6px}header{left:1vw;right:1vw}#atlas{max-width:64px}#weather{padding:8px 4px}}
 </style>
 <canvas id="view"></canvas><div id="shade"></div>
-<header><a class="pill" id="atlas" href="world.html?v=settlements3">↖ World map</a><div id="hint">WASD move　 ·　 Shift sprint　 ·　 Space jump　 ·　 Drag to look</div><div><button id="hour" title="Change daylight">Cycle</button> <button id="weather" title="Change weather">Auto · Sun</button> <button id="places">Nearby</button> <button id="reset">Respawn</button> <button id="help">?</button></div></header>
+<header><a class="pill" id="atlas" href="world.html?v=settlements3">↖ World map</a><div id="hint">WASD move　 ·　 Shift sprint　 ·　 Space jump　 ·　 Drag to look</div><div><button id="zones" title="Jump to Kochi reference zones">Zones</button> <button id="hour" title="Change daylight">Cycle</button> <button id="weather" title="Change weather">Auto · Sun</button> <button id="places">Nearby</button> <button id="reset">Respawn</button> <button id="help">?</button></div></header>
 <footer><div><small id="mode">On foot</small><h1 id="place">Kerala</h1><div id="road"></div><div id="pos"></div></div><canvas width="300" height="300" id="mini"></canvas></footer>
 <div id="touch"><div id="stick"><i id="knob"></i></div><button id="jump">Jump</button></div>
 <div id="tips" hidden><small>On foot</small><br>WASD or arrows · Move<br>Shift · Sprint　 C · Crouch<br>Space · Jump　 Q / E · Turn<br>Drag · Orbit　 Wheel · Zoom<br>R · Respawn　 M · World map<br>Choose a new spot and press Walk here.<br>Use Cycle for daylight or sunset.<br>Weather cycles automatically. Tap the weather<br>button for sun, rain, mist or clouds.<br>≈ marks estimated widths.</div>
@@ -47,4 +47,4 @@ footer>div{max-width:66vw;text-shadow:0 2px 7px #0009}#place{font-size:clamp(24p
 <div id="credits"><a href="https://openfreemap.org">OpenFreeMap</a> · OpenMapTiles · <a href="https://osm.org/copyright">© OpenStreetMap contributors</a> · <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">Mapzen</a></div>
 <div id="loading"><small>Kerala　 /　 On foot</small><h1>Preparing the landscape</h1><div id="status">Reading roads and elevation…</div><a href="world.html?v=settlements3">Return to world map</a></div>
 <script type="importmap">{"imports":{"three":"./vendor/three/three.module.min.js"}}</script>
-<script type="module" src="src/roam.js?v=district4"></script></html>
+<script type="module" src="src/roam.js?v=kochi1"></script></html>

@@ -1,0 +1,46 @@
+{
+  "id": "krl_062",
+  "batch": 7,
+  "name": "Kuttappan",
+  "malayalam_name": "കുട്ടപ്പൻ",
+  "category": "farmers",
+  "age_group": "adult",
+  "age": 49,
+  "occupation": "Coconut Climber",
+  "gender": "m",
+  "height_m": 1.69,
+  "build": "broad",
+  "skin_hex": "#a86e49",
+  "hair_hex": "#282524",
+  "garment_type": "lungi",
+  "accessories": [
+    "thorthu",
+    "headwrap"
+  ],
+  "clothing_description": "Lungi (checks), top #635341, bottom #42593b, with thorthu, headwrap",
+  "model_file": "characters/farmers/krl_062.glb",
+  "texture_references": [
+    "lungi_krl_062_diff",
+    "lungi_norm"
+  ],
+  "animation_references": {
+    "idle": "animations/M_Standing_Idle_001.glb",
+    "walk": "animations/M_Walk_001.glb",
+    "run": "animations/M_Run_001.glb",
+    "turn": "animations/M_Walk_Strafe_Left_002.glb",
+    "talk": "animations/M_Talking_Variations_001.glb",
+    "sit": "animations/M_Sitting_Idle_001.glb",
+    "gesture": "animations/M_Standing_Expressions_001.glb",
+    "look_around": "animations/M_Standing_Idle_Variations_001.glb"
+  },
+  "behaviour_category": "farmer",
+  "dialogue": [
+    "തേങ്ങ ഇടാൻ കയറുവാ!",
+    "മാറി നിൽക്കണേ താഴെ."
+  ],
+  "stats": {
+    "vertices": 7957,
+    "joints": 67,
+    "size_kb": 998.2
+  }
+}

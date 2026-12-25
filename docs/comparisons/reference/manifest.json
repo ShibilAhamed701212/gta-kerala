@@ -1,0 +1,125 @@
+{
+  "generatedAt": "2026-12-25T06:45:31Z",
+  "zones": [
+    {
+      "id": "fort_kochi",
+      "name": "Fort Kochi",
+      "center": [
+        9.9658,
+        76.2428
+      ],
+      "osmReference": {
+        "file": "reference/fort_kochi-osm.png",
+        "zoom": 16,
+        "tilesFetched": 9,
+        "source": "OpenStreetMap Standard Cartography",
+        "license": "ODbL 1.0 (\u00a9 OpenStreetMap contributors)"
+      },
+      "satelliteReference": {
+        "file": "reference/fort_kochi-sentinel.jpg",
+        "zoom": 14,
+        "tilesFetched": 9,
+        "source": "EOxCloudless Sentinel-2 2025 Composite",
+        "license": "CC BY-NC-SA 4.0 (\u00a9 EOX IT Services GmbH / Copernicus)"
+      },
+      "wikimediaGeosearch": {
+        "status": "ok",
+        "hits": [
+          "File:Warping equipment for display.jpg",
+          "File:Charka for display.jpg",
+          "File:Cochin church (6659404861).jpg"
+        ]
+      }
+    },
+    {
+      "id": "mattancherry",
+      "name": "Mattancherry & Jew Town",
+      "center": [
+        9.9577,
+        76.2598
+      ],
+      "osmReference": {
+        "file": "reference/mattancherry-osm.png",
+        "zoom": 16,
+        "tilesFetched": 9,
+        "source": "OpenStreetMap Standard Cartography",
+        "license": "ODbL 1.0 (\u00a9 OpenStreetMap contributors)"
+      },
+      "satelliteReference": {
+        "file": "reference/mattancherry-sentinel.jpg",
+        "zoom": 14,
+        "tilesFetched": 8,
+        "source": "EOxCloudless Sentinel-2 2025 Composite",
+        "license": "CC BY-NC-SA 4.0 (\u00a9 EOX IT Services GmbH / Copernicus)"
+      },
+      "wikimediaGeosearch": {
+        "status": "ok",
+        "hits": [
+          "File:Jew town mattancherry.jpg",
+          "File:Ernakulam city views (89).jpg",
+          "File:2025 - Jew Town (India) - 01.jpg"
+        ]
+      }
+    },
+    {
+      "id": "ernakulam_market",
+      "name": "Ernakulam Market & Broadway",
+      "center": [
+        9.97592,
+        76.28046
+      ],
+      "osmReference": {
+        "file": "reference/ernakulam_market-osm.png",
+        "zoom": 16,
+        "tilesFetched": 9,
+        "source": "OpenStreetMap Standard Cartography",
+        "license": "ODbL 1.0 (\u00a9 OpenStreetMap contributors)"
+      },
+      "satelliteReference": {
+        "file": "reference/ernakulam_market-sentinel.jpg",
+        "zoom": 14,
+        "tilesFetched": 8,
+        "source": "EOxCloudless Sentinel-2 2025 Composite",
+        "license": "CC BY-NC-SA 4.0 (\u00a9 EOX IT Services GmbH / Copernicus)"
+      },
+      "wikimediaGeosearch": {
+        "status": "ok",
+        "hits": [
+          "File:Old Jewish Cemetery of Ernakulam - 19.jpg",
+          "File:Old Jewish Cemetery of Ernakulam - 18.jpg",
+          "File:Old Jewish Cemetery of Ernakulam - 17.jpg"
+        ]
+      }
+    },
+    {
+      "id": "panampilly_nagar",
+      "name": "Panampilly Nagar",
+      "center": [
+        9.96,
+        76.295
+      ],
+      "osmReference": {
+        "file": "reference/panampilly_nagar-osm.png",
+        "zoom": 16,
+        "tilesFetched": 9,
+        "source": "OpenStreetMap Standard Cartography",
+        "license": "ODbL 1.0 (\u00a9 OpenStreetMap contributors)"
+      },
+      "satelliteReference": {
+        "file": "reference/panampilly_nagar-sentinel.jpg",
+        "zoom": 14,
+        "tilesFetched": 9,
+        "source": "EOxCloudless Sentinel-2 2025 Composite",
+        "license": "CC BY-NC-SA 4.0 (\u00a9 EOX IT Services GmbH / Copernicus)"
+      },
+      "wikimediaGeosearch": {
+        "status": "ok",
+        "hits": [
+          "File:Acteur de Kathakali (Kochi, Inde) (14219962516).jpg",
+          "File:Actor of Kathakali (Kochi,India) - Facial expression-09.jpg",
+          "File:Actor of Kathakali (Kochi,India) - Facial expression-03.jpg"
+        ]
+      }
+    }
+  ]
+}

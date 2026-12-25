@@ -1,0 +1,46 @@
+{
+  "id": "krl_073",
+  "batch": 8,
+  "name": "Sajna HR",
+  "malayalam_name": "സജ്ന അബ്ദുള്ള",
+  "category": "professionals",
+  "age_group": "adult",
+  "age": 31,
+  "occupation": "HR Executive",
+  "gender": "f",
+  "height_m": 1.64,
+  "build": "average",
+  "skin_hex": "#9d6442",
+  "hair_hex": "#141111",
+  "garment_type": "churidar",
+  "accessories": [
+    "lanyard",
+    "watch"
+  ],
+  "clothing_description": "Churidar (solid), top #6b2c4e, bottom #f2e8dc, with lanyard, watch",
+  "model_file": "characters/professionals/krl_073.glb",
+  "texture_references": [
+    "churidar_krl_073_diff",
+    "churidar_norm"
+  ],
+  "animation_references": {
+    "idle": "animations/F_Standing_Idle_001.glb",
+    "walk": "animations/F_Walk_002.glb",
+    "run": "animations/F_Run_001.glb",
+    "turn": "animations/F_Walk_Strafe_Left_001.glb",
+    "talk": "animations/F_Talking_Variations_001.glb",
+    "sit": "animations/F_Sitting_Idle_001.glb",
+    "gesture": "animations/F_Talking_Variations_003.glb",
+    "look_around": "animations/F_Standing_Idle_Variations_001.glb"
+  },
+  "behaviour_category": "professional",
+  "dialogue": [
+    "ഇന്റർവ്യൂ ഷെഡ്യൂൾ ചെയ്തു.",
+    "വെൽക്കം ടു കൊച്ചി ഓഫീസ്!"
+  ],
+  "stats": {
+    "vertices": 14504,
+    "joints": 67,
+    "size_kb": 3412.4
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "id": "krl_037",
+  "batch": 4,
+  "name": "Leela Amma",
+  "malayalam_name": "ലീല അമ്മ",
+  "category": "shopkeepers",
+  "age_group": "adult",
+  "age": 51,
+  "occupation": "Spice & Grocery Owner",
+  "gender": "f",
+  "height_m": 1.58,
+  "build": "average",
+  "skin_hex": "#9d6442",
+  "hair_hex": "#231f1e",
+  "garment_type": "cotton_saree",
+  "accessories": [
+    "glasses"
+  ],
+  "clothing_description": "Cotton Saree (floral_border), top #a64d27, bottom #e8d7bd, with glasses",
+  "model_file": "characters/shopkeepers/krl_037.glb",
+  "texture_references": [
+    "cotton_saree_krl_037_diff",
+    "cotton_saree_norm"
+  ],
+  "animation_references": {
+    "idle": "animations/F_Standing_Idle_001.glb",
+    "walk": "animations/F_Walk_002.glb",
+    "run": "animations/F_Run_001.glb",
+    "turn": "animations/F_Walk_Strafe_Left_001.glb",
+    "talk": "animations/F_Talking_Variations_001.glb",
+    "sit": "animations/F_Sitting_Idle_001.glb",
+    "gesture": "animations/F_Talking_Variations_003.glb",
+    "look_around": "animations/F_Standing_Idle_Variations_001.glb"
+  },
+  "behaviour_category": "shopkeeper",
+  "dialogue": [
+    "നല്ല കുരുമുളകും ഏലക്കായും ഉണ്ട്.",
+    "ബാക്കി പൈസ ഇതാ."
+  ],
+  "stats": {
+    "vertices": 9104,
+    "joints": 67,
+    "size_kb": 3047.4
+  }
+}

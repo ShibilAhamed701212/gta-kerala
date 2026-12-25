@@ -1,0 +1,45 @@
+{
+  "id": "krl_063",
+  "batch": 7,
+  "name": "Mathew Rubber",
+  "malayalam_name": "മാത്യു വർഗ്ഗീസ്",
+  "category": "farmers",
+  "age_group": "adult",
+  "age": 47,
+  "occupation": "Rubber Tapper",
+  "gender": "m",
+  "height_m": 1.72,
+  "build": "average",
+  "skin_hex": "#b27750",
+  "hair_hex": "#262322",
+  "garment_type": "lungi",
+  "accessories": [
+    "thorthu"
+  ],
+  "clothing_description": "Lungi (checks), top #4a5449, bottom #6e342d, with thorthu",
+  "model_file": "characters/farmers/krl_063.glb",
+  "texture_references": [
+    "lungi_krl_063_diff",
+    "lungi_norm"
+  ],
+  "animation_references": {
+    "idle": "animations/M_Standing_Idle_001.glb",
+    "walk": "animations/M_Walk_001.glb",
+    "run": "animations/M_Run_001.glb",
+    "turn": "animations/M_Walk_Strafe_Left_002.glb",
+    "talk": "animations/M_Talking_Variations_001.glb",
+    "sit": "animations/M_Sitting_Idle_001.glb",
+    "gesture": "animations/M_Standing_Expressions_001.glb",
+    "look_around": "animations/M_Standing_Idle_Variations_001.glb"
+  },
+  "behaviour_category": "farmer",
+  "dialogue": [
+    "വെളുപ്പിന് ടാപ്പിംഗ് കഴിഞ്ഞു.",
+    "പാൽ ഷീറ്റാക്കാൻ വയ്ക്കുവാ."
+  ],
+  "stats": {
+    "vertices": 8196,
+    "joints": 67,
+    "size_kb": 1297.8
+  }
+}

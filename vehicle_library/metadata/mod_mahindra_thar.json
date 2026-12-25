@@ -1,0 +1,118 @@
+{
+  "id": "mod_mahindra_thar",
+  "name": "Mahindra Thar 4x4",
+  "category": "modern_cars",
+  "profile": "suv",
+  "model_path": "modern_cars/mod_mahindra_thar.glb",
+  "dimensions": {
+    "width": 1.82,
+    "height": 1.86,
+    "length": 3.99
+  },
+  "mass_kg": 1740,
+  "cargo_load_kg": 0,
+  "plate": "KL 07 87",
+  "wheels": [
+    {
+      "name": "Wheel_FL",
+      "pos": [
+        -0.8099,
+        0.38,
+        1.197
+      ],
+      "radius": 0.38,
+      "width": 0.24,
+      "steer": true
+    },
+    {
+      "name": "Wheel_FR",
+      "pos": [
+        0.8099,
+        0.38,
+        1.197
+      ],
+      "radius": 0.38,
+      "width": 0.24,
+      "steer": true
+    },
+    {
+      "name": "Wheel_RL",
+      "pos": [
+        -0.8099,
+        0.38,
+        -1.2369
+      ],
+      "radius": 0.38,
+      "width": 0.24,
+      "steer": false
+    },
+    {
+      "name": "Wheel_RR",
+      "pos": [
+        0.8099,
+        0.38,
+        -1.2369
+      ],
+      "radius": 0.38,
+      "width": 0.24,
+      "steer": false
+    }
+  ],
+  "wheel_radius": 0.38,
+  "physics": {
+    "wheelCount": 4,
+    "driveWheels": "awd",
+    "steerWheels": [
+      0,
+      1
+    ],
+    "wheelRadius": 0.38,
+    "wheelWidth": 0.24,
+    "suspensionRest": 0.36,
+    "suspensionStiffness": 34.0,
+    "suspensionCompression": 4.5,
+    "suspensionRelaxation": 3.9,
+    "maxSuspensionTravel": 0.25,
+    "maxSuspensionForce": 75000,
+    "frictionSlip": 2.25,
+    "sideFrictionStiffness": 1.85,
+    "maxEngineForce": 5400,
+    "maxBrakeForce": 78,
+    "handbrakeForce": 130,
+    "maxSteerAngle": 0.54,
+    "topSpeedKmh": 145,
+    "reverseSpeedKmh": 32,
+    "idleRpm": 780,
+    "redlineRpm": 5200,
+    "gearRatios": [
+      3.85,
+      2.22,
+      1.48,
+      1.0,
+      0.79,
+      0.65
+    ],
+    "reverseRatio": -3.4,
+    "finalDrive": 4.1,
+    "fuelCapacityL": 60.0,
+    "fuelBurnRate": 0.11,
+    "cogYOffset": 0.05,
+    "bodyRollScale": 1.15,
+    "antiRollAssist": 0.7,
+    "audioProfile": "diesel_suv",
+    "description": "Indian AWD SUV/4x4: high ground clearance, long suspension travel, strong low-end torque"
+  },
+  "audio_profile": "diesel_suv",
+  "has_siren": false,
+  "has_air_horn": false,
+  "license": {
+    "spdx": "CC0-1.0",
+    "label": "CC0 1.0 Universal (Public Domain)",
+    "source_url": "https://mint.gg/free-3d-models/off-road-4x4-vehicle",
+    "attribution_required": false
+  },
+  "stats": {
+    "vertices": 23076,
+    "size_kb": 1307.6
+  }
+}

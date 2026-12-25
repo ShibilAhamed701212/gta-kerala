@@ -1,0 +1,335 @@
+{
+  "generatedAt": "2026-12-25T06:40:21Z",
+  "crs": "EPSG:4326",
+  "sources": [
+    {
+      "name": "OpenStreetMap via Overpass API",
+      "license": "ODbL 1.0",
+      "url": "https://www.openstreetmap.org/copyright"
+    },
+    {
+      "name": "AWS Terrain Tiles (Terrarium z14)",
+      "license": "Public / Mapzen Joerd Attribution",
+      "url": "https://registry.opendata.aws/terrain-tiles/"
+    },
+    {
+      "name": "Copernicus DEM GLO-30 (verified reachable)",
+      "license": "Free/Open Copernicus License",
+      "url": "https://copernicus-dem-30m.s3.amazonaws.com/"
+    }
+  ],
+  "zones": [
+    {
+      "id": "fort_kochi",
+      "name": "Fort Kochi",
+      "shortName": "Fort Kochi",
+      "character": "coastal_heritage",
+      "district": "Ernakulam",
+      "taluk": "Kochi",
+      "center": [
+        9.9658,
+        76.2428
+      ],
+      "bbox": [
+        9.9595,
+        76.2365,
+        9.9708,
+        76.2485
+      ],
+      "description": "Portuguese/Dutch/British colonial heritage quarter, Princess Street, Santa Cruz Basilica, Delta Study, waterfront warehouses & rain-tree avenues.",
+      "start": [
+        3,
+        23
+      ],
+      "bearing": 15,
+      "aerialOffset": [
+        85,
+        115,
+        95
+      ],
+      "sourceDate": "2026-12-25T06:38:48Z",
+      "bundleFile": "assets/maps/kochi/fort_kochi.bin",
+      "bundleBytesGz": 238564,
+      "bundleBytesRaw": 1704989,
+      "stats": {
+        "buildings": 1856,
+        "waterways": 6,
+        "waterPolygons": 5,
+        "landusePolygons": 43,
+        "barriers": 3,
+        "pois": 499,
+        "tagCoverage": {
+          "total": 1856,
+          "withLevels": 23,
+          "withHeight": 3,
+          "withRoof": 1,
+          "withName": 112,
+          "withSpecificType": 90,
+          "withHeritage": 3,
+          "withMaterial": 0,
+          "multipolygons": 1
+        }
+      },
+      "dem": {
+        "source": "AWS Terrain Tiles (Terrarium z14, ~9.5 m/px)",
+        "copernicusBackup": "Copernicus_DSM_COG_10_N09_00_E076_00_DEM (30m COG reachable on S3)",
+        "tiles": [
+          {
+            "z": 14,
+            "x": 11661,
+            "y": 7735,
+            "minM": 0.0,
+            "maxM": 14.33,
+            "meanM": 3.04
+          },
+          {
+            "z": 14,
+            "x": 11661,
+            "y": 7736,
+            "minM": 0.0,
+            "maxM": 22.94,
+            "meanM": 2.92
+          },
+          {
+            "z": 14,
+            "x": 11662,
+            "y": 7735,
+            "minM": 0.0,
+            "maxM": 25.99,
+            "meanM": 2.52
+          },
+          {
+            "z": 14,
+            "x": 11662,
+            "y": 7736,
+            "minM": 0.0,
+            "maxM": 36.04,
+            "meanM": 6.37
+          }
+        ],
+        "minM": 0.0,
+        "medianM": 2.38,
+        "p95M": 10.8,
+        "maxM": 36.04
+      }
+    },
+    {
+      "id": "mattancherry",
+      "name": "Mattancherry & Jew Town",
+      "shortName": "Mattancherry",
+      "character": "historic_trade",
+      "district": "Ernakulam",
+      "taluk": "Kochi",
+      "center": [
+        9.9577,
+        76.2598
+      ],
+      "bbox": [
+        9.9525,
+        76.2535,
+        9.9635,
+        76.265
+      ],
+      "description": "Dense organic historic urban blocks, Jew Town Road, Paradesi Synagogue & Dutch Palace quarter, spice warehouses, narrow commercial shophouses.",
+      "start": [
+        0,
+        0
+      ],
+      "bearing": 180,
+      "aerialOffset": [
+        75,
+        105,
+        85
+      ],
+      "sourceDate": "2026-12-25T06:37:50Z",
+      "bundleFile": "assets/maps/kochi/mattancherry.bin",
+      "bundleBytesGz": 175311,
+      "bundleBytesRaw": 1120614,
+      "stats": {
+        "buildings": 1173,
+        "waterways": 1,
+        "waterPolygons": 6,
+        "landusePolygons": 7,
+        "barriers": 1,
+        "pois": 103,
+        "tagCoverage": {
+          "total": 1173,
+          "withLevels": 1,
+          "withHeight": 0,
+          "withRoof": 0,
+          "withName": 39,
+          "withSpecificType": 23,
+          "withHeritage": 1,
+          "withMaterial": 0,
+          "multipolygons": 1
+        }
+      },
+      "dem": {
+        "source": "AWS Terrain Tiles (Terrarium z14, ~9.5 m/px)",
+        "copernicusBackup": "Copernicus_DSM_COG_10_N09_00_E076_00_DEM (30m COG reachable on S3)",
+        "tiles": [
+          {
+            "z": 14,
+            "x": 11662,
+            "y": 7736,
+            "minM": 0.0,
+            "maxM": 36.04,
+            "meanM": 6.37
+          }
+        ],
+        "minM": 0.0,
+        "medianM": 7.17,
+        "p95M": 11.25,
+        "maxM": 36.04
+      }
+    },
+    {
+      "id": "ernakulam_market",
+      "name": "Ernakulam Market & Broadway",
+      "shortName": "Ernakulam Market",
+      "character": "dense_commercial",
+      "district": "Ernakulam",
+      "taluk": "Kanayannur",
+      "center": [
+        9.97592,
+        76.28046
+      ],
+      "bbox": [
+        9.97,
+        76.274,
+        9.982,
+        76.287
+      ],
+      "description": "Continuous commercial shop frontages, Market Road, Broadway pedestrian bazaar, market halls, mixed-use buildings & dense signage.",
+      "start": [
+        0,
+        0
+      ],
+      "bearing": 166,
+      "aerialOffset": [
+        75,
+        100,
+        90
+      ],
+      "sourceDate": "2026-12-25T06:37:50Z",
+      "bundleFile": "assets/maps/kochi/ernakulam_market.bin",
+      "bundleBytesGz": 203049,
+      "bundleBytesRaw": 1267919,
+      "stats": {
+        "buildings": 1146,
+        "waterways": 0,
+        "waterPolygons": 6,
+        "landusePolygons": 25,
+        "barriers": 24,
+        "pois": 649,
+        "tagCoverage": {
+          "total": 1146,
+          "withLevels": 24,
+          "withHeight": 1,
+          "withRoof": 3,
+          "withName": 118,
+          "withSpecificType": 306,
+          "withHeritage": 1,
+          "withMaterial": 2,
+          "multipolygons": 1
+        }
+      },
+      "dem": {
+        "source": "AWS Terrain Tiles (Terrarium z14, ~9.5 m/px)",
+        "copernicusBackup": "Copernicus_DSM_COG_10_N09_00_E076_00_DEM (30m COG reachable on S3)",
+        "tiles": [
+          {
+            "z": 14,
+            "x": 11663,
+            "y": 7735,
+            "minM": 0.0,
+            "maxM": 21.73,
+            "meanM": 5.48
+          }
+        ],
+        "minM": 0.0,
+        "medianM": 6.41,
+        "p95M": 11.31,
+        "maxM": 21.73
+      }
+    },
+    {
+      "id": "panampilly_nagar",
+      "name": "Panampilly Nagar",
+      "shortName": "Panampilly Nagar",
+      "character": "planned_residential",
+      "district": "Ernakulam",
+      "taluk": "Kanayannur",
+      "center": [
+        9.96,
+        76.295
+      ],
+      "bbox": [
+        9.9545,
+        76.2885,
+        9.966,
+        76.302
+      ],
+      "description": "Planned residential grid, detached modern Kerala houses & villas, apartment complexes, compound walls, driveways & lush gardens.",
+      "start": [
+        0,
+        0
+      ],
+      "bearing": 102,
+      "aerialOffset": [
+        80,
+        105,
+        85
+      ],
+      "sourceDate": "2026-12-25T06:38:48Z",
+      "bundleFile": "assets/maps/kochi/panampilly_nagar.bin",
+      "bundleBytesGz": 216377,
+      "bundleBytesRaw": 2213084,
+      "stats": {
+        "buildings": 2297,
+        "waterways": 2,
+        "waterPolygons": 2,
+        "landusePolygons": 92,
+        "barriers": 55,
+        "pois": 813,
+        "tagCoverage": {
+          "total": 2297,
+          "withLevels": 308,
+          "withHeight": 1,
+          "withRoof": 42,
+          "withName": 192,
+          "withSpecificType": 1498,
+          "withHeritage": 0,
+          "withMaterial": 0,
+          "multipolygons": 0
+        }
+      },
+      "dem": {
+        "source": "AWS Terrain Tiles (Terrarium z14, ~9.5 m/px)",
+        "copernicusBackup": "Copernicus_DSM_COG_10_N09_00_E076_00_DEM (30m COG reachable on S3)",
+        "tiles": [
+          {
+            "z": 14,
+            "x": 11663,
+            "y": 7736,
+            "minM": 0.0,
+            "maxM": 20.78,
+            "meanM": 4.67
+          },
+          {
+            "z": 14,
+            "x": 11664,
+            "y": 7736,
+            "minM": 0.0,
+            "maxM": 19.17,
+            "meanM": 6.23
+          }
+        ],
+        "minM": 0.0,
+        "medianM": 5.72,
+        "p95M": 10.36,
+        "maxM": 20.78
+      }
+    }
+  ]
+}

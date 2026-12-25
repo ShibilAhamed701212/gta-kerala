@@ -1,0 +1,46 @@
+{
+  "id": "krl_039",
+  "batch": 4,
+  "name": "Soman Textiles",
+  "malayalam_name": "സോമൻ നായർ",
+  "category": "shopkeepers",
+  "age_group": "adult",
+  "age": 54,
+  "occupation": "Textile Shop Owner",
+  "gender": "m",
+  "height_m": 1.7,
+  "build": "broad",
+  "skin_hex": "#b27750",
+  "hair_hex": "#42403f",
+  "garment_type": "mundu",
+  "accessories": [
+    "glasses",
+    "watch"
+  ],
+  "clothing_description": "Mundu (solid), top #ede6d4, bottom #f4efe2, with glasses, watch",
+  "model_file": "characters/shopkeepers/krl_039.glb",
+  "texture_references": [
+    "mundu_krl_039_diff",
+    "mundu_norm"
+  ],
+  "animation_references": {
+    "idle": "animations/M_Standing_Idle_001.glb",
+    "walk": "animations/M_Walk_001.glb",
+    "run": "animations/M_Run_001.glb",
+    "turn": "animations/M_Walk_Strafe_Left_002.glb",
+    "talk": "animations/M_Talking_Variations_001.glb",
+    "sit": "animations/M_Sitting_Idle_001.glb",
+    "gesture": "animations/M_Standing_Expressions_001.glb",
+    "look_around": "animations/M_Standing_Idle_Variations_001.glb"
+  },
+  "behaviour_category": "shopkeeper",
+  "dialogue": [
+    "കസവ് സാരി ഇവിടെ നോക്കൂ!",
+    "വില കുറച്ച് തരാം."
+  ],
+  "stats": {
+    "vertices": 8682,
+    "joints": 67,
+    "size_kb": 1319.5
+  }
+}

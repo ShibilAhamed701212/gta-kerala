@@ -1,0 +1,45 @@
+{
+  "id": "krl_093",
+  "batch": 10,
+  "name": "Appu",
+  "malayalam_name": "അപ്പു",
+  "category": "children",
+  "age_group": "teen",
+  "age": 13,
+  "occupation": "Teen School Boy",
+  "gender": "m",
+  "height_m": 1.52,
+  "build": "child",
+  "skin_hex": "#b77d56",
+  "hair_hex": "#161313",
+  "garment_type": "school_uniform",
+  "accessories": [
+    "backpack",
+    "watch"
+  ],
+  "clothing_description": "School Uniform (solid), top #e8edf2, bottom #3a4149, with backpack, watch",
+  "model_file": "characters/children/krl_093.glb",
+  "texture_references": [
+    "embedded_pbr_maps"
+  ],
+  "animation_references": {
+    "idle": "animations/M_Standing_Idle_001.glb",
+    "walk": "animations/M_Walk_001.glb",
+    "run": "animations/M_Run_001.glb",
+    "turn": "animations/M_Walk_Strafe_Left_002.glb",
+    "talk": "animations/M_Talking_Variations_001.glb",
+    "sit": "animations/M_Sitting_Idle_001.glb",
+    "gesture": "animations/M_Standing_Expressions_001.glb",
+    "look_around": "animations/M_Standing_Idle_Variations_001.glb"
+  },
+  "behaviour_category": "child",
+  "dialogue": [
+    "ക്രിക്കറ്റ് കളിക്കാൻ വാ!",
+    "ഹോംവർക്ക് കഴിഞ്ഞിട്ടില്ല."
+  ],
+  "stats": {
+    "vertices": 7362,
+    "joints": 67,
+    "size_kb": 1172.5
+  }
+}

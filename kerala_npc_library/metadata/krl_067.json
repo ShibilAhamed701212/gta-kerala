@@ -1,0 +1,45 @@
+{
+  "id": "krl_067",
+  "batch": 7,
+  "name": "Ibrahim Banana",
+  "malayalam_name": "ഇബ്രാഹിം",
+  "category": "farmers",
+  "age_group": "adult",
+  "age": 45,
+  "occupation": "Banana Planter",
+  "gender": "m",
+  "height_m": 1.74,
+  "build": "broad",
+  "skin_hex": "#8b5435",
+  "hair_hex": "#22201f",
+  "garment_type": "lungi",
+  "accessories": [
+    "thorthu"
+  ],
+  "clothing_description": "Lungi (checks), top #d4d8dc, bottom #2c4f69, with thorthu",
+  "model_file": "characters/farmers/krl_067.glb",
+  "texture_references": [
+    "lungi_krl_067_diff",
+    "lungi_norm"
+  ],
+  "animation_references": {
+    "idle": "animations/M_Standing_Idle_001.glb",
+    "walk": "animations/M_Walk_001.glb",
+    "run": "animations/M_Run_001.glb",
+    "turn": "animations/M_Walk_Strafe_Left_002.glb",
+    "talk": "animations/M_Talking_Variations_001.glb",
+    "sit": "animations/M_Sitting_Idle_001.glb",
+    "gesture": "animations/M_Standing_Expressions_001.glb",
+    "look_around": "animations/M_Standing_Idle_Variations_001.glb"
+  },
+  "behaviour_category": "farmer",
+  "dialogue": [
+    "നേന്ത്രക്കുലയ്ക്ക് നല്ല തൂക്കമുണ്ട്!",
+    "ഓണത്തിനാ കച്ചവടം."
+  ],
+  "stats": {
+    "vertices": 8196,
+    "joints": 67,
+    "size_kb": 1307.8
+  }
+}

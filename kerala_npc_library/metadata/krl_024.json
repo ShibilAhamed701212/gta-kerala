@@ -1,0 +1,45 @@
+{
+  "id": "krl_024",
+  "batch": 3,
+  "name": "Reshma Suresh",
+  "malayalam_name": "രേഷ്മ സുരേഷ്",
+  "category": "youth",
+  "age_group": "young_adult",
+  "age": 25,
+  "occupation": "Travel Vlogger",
+  "gender": "f",
+  "height_m": 1.66,
+  "build": "youth",
+  "skin_hex": "#ca936c",
+  "hair_hex": "#161212",
+  "garment_type": "streetwear",
+  "accessories": [
+    "backpack",
+    "sunglasses"
+  ],
+  "clothing_description": "Streetwear (solid), top #3a7563, bottom #2d3238, with backpack, sunglasses",
+  "model_file": "characters/youth/krl_024.glb",
+  "texture_references": [
+    "embedded_pbr_maps"
+  ],
+  "animation_references": {
+    "idle": "animations/F_Standing_Idle_001.glb",
+    "walk": "animations/F_Walk_002.glb",
+    "run": "animations/F_Run_001.glb",
+    "turn": "animations/F_Walk_Strafe_Left_001.glb",
+    "talk": "animations/F_Talking_Variations_001.glb",
+    "sit": "animations/F_Sitting_Idle_001.glb",
+    "gesture": "animations/F_Talking_Variations_003.glb",
+    "look_around": "animations/F_Standing_Idle_Variations_001.glb"
+  },
+  "behaviour_category": "youth",
+  "dialogue": [
+    "മൂന്നാറിലേക്ക് റോഡ് ട്രിപ്പ് പോകാം!",
+    "ഹൗസ് ബോട്ട് ബുക്ക് ചെയ്തു."
+  ],
+  "stats": {
+    "vertices": 13880,
+    "joints": 67,
+    "size_kb": 3300.1
+  }
+}

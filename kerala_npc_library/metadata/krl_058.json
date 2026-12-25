@@ -1,0 +1,43 @@
+{
+  "id": "krl_058",
+  "batch": 6,
+  "name": "Thresiamma",
+  "malayalam_name": "ത്രേസ്യാമ്മ",
+  "category": "fishermen",
+  "age_group": "adult",
+  "age": 50,
+  "occupation": "Dried Fish Seller",
+  "gender": "f",
+  "height_m": 1.56,
+  "build": "average",
+  "skin_hex": "#c1865f",
+  "hair_hex": "#383433",
+  "garment_type": "cotton_saree",
+  "accessories": [],
+  "clothing_description": "Cotton Saree (floral_border), top #8f523a, bottom #e8d8c2",
+  "model_file": "characters/fishermen/krl_058.glb",
+  "texture_references": [
+    "cotton_saree_krl_058_diff",
+    "cotton_saree_norm"
+  ],
+  "animation_references": {
+    "idle": "animations/F_Standing_Idle_001.glb",
+    "walk": "animations/F_Walk_002.glb",
+    "run": "animations/F_Run_001.glb",
+    "turn": "animations/F_Walk_Strafe_Left_001.glb",
+    "talk": "animations/F_Talking_Variations_001.glb",
+    "sit": "animations/F_Sitting_Idle_001.glb",
+    "gesture": "animations/F_Talking_Variations_003.glb",
+    "look_around": "animations/F_Standing_Idle_Variations_001.glb"
+  },
+  "behaviour_category": "fisherman",
+  "dialogue": [
+    "നല്ല ഉണക്കമീൻ ഉണ്ട്!",
+    "വില പേശണ്ട, നല്ല സാധനമാ."
+  ],
+  "stats": {
+    "vertices": 9104,
+    "joints": 67,
+    "size_kb": 3039.1
+  }
+}

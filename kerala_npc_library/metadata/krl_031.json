@@ -1,0 +1,46 @@
+{
+  "id": "krl_031",
+  "batch": 4,
+  "name": "Malavika Nair",
+  "malayalam_name": "മാളവിക നായർ",
+  "category": "students",
+  "age_group": "young_adult",
+  "age": 20,
+  "occupation": "Commerce Student",
+  "gender": "f",
+  "height_m": 1.61,
+  "build": "youth",
+  "skin_hex": "#8b5435",
+  "hair_hex": "#151212",
+  "garment_type": "churidar",
+  "accessories": [
+    "backpack",
+    "watch"
+  ],
+  "clothing_description": "Churidar (solid), top #c95c68, bottom #f4ebd9, with backpack, watch",
+  "model_file": "characters/students/krl_031.glb",
+  "texture_references": [
+    "churidar_krl_031_diff",
+    "churidar_norm"
+  ],
+  "animation_references": {
+    "idle": "animations/F_Standing_Idle_001.glb",
+    "walk": "animations/F_Walk_002.glb",
+    "run": "animations/F_Run_001.glb",
+    "turn": "animations/F_Walk_Strafe_Left_001.glb",
+    "talk": "animations/F_Talking_Variations_001.glb",
+    "sit": "animations/F_Sitting_Idle_001.glb",
+    "gesture": "animations/F_Talking_Variations_003.glb",
+    "look_around": "animations/F_Standing_Idle_Variations_001.glb"
+  },
+  "behaviour_category": "student",
+  "dialogue": [
+    "സെമിനാർ സ്ലൈഡ്സ് തയ്യാറായി.",
+    "ഹോസ്റ്റൽ ബസ് പോയോ?"
+  ],
+  "stats": {
+    "vertices": 14528,
+    "joints": 67,
+    "size_kb": 3421.5
+  }
+}

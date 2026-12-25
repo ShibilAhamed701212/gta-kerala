@@ -1,0 +1,120 @@
+{
+  "id": "truck_ashok_leyland",
+  "name": "Ashok Leyland Indian Truck",
+  "category": "trucks",
+  "profile": "truck",
+  "model_path": "trucks/truck_ashok_leyland.glb",
+  "dimensions": {
+    "width": 2.5,
+    "height": 3.55,
+    "length": 8.4
+  },
+  "mass_kg": 11800,
+  "cargo_load_kg": 8000,
+  "plate": "KL 07 95",
+  "wheels": [
+    {
+      "name": "Wheel_FL",
+      "pos": [
+        -1.1125,
+        0.46,
+        2.604
+      ],
+      "radius": 0.46,
+      "width": 0.26,
+      "steer": true
+    },
+    {
+      "name": "Wheel_FR",
+      "pos": [
+        1.1125,
+        0.46,
+        2.604
+      ],
+      "radius": 0.46,
+      "width": 0.26,
+      "steer": true
+    },
+    {
+      "name": "Wheel_RL",
+      "pos": [
+        -1.1125,
+        0.46,
+        -2.52
+      ],
+      "radius": 0.46,
+      "width": 0.26,
+      "steer": false
+    },
+    {
+      "name": "Wheel_RR",
+      "pos": [
+        1.1125,
+        0.46,
+        -2.52
+      ],
+      "radius": 0.46,
+      "width": 0.26,
+      "steer": false
+    }
+  ],
+  "wheel_radius": 0.46,
+  "physics": {
+    "wheelCount": 4,
+    "driveWheels": "rwd",
+    "steerWheels": [
+      0,
+      1
+    ],
+    "wheelRadius": 0.46,
+    "wheelWidth": 0.26,
+    "suspensionRest": 0.4,
+    "suspensionStiffness": 44.0,
+    "suspensionCompression": 6.0,
+    "suspensionRelaxation": 5.0,
+    "maxSuspensionTravel": 0.24,
+    "maxSuspensionForce": 240000,
+    "frictionSlip": 1.65,
+    "sideFrictionStiffness": 1.5,
+    "maxEngineForce": 15000,
+    "maxBrakeForce": 195,
+    "handbrakeForce": 310,
+    "maxSteerAngle": 0.48,
+    "topSpeedKmh": 88,
+    "reverseSpeedKmh": 18,
+    "idleRpm": 650,
+    "redlineRpm": 3200,
+    "gearRatios": [
+      5.4,
+      3.3,
+      2.15,
+      1.45,
+      1.0,
+      0.78
+    ],
+    "reverseRatio": -4.6,
+    "finalDrive": 4.5,
+    "fuelCapacityL": 160.0,
+    "fuelBurnRate": 0.24,
+    "cogYOffset": 0.2,
+    "bodyRollScale": 1.1,
+    "antiRollAssist": 0.8,
+    "audioProfile": "diesel_bus",
+    "description": "Commercial Indian lorry/truck: load-heavy mass, slow acceleration, long braking",
+    "cargoLoadKg": 8000,
+    "hasAirHorn": true
+  },
+  "audio_profile": "diesel_bus",
+  "has_siren": false,
+  "has_air_horn": true,
+  "license": {
+    "spdx": "CC0-1.0",
+    "label": "CC0 1.0 Universal (Public Domain)",
+    "source_url": "https://mint.gg/free-3d-models/indian-decorated-truck",
+    "attribution_required": false
+  },
+  "stats": {
+    "vertices": 24123,
+    "size_kb": 1367.0
+  }
+}

@@ -42,7 +42,7 @@ export function corridor(roads){
  for(let i=floor(x/32);i<=floor(X/32);i++)for(let j=floor(y/32);j<=floor(Y/32);j++)fn(id(i*32,j*32))
  }
  for(const road of roads){
- const line=road.loops[0],r=road.w/2+(road.w>=5?1.65:road.w>=3?1.12:.42)
+ const line=road.loops[0],r=road.w/2+(road.w>=5?1.85:road.w>=3?1.22:.45)
  for(let k=1;k<line.length;k++){
  const a=line[k-1],b=line[k],dx=b.x-a.x,dy=b.y-a.y,L=hypot(dx,dy)
  if(L<.01)continue

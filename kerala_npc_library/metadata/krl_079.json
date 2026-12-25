@@ -1,0 +1,46 @@
+{
+  "id": "krl_079",
+  "batch": 8,
+  "name": "Prof. Kurian",
+  "malayalam_name": "പ്രൊഫ. കുര്യൻ",
+  "category": "teachers_healthcare",
+  "age_group": "adult",
+  "age": 56,
+  "occupation": "College Professor",
+  "gender": "m",
+  "height_m": 1.74,
+  "build": "average",
+  "skin_hex": "#8b5435",
+  "hair_hex": "#7d7a77",
+  "garment_type": "casual_shirt_trousers",
+  "accessories": [
+    "glasses",
+    "book",
+    "watch"
+  ],
+  "clothing_description": "Casual Shirt Trousers (solid), top #ebe2ce, bottom #35373b, with glasses, book, watch",
+  "model_file": "characters/teachers_healthcare/krl_079.glb",
+  "texture_references": [
+    "embedded_pbr_maps"
+  ],
+  "animation_references": {
+    "idle": "animations/M_Standing_Idle_001.glb",
+    "walk": "animations/M_Walk_001.glb",
+    "run": "animations/M_Run_001.glb",
+    "turn": "animations/M_Walk_Strafe_Left_002.glb",
+    "talk": "animations/M_Talking_Variations_001.glb",
+    "sit": "animations/M_Sitting_Idle_001.glb",
+    "gesture": "animations/M_Standing_Expressions_001.glb",
+    "look_around": "animations/M_Standing_Idle_Variations_001.glb"
+  },
+  "behaviour_category": "teacher_healthcare",
+  "dialogue": [
+    "നല്ല ചോദ്യം, നമുക്ക് ചർച്ച ചെയ്യാം.",
+    "അറ്റൻഡൻസ് പ്രധാനമാണ്."
+  ],
+  "stats": {
+    "vertices": 7090,
+    "joints": 67,
+    "size_kb": 872.1
+  }
+}

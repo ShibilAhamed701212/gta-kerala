@@ -1,0 +1,45 @@
+{
+  "id": "krl_025",
+  "batch": 3,
+  "name": "Aravind Sankar",
+  "malayalam_name": "അരവിന്ദ് ശങ്കർ",
+  "category": "youth",
+  "age_group": "young_adult",
+  "age": 23,
+  "occupation": "Music Guitarist",
+  "gender": "m",
+  "height_m": 1.77,
+  "build": "slim",
+  "skin_hex": "#9d6442",
+  "hair_hex": "#161313",
+  "garment_type": "casual_shirt_trousers",
+  "accessories": [
+    "headphones",
+    "watch"
+  ],
+  "clothing_description": "Casual Shirt Trousers (solid), top #dfd3bb, bottom #31373d, with headphones, watch",
+  "model_file": "characters/youth/krl_025.glb",
+  "texture_references": [
+    "embedded_pbr_maps"
+  ],
+  "animation_references": {
+    "idle": "animations/M_Standing_Idle_001.glb",
+    "walk": "animations/M_Walk_001.glb",
+    "run": "animations/M_Run_001.glb",
+    "turn": "animations/M_Walk_Strafe_Left_002.glb",
+    "talk": "animations/M_Talking_Variations_001.glb",
+    "sit": "animations/M_Sitting_Idle_001.glb",
+    "gesture": "animations/M_Standing_Expressions_001.glb",
+    "look_around": "animations/M_Standing_Idle_Variations_001.glb"
+  },
+  "behaviour_category": "youth",
+  "dialogue": [
+    "പുതിയ പാട്ട് കമ്പോസ് ചെയ്യുവാ.",
+    "ഈവനിംഗ് ജാമിംഗിന് വാ."
+  ],
+  "stats": {
+    "vertices": 6804,
+    "joints": 67,
+    "size_kb": 859.5
+  }
+}

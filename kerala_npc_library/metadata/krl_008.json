@@ -1,0 +1,45 @@
+{
+  "id": "krl_008",
+  "batch": 1,
+  "name": "Fathima Umma",
+  "malayalam_name": "ഫാത്തിമ ഉമ്മ",
+  "category": "elders",
+  "age_group": "senior",
+  "age": 70,
+  "occupation": "Elder Matriarch",
+  "gender": "f",
+  "height_m": 1.55,
+  "build": "elder",
+  "skin_hex": "#ad724c",
+  "hair_hex": "#b0aeab",
+  "garment_type": "cotton_saree",
+  "accessories": [
+    "glasses"
+  ],
+  "clothing_description": "Cotton Saree (floral_border), top #275966, bottom #214d58, with glasses",
+  "model_file": "characters/elders/krl_008.glb",
+  "texture_references": [
+    "cotton_saree_krl_008_diff",
+    "cotton_saree_norm"
+  ],
+  "animation_references": {
+    "idle": "animations/F_Standing_Idle_001.glb",
+    "walk": "animations/F_Walk_002.glb",
+    "run": "animations/F_Run_001.glb",
+    "turn": "animations/F_Walk_Strafe_Left_001.glb",
+    "talk": "animations/F_Talking_Variations_001.glb",
+    "sit": "animations/F_Sitting_Idle_001.glb",
+    "gesture": "animations/F_Talking_Variations_003.glb",
+    "look_around": "animations/F_Standing_Idle_Variations_001.glb"
+  },
+  "behaviour_category": "elder",
+  "dialogue": [
+    "ഭക്ഷണം കഴിച്ചോ മക്കളേ?",
+    "വെയിലിൽ അധികം നടക്കണ്ട."
+  ],
+  "stats": {
+    "vertices": 9104,
+    "joints": 67,
+    "size_kb": 3022.5
+  }
+}

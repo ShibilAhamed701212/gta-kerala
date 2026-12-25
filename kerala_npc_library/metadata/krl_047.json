@@ -1,0 +1,45 @@
+{
+  "id": "krl_047",
+  "batch": 5,
+  "name": "Manoj Taxi",
+  "malayalam_name": "മനോജ് പിള്ള",
+  "category": "drivers",
+  "age_group": "adult",
+  "age": 41,
+  "occupation": "Tourist Taxi Driver",
+  "gender": "m",
+  "height_m": 1.75,
+  "build": "average",
+  "skin_hex": "#a16845",
+  "hair_hex": "#181515",
+  "garment_type": "casual_shirt_trousers",
+  "accessories": [
+    "sunglasses",
+    "watch"
+  ],
+  "clothing_description": "Casual Shirt Trousers (solid), top #eef1f5, bottom #29303b, with sunglasses, watch",
+  "model_file": "characters/drivers/krl_047.glb",
+  "texture_references": [
+    "embedded_pbr_maps"
+  ],
+  "animation_references": {
+    "idle": "animations/M_Standing_Idle_001.glb",
+    "walk": "animations/M_Walk_001.glb",
+    "run": "animations/M_Run_001.glb",
+    "turn": "animations/M_Walk_Strafe_Left_002.glb",
+    "talk": "animations/M_Talking_Variations_001.glb",
+    "sit": "animations/M_Sitting_Idle_001.glb",
+    "gesture": "animations/M_Standing_Expressions_001.glb",
+    "look_around": "animations/M_Standing_Idle_Variations_001.glb"
+  },
+  "behaviour_category": "driver",
+  "dialogue": [
+    "എയർപോർട്ട് പിക്കപ്പ് ഉണ്ടോ?",
+    "മൂന്നാർ യാത്രയ്ക്ക് വണ്ടി റെഡി."
+  ],
+  "stats": {
+    "vertices": 6868,
+    "joints": 67,
+    "size_kb": 861.8
+  }
+}

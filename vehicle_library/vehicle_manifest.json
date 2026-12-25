@@ -1,0 +1,6322 @@
+{
+  "version": "veh2",
+  "total_vehicles": 56,
+  "counts": {
+    "autos": 6,
+    "retro_cars": 9,
+    "modern_cars": 10,
+    "buses": 7,
+    "motorcycles": 8,
+    "trucks": 8,
+    "emergency": 4,
+    "government": 4
+  },
+  "physics_engine": "Rapier3D 0.14.0 DynamicRayCastVehicleController",
+  "vehicles": [
+    {
+      "id": "auto_bajaj_compact",
+      "name": "Bajaj Compact Yellow-Black",
+      "category": "autos",
+      "profile": "auto",
+      "model_path": "autos/auto_bajaj_compact.glb",
+      "dimensions": {
+        "width": 1.286,
+        "height": 1.76,
+        "length": 2.62
+      },
+      "mass_kg": 370,
+      "cargo_load_kg": 0,
+      "plate": "KL 07 77",
+      "wheels": [
+        {
+          "name": "Wheel_F",
+          "pos": [
+            0.0,
+            0.22,
+            0.8908
+          ],
+          "radius": 0.22,
+          "width": 0.14,
+          "steer": true
+        },
+        {
+          "name": "Wheel_RL",
+          "pos": [
+            -0.5658,
+            0.22,
+            -0.8122
+          ],
+          "radius": 0.22,
+          "width": 0.14,
+          "steer": false
+        },
+        {
+          "name": "Wheel_RR",
+          "pos": [
+            0.5658,
+            0.22,
+            -0.8122
+          ],
+          "radius": 0.22,
+          "width": 0.14,
+          "steer": false
+        }
+      ],
+      "wheel_radius": 0.22,
+      "physics": {
+        "wheelCount": 3,
+        "driveWheels": "rwd",
+        "steerWheels": [
+          0
+        ],
+        "wheelRadius": 0.22,
+        "wheelWidth": 0.14,
+        "suspensionRest": 0.24,
+        "suspensionStiffness": 34.0,
+        "suspensionCompression": 4.2,
+        "suspensionRelaxation": 3.4,
+        "maxSuspensionTravel": 0.16,
+        "maxSuspensionForce": 18000,
+        "frictionSlip": 1.65,
+        "sideFrictionStiffness": 1.4,
+        "maxEngineForce": 1550,
+        "maxBrakeForce": 38,
+        "handbrakeForce": 75,
+        "maxSteerAngle": 0.72,
+        "topSpeedKmh": 58,
+        "reverseSpeedKmh": 18,
+        "idleRpm": 950,
+        "redlineRpm": 5600,
+        "gearRatios": [
+          3.9,
+          2.35,
+          1.55,
+          1.12
+        ],
+        "reverseRatio": -3.6,
+        "finalDrive": 4.8,
+        "fuelCapacityL": 8.0,
+        "fuelBurnRate": 0.04,
+        "cogYOffset": 0.16,
+        "bodyRollScale": 1.45,
+        "antiRollAssist": 0.55,
+        "audioProfile": "auto_2stroke",
+        "description": "3-wheel Kerala auto-rickshaw: sharp front steer, RWD, high CoG body roll, buzzing 2-stroke"
+      },
+      "audio_profile": "auto_2stroke",
+      "has_siren": false,
+      "has_air_horn": false,
+      "license": {
+        "spdx": "CC0-1.0",
+        "label": "CC0 1.0 Universal (Public Domain)",
+        "source_url": "https://mint.gg/free-3d-models/auto-rickshaw",
+        "attribution_required": false
+      },
+      "stats": {
+        "vertices": 18220,
+        "size_kb": 1109.9
+      }
+    },
+    {
+      "id": "auto_bajaj_re",
+      "name": "Bajaj RE Kerala Passenger",
+      "category": "autos",
+      "profile": "auto",
+      "model_path": "autos/auto_bajaj_re.glb",
+      "dimensions": {
+        "width": 1.38,
+        "height": 1.78,
+        "length": 2.65
+      },
+      "mass_kg": 380,
+      "cargo_load_kg": 0,
+      "plate": "KL 07 15",
+      "wheels": [
+        {
+          "name": "Wheel_F",
+          "pos": [
+            0.0,
+            0.22,
+            0.901
+          ],
+          "radius": 0.22,
+          "width": 0.14,
+          "steer": true
+        },
+        {
+          "name": "Wheel_RL",
+          "pos": [
+            -0.6072,
+            0.22,
+            -0.8215
+          ],
+          "radius": 0.22,
+          "width": 0.14,
+          "steer": false
+        },
+        {
+          "name": "Wheel_RR",
+          "pos": [
+            0.6072,
+            0.22,
+            -0.8215
+          ],
+          "radius": 0.22,
+          "width": 0.14,
+          "steer": false
+        }
+      ],
+      "wheel_radius": 0.22,
+      "physics": {
+        "wheelCount": 3,
+        "driveWheels": "rwd",
+        "steerWheels": [
+          0
+        ],
+        "wheelRadius": 0.22,
+        "wheelWidth": 0.14,
+        "suspensionRest": 0.24,
+        "suspensionStiffness": 34.0,
+        "suspensionCompression": 4.2,
+        "suspensionRelaxation": 3.4,
+        "maxSuspensionTravel": 0.16,
+        "maxSuspensionForce": 18000,
+        "frictionSlip": 1.65,
+        "sideFrictionStiffness": 1.4,
+        "maxEngineForce": 1550,
+        "maxBrakeForce": 38,
+        "handbrakeForce": 75,
+        "maxSteerAngle": 0.72,
+        "topSpeedKmh": 58,
+        "reverseSpeedKmh": 18,
+        "idleRpm": 950,
+        "redlineRpm": 5600,
+        "gearRatios": [
+          3.9,
+          2.35,
+          1.55,
+          1.12
+        ],
+        "reverseRatio": -3.6,
+        "finalDrive": 4.8,
+        "fuelCapacityL": 8.0,
+        "fuelBurnRate": 0.04,
+        "cogYOffset": 0.16,
+        "bodyRollScale": 1.45,
+        "antiRollAssist": 0.55,
+        "audioProfile": "auto_2stroke",
+        "description": "3-wheel Kerala auto-rickshaw: sharp front steer, RWD, high CoG body roll, buzzing 2-stroke"
+      },
+      "audio_profile": "auto_2stroke",
+      "has_siren": false,
+      "has_air_horn": false,
+      "license": {
+        "spdx": "CC0-1.0",
+        "label": "CC0 1.0 Universal (Public Domain)",
+        "source_url": "https://mint.gg/free-3d-models/indian-auto-rickshaw",
+        "attribution_required": false
+      },
+      "stats": {
+        "vertices": 17717,
+        "size_kb": 1058.9
+      }
+    },
+    {
+      "id": "auto_cargo_ape",
+      "name": "Kerala Cargo Auto-Rickshaw",
+      "category": "autos",
+      "profile": "auto",
+      "model_path": "autos/auto_cargo_ape.glb",
+      "dimensions": {
+        "width": 1.48,
+        "height": 1.86,
+        "length": 3.05
+      },
+      "mass_kg": 560,
+      "cargo_load_kg": 280,
+      "plate": "KL 07 84",
+      "wheels": [
+        {
+          "name": "Wheel_F",
+          "pos": [
+            0.0,
+            0.22,
+            1.037
+          ],
+          "radius": 0.22,
+          "width": 0.14,
+          "steer": true
+        },
+        {
+          "name": "Wheel_RL",
+          "pos": [
+            -0.6512,
+            0.22,
+            -0.9455
+          ],
+          "radius": 0.22,
+          "width": 0.14,
+          "steer": false
+        },
+        {
+          "name": "Wheel_RR",
+          "pos": [
+            0.6512,
+            0.22,
+            -0.9455
+          ],
+          "radius": 0.22,
+          "width": 0.14,
+          "steer": false
+        }
+      ],
+      "wheel_radius": 0.22,
+      "physics": {
+        "wheelCount": 3,
+        "driveWheels": "rwd",
+        "steerWheels": [
+          0
+        ],
+        "wheelRadius": 0.22,
+        "wheelWidth": 0.14,
+        "suspensionRest": 0.24,
+        "suspensionStiffness": 34.0,
+        "suspensionCompression": 4.2,
+        "suspensionRelaxation": 3.4,
+        "maxSuspensionTravel": 0.16,
+        "maxSuspensionForce": 18000,
+        "frictionSlip": 1.65,
+        "sideFrictionStiffness": 1.4,
+        "maxEngineForce": 1550,
+        "maxBrakeForce": 38,
+        "handbrakeForce": 75,
+        "maxSteerAngle": 0.72,
+        "topSpeedKmh": 58,
+        "reverseSpeedKmh": 18,
+        "idleRpm": 950,
+        "redlineRpm": 5600,
+        "gearRatios": [
+          3.9,
+          2.35,
+          1.55,
+          1.12
+        ],
+        "reverseRatio": -3.6,
+        "finalDrive": 4.8,
+        "fuelCapacityL": 8.0,
+        "fuelBurnRate": 0.04,
+        "cogYOffset": 0.16,
+        "bodyRollScale": 1.45,
+        "antiRollAssist": 0.55,
+        "audioProfile": "auto_2stroke",
+        "description": "3-wheel Kerala auto-rickshaw: sharp front steer, RWD, high CoG body roll, buzzing 2-stroke",
+        "cargoLoadKg": 280
+      },
+      "audio_profile": "auto_2stroke",
+      "has_siren": false,
+      "has_air_horn": false,
+      "license": {
+        "spdx": "CC0-1.0",
+        "label": "CC0 1.0 Universal (Public Domain)",
+        "source_url": "https://mint.gg/free-3d-models/cargo-auto-rickshaw",
+        "attribution_required": false
+      },
+      "stats": {
+        "vertices": 19251,
+        "size_kb": 1152.1
+      }
+    },
+    {
+      "id": "auto_electric_eauto",
+      "name": "Kerala Electric E-Auto",
+      "category": "autos",
+      "profile": "auto",
+      "model_path": "autos/auto_electric_eauto.glb",
+      "dimensions": {
+        "width": 1.227,
+        "height": 1.78,
+        "length": 2.7
+      },
+      "mass_kg": 410,
+      "cargo_load_kg": 0,
+      "plate": "KL 07 66",
+      "wheels": [
+        {
+          "name": "Wheel_F",
+          "pos": [
+            0.0,
+            0.22,
+            0.918
+          ],
+          "radius": 0.22,
+          "width": 0.14,
+          "steer": true
+        },
+        {
+          "name": "Wheel_RL",
+          "pos": [
+            -0.5399,
+            0.22,
+            -0.837
+          ],
+          "radius": 0.22,
+          "width": 0.14,
+          "steer": false
+        },
+        {
+          "name": "Wheel_RR",
+          "pos": [
+            0.5399,
+            0.22,
+            -0.837
+          ],
+          "radius": 0.22,
+          "width": 0.14,
+          "steer": false
+        }
+      ],
+      "wheel_radius": 0.22,
+      "physics": {
+        "wheelCount": 3,
+        "driveWheels": "rwd",
+        "steerWheels": [
+          0
+        ],
+        "wheelRadius": 0.22,
+        "wheelWidth": 0.14,
+        "suspensionRest": 0.24,
+        "suspensionStiffness": 34.0,
+        "suspensionCompression": 4.2,
+        "suspensionRelaxation": 3.4,
+        "maxSuspensionTravel": 0.16,
+        "maxSuspensionForce": 18000,
+        "frictionSlip": 1.65,
+        "sideFrictionStiffness": 1.4,
+        "maxEngineForce": 1550,
+        "maxBrakeForce": 38,
+        "handbrakeForce": 75,
+        "maxSteerAngle": 0.72,
+        "topSpeedKmh": 58,
+        "reverseSpeedKmh": 18,
+        "idleRpm": 950,
+        "redlineRpm": 5600,
+        "gearRatios": [
+          3.9,
+          2.35,
+          1.55,
+          1.12
+        ],
+        "reverseRatio": -3.6,
+        "finalDrive": 4.8,
+        "fuelCapacityL": 8.0,
+        "fuelBurnRate": 0.04,
+        "cogYOffset": 0.16,
+        "bodyRollScale": 1.45,
+        "antiRollAssist": 0.55,
+        "audioProfile": "scooter_cvt",
+        "description": "3-wheel Kerala auto-rickshaw: sharp front steer, RWD, high CoG body roll, buzzing 2-stroke"
+      },
+      "audio_profile": "scooter_cvt",
+      "has_siren": false,
+      "has_air_horn": false,
+      "license": {
+        "spdx": "CC0-1.0",
+        "label": "CC0 1.0 Universal (Public Domain)",
+        "source_url": "https://mint.gg/free-3d-models/electric-rickshaw",
+        "attribution_required": false
+      },
+      "stats": {
+        "vertices": 17956,
+        "size_kb": 1118.6
+      }
+    },
+    {
+      "id": "auto_kerala_classic",
+      "name": "Classic Kerala Three-Wheeler",
+      "category": "autos",
+      "profile": "auto",
+      "model_path": "autos/auto_kerala_classic.glb",
+      "dimensions": {
+        "width": 1.36,
+        "height": 1.949,
+        "length": 2.75
+      },
+      "mass_kg": 395,
+      "cargo_load_kg": 0,
+      "plate": "KL 07 25",
+      "wheels": [
+        {
+          "name": "Wheel_F",
+          "pos": [
+            0.0,
+            0.22,
+            0.935
+          ],
+          "radius": 0.22,
+          "width": 0.14,
+          "steer": true
+        },
+        {
+          "name": "Wheel_RL",
+          "pos": [
+            -0.5984,
+            0.22,
+            -0.8525
+          ],
+          "radius": 0.22,
+          "width": 0.14,
+          "steer": false
+        },
+        {
+          "name": "Wheel_RR",
+          "pos": [
+            0.5984,
+            0.22,
+            -0.8525
+          ],
+          "radius": 0.22,
+          "width": 0.14,
+          "steer": false
+        }
+      ],
+      "wheel_radius": 0.22,
+      "physics": {
+        "wheelCount": 3,
+        "driveWheels": "rwd",
+        "steerWheels": [
+          0
+        ],
+        "wheelRadius": 0.22,
+        "wheelWidth": 0.14,
+        "suspensionRest": 0.24,
+        "suspensionStiffness": 34.0,
+        "suspensionCompression": 4.2,
+        "suspensionRelaxation": 3.4,
+        "maxSuspensionTravel": 0.16,
+        "maxSuspensionForce": 18000,
+        "frictionSlip": 1.65,
+        "sideFrictionStiffness": 1.4,
+        "maxEngineForce": 1550,
+        "maxBrakeForce": 38,
+        "handbrakeForce": 75,
+        "maxSteerAngle": 0.72,
+        "topSpeedKmh": 58,
+        "reverseSpeedKmh": 18,
+        "idleRpm": 950,
+        "redlineRpm": 5600,
+        "gearRatios": [
+          3.9,
+          2.35,
+          1.55,
+          1.12
+        ],
+        "reverseRatio": -3.6,
+        "finalDrive": 4.8,
+        "fuelCapacityL": 8.0,
+        "fuelBurnRate": 0.04,
+        "cogYOffset": 0.16,
+        "bodyRollScale": 1.45,
+        "antiRollAssist": 0.55,
+        "audioProfile": "auto_2stroke",
+        "description": "3-wheel Kerala auto-rickshaw: sharp front steer, RWD, high CoG body roll, buzzing 2-stroke"
+      },
+      "audio_profile": "auto_2stroke",
+      "has_siren": false,
+      "has_air_horn": false,
+      "license": {
+        "spdx": "CC0-1.0",
+        "label": "CC0 1.0 Universal (Public Domain)",
+        "source_url": "https://mint.gg/free-3d-models/thai-tuk-tuk",
+        "attribution_required": false
+      },
+      "stats": {
+        "vertices": 19165,
+        "size_kb": 1186.6
+      }
+    },
+    {
+      "id": "auto_piaggio_ape",
+      "name": "Piaggio Ape Classic",
+      "category": "autos",
+      "profile": "auto",
+      "model_path": "autos/auto_piaggio_ape.glb",
+      "dimensions": {
+        "width": 1.297,
+        "height": 1.82,
+        "length": 2.85
+      },
+      "mass_kg": 420,
+      "cargo_load_kg": 0,
+      "plate": "KL 07 38",
+      "wheels": [
+        {
+          "name": "Wheel_F",
+          "pos": [
+            0.0,
+            0.22,
+            0.969
+          ],
+          "radius": 0.22,
+          "width": 0.14,
+          "steer": true
+        },
+        {
+          "name": "Wheel_RL",
+          "pos": [
+            -0.5707,
+            0.22,
+            -0.8835
+          ],
+          "radius": 0.22,
+          "width": 0.14,
+          "steer": false
+        },
+        {
+          "name": "Wheel_RR",
+          "pos": [
+            0.5707,
+            0.22,
+            -0.8835
+          ],
+          "radius": 0.22,
+          "width": 0.14,
+          "steer": false
+        }
+      ],
+      "wheel_radius": 0.22,
+      "physics": {
+        "wheelCount": 3,
+        "driveWheels": "rwd",
+        "steerWheels": [
+          0
+        ],
+        "wheelRadius": 0.22,
+        "wheelWidth": 0.14,
+        "suspensionRest": 0.24,
+        "suspensionStiffness": 34.0,
+        "suspensionCompression": 4.2,
+        "suspensionRelaxation": 3.4,
+        "maxSuspensionTravel": 0.16,
+        "maxSuspensionForce": 18000,
+        "frictionSlip": 1.65,
+        "sideFrictionStiffness": 1.4,
+        "maxEngineForce": 1550,
+        "maxBrakeForce": 38,
+        "handbrakeForce": 75,
+        "maxSteerAngle": 0.72,
+        "topSpeedKmh": 58,
+        "reverseSpeedKmh": 18,
+        "idleRpm": 950,
+        "redlineRpm": 5600,
+        "gearRatios": [
+          3.9,
+          2.35,
+          1.55,
+          1.12
+        ],
+        "reverseRatio": -3.6,
+        "finalDrive": 4.8,
+        "fuelCapacityL": 8.0,
+        "fuelBurnRate": 0.04,
+        "cogYOffset": 0.16,
+        "bodyRollScale": 1.45,
+        "antiRollAssist": 0.55,
+        "audioProfile": "auto_2stroke",
+        "description": "3-wheel Kerala auto-rickshaw: sharp front steer, RWD, high CoG body roll, buzzing 2-stroke"
+      },
+      "audio_profile": "auto_2stroke",
+      "has_siren": false,
+      "has_air_horn": false,
+      "license": {
+        "spdx": "CC0-1.0",
+        "label": "CC0 1.0 Universal (Public Domain)",
+        "source_url": "https://mint.gg/free-3d-models/motorcycle-rickshaw",
+        "attribution_required": false
+      },
+      "stats": {
+        "vertices": 21438,
+        "size_kb": 1285.4
+      }
+    },
+    {
+      "id": "retro_ambassador_classic",
+      "name": "Ambassador Classic White",
+      "category": "retro_cars",
+      "profile": "retro_car",
+      "model_path": "retro_cars/retro_ambassador_classic.glb",
+      "dimensions": {
+        "width": 1.72,
+        "height": 1.609,
+        "length": 4.38
+      },
+      "mass_kg": 1210,
+      "cargo_load_kg": 0,
+      "plate": "KL 07 47",
+      "wheels": [
+        {
+          "name": "Wheel_FL",
+          "pos": [
+            -0.7654,
+            0.31,
+            1.314
+          ],
+          "radius": 0.31,
+          "width": 0.19,
+          "steer": true
+        },
+        {
+          "name": "Wheel_FR",
+          "pos": [
+            0.7654,
+            0.31,
+            1.314
+          ],
+          "radius": 0.31,
+          "width": 0.19,
+          "steer": true
+        },
+        {
+          "name": "Wheel_RL",
+          "pos": [
+            -0.7654,
+            0.31,
+            -1.3578
+          ],
+          "radius": 0.31,
+          "width": 0.19,
+          "steer": false
+        },
+        {
+          "name": "Wheel_RR",
+          "pos": [
+            0.7654,
+            0.31,
+            -1.3578
+          ],
+          "radius": 0.31,
+          "width": 0.19,
+          "steer": false
+        }
+      ],
+      "wheel_radius": 0.31,
+      "physics": {
+        "wheelCount": 4,
+        "driveWheels": "rwd",
+        "steerWheels": [
+          0,
+          1
+        ],
+        "wheelRadius": 0.31,
+        "wheelWidth": 0.19,
+        "suspensionRest": 0.32,
+        "suspensionStiffness": 24.0,
+        "suspensionCompression": 3.2,
+        "suspensionRelaxation": 2.9,
+        "maxSuspensionTravel": 0.22,
+        "maxSuspensionForce": 48000,
+        "frictionSlip": 1.85,
+        "sideFrictionStiffness": 1.6,
+        "maxEngineForce": 2900,
+        "maxBrakeForce": 52,
+        "handbrakeForce": 95,
+        "maxSteerAngle": 0.58,
+        "topSpeedKmh": 115,
+        "reverseSpeedKmh": 28,
+        "idleRpm": 800,
+        "redlineRpm": 5400,
+        "gearRatios": [
+          3.55,
+          2.15,
+          1.42,
+          1.0,
+          0.82
+        ],
+        "reverseRatio": -3.2,
+        "finalDrive": 4.1,
+        "fuelCapacityL": 45.0,
+        "fuelBurnRate": 0.09,
+        "cogYOffset": -0.05,
+        "bodyRollScale": 1.25,
+        "antiRollAssist": 0.6,
+        "audioProfile": "retro_car",
+        "description": "Classic heavy Indian sedan: soft plush suspension, buoyant roll, throaty vintage exhaust"
+      },
+      "audio_profile": "retro_car",
+      "has_siren": false,
+      "has_air_horn": false,
+      "license": {
+        "spdx": "CC0-1.0",
+        "label": "CC0 1.0 Universal (Public Domain)",
+        "source_url": "https://mint.gg/free-3d-models/1950s-classic-sedan",
+        "attribution_required": false
+      },
+      "stats": {
+        "vertices": 15653,
+        "size_kb": 1009.5
+      }
+    },
+    {
+      "id": "retro_ambassador_mk4",
+      "name": "Hindustan Ambassador Mark IV",
+      "category": "retro_cars",
+      "profile": "retro_car",
+      "model_path": "retro_cars/retro_ambassador_mk4.glb",
+      "dimensions": {
+        "width": 1.7,
+        "height": 1.62,
+        "length": 4.33
+      },
+      "mass_kg": 1180,
+      "cargo_load_kg": 0,
+      "plate": "KL 07 78",
+      "wheels": [
+        {
+          "name": "Wheel_FL",
+          "pos": [
+            -0.7565,
+            0.31,
+            1.299
+          ],
+          "radius": 0.31,
+          "width": 0.19,
+          "steer": true
+        },
+        {
+          "name": "Wheel_FR",
+          "pos": [
+            0.7565,
+            0.31,
+            1.299
+          ],
+          "radius": 0.31,
+          "width": 0.19,
+          "steer": true
+        },
+        {
+          "name": "Wheel_RL",
+          "pos": [
+            -0.7565,
+            0.31,
+            -1.3423
+          ],
+          "radius": 0.31,
+          "width": 0.19,
+          "steer": false
+        },
+        {
+          "name": "Wheel_RR",
+          "pos": [
+            0.7565,
+            0.31,
+            -1.3423
+          ],
+          "radius": 0.31,
+          "width": 0.19,
+          "steer": false
+        }
+      ],
+      "wheel_radius": 0.31,
+      "physics": {
+        "wheelCount": 4,
+        "driveWheels": "rwd",
+        "steerWheels": [
+          0,
+          1
+        ],
+        "wheelRadius": 0.31,
+        "wheelWidth": 0.19,
+        "suspensionRest": 0.32,
+        "suspensionStiffness": 24.0,
+        "suspensionCompression": 3.2,
+        "suspensionRelaxation": 2.9,
+        "maxSuspensionTravel": 0.22,
+        "maxSuspensionForce": 48000,
+        "frictionSlip": 1.85,
+        "sideFrictionStiffness": 1.6,
+        "maxEngineForce": 2900,
+        "maxBrakeForce": 52,
+        "handbrakeForce": 95,
+        "maxSteerAngle": 0.58,
+        "topSpeedKmh": 115,
+        "reverseSpeedKmh": 28,
+        "idleRpm": 800,
+        "redlineRpm": 5400,
+        "gearRatios": [
+          3.55,
+          2.15,
+          1.42,
+          1.0,
+          0.82
+        ],
+        "reverseRatio": -3.2,
+        "finalDrive": 4.1,
+        "fuelCapacityL": 45.0,
+        "fuelBurnRate": 0.09,
+        "cogYOffset": -0.05,
+        "bodyRollScale": 1.25,
+        "antiRollAssist": 0.6,
+        "audioProfile": "retro_car",
+        "description": "Classic heavy Indian sedan: soft plush suspension, buoyant roll, throaty vintage exhaust"
+      },
+      "audio_profile": "retro_car",
+      "has_siren": false,
+      "has_air_horn": false,
+      "license": {
+        "spdx": "CC0-1.0",
+        "label": "CC0 1.0 Universal (Public Domain)",
+        "source_url": "https://mint.gg/free-3d-models/classic-indian-sedan-car",
+        "attribution_required": false
+      },
+      "stats": {
+        "vertices": 16133,
+        "size_kb": 1024.0
+      }
+    },
+    {
+      "id": "retro_contessa_classic",
+      "name": "Hindustan Contessa Classic",
+      "category": "retro_cars",
+      "profile": "retro_car",
+      "model_path": "retro_cars/retro_contessa_classic.glb",
+      "dimensions": {
+        "width": 1.72,
+        "height": 1.426,
+        "length": 4.43
+      },
+      "mass_kg": 1140,
+      "cargo_load_kg": 0,
+      "plate": "KL 07 59",
+      "wheels": [
+        {
+          "name": "Wheel_FL",
+          "pos": [
+            -0.7654,
+            0.31,
+            1.329
+          ],
+          "radius": 0.31,
+          "width": 0.19,
+          "steer": true
+        },
+        {
+          "name": "Wheel_FR",
+          "pos": [
+            0.7654,
+            0.31,
+            1.329
+          ],
+          "radius": 0.31,
+          "width": 0.19,
+          "steer": true
+        },
+        {
+          "name": "Wheel_RL",
+          "pos": [
+            -0.7654,
+            0.31,
+            -1.3733
+          ],
+          "radius": 0.31,
+          "width": 0.19,
+          "steer": false
+        },
+        {
+          "name": "Wheel_RR",
+          "pos": [
+            0.7654,
+            0.31,
+            -1.3733
+          ],
+          "radius": 0.31,
+          "width": 0.19,
+          "steer": false
+        }
+      ],
+      "wheel_radius": 0.31,
+      "physics": {
+        "wheelCount": 4,
+        "driveWheels": "rwd",
+        "steerWheels": [
+          0,
+          1
+        ],
+        "wheelRadius": 0.31,
+        "wheelWidth": 0.19,
+        "suspensionRest": 0.32,
+        "suspensionStiffness": 24.0,
+        "suspensionCompression": 3.2,
+        "suspensionRelaxation": 2.9,
+        "maxSuspensionTravel": 0.22,
+        "maxSuspensionForce": 48000,
+        "frictionSlip": 1.85,
+        "sideFrictionStiffness": 1.6,
+        "maxEngineForce": 2900,
+        "maxBrakeForce": 52,
+        "handbrakeForce": 95,
+        "maxSteerAngle": 0.58,
+        "topSpeedKmh": 115,
+        "reverseSpeedKmh": 28,
+        "idleRpm": 800,
+        "redlineRpm": 5400,
+        "gearRatios": [
+          3.55,
+          2.15,
+          1.42,
+          1.0,
+          0.82
+        ],
+        "reverseRatio": -3.2,
+        "finalDrive": 4.1,
+        "fuelCapacityL": 45.0,
+        "fuelBurnRate": 0.09,
+        "cogYOffset": -0.05,
+        "bodyRollScale": 1.25,
+        "antiRollAssist": 0.6,
+        "audioProfile": "retro_car",
+        "description": "Classic heavy Indian sedan: soft plush suspension, buoyant roll, throaty vintage exhaust"
+      },
+      "audio_profile": "retro_car",
+      "has_siren": false,
+      "has_air_horn": false,
+      "license": {
+        "spdx": "CC0-1.0",
+        "label": "CC0 1.0 Universal (Public Domain)",
+        "source_url": "https://mint.gg/free-3d-models/1990s-family-sedan",
+        "attribution_required": false
+      },
+      "stats": {
+        "vertices": 16359,
+        "size_kb": 1025.3
+      }
+    },
+    {
+      "id": "retro_fiat_1100",
+      "name": "Fiat 1100 Delight",
+      "category": "retro_cars",
+      "profile": "retro_car",
+      "model_path": "retro_cars/retro_fiat_1100.glb",
+      "dimensions": {
+        "width": 1.622,
+        "height": 1.516,
+        "length": 4.0
+      },
+      "mass_kg": 920,
+      "cargo_load_kg": 0,
+      "plate": "KL 07 39",
+      "wheels": [
+        {
+          "name": "Wheel_FL",
+          "pos": [
+            -0.7218,
+            0.31,
+            1.2
+          ],
+          "radius": 0.31,
+          "width": 0.19,
+          "steer": true
+        },
+        {
+          "name": "Wheel_FR",
+          "pos": [
+            0.7218,
+            0.31,
+            1.2
+          ],
+          "radius": 0.31,
+          "width": 0.19,
+          "steer": true
+        },
+        {
+          "name": "Wheel_RL",
+          "pos": [
+            -0.7218,
+            0.31,
+            -1.24
+          ],
+          "radius": 0.31,
+          "width": 0.19,
+          "steer": false
+        },
+        {
+          "name": "Wheel_RR",
+          "pos": [
+            0.7218,
+            0.31,
+            -1.24
+          ],
+          "radius": 0.31,
+          "width": 0.19,
+          "steer": false
+        }
+      ],
+      "wheel_radius": 0.31,
+      "physics": {
+        "wheelCount": 4,
+        "driveWheels": "rwd",
+        "steerWheels": [
+          0,
+          1
+        ],
+        "wheelRadius": 0.31,
+        "wheelWidth": 0.19,
+        "suspensionRest": 0.32,
+        "suspensionStiffness": 24.0,
+        "suspensionCompression": 3.2,
+        "suspensionRelaxation": 2.9,
+        "maxSuspensionTravel": 0.22,
+        "maxSuspensionForce": 48000,
+        "frictionSlip": 1.85,
+        "sideFrictionStiffness": 1.6,
+        "maxEngineForce": 2900,
+        "maxBrakeForce": 52,
+        "handbrakeForce": 95,
+        "maxSteerAngle": 0.58,
+        "topSpeedKmh": 115,
+        "reverseSpeedKmh": 28,
+        "idleRpm": 800,
+        "redlineRpm": 5400,
+        "gearRatios": [
+          3.55,
+          2.15,
+          1.42,
+          1.0,
+          0.82
+        ],
+        "reverseRatio": -3.2,
+        "finalDrive": 4.1,
+        "fuelCapacityL": 45.0,
+        "fuelBurnRate": 0.09,
+        "cogYOffset": -0.05,
+        "bodyRollScale": 1.25,
+        "antiRollAssist": 0.6,
+        "audioProfile": "retro_car",
+        "description": "Classic heavy Indian sedan: soft plush suspension, buoyant roll, throaty vintage exhaust"
+      },
+      "audio_profile": "retro_car",
+      "has_siren": false,
+      "has_air_horn": false,
+      "license": {
+        "spdx": "CC0-1.0",
+        "label": "CC0 1.0 Universal (Public Domain)",
+        "source_url": "https://mint.gg/free-3d-models/1940s-classic-sedan",
+        "attribution_required": false
+      },
+      "stats": {
+        "vertices": 17631,
+        "size_kb": 1103.9
+      }
+    },
+    {
+      "id": "retro_maruti_800",
+      "name": "Maruti 800 Classic",
+      "category": "retro_cars",
+      "profile": "retro_car",
+      "model_path": "retro_cars/retro_maruti_800.glb",
+      "dimensions": {
+        "width": 1.44,
+        "height": 1.266,
+        "length": 3.34
+      },
+      "mass_kg": 650,
+      "cargo_load_kg": 0,
+      "plate": "KL 07 29",
+      "wheels": [
+        {
+          "name": "Wheel_FL",
+          "pos": [
+            -0.6408,
+            0.31,
+            1.002
+          ],
+          "radius": 0.31,
+          "width": 0.19,
+          "steer": true
+        },
+        {
+          "name": "Wheel_FR",
+          "pos": [
+            0.6408,
+            0.31,
+            1.002
+          ],
+          "radius": 0.31,
+          "width": 0.19,
+          "steer": true
+        },
+        {
+          "name": "Wheel_RL",
+          "pos": [
+            -0.6408,
+            0.31,
+            -1.0354
+          ],
+          "radius": 0.31,
+          "width": 0.19,
+          "steer": false
+        },
+        {
+          "name": "Wheel_RR",
+          "pos": [
+            0.6408,
+            0.31,
+            -1.0354
+          ],
+          "radius": 0.31,
+          "width": 0.19,
+          "steer": false
+        }
+      ],
+      "wheel_radius": 0.31,
+      "physics": {
+        "wheelCount": 4,
+        "driveWheels": "fwd",
+        "steerWheels": [
+          0,
+          1
+        ],
+        "wheelRadius": 0.31,
+        "wheelWidth": 0.19,
+        "suspensionRest": 0.32,
+        "suspensionStiffness": 24.0,
+        "suspensionCompression": 3.2,
+        "suspensionRelaxation": 2.9,
+        "maxSuspensionTravel": 0.22,
+        "maxSuspensionForce": 48000,
+        "frictionSlip": 1.85,
+        "sideFrictionStiffness": 1.6,
+        "maxEngineForce": 2900,
+        "maxBrakeForce": 52,
+        "handbrakeForce": 95,
+        "maxSteerAngle": 0.58,
+        "topSpeedKmh": 115,
+        "reverseSpeedKmh": 28,
+        "idleRpm": 800,
+        "redlineRpm": 5400,
+        "gearRatios": [
+          3.55,
+          2.15,
+          1.42,
+          1.0,
+          0.82
+        ],
+        "reverseRatio": -3.2,
+        "finalDrive": 4.1,
+        "fuelCapacityL": 45.0,
+        "fuelBurnRate": 0.09,
+        "cogYOffset": -0.05,
+        "bodyRollScale": 1.25,
+        "antiRollAssist": 0.6,
+        "audioProfile": "retro_car",
+        "description": "Classic heavy Indian sedan: soft plush suspension, buoyant roll, throaty vintage exhaust"
+      },
+      "audio_profile": "retro_car",
+      "has_siren": false,
+      "has_air_horn": false,
+      "license": {
+        "spdx": "CC0-1.0",
+        "label": "CC0 1.0 Universal (Public Domain)",
+        "source_url": "https://mint.gg/free-3d-models/1980s-boxy-hatchback",
+        "attribution_required": false
+      },
+      "stats": {
+        "vertices": 15556,
+        "size_kb": 995.7
+      }
+    },
+    {
+      "id": "retro_maruti_omni",
+      "name": "Maruti Omni Van",
+      "category": "retro_cars",
+      "profile": "retro_car",
+      "model_path": "retro_cars/retro_maruti_omni.glb",
+      "dimensions": {
+        "width": 1.46,
+        "height": 1.29,
+        "length": 3.37
+      },
+      "mass_kg": 785,
+      "cargo_load_kg": 0,
+      "plate": "KL 07 97",
+      "wheels": [
+        {
+          "name": "Wheel_FL",
+          "pos": [
+            -0.6497,
+            0.31,
+            1.011
+          ],
+          "radius": 0.31,
+          "width": 0.19,
+          "steer": true
+        },
+        {
+          "name": "Wheel_FR",
+          "pos": [
+            0.6497,
+            0.31,
+            1.011
+          ],
+          "radius": 0.31,
+          "width": 0.19,
+          "steer": true
+        },
+        {
+          "name": "Wheel_RL",
+          "pos": [
+            -0.6497,
+            0.31,
+            -1.0447
+          ],
+          "radius": 0.31,
+          "width": 0.19,
+          "steer": false
+        },
+        {
+          "name": "Wheel_RR",
+          "pos": [
+            0.6497,
+            0.31,
+            -1.0447
+          ],
+          "radius": 0.31,
+          "width": 0.19,
+          "steer": false
+        }
+      ],
+      "wheel_radius": 0.31,
+      "physics": {
+        "wheelCount": 4,
+        "driveWheels": "rwd",
+        "steerWheels": [
+          0,
+          1
+        ],
+        "wheelRadius": 0.31,
+        "wheelWidth": 0.19,
+        "suspensionRest": 0.32,
+        "suspensionStiffness": 24.0,
+        "suspensionCompression": 3.2,
+        "suspensionRelaxation": 2.9,
+        "maxSuspensionTravel": 0.22,
+        "maxSuspensionForce": 48000,
+        "frictionSlip": 1.85,
+        "sideFrictionStiffness": 1.6,
+        "maxEngineForce": 2900,
+        "maxBrakeForce": 52,
+        "handbrakeForce": 95,
+        "maxSteerAngle": 0.58,
+        "topSpeedKmh": 115,
+        "reverseSpeedKmh": 28,
+        "idleRpm": 800,
+        "redlineRpm": 5400,
+        "gearRatios": [
+          3.55,
+          2.15,
+          1.42,
+          1.0,
+          0.82
+        ],
+        "reverseRatio": -3.2,
+        "finalDrive": 4.1,
+        "fuelCapacityL": 45.0,
+        "fuelBurnRate": 0.09,
+        "cogYOffset": -0.05,
+        "bodyRollScale": 1.25,
+        "antiRollAssist": 0.6,
+        "audioProfile": "retro_car",
+        "description": "Classic heavy Indian sedan: soft plush suspension, buoyant roll, throaty vintage exhaust"
+      },
+      "audio_profile": "retro_car",
+      "has_siren": false,
+      "has_air_horn": false,
+      "license": {
+        "spdx": "CC0-1.0",
+        "label": "CC0 1.0 Universal (Public Domain)",
+        "source_url": "https://mint.gg/free-3d-models/1990s-minivan",
+        "attribution_required": false
+      },
+      "stats": {
+        "vertices": 14589,
+        "size_kb": 932.9
+      }
+    },
+    {
+      "id": "retro_premier_118ne",
+      "name": "Premier 118 NE",
+      "category": "retro_cars",
+      "profile": "retro_car",
+      "model_path": "retro_cars/retro_premier_118ne.glb",
+      "dimensions": {
+        "width": 1.62,
+        "height": 1.406,
+        "length": 4.12
+      },
+      "mass_kg": 990,
+      "cargo_load_kg": 0,
+      "plate": "KL 07 81",
+      "wheels": [
+        {
+          "name": "Wheel_FL",
+          "pos": [
+            -0.7209,
+            0.31,
+            1.236
+          ],
+          "radius": 0.31,
+          "width": 0.19,
+          "steer": true
+        },
+        {
+          "name": "Wheel_FR",
+          "pos": [
+            0.7209,
+            0.31,
+            1.236
+          ],
+          "radius": 0.31,
+          "width": 0.19,
+          "steer": true
+        },
+        {
+          "name": "Wheel_RL",
+          "pos": [
+            -0.7209,
+            0.31,
+            -1.2772
+          ],
+          "radius": 0.31,
+          "width": 0.19,
+          "steer": false
+        },
+        {
+          "name": "Wheel_RR",
+          "pos": [
+            0.7209,
+            0.31,
+            -1.2772
+          ],
+          "radius": 0.31,
+          "width": 0.19,
+          "steer": false
+        }
+      ],
+      "wheel_radius": 0.31,
+      "physics": {
+        "wheelCount": 4,
+        "driveWheels": "rwd",
+        "steerWheels": [
+          0,
+          1
+        ],
+        "wheelRadius": 0.31,
+        "wheelWidth": 0.19,
+        "suspensionRest": 0.32,
+        "suspensionStiffness": 24.0,
+        "suspensionCompression": 3.2,
+        "suspensionRelaxation": 2.9,
+        "maxSuspensionTravel": 0.22,
+        "maxSuspensionForce": 48000,
+        "frictionSlip": 1.85,
+        "sideFrictionStiffness": 1.6,
+        "maxEngineForce": 2900,
+        "maxBrakeForce": 52,
+        "handbrakeForce": 95,
+        "maxSteerAngle": 0.58,
+        "topSpeedKmh": 115,
+        "reverseSpeedKmh": 28,
+        "idleRpm": 800,
+        "redlineRpm": 5400,
+        "gearRatios": [
+          3.55,
+          2.15,
+          1.42,
+          1.0,
+          0.82
+        ],
+        "reverseRatio": -3.2,
+        "finalDrive": 4.1,
+        "fuelCapacityL": 45.0,
+        "fuelBurnRate": 0.09,
+        "cogYOffset": -0.05,
+        "bodyRollScale": 1.25,
+        "antiRollAssist": 0.6,
+        "audioProfile": "retro_car",
+        "description": "Classic heavy Indian sedan: soft plush suspension, buoyant roll, throaty vintage exhaust"
+      },
+      "audio_profile": "retro_car",
+      "has_siren": false,
+      "has_air_horn": false,
+      "license": {
+        "spdx": "CC0-1.0",
+        "label": "CC0 1.0 Universal (Public Domain)",
+        "source_url": "https://mint.gg/free-3d-models/1980s-boxy-sedan",
+        "attribution_required": false
+      },
+      "stats": {
+        "vertices": 18103,
+        "size_kb": 1099.4
+      }
+    },
+    {
+      "id": "retro_premier_padmini",
+      "name": "Premier Padmini",
+      "category": "retro_cars",
+      "profile": "retro_car",
+      "model_path": "retro_cars/retro_premier_padmini.glb",
+      "dimensions": {
+        "width": 1.455,
+        "height": 1.068,
+        "length": 4.05
+      },
+      "mass_kg": 960,
+      "cargo_load_kg": 0,
+      "plate": "KL 07 29",
+      "wheels": [
+        {
+          "name": "Wheel_FL",
+          "pos": [
+            -0.6475,
+            0.31,
+            1.215
+          ],
+          "radius": 0.31,
+          "width": 0.19,
+          "steer": true
+        },
+        {
+          "name": "Wheel_FR",
+          "pos": [
+            0.6475,
+            0.31,
+            1.215
+          ],
+          "radius": 0.31,
+          "width": 0.19,
+          "steer": true
+        },
+        {
+          "name": "Wheel_RL",
+          "pos": [
+            -0.6475,
+            0.31,
+            -1.2555
+          ],
+          "radius": 0.31,
+          "width": 0.19,
+          "steer": false
+        },
+        {
+          "name": "Wheel_RR",
+          "pos": [
+            0.6475,
+            0.31,
+            -1.2555
+          ],
+          "radius": 0.31,
+          "width": 0.19,
+          "steer": false
+        }
+      ],
+      "wheel_radius": 0.31,
+      "physics": {
+        "wheelCount": 4,
+        "driveWheels": "rwd",
+        "steerWheels": [
+          0,
+          1
+        ],
+        "wheelRadius": 0.31,
+        "wheelWidth": 0.19,
+        "suspensionRest": 0.32,
+        "suspensionStiffness": 24.0,
+        "suspensionCompression": 3.2,
+        "suspensionRelaxation": 2.9,
+        "maxSuspensionTravel": 0.22,
+        "maxSuspensionForce": 48000,
+        "frictionSlip": 1.85,
+        "sideFrictionStiffness": 1.6,
+        "maxEngineForce": 2900,
+        "maxBrakeForce": 52,
+        "handbrakeForce": 95,
+        "maxSteerAngle": 0.58,
+        "topSpeedKmh": 115,
+        "reverseSpeedKmh": 28,
+        "idleRpm": 800,
+        "redlineRpm": 5400,
+        "gearRatios": [
+          3.55,
+          2.15,
+          1.42,
+          1.0,
+          0.82
+        ],
+        "reverseRatio": -3.2,
+        "finalDrive": 4.1,
+        "fuelCapacityL": 45.0,
+        "fuelBurnRate": 0.09,
+        "cogYOffset": -0.05,
+        "bodyRollScale": 1.25,
+        "antiRollAssist": 0.6,
+        "audioProfile": "retro_car",
+        "description": "Classic heavy Indian sedan: soft plush suspension, buoyant roll, throaty vintage exhaust"
+      },
+      "audio_profile": "retro_car",
+      "has_siren": false,
+      "has_air_horn": false,
+      "license": {
+        "spdx": "CC0-1.0",
+        "label": "CC0 1.0 Universal (Public Domain)",
+        "source_url": "https://mint.gg/free-3d-models/1960s-luxury-sedan",
+        "attribution_required": false
+      },
+      "stats": {
+        "vertices": 14801,
+        "size_kb": 969.9
+      }
+    },
+    {
+      "id": "retro_tata_sierra",
+      "name": "Old Tata Sierra",
+      "category": "retro_cars",
+      "profile": "suv",
+      "model_path": "retro_cars/retro_tata_sierra.glb",
+      "dimensions": {
+        "width": 1.78,
+        "height": 1.888,
+        "length": 4.41
+      },
+      "mass_kg": 1640,
+      "cargo_load_kg": 0,
+      "plate": "KL 07 60",
+      "wheels": [
+        {
+          "name": "Wheel_FL",
+          "pos": [
+            -0.7921,
+            0.38,
+            1.323
+          ],
+          "radius": 0.38,
+          "width": 0.24,
+          "steer": true
+        },
+        {
+          "name": "Wheel_FR",
+          "pos": [
+            0.7921,
+            0.38,
+            1.323
+          ],
+          "radius": 0.38,
+          "width": 0.24,
+          "steer": true
+        },
+        {
+          "name": "Wheel_RL",
+          "pos": [
+            -0.7921,
+            0.38,
+            -1.3671
+          ],
+          "radius": 0.38,
+          "width": 0.24,
+          "steer": false
+        },
+        {
+          "name": "Wheel_RR",
+          "pos": [
+            0.7921,
+            0.38,
+            -1.3671
+          ],
+          "radius": 0.38,
+          "width": 0.24,
+          "steer": false
+        }
+      ],
+      "wheel_radius": 0.38,
+      "physics": {
+        "wheelCount": 4,
+        "driveWheels": "awd",
+        "steerWheels": [
+          0,
+          1
+        ],
+        "wheelRadius": 0.38,
+        "wheelWidth": 0.24,
+        "suspensionRest": 0.36,
+        "suspensionStiffness": 34.0,
+        "suspensionCompression": 4.5,
+        "suspensionRelaxation": 3.9,
+        "maxSuspensionTravel": 0.25,
+        "maxSuspensionForce": 75000,
+        "frictionSlip": 2.25,
+        "sideFrictionStiffness": 1.85,
+        "maxEngineForce": 5400,
+        "maxBrakeForce": 78,
+        "handbrakeForce": 130,
+        "maxSteerAngle": 0.54,
+        "topSpeedKmh": 145,
+        "reverseSpeedKmh": 32,
+        "idleRpm": 780,
+        "redlineRpm": 5200,
+        "gearRatios": [
+          3.85,
+          2.22,
+          1.48,
+          1.0,
+          0.79,
+          0.65
+        ],
+        "reverseRatio": -3.4,
+        "finalDrive": 4.1,
+        "fuelCapacityL": 60.0,
+        "fuelBurnRate": 0.11,
+        "cogYOffset": 0.05,
+        "bodyRollScale": 1.15,
+        "antiRollAssist": 0.7,
+        "audioProfile": "diesel_suv",
+        "description": "Indian AWD SUV/4x4: high ground clearance, long suspension travel, strong low-end torque"
+      },
+      "audio_profile": "diesel_suv",
+      "has_siren": false,
+      "has_air_horn": false,
+      "license": {
+        "spdx": "CC0-1.0",
+        "label": "CC0 1.0 Universal (Public Domain)",
+        "source_url": "https://mint.gg/free-3d-models/1990s-boxy-suv",
+        "attribution_required": false
+      },
+      "stats": {
+        "vertices": 19532,
+        "size_kb": 1153.3
+      }
+    },
+    {
+      "id": "mod_hyundai_santro",
+      "name": "Hyundai Santro",
+      "category": "modern_cars",
+      "profile": "modern_car",
+      "model_path": "modern_cars/mod_hyundai_santro.glb",
+      "dimensions": {
+        "width": 1.64,
+        "height": 1.64,
+        "length": 3.61
+      },
+      "mass_kg": 860,
+      "cargo_load_kg": 0,
+      "plate": "KL 07 67",
+      "wheels": [
+        {
+          "name": "Wheel_FL",
+          "pos": [
+            -0.7298,
+            0.3,
+            1.083
+          ],
+          "radius": 0.3,
+          "width": 0.2,
+          "steer": true
+        },
+        {
+          "name": "Wheel_FR",
+          "pos": [
+            0.7298,
+            0.3,
+            1.083
+          ],
+          "radius": 0.3,
+          "width": 0.2,
+          "steer": true
+        },
+        {
+          "name": "Wheel_RL",
+          "pos": [
+            -0.7298,
+            0.3,
+            -1.1191
+          ],
+          "radius": 0.3,
+          "width": 0.2,
+          "steer": false
+        },
+        {
+          "name": "Wheel_RR",
+          "pos": [
+            0.7298,
+            0.3,
+            -1.1191
+          ],
+          "radius": 0.3,
+          "width": 0.2,
+          "steer": false
+        }
+      ],
+      "wheel_radius": 0.3,
+      "physics": {
+        "wheelCount": 4,
+        "driveWheels": "fwd",
+        "steerWheels": [
+          0,
+          1
+        ],
+        "wheelRadius": 0.3,
+        "wheelWidth": 0.2,
+        "suspensionRest": 0.28,
+        "suspensionStiffness": 32.0,
+        "suspensionCompression": 4.2,
+        "suspensionRelaxation": 3.8,
+        "maxSuspensionTravel": 0.18,
+        "maxSuspensionForce": 52000,
+        "frictionSlip": 2.35,
+        "sideFrictionStiffness": 2.0,
+        "maxEngineForce": 3600,
+        "maxBrakeForce": 68,
+        "handbrakeForce": 115,
+        "maxSteerAngle": 0.56,
+        "topSpeedKmh": 148,
+        "reverseSpeedKmh": 34,
+        "idleRpm": 850,
+        "redlineRpm": 6500,
+        "gearRatios": [
+          3.45,
+          1.98,
+          1.32,
+          0.96,
+          0.76
+        ],
+        "reverseRatio": -3.1,
+        "finalDrive": 3.9,
+        "fuelCapacityL": 40.0,
+        "fuelBurnRate": 0.065,
+        "cogYOffset": -0.1,
+        "bodyRollScale": 0.85,
+        "antiRollAssist": 0.75,
+        "audioProfile": "modern_car",
+        "description": "Modern Indian hatchback/sedan: crisp steering, balanced grip, responsive 5-speed"
+      },
+      "audio_profile": "modern_car",
+      "has_siren": false,
+      "has_air_horn": false,
+      "license": {
+        "spdx": "CC0-1.0",
+        "label": "CC0 1.0 Universal (Public Domain)",
+        "source_url": "https://mint.gg/free-3d-models/blue-city-car",
+        "attribution_required": false
+      },
+      "stats": {
+        "vertices": 14176,
+        "size_kb": 910.6
+      }
+    },
+    {
+      "id": "mod_mahindra_bolero",
+      "name": "Mahindra Bolero",
+      "category": "modern_cars",
+      "profile": "suv",
+      "model_path": "modern_cars/mod_mahindra_bolero.glb",
+      "dimensions": {
+        "width": 1.75,
+        "height": 1.88,
+        "length": 4.0
+      },
+      "mass_kg": 1620,
+      "cargo_load_kg": 0,
+      "plate": "KL 07 21",
+      "wheels": [
+        {
+          "name": "Wheel_FL",
+          "pos": [
+            -0.7788,
+            0.38,
+            1.2
+          ],
+          "radius": 0.38,
+          "width": 0.24,
+          "steer": true
+        },
+        {
+          "name": "Wheel_FR",
+          "pos": [
+            0.7788,
+            0.38,
+            1.2
+          ],
+          "radius": 0.38,
+          "width": 0.24,
+          "steer": true
+        },
+        {
+          "name": "Wheel_RL",
+          "pos": [
+            -0.7788,
+            0.38,
+            -1.24
+          ],
+          "radius": 0.38,
+          "width": 0.24,
+          "steer": false
+        },
+        {
+          "name": "Wheel_RR",
+          "pos": [
+            0.7788,
+            0.38,
+            -1.24
+          ],
+          "radius": 0.38,
+          "width": 0.24,
+          "steer": false
+        }
+      ],
+      "wheel_radius": 0.38,
+      "physics": {
+        "wheelCount": 4,
+        "driveWheels": "awd",
+        "steerWheels": [
+          0,
+          1
+        ],
+        "wheelRadius": 0.38,
+        "wheelWidth": 0.24,
+        "suspensionRest": 0.36,
+        "suspensionStiffness": 34.0,
+        "suspensionCompression": 4.5,
+        "suspensionRelaxation": 3.9,
+        "maxSuspensionTravel": 0.25,
+        "maxSuspensionForce": 75000,
+        "frictionSlip": 2.25,
+        "sideFrictionStiffness": 1.85,
+        "maxEngineForce": 5400,
+        "maxBrakeForce": 78,
+        "handbrakeForce": 130,
+        "maxSteerAngle": 0.54,
+        "topSpeedKmh": 145,
+        "reverseSpeedKmh": 32,
+        "idleRpm": 780,
+        "redlineRpm": 5200,
+        "gearRatios": [
+          3.85,
+          2.22,
+          1.48,
+          1.0,
+          0.79,
+          0.65
+        ],
+        "reverseRatio": -3.4,
+        "finalDrive": 4.1,
+        "fuelCapacityL": 60.0,
+        "fuelBurnRate": 0.11,
+        "cogYOffset": 0.05,
+        "bodyRollScale": 1.15,
+        "antiRollAssist": 0.7,
+        "audioProfile": "diesel_suv",
+        "description": "Indian AWD SUV/4x4: high ground clearance, long suspension travel, strong low-end torque"
+      },
+      "audio_profile": "diesel_suv",
+      "has_siren": false,
+      "has_air_horn": false,
+      "license": {
+        "spdx": "CC0-1.0",
+        "label": "CC0 1.0 Universal (Public Domain)",
+        "source_url": "https://mint.gg/free-3d-models/green-off-road-4x4",
+        "attribution_required": false
+      },
+      "stats": {
+        "vertices": 19400,
+        "size_kb": 1124.1
+      }
+    },
+    {
+      "id": "mod_mahindra_scorpio",
+      "name": "Mahindra Scorpio",
+      "category": "modern_cars",
+      "profile": "suv",
+      "model_path": "modern_cars/mod_mahindra_scorpio.glb",
+      "dimensions": {
+        "width": 1.82,
+        "height": 1.973,
+        "length": 4.46
+      },
+      "mass_kg": 1820,
+      "cargo_load_kg": 0,
+      "plate": "KL 07 84",
+      "wheels": [
+        {
+          "name": "Wheel_FL",
+          "pos": [
+            -0.8099,
+            0.38,
+            1.338
+          ],
+          "radius": 0.38,
+          "width": 0.24,
+          "steer": true
+        },
+        {
+          "name": "Wheel_FR",
+          "pos": [
+            0.8099,
+            0.38,
+            1.338
+          ],
+          "radius": 0.38,
+          "width": 0.24,
+          "steer": true
+        },
+        {
+          "name": "Wheel_RL",
+          "pos": [
+            -0.8099,
+            0.38,
+            -1.3826
+          ],
+          "radius": 0.38,
+          "width": 0.24,
+          "steer": false
+        },
+        {
+          "name": "Wheel_RR",
+          "pos": [
+            0.8099,
+            0.38,
+            -1.3826
+          ],
+          "radius": 0.38,
+          "width": 0.24,
+          "steer": false
+        }
+      ],
+      "wheel_radius": 0.38,
+      "physics": {
+        "wheelCount": 4,
+        "driveWheels": "awd",
+        "steerWheels": [
+          0,
+          1
+        ],
+        "wheelRadius": 0.38,
+        "wheelWidth": 0.24,
+        "suspensionRest": 0.36,
+        "suspensionStiffness": 34.0,
+        "suspensionCompression": 4.5,
+        "suspensionRelaxation": 3.9,
+        "maxSuspensionTravel": 0.25,
+        "maxSuspensionForce": 75000,
+        "frictionSlip": 2.25,
+        "sideFrictionStiffness": 1.85,
+        "maxEngineForce": 5400,
+        "maxBrakeForce": 78,
+        "handbrakeForce": 130,
+        "maxSteerAngle": 0.54,
+        "topSpeedKmh": 145,
+        "reverseSpeedKmh": 32,
+        "idleRpm": 780,
+        "redlineRpm": 5200,
+        "gearRatios": [
+          3.85,
+          2.22,
+          1.48,
+          1.0,
+          0.79,
+          0.65
+        ],
+        "reverseRatio": -3.4,
+        "finalDrive": 4.1,
+        "fuelCapacityL": 60.0,
+        "fuelBurnRate": 0.11,
+        "cogYOffset": 0.05,
+        "bodyRollScale": 1.15,
+        "antiRollAssist": 0.7,
+        "audioProfile": "diesel_suv",
+        "description": "Indian AWD SUV/4x4: high ground clearance, long suspension travel, strong low-end torque"
+      },
+      "audio_profile": "diesel_suv",
+      "has_siren": false,
+      "has_air_horn": false,
+      "license": {
+        "spdx": "CC0-1.0",
+        "label": "CC0 1.0 Universal (Public Domain)",
+        "source_url": "https://mint.gg/free-3d-models/black-suv",
+        "attribution_required": false
+      },
+      "stats": {
+        "vertices": 17563,
+        "size_kb": 1085.4
+      }
+    },
+    {
+      "id": "mod_mahindra_thar",
+      "name": "Mahindra Thar 4x4",
+      "category": "modern_cars",
+      "profile": "suv",
+      "model_path": "modern_cars/mod_mahindra_thar.glb",
+      "dimensions": {
+        "width": 1.82,
+        "height": 1.86,
+        "length": 3.99
+      },
+      "mass_kg": 1740,
+      "cargo_load_kg": 0,
+      "plate": "KL 07 87",
+      "wheels": [
+        {
+          "name": "Wheel_FL",
+          "pos": [
+            -0.8099,
+            0.38,
+            1.197
+          ],
+          "radius": 0.38,
+          "width": 0.24,
+          "steer": true
+        },
+        {
+          "name": "Wheel_FR",
+          "pos": [
+            0.8099,
+            0.38,
+            1.197
+          ],
+          "radius": 0.38,
+          "width": 0.24,
+          "steer": true
+        },
+        {
+          "name": "Wheel_RL",
+          "pos": [
+            -0.8099,
+            0.38,
+            -1.2369
+          ],
+          "radius": 0.38,
+          "width": 0.24,
+          "steer": false
+        },
+        {
+          "name": "Wheel_RR",
+          "pos": [
+            0.8099,
+            0.38,
+            -1.2369
+          ],
+          "radius": 0.38,
+          "width": 0.24,
+          "steer": false
+        }
+      ],
+      "wheel_radius": 0.38,
+      "physics": {
+        "wheelCount": 4,
+        "driveWheels": "awd",
+        "steerWheels": [
+          0,
+          1
+        ],
+        "wheelRadius": 0.38,
+        "wheelWidth": 0.24,
+        "suspensionRest": 0.36,
+        "suspensionStiffness": 34.0,
+        "suspensionCompression": 4.5,
+        "suspensionRelaxation": 3.9,
+        "maxSuspensionTravel": 0.25,
+        "maxSuspensionForce": 75000,
+        "frictionSlip": 2.25,
+        "sideFrictionStiffness": 1.85,
+        "maxEngineForce": 5400,
+        "maxBrakeForce": 78,
+        "handbrakeForce": 130,
+        "maxSteerAngle": 0.54,
+        "topSpeedKmh": 145,
+        "reverseSpeedKmh": 32,
+        "idleRpm": 780,
+        "redlineRpm": 5200,
+        "gearRatios": [
+          3.85,
+          2.22,
+          1.48,
+          1.0,
+          0.79,
+          0.65
+        ],
+        "reverseRatio": -3.4,
+        "finalDrive": 4.1,
+        "fuelCapacityL": 60.0,
+        "fuelBurnRate": 0.11,
+        "cogYOffset": 0.05,
+        "bodyRollScale": 1.15,
+        "antiRollAssist": 0.7,
+        "audioProfile": "diesel_suv",
+        "description": "Indian AWD SUV/4x4: high ground clearance, long suspension travel, strong low-end torque"
+      },
+      "audio_profile": "diesel_suv",
+      "has_siren": false,
+      "has_air_horn": false,
+      "license": {
+        "spdx": "CC0-1.0",
+        "label": "CC0 1.0 Universal (Public Domain)",
+        "source_url": "https://mint.gg/free-3d-models/off-road-4x4-vehicle",
+        "attribution_required": false
+      },
+      "stats": {
+        "vertices": 23076,
+        "size_kb": 1307.6
+      }
+    },
+    {
+      "id": "mod_maruti_alto",
+      "name": "Maruti Alto 800",
+      "category": "modern_cars",
+      "profile": "modern_car",
+      "model_path": "modern_cars/mod_maruti_alto.glb",
+      "dimensions": {
+        "width": 1.5,
+        "height": 1.48,
+        "length": 3.45
+      },
+      "mass_kg": 725,
+      "cargo_load_kg": 0,
+      "plate": "KL 07 21",
+      "wheels": [
+        {
+          "name": "Wheel_FL",
+          "pos": [
+            -0.6675,
+            0.3,
+            1.035
+          ],
+          "radius": 0.3,
+          "width": 0.2,
+          "steer": true
+        },
+        {
+          "name": "Wheel_FR",
+          "pos": [
+            0.6675,
+            0.3,
+            1.035
+          ],
+          "radius": 0.3,
+          "width": 0.2,
+          "steer": true
+        },
+        {
+          "name": "Wheel_RL",
+          "pos": [
+            -0.6675,
+            0.3,
+            -1.0695
+          ],
+          "radius": 0.3,
+          "width": 0.2,
+          "steer": false
+        },
+        {
+          "name": "Wheel_RR",
+          "pos": [
+            0.6675,
+            0.3,
+            -1.0695
+          ],
+          "radius": 0.3,
+          "width": 0.2,
+          "steer": false
+        }
+      ],
+      "wheel_radius": 0.3,
+      "physics": {
+        "wheelCount": 4,
+        "driveWheels": "fwd",
+        "steerWheels": [
+          0,
+          1
+        ],
+        "wheelRadius": 0.3,
+        "wheelWidth": 0.2,
+        "suspensionRest": 0.28,
+        "suspensionStiffness": 32.0,
+        "suspensionCompression": 4.2,
+        "suspensionRelaxation": 3.8,
+        "maxSuspensionTravel": 0.18,
+        "maxSuspensionForce": 52000,
+        "frictionSlip": 2.35,
+        "sideFrictionStiffness": 2.0,
+        "maxEngineForce": 3600,
+        "maxBrakeForce": 68,
+        "handbrakeForce": 115,
+        "maxSteerAngle": 0.56,
+        "topSpeedKmh": 148,
+        "reverseSpeedKmh": 34,
+        "idleRpm": 850,
+        "redlineRpm": 6500,
+        "gearRatios": [
+          3.45,
+          1.98,
+          1.32,
+          0.96,
+          0.76
+        ],
+        "reverseRatio": -3.1,
+        "finalDrive": 3.9,
+        "fuelCapacityL": 40.0,
+        "fuelBurnRate": 0.065,
+        "cogYOffset": -0.1,
+        "bodyRollScale": 0.85,
+        "antiRollAssist": 0.75,
+        "audioProfile": "modern_car",
+        "description": "Modern Indian hatchback/sedan: crisp steering, balanced grip, responsive 5-speed"
+      },
+      "audio_profile": "modern_car",
+      "has_siren": false,
+      "has_air_horn": false,
+      "license": {
+        "spdx": "CC0-1.0",
+        "label": "CC0 1.0 Universal (Public Domain)",
+        "source_url": "https://mint.gg/free-3d-models/green-city-car",
+        "attribution_required": false
+      },
+      "stats": {
+        "vertices": 14399,
+        "size_kb": 929.5
+      }
+    },
+    {
+      "id": "mod_maruti_swift",
+      "name": "Maruti Suzuki Swift",
+      "category": "modern_cars",
+      "profile": "modern_car",
+      "model_path": "modern_cars/mod_maruti_swift.glb",
+      "dimensions": {
+        "width": 1.673,
+        "height": 1.257,
+        "length": 3.85
+      },
+      "mass_kg": 890,
+      "cargo_load_kg": 0,
+      "plate": "KL 07 19",
+      "wheels": [
+        {
+          "name": "Wheel_FL",
+          "pos": [
+            -0.7445,
+            0.3,
+            1.155
+          ],
+          "radius": 0.3,
+          "width": 0.2,
+          "steer": true
+        },
+        {
+          "name": "Wheel_FR",
+          "pos": [
+            0.7445,
+            0.3,
+            1.155
+          ],
+          "radius": 0.3,
+          "width": 0.2,
+          "steer": true
+        },
+        {
+          "name": "Wheel_RL",
+          "pos": [
+            -0.7445,
+            0.3,
+            -1.1935
+          ],
+          "radius": 0.3,
+          "width": 0.2,
+          "steer": false
+        },
+        {
+          "name": "Wheel_RR",
+          "pos": [
+            0.7445,
+            0.3,
+            -1.1935
+          ],
+          "radius": 0.3,
+          "width": 0.2,
+          "steer": false
+        }
+      ],
+      "wheel_radius": 0.3,
+      "physics": {
+        "wheelCount": 4,
+        "driveWheels": "fwd",
+        "steerWheels": [
+          0,
+          1
+        ],
+        "wheelRadius": 0.3,
+        "wheelWidth": 0.2,
+        "suspensionRest": 0.28,
+        "suspensionStiffness": 32.0,
+        "suspensionCompression": 4.2,
+        "suspensionRelaxation": 3.8,
+        "maxSuspensionTravel": 0.18,
+        "maxSuspensionForce": 52000,
+        "frictionSlip": 2.35,
+        "sideFrictionStiffness": 2.0,
+        "maxEngineForce": 3600,
+        "maxBrakeForce": 68,
+        "handbrakeForce": 115,
+        "maxSteerAngle": 0.56,
+        "topSpeedKmh": 148,
+        "reverseSpeedKmh": 34,
+        "idleRpm": 850,
+        "redlineRpm": 6500,
+        "gearRatios": [
+          3.45,
+          1.98,
+          1.32,
+          0.96,
+          0.76
+        ],
+        "reverseRatio": -3.1,
+        "finalDrive": 3.9,
+        "fuelCapacityL": 40.0,
+        "fuelBurnRate": 0.065,
+        "cogYOffset": -0.1,
+        "bodyRollScale": 0.85,
+        "antiRollAssist": 0.75,
+        "audioProfile": "modern_car",
+        "description": "Modern Indian hatchback/sedan: crisp steering, balanced grip, responsive 5-speed"
+      },
+      "audio_profile": "modern_car",
+      "has_siren": false,
+      "has_air_horn": false,
+      "license": {
+        "spdx": "CC0-1.0",
+        "label": "CC0 1.0 Universal (Public Domain)",
+        "source_url": "https://mint.gg/free-3d-models/2000s-sport-compact-car",
+        "attribution_required": false
+      },
+      "stats": {
+        "vertices": 18830,
+        "size_kb": 1146.7
+      }
+    },
+    {
+      "id": "mod_tata_indica",
+      "name": "Tata Indica V2",
+      "category": "modern_cars",
+      "profile": "modern_car",
+      "model_path": "modern_cars/mod_tata_indica.glb",
+      "dimensions": {
+        "width": 1.66,
+        "height": 1.521,
+        "length": 3.69
+      },
+      "mass_kg": 990,
+      "cargo_load_kg": 0,
+      "plate": "KL 07 86",
+      "wheels": [
+        {
+          "name": "Wheel_FL",
+          "pos": [
+            -0.7387,
+            0.3,
+            1.107
+          ],
+          "radius": 0.3,
+          "width": 0.2,
+          "steer": true
+        },
+        {
+          "name": "Wheel_FR",
+          "pos": [
+            0.7387,
+            0.3,
+            1.107
+          ],
+          "radius": 0.3,
+          "width": 0.2,
+          "steer": true
+        },
+        {
+          "name": "Wheel_RL",
+          "pos": [
+            -0.7387,
+            0.3,
+            -1.1439
+          ],
+          "radius": 0.3,
+          "width": 0.2,
+          "steer": false
+        },
+        {
+          "name": "Wheel_RR",
+          "pos": [
+            0.7387,
+            0.3,
+            -1.1439
+          ],
+          "radius": 0.3,
+          "width": 0.2,
+          "steer": false
+        }
+      ],
+      "wheel_radius": 0.3,
+      "physics": {
+        "wheelCount": 4,
+        "driveWheels": "fwd",
+        "steerWheels": [
+          0,
+          1
+        ],
+        "wheelRadius": 0.3,
+        "wheelWidth": 0.2,
+        "suspensionRest": 0.28,
+        "suspensionStiffness": 32.0,
+        "suspensionCompression": 4.2,
+        "suspensionRelaxation": 3.8,
+        "maxSuspensionTravel": 0.18,
+        "maxSuspensionForce": 52000,
+        "frictionSlip": 2.35,
+        "sideFrictionStiffness": 2.0,
+        "maxEngineForce": 3600,
+        "maxBrakeForce": 68,
+        "handbrakeForce": 115,
+        "maxSteerAngle": 0.56,
+        "topSpeedKmh": 148,
+        "reverseSpeedKmh": 34,
+        "idleRpm": 850,
+        "redlineRpm": 6500,
+        "gearRatios": [
+          3.45,
+          1.98,
+          1.32,
+          0.96,
+          0.76
+        ],
+        "reverseRatio": -3.1,
+        "finalDrive": 3.9,
+        "fuelCapacityL": 40.0,
+        "fuelBurnRate": 0.065,
+        "cogYOffset": -0.1,
+        "bodyRollScale": 0.85,
+        "antiRollAssist": 0.75,
+        "audioProfile": "modern_car",
+        "description": "Modern Indian hatchback/sedan: crisp steering, balanced grip, responsive 5-speed"
+      },
+      "audio_profile": "modern_car",
+      "has_siren": false,
+      "has_air_horn": false,
+      "license": {
+        "spdx": "CC0-1.0",
+        "label": "CC0 1.0 Universal (Public Domain)",
+        "source_url": "https://mint.gg/free-3d-models/1990s-compact-hatchback",
+        "attribution_required": false
+      },
+      "stats": {
+        "vertices": 16691,
+        "size_kb": 1050.2
+      }
+    },
+    {
+      "id": "mod_tata_nano",
+      "name": "Tata Nano",
+      "category": "modern_cars",
+      "profile": "modern_car",
+      "model_path": "modern_cars/mod_tata_nano.glb",
+      "dimensions": {
+        "width": 1.5,
+        "height": 1.65,
+        "length": 3.1
+      },
+      "mass_kg": 635,
+      "cargo_load_kg": 0,
+      "plate": "KL 07 79",
+      "wheels": [
+        {
+          "name": "Wheel_FL",
+          "pos": [
+            -0.6675,
+            0.3,
+            0.93
+          ],
+          "radius": 0.3,
+          "width": 0.2,
+          "steer": true
+        },
+        {
+          "name": "Wheel_FR",
+          "pos": [
+            0.6675,
+            0.3,
+            0.93
+          ],
+          "radius": 0.3,
+          "width": 0.2,
+          "steer": true
+        },
+        {
+          "name": "Wheel_RL",
+          "pos": [
+            -0.6675,
+            0.3,
+            -0.961
+          ],
+          "radius": 0.3,
+          "width": 0.2,
+          "steer": false
+        },
+        {
+          "name": "Wheel_RR",
+          "pos": [
+            0.6675,
+            0.3,
+            -0.961
+          ],
+          "radius": 0.3,
+          "width": 0.2,
+          "steer": false
+        }
+      ],
+      "wheel_radius": 0.3,
+      "physics": {
+        "wheelCount": 4,
+        "driveWheels": "rwd",
+        "steerWheels": [
+          0,
+          1
+        ],
+        "wheelRadius": 0.3,
+        "wheelWidth": 0.2,
+        "suspensionRest": 0.28,
+        "suspensionStiffness": 32.0,
+        "suspensionCompression": 4.2,
+        "suspensionRelaxation": 3.8,
+        "maxSuspensionTravel": 0.18,
+        "maxSuspensionForce": 52000,
+        "frictionSlip": 2.35,
+        "sideFrictionStiffness": 2.0,
+        "maxEngineForce": 3600,
+        "maxBrakeForce": 68,
+        "handbrakeForce": 115,
+        "maxSteerAngle": 0.56,
+        "topSpeedKmh": 105,
+        "reverseSpeedKmh": 34,
+        "idleRpm": 850,
+        "redlineRpm": 6500,
+        "gearRatios": [
+          3.45,
+          1.98,
+          1.32,
+          0.96,
+          0.76
+        ],
+        "reverseRatio": -3.1,
+        "finalDrive": 3.9,
+        "fuelCapacityL": 40.0,
+        "fuelBurnRate": 0.065,
+        "cogYOffset": -0.1,
+        "bodyRollScale": 0.85,
+        "antiRollAssist": 0.75,
+        "audioProfile": "modern_car",
+        "description": "Modern Indian hatchback/sedan: crisp steering, balanced grip, responsive 5-speed"
+      },
+      "audio_profile": "modern_car",
+      "has_siren": false,
+      "has_air_horn": false,
+      "license": {
+        "spdx": "CC0-1.0",
+        "label": "CC0 1.0 Universal (Public Domain)",
+        "source_url": "https://mint.gg/free-3d-models/yellow-city-car",
+        "attribution_required": false
+      },
+      "stats": {
+        "vertices": 14682,
+        "size_kb": 949.4
+      }
+    },
+    {
+      "id": "mod_tata_nexon",
+      "name": "Tata Nexon",
+      "category": "modern_cars",
+      "profile": "suv",
+      "model_path": "modern_cars/mod_tata_nexon.glb",
+      "dimensions": {
+        "width": 1.81,
+        "height": 1.592,
+        "length": 3.99
+      },
+      "mass_kg": 1240,
+      "cargo_load_kg": 0,
+      "plate": "KL 07 96",
+      "wheels": [
+        {
+          "name": "Wheel_FL",
+          "pos": [
+            -0.8054,
+            0.38,
+            1.197
+          ],
+          "radius": 0.38,
+          "width": 0.24,
+          "steer": true
+        },
+        {
+          "name": "Wheel_FR",
+          "pos": [
+            0.8054,
+            0.38,
+            1.197
+          ],
+          "radius": 0.38,
+          "width": 0.24,
+          "steer": true
+        },
+        {
+          "name": "Wheel_RL",
+          "pos": [
+            -0.8054,
+            0.38,
+            -1.2369
+          ],
+          "radius": 0.38,
+          "width": 0.24,
+          "steer": false
+        },
+        {
+          "name": "Wheel_RR",
+          "pos": [
+            0.8054,
+            0.38,
+            -1.2369
+          ],
+          "radius": 0.38,
+          "width": 0.24,
+          "steer": false
+        }
+      ],
+      "wheel_radius": 0.38,
+      "physics": {
+        "wheelCount": 4,
+        "driveWheels": "awd",
+        "steerWheels": [
+          0,
+          1
+        ],
+        "wheelRadius": 0.38,
+        "wheelWidth": 0.24,
+        "suspensionRest": 0.36,
+        "suspensionStiffness": 34.0,
+        "suspensionCompression": 4.5,
+        "suspensionRelaxation": 3.9,
+        "maxSuspensionTravel": 0.25,
+        "maxSuspensionForce": 75000,
+        "frictionSlip": 2.25,
+        "sideFrictionStiffness": 1.85,
+        "maxEngineForce": 5400,
+        "maxBrakeForce": 78,
+        "handbrakeForce": 130,
+        "maxSteerAngle": 0.54,
+        "topSpeedKmh": 145,
+        "reverseSpeedKmh": 32,
+        "idleRpm": 780,
+        "redlineRpm": 5200,
+        "gearRatios": [
+          3.85,
+          2.22,
+          1.48,
+          1.0,
+          0.79,
+          0.65
+        ],
+        "reverseRatio": -3.4,
+        "finalDrive": 4.1,
+        "fuelCapacityL": 60.0,
+        "fuelBurnRate": 0.11,
+        "cogYOffset": 0.05,
+        "bodyRollScale": 1.15,
+        "antiRollAssist": 0.7,
+        "audioProfile": "modern_car",
+        "description": "Indian AWD SUV/4x4: high ground clearance, long suspension travel, strong low-end torque"
+      },
+      "audio_profile": "modern_car",
+      "has_siren": false,
+      "has_air_horn": false,
+      "license": {
+        "spdx": "CC0-1.0",
+        "label": "CC0 1.0 Universal (Public Domain)",
+        "source_url": "https://mint.gg/free-3d-models/blue-crossover-suv",
+        "attribution_required": false
+      },
+      "stats": {
+        "vertices": 17537,
+        "size_kb": 1069.5
+      }
+    },
+    {
+      "id": "mod_tata_tiago",
+      "name": "Tata Tiago",
+      "category": "modern_cars",
+      "profile": "modern_car",
+      "model_path": "modern_cars/mod_tata_tiago.glb",
+      "dimensions": {
+        "width": 1.68,
+        "height": 1.476,
+        "length": 3.77
+      },
+      "mass_kg": 985,
+      "cargo_load_kg": 0,
+      "plate": "KL 07 90",
+      "wheels": [
+        {
+          "name": "Wheel_FL",
+          "pos": [
+            -0.7476,
+            0.3,
+            1.131
+          ],
+          "radius": 0.3,
+          "width": 0.2,
+          "steer": true
+        },
+        {
+          "name": "Wheel_FR",
+          "pos": [
+            0.7476,
+            0.3,
+            1.131
+          ],
+          "radius": 0.3,
+          "width": 0.2,
+          "steer": true
+        },
+        {
+          "name": "Wheel_RL",
+          "pos": [
+            -0.7476,
+            0.3,
+            -1.1687
+          ],
+          "radius": 0.3,
+          "width": 0.2,
+          "steer": false
+        },
+        {
+          "name": "Wheel_RR",
+          "pos": [
+            0.7476,
+            0.3,
+            -1.1687
+          ],
+          "radius": 0.3,
+          "width": 0.2,
+          "steer": false
+        }
+      ],
+      "wheel_radius": 0.3,
+      "physics": {
+        "wheelCount": 4,
+        "driveWheels": "fwd",
+        "steerWheels": [
+          0,
+          1
+        ],
+        "wheelRadius": 0.3,
+        "wheelWidth": 0.2,
+        "suspensionRest": 0.28,
+        "suspensionStiffness": 32.0,
+        "suspensionCompression": 4.2,
+        "suspensionRelaxation": 3.8,
+        "maxSuspensionTravel": 0.18,
+        "maxSuspensionForce": 52000,
+        "frictionSlip": 2.35,
+        "sideFrictionStiffness": 2.0,
+        "maxEngineForce": 3600,
+        "maxBrakeForce": 68,
+        "handbrakeForce": 115,
+        "maxSteerAngle": 0.56,
+        "topSpeedKmh": 148,
+        "reverseSpeedKmh": 34,
+        "idleRpm": 850,
+        "redlineRpm": 6500,
+        "gearRatios": [
+          3.45,
+          1.98,
+          1.32,
+          0.96,
+          0.76
+        ],
+        "reverseRatio": -3.1,
+        "finalDrive": 3.9,
+        "fuelCapacityL": 40.0,
+        "fuelBurnRate": 0.065,
+        "cogYOffset": -0.1,
+        "bodyRollScale": 0.85,
+        "antiRollAssist": 0.75,
+        "audioProfile": "modern_car",
+        "description": "Modern Indian hatchback/sedan: crisp steering, balanced grip, responsive 5-speed"
+      },
+      "audio_profile": "modern_car",
+      "has_siren": false,
+      "has_air_horn": false,
+      "license": {
+        "spdx": "CC0-1.0",
+        "label": "CC0 1.0 Universal (Public Domain)",
+        "source_url": "https://mint.gg/free-3d-models/blue-hatchback-car",
+        "attribution_required": false
+      },
+      "stats": {
+        "vertices": 16879,
+        "size_kb": 1032.4
+      }
+    },
+    {
+      "id": "bus_ashok_leyland_sf",
+      "name": "Ashok Leyland Super Fast",
+      "category": "buses",
+      "profile": "bus",
+      "model_path": "buses/bus_ashok_leyland_sf.glb",
+      "dimensions": {
+        "width": 2.58,
+        "height": 3.45,
+        "length": 11.4
+      },
+      "mass_kg": 11200,
+      "cargo_load_kg": 0,
+      "plate": "KL 07 53",
+      "wheels": [
+        {
+          "name": "Wheel_FL",
+          "pos": [
+            -1.1481,
+            0.5,
+            3.534
+          ],
+          "radius": 0.5,
+          "width": 0.29,
+          "steer": true
+        },
+        {
+          "name": "Wheel_FR",
+          "pos": [
+            1.1481,
+            0.5,
+            3.534
+          ],
+          "radius": 0.5,
+          "width": 0.29,
+          "steer": true
+        },
+        {
+          "name": "Wheel_RL",
+          "pos": [
+            -1.1481,
+            0.5,
+            -3.42
+          ],
+          "radius": 0.5,
+          "width": 0.29,
+          "steer": false
+        },
+        {
+          "name": "Wheel_RR",
+          "pos": [
+            1.1481,
+            0.5,
+            -3.42
+          ],
+          "radius": 0.5,
+          "width": 0.29,
+          "steer": false
+        }
+      ],
+      "wheel_radius": 0.5,
+      "physics": {
+        "wheelCount": 4,
+        "driveWheels": "rwd",
+        "steerWheels": [
+          0,
+          1
+        ],
+        "wheelRadius": 0.5,
+        "wheelWidth": 0.29,
+        "suspensionRest": 0.42,
+        "suspensionStiffness": 42.0,
+        "suspensionCompression": 6.5,
+        "suspensionRelaxation": 5.5,
+        "maxSuspensionTravel": 0.28,
+        "maxSuspensionForce": 280000,
+        "frictionSlip": 1.75,
+        "sideFrictionStiffness": 1.55,
+        "maxEngineForce": 18500,
+        "maxBrakeForce": 220,
+        "handbrakeForce": 340,
+        "maxSteerAngle": 0.46,
+        "topSpeedKmh": 92,
+        "reverseSpeedKmh": 18,
+        "idleRpm": 620,
+        "redlineRpm": 2900,
+        "gearRatios": [
+          5.8,
+          3.6,
+          2.35,
+          1.58,
+          1.05,
+          0.78
+        ],
+        "reverseRatio": -4.8,
+        "finalDrive": 4.6,
+        "fuelCapacityL": 180.0,
+        "fuelBurnRate": 0.28,
+        "cogYOffset": 0.25,
+        "bodyRollScale": 1.0,
+        "antiRollAssist": 0.85,
+        "audioProfile": "diesel_bus",
+        "description": "Heavy KSRTC / private bus: long braking distance, wide turning radius, heavy diesel rumble",
+        "hasAirHorn": true
+      },
+      "audio_profile": "diesel_bus",
+      "has_siren": false,
+      "has_air_horn": true,
+      "license": {
+        "spdx": "CC0-1.0",
+        "label": "CC0 1.0 Universal (Public Domain)",
+        "source_url": "https://mint.gg/free-3d-models/blue-intercity-coach-bus",
+        "attribution_required": false
+      },
+      "stats": {
+        "vertices": 13800,
+        "size_kb": 889.2
+      }
+    },
+    {
+      "id": "bus_kerala_mini",
+      "name": "Kerala Mini Bus",
+      "category": "buses",
+      "profile": "bus",
+      "model_path": "buses/bus_kerala_mini.glb",
+      "dimensions": {
+        "width": 2.25,
+        "height": 2.75,
+        "length": 6.8
+      },
+      "mass_kg": 4800,
+      "cargo_load_kg": 0,
+      "plate": "KL 07 29",
+      "wheels": [
+        {
+          "name": "Wheel_FL",
+          "pos": [
+            -1.0012,
+            0.5,
+            2.108
+          ],
+          "radius": 0.5,
+          "width": 0.29,
+          "steer": true
+        },
+        {
+          "name": "Wheel_FR",
+          "pos": [
+            1.0012,
+            0.5,
+            2.108
+          ],
+          "radius": 0.5,
+          "width": 0.29,
+          "steer": true
+        },
+        {
+          "name": "Wheel_RL",
+          "pos": [
+            -1.0012,
+            0.5,
+            -2.04
+          ],
+          "radius": 0.5,
+          "width": 0.29,
+          "steer": false
+        },
+        {
+          "name": "Wheel_RR",
+          "pos": [
+            1.0012,
+            0.5,
+            -2.04
+          ],
+          "radius": 0.5,
+          "width": 0.29,
+          "steer": false
+        }
+      ],
+      "wheel_radius": 0.5,
+      "physics": {
+        "wheelCount": 4,
+        "driveWheels": "rwd",
+        "steerWheels": [
+          0,
+          1
+        ],
+        "wheelRadius": 0.5,
+        "wheelWidth": 0.29,
+        "suspensionRest": 0.42,
+        "suspensionStiffness": 42.0,
+        "suspensionCompression": 6.5,
+        "suspensionRelaxation": 5.5,
+        "maxSuspensionTravel": 0.28,
+        "maxSuspensionForce": 280000,
+        "frictionSlip": 1.75,
+        "sideFrictionStiffness": 1.55,
+        "maxEngineForce": 18500,
+        "maxBrakeForce": 220,
+        "handbrakeForce": 340,
+        "maxSteerAngle": 0.46,
+        "topSpeedKmh": 92,
+        "reverseSpeedKmh": 18,
+        "idleRpm": 620,
+        "redlineRpm": 2900,
+        "gearRatios": [
+          5.8,
+          3.6,
+          2.35,
+          1.58,
+          1.05,
+          0.78
+        ],
+        "reverseRatio": -4.8,
+        "finalDrive": 4.6,
+        "fuelCapacityL": 180.0,
+        "fuelBurnRate": 0.28,
+        "cogYOffset": 0.25,
+        "bodyRollScale": 1.0,
+        "antiRollAssist": 0.85,
+        "audioProfile": "diesel_bus",
+        "description": "Heavy KSRTC / private bus: long braking distance, wide turning radius, heavy diesel rumble"
+      },
+      "audio_profile": "diesel_bus",
+      "has_siren": false,
+      "has_air_horn": false,
+      "license": {
+        "spdx": "CC0-1.0",
+        "label": "CC0 1.0 Universal (Public Domain)",
+        "source_url": "https://mint.gg/free-3d-models/short-school-bus",
+        "attribution_required": false
+      },
+      "stats": {
+        "vertices": 18793,
+        "size_kb": 1166.4
+      }
+    },
+    {
+      "id": "bus_kerala_private",
+      "name": "Private Kerala Tourist Bus",
+      "category": "buses",
+      "profile": "bus",
+      "model_path": "buses/bus_kerala_private.glb",
+      "dimensions": {
+        "width": 2.58,
+        "height": 3.4,
+        "length": 11.0
+      },
+      "mass_kg": 10500,
+      "cargo_load_kg": 0,
+      "plate": "KL 07 66",
+      "wheels": [
+        {
+          "name": "Wheel_FL",
+          "pos": [
+            -1.1481,
+            0.5,
+            3.41
+          ],
+          "radius": 0.5,
+          "width": 0.29,
+          "steer": true
+        },
+        {
+          "name": "Wheel_FR",
+          "pos": [
+            1.1481,
+            0.5,
+            3.41
+          ],
+          "radius": 0.5,
+          "width": 0.29,
+          "steer": true
+        },
+        {
+          "name": "Wheel_RL",
+          "pos": [
+            -1.1481,
+            0.5,
+            -3.3
+          ],
+          "radius": 0.5,
+          "width": 0.29,
+          "steer": false
+        },
+        {
+          "name": "Wheel_RR",
+          "pos": [
+            1.1481,
+            0.5,
+            -3.3
+          ],
+          "radius": 0.5,
+          "width": 0.29,
+          "steer": false
+        }
+      ],
+      "wheel_radius": 0.5,
+      "physics": {
+        "wheelCount": 4,
+        "driveWheels": "rwd",
+        "steerWheels": [
+          0,
+          1
+        ],
+        "wheelRadius": 0.5,
+        "wheelWidth": 0.29,
+        "suspensionRest": 0.42,
+        "suspensionStiffness": 42.0,
+        "suspensionCompression": 6.5,
+        "suspensionRelaxation": 5.5,
+        "maxSuspensionTravel": 0.28,
+        "maxSuspensionForce": 280000,
+        "frictionSlip": 1.75,
+        "sideFrictionStiffness": 1.55,
+        "maxEngineForce": 18500,
+        "maxBrakeForce": 220,
+        "handbrakeForce": 340,
+        "maxSteerAngle": 0.46,
+        "topSpeedKmh": 92,
+        "reverseSpeedKmh": 18,
+        "idleRpm": 620,
+        "redlineRpm": 2900,
+        "gearRatios": [
+          5.8,
+          3.6,
+          2.35,
+          1.58,
+          1.05,
+          0.78
+        ],
+        "reverseRatio": -4.8,
+        "finalDrive": 4.6,
+        "fuelCapacityL": 180.0,
+        "fuelBurnRate": 0.28,
+        "cogYOffset": 0.25,
+        "bodyRollScale": 1.0,
+        "antiRollAssist": 0.85,
+        "audioProfile": "diesel_bus",
+        "description": "Heavy KSRTC / private bus: long braking distance, wide turning radius, heavy diesel rumble",
+        "hasAirHorn": true
+      },
+      "audio_profile": "diesel_bus",
+      "has_siren": false,
+      "has_air_horn": true,
+      "license": {
+        "spdx": "CC0-1.0",
+        "label": "CC0 1.0 Universal (Public Domain)",
+        "source_url": "https://mint.gg/free-3d-models/indian-tourist-bus",
+        "attribution_required": false
+      },
+      "stats": {
+        "vertices": 14785,
+        "size_kb": 963.3
+      }
+    },
+    {
+      "id": "bus_kerala_school",
+      "name": "Kerala School Bus",
+      "category": "buses",
+      "profile": "bus",
+      "model_path": "buses/bus_kerala_school.glb",
+      "dimensions": {
+        "width": 2.4,
+        "height": 3.0,
+        "length": 8.8
+      },
+      "mass_kg": 7200,
+      "cargo_load_kg": 0,
+      "plate": "KL 07 28",
+      "wheels": [
+        {
+          "name": "Wheel_FL",
+          "pos": [
+            -1.068,
+            0.5,
+            2.728
+          ],
+          "radius": 0.5,
+          "width": 0.29,
+          "steer": true
+        },
+        {
+          "name": "Wheel_FR",
+          "pos": [
+            1.068,
+            0.5,
+            2.728
+          ],
+          "radius": 0.5,
+          "width": 0.29,
+          "steer": true
+        },
+        {
+          "name": "Wheel_RL",
+          "pos": [
+            -1.068,
+            0.5,
+            -2.64
+          ],
+          "radius": 0.5,
+          "width": 0.29,
+          "steer": false
+        },
+        {
+          "name": "Wheel_RR",
+          "pos": [
+            1.068,
+            0.5,
+            -2.64
+          ],
+          "radius": 0.5,
+          "width": 0.29,
+          "steer": false
+        }
+      ],
+      "wheel_radius": 0.5,
+      "physics": {
+        "wheelCount": 4,
+        "driveWheels": "rwd",
+        "steerWheels": [
+          0,
+          1
+        ],
+        "wheelRadius": 0.5,
+        "wheelWidth": 0.29,
+        "suspensionRest": 0.42,
+        "suspensionStiffness": 42.0,
+        "suspensionCompression": 6.5,
+        "suspensionRelaxation": 5.5,
+        "maxSuspensionTravel": 0.28,
+        "maxSuspensionForce": 280000,
+        "frictionSlip": 1.75,
+        "sideFrictionStiffness": 1.55,
+        "maxEngineForce": 18500,
+        "maxBrakeForce": 220,
+        "handbrakeForce": 340,
+        "maxSteerAngle": 0.46,
+        "topSpeedKmh": 92,
+        "reverseSpeedKmh": 18,
+        "idleRpm": 620,
+        "redlineRpm": 2900,
+        "gearRatios": [
+          5.8,
+          3.6,
+          2.35,
+          1.58,
+          1.05,
+          0.78
+        ],
+        "reverseRatio": -4.8,
+        "finalDrive": 4.6,
+        "fuelCapacityL": 180.0,
+        "fuelBurnRate": 0.28,
+        "cogYOffset": 0.25,
+        "bodyRollScale": 1.0,
+        "antiRollAssist": 0.85,
+        "audioProfile": "diesel_bus",
+        "description": "Heavy KSRTC / private bus: long braking distance, wide turning radius, heavy diesel rumble"
+      },
+      "audio_profile": "diesel_bus",
+      "has_siren": false,
+      "has_air_horn": false,
+      "license": {
+        "spdx": "CC0-1.0",
+        "label": "CC0 1.0 Universal (Public Domain)",
+        "source_url": "https://mint.gg/free-3d-models/yellow-school-bus",
+        "attribution_required": false
+      },
+      "stats": {
+        "vertices": 21293,
+        "size_kb": 1269.4
+      }
+    },
+    {
+      "id": "bus_ksrtc_fast",
+      "name": "Kerala KSRTC Fast Passenger",
+      "category": "buses",
+      "profile": "bus",
+      "model_path": "buses/bus_ksrtc_fast.glb",
+      "dimensions": {
+        "width": 2.55,
+        "height": 3.25,
+        "length": 10.6
+      },
+      "mass_kg": 9800,
+      "cargo_load_kg": 0,
+      "plate": "KL 07 44",
+      "wheels": [
+        {
+          "name": "Wheel_FL",
+          "pos": [
+            -1.1347,
+            0.5,
+            3.286
+          ],
+          "radius": 0.5,
+          "width": 0.29,
+          "steer": true
+        },
+        {
+          "name": "Wheel_FR",
+          "pos": [
+            1.1347,
+            0.5,
+            3.286
+          ],
+          "radius": 0.5,
+          "width": 0.29,
+          "steer": true
+        },
+        {
+          "name": "Wheel_RL",
+          "pos": [
+            -1.1347,
+            0.5,
+            -3.18
+          ],
+          "radius": 0.5,
+          "width": 0.29,
+          "steer": false
+        },
+        {
+          "name": "Wheel_RR",
+          "pos": [
+            1.1347,
+            0.5,
+            -3.18
+          ],
+          "radius": 0.5,
+          "width": 0.29,
+          "steer": false
+        }
+      ],
+      "wheel_radius": 0.5,
+      "physics": {
+        "wheelCount": 4,
+        "driveWheels": "rwd",
+        "steerWheels": [
+          0,
+          1
+        ],
+        "wheelRadius": 0.5,
+        "wheelWidth": 0.29,
+        "suspensionRest": 0.42,
+        "suspensionStiffness": 42.0,
+        "suspensionCompression": 6.5,
+        "suspensionRelaxation": 5.5,
+        "maxSuspensionTravel": 0.28,
+        "maxSuspensionForce": 280000,
+        "frictionSlip": 1.75,
+        "sideFrictionStiffness": 1.55,
+        "maxEngineForce": 18500,
+        "maxBrakeForce": 220,
+        "handbrakeForce": 340,
+        "maxSteerAngle": 0.46,
+        "topSpeedKmh": 92,
+        "reverseSpeedKmh": 18,
+        "idleRpm": 620,
+        "redlineRpm": 2900,
+        "gearRatios": [
+          5.8,
+          3.6,
+          2.35,
+          1.58,
+          1.05,
+          0.78
+        ],
+        "reverseRatio": -4.8,
+        "finalDrive": 4.6,
+        "fuelCapacityL": 180.0,
+        "fuelBurnRate": 0.28,
+        "cogYOffset": 0.25,
+        "bodyRollScale": 1.0,
+        "antiRollAssist": 0.85,
+        "audioProfile": "diesel_bus",
+        "description": "Heavy KSRTC / private bus: long braking distance, wide turning radius, heavy diesel rumble",
+        "hasAirHorn": true
+      },
+      "audio_profile": "diesel_bus",
+      "has_siren": false,
+      "has_air_horn": true,
+      "license": {
+        "spdx": "CC0-1.0",
+        "label": "CC0 1.0 Universal (Public Domain)",
+        "source_url": "https://mint.gg/free-3d-models/indian-state-transport-bus",
+        "attribution_required": false
+      },
+      "stats": {
+        "vertices": 23321,
+        "size_kb": 1342.6
+      }
+    },
+    {
+      "id": "bus_ksrtc_red_ordinary",
+      "name": "Old Red KSRTC Ordinary",
+      "category": "buses",
+      "profile": "bus",
+      "model_path": "buses/bus_ksrtc_red_ordinary.glb",
+      "dimensions": {
+        "width": 2.5,
+        "height": 3.15,
+        "length": 10.2
+      },
+      "mass_kg": 9400,
+      "cargo_load_kg": 0,
+      "plate": "KL 07 94",
+      "wheels": [
+        {
+          "name": "Wheel_FL",
+          "pos": [
+            -1.1125,
+            0.5,
+            3.162
+          ],
+          "radius": 0.5,
+          "width": 0.29,
+          "steer": true
+        },
+        {
+          "name": "Wheel_FR",
+          "pos": [
+            1.1125,
+            0.5,
+            3.162
+          ],
+          "radius": 0.5,
+          "width": 0.29,
+          "steer": true
+        },
+        {
+          "name": "Wheel_RL",
+          "pos": [
+            -1.1125,
+            0.5,
+            -3.06
+          ],
+          "radius": 0.5,
+          "width": 0.29,
+          "steer": false
+        },
+        {
+          "name": "Wheel_RR",
+          "pos": [
+            1.1125,
+            0.5,
+            -3.06
+          ],
+          "radius": 0.5,
+          "width": 0.29,
+          "steer": false
+        }
+      ],
+      "wheel_radius": 0.5,
+      "physics": {
+        "wheelCount": 4,
+        "driveWheels": "rwd",
+        "steerWheels": [
+          0,
+          1
+        ],
+        "wheelRadius": 0.5,
+        "wheelWidth": 0.29,
+        "suspensionRest": 0.42,
+        "suspensionStiffness": 42.0,
+        "suspensionCompression": 6.5,
+        "suspensionRelaxation": 5.5,
+        "maxSuspensionTravel": 0.28,
+        "maxSuspensionForce": 280000,
+        "frictionSlip": 1.75,
+        "sideFrictionStiffness": 1.55,
+        "maxEngineForce": 18500,
+        "maxBrakeForce": 220,
+        "handbrakeForce": 340,
+        "maxSteerAngle": 0.46,
+        "topSpeedKmh": 92,
+        "reverseSpeedKmh": 18,
+        "idleRpm": 620,
+        "redlineRpm": 2900,
+        "gearRatios": [
+          5.8,
+          3.6,
+          2.35,
+          1.58,
+          1.05,
+          0.78
+        ],
+        "reverseRatio": -4.8,
+        "finalDrive": 4.6,
+        "fuelCapacityL": 180.0,
+        "fuelBurnRate": 0.28,
+        "cogYOffset": 0.25,
+        "bodyRollScale": 1.0,
+        "antiRollAssist": 0.85,
+        "audioProfile": "diesel_bus",
+        "description": "Heavy KSRTC / private bus: long braking distance, wide turning radius, heavy diesel rumble",
+        "hasAirHorn": true
+      },
+      "audio_profile": "diesel_bus",
+      "has_siren": false,
+      "has_air_horn": true,
+      "license": {
+        "spdx": "CC0-1.0",
+        "label": "CC0 1.0 Universal (Public Domain)",
+        "source_url": "https://mint.gg/free-3d-models/red-city-bus",
+        "attribution_required": false
+      },
+      "stats": {
+        "vertices": 15713,
+        "size_kb": 1008.5
+      }
+    },
+    {
+      "id": "bus_tata_lowfloor",
+      "name": "Tata Low-Floor City Bus",
+      "category": "buses",
+      "profile": "bus",
+      "model_path": "buses/bus_tata_lowfloor.glb",
+      "dimensions": {
+        "width": 2.55,
+        "height": 3.1,
+        "length": 10.8
+      },
+      "mass_kg": 10200,
+      "cargo_load_kg": 0,
+      "plate": "KL 07 80",
+      "wheels": [
+        {
+          "name": "Wheel_FL",
+          "pos": [
+            -1.1347,
+            0.5,
+            3.348
+          ],
+          "radius": 0.5,
+          "width": 0.29,
+          "steer": true
+        },
+        {
+          "name": "Wheel_FR",
+          "pos": [
+            1.1347,
+            0.5,
+            3.348
+          ],
+          "radius": 0.5,
+          "width": 0.29,
+          "steer": true
+        },
+        {
+          "name": "Wheel_RL",
+          "pos": [
+            -1.1347,
+            0.5,
+            -3.24
+          ],
+          "radius": 0.5,
+          "width": 0.29,
+          "steer": false
+        },
+        {
+          "name": "Wheel_RR",
+          "pos": [
+            1.1347,
+            0.5,
+            -3.24
+          ],
+          "radius": 0.5,
+          "width": 0.29,
+          "steer": false
+        }
+      ],
+      "wheel_radius": 0.5,
+      "physics": {
+        "wheelCount": 4,
+        "driveWheels": "rwd",
+        "steerWheels": [
+          0,
+          1
+        ],
+        "wheelRadius": 0.5,
+        "wheelWidth": 0.29,
+        "suspensionRest": 0.42,
+        "suspensionStiffness": 42.0,
+        "suspensionCompression": 6.5,
+        "suspensionRelaxation": 5.5,
+        "maxSuspensionTravel": 0.28,
+        "maxSuspensionForce": 280000,
+        "frictionSlip": 1.75,
+        "sideFrictionStiffness": 1.55,
+        "maxEngineForce": 18500,
+        "maxBrakeForce": 220,
+        "handbrakeForce": 340,
+        "maxSteerAngle": 0.46,
+        "topSpeedKmh": 92,
+        "reverseSpeedKmh": 18,
+        "idleRpm": 620,
+        "redlineRpm": 2900,
+        "gearRatios": [
+          5.8,
+          3.6,
+          2.35,
+          1.58,
+          1.05,
+          0.78
+        ],
+        "reverseRatio": -4.8,
+        "finalDrive": 4.6,
+        "fuelCapacityL": 180.0,
+        "fuelBurnRate": 0.28,
+        "cogYOffset": 0.25,
+        "bodyRollScale": 1.0,
+        "antiRollAssist": 0.85,
+        "audioProfile": "diesel_bus",
+        "description": "Heavy KSRTC / private bus: long braking distance, wide turning radius, heavy diesel rumble",
+        "hasAirHorn": true
+      },
+      "audio_profile": "diesel_bus",
+      "has_siren": false,
+      "has_air_horn": true,
+      "license": {
+        "spdx": "CC0-1.0",
+        "label": "CC0 1.0 Universal (Public Domain)",
+        "source_url": "https://mint.gg/free-3d-models/city-transit-bus",
+        "attribution_required": false
+      },
+      "stats": {
+        "vertices": 16710,
+        "size_kb": 1042.8
+      }
+    },
+    {
+      "id": "moto_bajaj_chetak",
+      "name": "Bajaj Chetak Classic",
+      "category": "motorcycles",
+      "profile": "scooter",
+      "model_path": "motorcycles/moto_bajaj_chetak.glb",
+      "dimensions": {
+        "width": 0.72,
+        "height": 1.1,
+        "length": 1.82
+      },
+      "mass_kg": 108,
+      "cargo_load_kg": 0,
+      "plate": "KL 07 97",
+      "wheels": [
+        {
+          "name": "Wheel_F",
+          "pos": [
+            0.0,
+            0.23,
+            0.6188
+          ],
+          "radius": 0.23,
+          "width": 0.1,
+          "steer": true
+        },
+        {
+          "name": "Wheel_R",
+          "pos": [
+            0.0,
+            0.23,
+            -0.6006
+          ],
+          "radius": 0.23,
+          "width": 0.1,
+          "steer": false
+        }
+      ],
+      "wheel_radius": 0.23,
+      "physics": {
+        "wheelCount": 2,
+        "driveWheels": "rwd",
+        "steerWheels": [
+          0
+        ],
+        "wheelRadius": 0.23,
+        "wheelWidth": 0.1,
+        "suspensionRest": 0.18,
+        "suspensionStiffness": 42.0,
+        "suspensionCompression": 4.8,
+        "suspensionRelaxation": 4.0,
+        "maxSuspensionTravel": 0.13,
+        "maxSuspensionForce": 11000,
+        "frictionSlip": 2.2,
+        "sideFrictionStiffness": 2.0,
+        "maxEngineForce": 920,
+        "maxBrakeForce": 28,
+        "handbrakeForce": 42,
+        "maxSteerAngle": 0.68,
+        "topSpeedKmh": 82,
+        "reverseSpeedKmh": 10,
+        "idleRpm": 1400,
+        "redlineRpm": 8000,
+        "gearRatios": [
+          2.8,
+          1.85,
+          1.32,
+          1.0
+        ],
+        "reverseRatio": -2.4,
+        "finalDrive": 3.6,
+        "fuelCapacityL": 5.3,
+        "fuelBurnRate": 0.018,
+        "cogYOffset": -0.02,
+        "leanAngleMax": 0.4,
+        "gyroStabilize": 1.0,
+        "audioProfile": "scooter_cvt",
+        "description": "Agile Indian gearless scooter: nimble city turning, smooth CVT hum"
+      },
+      "audio_profile": "scooter_cvt",
+      "has_siren": false,
+      "has_air_horn": false,
+      "license": {
+        "spdx": "CC0-1.0",
+        "label": "CC0 1.0 Universal (Public Domain)",
+        "source_url": "https://mint.gg/free-3d-models/mint-green-retro-scooter",
+        "attribution_required": false
+      },
+      "stats": {
+        "vertices": 15629,
+        "size_kb": 992.4
+      }
+    },
+    {
+      "id": "moto_bajaj_pulsar",
+      "name": "Bajaj Pulsar 150",
+      "category": "motorcycles",
+      "profile": "motorcycle",
+      "model_path": "motorcycles/moto_bajaj_pulsar.glb",
+      "dimensions": {
+        "width": 0.78,
+        "height": 1.08,
+        "length": 2.06
+      },
+      "mass_kg": 148,
+      "cargo_load_kg": 0,
+      "plate": "KL 07 38",
+      "wheels": [
+        {
+          "name": "Wheel_F",
+          "pos": [
+            0.0,
+            0.31,
+            0.7004
+          ],
+          "radius": 0.31,
+          "width": 0.11,
+          "steer": true
+        },
+        {
+          "name": "Wheel_R",
+          "pos": [
+            0.0,
+            0.31,
+            -0.6798
+          ],
+          "radius": 0.31,
+          "width": 0.11,
+          "steer": false
+        }
+      ],
+      "wheel_radius": 0.31,
+      "physics": {
+        "wheelCount": 2,
+        "driveWheels": "rwd",
+        "steerWheels": [
+          0
+        ],
+        "wheelRadius": 0.31,
+        "wheelWidth": 0.11,
+        "suspensionRest": 0.22,
+        "suspensionStiffness": 46.0,
+        "suspensionCompression": 5.2,
+        "suspensionRelaxation": 4.6,
+        "maxSuspensionTravel": 0.16,
+        "maxSuspensionForce": 14000,
+        "frictionSlip": 2.45,
+        "sideFrictionStiffness": 2.2,
+        "maxEngineForce": 1450,
+        "maxBrakeForce": 34,
+        "handbrakeForce": 50,
+        "maxSteerAngle": 0.62,
+        "topSpeedKmh": 128,
+        "reverseSpeedKmh": 12,
+        "idleRpm": 1100,
+        "redlineRpm": 7200,
+        "gearRatios": [
+          3.2,
+          2.15,
+          1.52,
+          1.18,
+          0.94
+        ],
+        "reverseRatio": -2.5,
+        "finalDrive": 3.4,
+        "fuelCapacityL": 13.5,
+        "fuelBurnRate": 0.025,
+        "cogYOffset": 0.02,
+        "leanAngleMax": 0.48,
+        "gyroStabilize": 1.0,
+        "audioProfile": "bullet_thumper",
+        "description": "2-wheel Indian motorcycle: agile leaning physics, gyro balance assist, thumping exhaust"
+      },
+      "audio_profile": "bullet_thumper",
+      "has_siren": false,
+      "has_air_horn": false,
+      "license": {
+        "spdx": "CC0-1.0",
+        "label": "CC0 1.0 Universal (Public Domain)",
+        "source_url": "https://mint.gg/free-3d-models/naked-street-motorcycle",
+        "attribution_required": false
+      },
+      "stats": {
+        "vertices": 20773,
+        "size_kb": 1200.1
+      }
+    },
+    {
+      "id": "moto_hero_splendor",
+      "name": "Hero Splendor Plus",
+      "category": "motorcycles",
+      "profile": "motorcycle",
+      "model_path": "motorcycles/moto_hero_splendor.glb",
+      "dimensions": {
+        "width": 0.74,
+        "height": 1.06,
+        "length": 2.0
+      },
+      "mass_kg": 112,
+      "cargo_load_kg": 0,
+      "plate": "KL 07 21",
+      "wheels": [
+        {
+          "name": "Wheel_F",
+          "pos": [
+            0.0,
+            0.31,
+            0.68
+          ],
+          "radius": 0.31,
+          "width": 0.11,
+          "steer": true
+        },
+        {
+          "name": "Wheel_R",
+          "pos": [
+            0.0,
+            0.31,
+            -0.66
+          ],
+          "radius": 0.31,
+          "width": 0.11,
+          "steer": false
+        }
+      ],
+      "wheel_radius": 0.31,
+      "physics": {
+        "wheelCount": 2,
+        "driveWheels": "rwd",
+        "steerWheels": [
+          0
+        ],
+        "wheelRadius": 0.31,
+        "wheelWidth": 0.11,
+        "suspensionRest": 0.22,
+        "suspensionStiffness": 46.0,
+        "suspensionCompression": 5.2,
+        "suspensionRelaxation": 4.6,
+        "maxSuspensionTravel": 0.16,
+        "maxSuspensionForce": 14000,
+        "frictionSlip": 2.45,
+        "sideFrictionStiffness": 2.2,
+        "maxEngineForce": 1450,
+        "maxBrakeForce": 34,
+        "handbrakeForce": 50,
+        "maxSteerAngle": 0.62,
+        "topSpeedKmh": 128,
+        "reverseSpeedKmh": 12,
+        "idleRpm": 1100,
+        "redlineRpm": 7200,
+        "gearRatios": [
+          3.2,
+          2.15,
+          1.52,
+          1.18,
+          0.94
+        ],
+        "reverseRatio": -2.5,
+        "finalDrive": 3.4,
+        "fuelCapacityL": 13.5,
+        "fuelBurnRate": 0.025,
+        "cogYOffset": 0.02,
+        "leanAngleMax": 0.48,
+        "gyroStabilize": 1.0,
+        "audioProfile": "bullet_thumper",
+        "description": "2-wheel Indian motorcycle: agile leaning physics, gyro balance assist, thumping exhaust"
+      },
+      "audio_profile": "bullet_thumper",
+      "has_siren": false,
+      "has_air_horn": false,
+      "license": {
+        "spdx": "CC0-1.0",
+        "label": "CC0 1.0 Universal (Public Domain)",
+        "source_url": "https://mint.gg/free-3d-models/red-commuter-motorcycle",
+        "attribution_required": false
+      },
+      "stats": {
+        "vertices": 21499,
+        "size_kb": 1289.8
+      }
+    },
+    {
+      "id": "moto_honda_activa",
+      "name": "Honda Activa",
+      "category": "motorcycles",
+      "profile": "scooter",
+      "model_path": "motorcycles/moto_honda_activa.glb",
+      "dimensions": {
+        "width": 0.72,
+        "height": 1.14,
+        "length": 1.83
+      },
+      "mass_kg": 109,
+      "cargo_load_kg": 0,
+      "plate": "KL 07 92",
+      "wheels": [
+        {
+          "name": "Wheel_F",
+          "pos": [
+            0.0,
+            0.23,
+            0.6222
+          ],
+          "radius": 0.23,
+          "width": 0.1,
+          "steer": true
+        },
+        {
+          "name": "Wheel_R",
+          "pos": [
+            0.0,
+            0.23,
+            -0.6039
+          ],
+          "radius": 0.23,
+          "width": 0.1,
+          "steer": false
+        }
+      ],
+      "wheel_radius": 0.23,
+      "physics": {
+        "wheelCount": 2,
+        "driveWheels": "rwd",
+        "steerWheels": [
+          0
+        ],
+        "wheelRadius": 0.23,
+        "wheelWidth": 0.1,
+        "suspensionRest": 0.18,
+        "suspensionStiffness": 42.0,
+        "suspensionCompression": 4.8,
+        "suspensionRelaxation": 4.0,
+        "maxSuspensionTravel": 0.13,
+        "maxSuspensionForce": 11000,
+        "frictionSlip": 2.2,
+        "sideFrictionStiffness": 2.0,
+        "maxEngineForce": 920,
+        "maxBrakeForce": 28,
+        "handbrakeForce": 42,
+        "maxSteerAngle": 0.68,
+        "topSpeedKmh": 82,
+        "reverseSpeedKmh": 10,
+        "idleRpm": 1400,
+        "redlineRpm": 8000,
+        "gearRatios": [
+          2.8,
+          1.85,
+          1.32,
+          1.0
+        ],
+        "reverseRatio": -2.4,
+        "finalDrive": 3.6,
+        "fuelCapacityL": 5.3,
+        "fuelBurnRate": 0.018,
+        "cogYOffset": -0.02,
+        "leanAngleMax": 0.4,
+        "gyroStabilize": 1.0,
+        "audioProfile": "scooter_cvt",
+        "description": "Agile Indian gearless scooter: nimble city turning, smooth CVT hum"
+      },
+      "audio_profile": "scooter_cvt",
+      "has_siren": false,
+      "has_air_horn": false,
+      "license": {
+        "spdx": "CC0-1.0",
+        "label": "CC0 1.0 Universal (Public Domain)",
+        "source_url": "https://mint.gg/free-3d-models/modern-commuter-scooter",
+        "attribution_required": false
+      },
+      "stats": {
+        "vertices": 15801,
+        "size_kb": 991.2
+      }
+    },
+    {
+      "id": "moto_re_bullet",
+      "name": "Royal Enfield Bullet 350",
+      "category": "motorcycles",
+      "profile": "motorcycle",
+      "model_path": "motorcycles/moto_re_bullet.glb",
+      "dimensions": {
+        "width": 0.597,
+        "height": 1.12,
+        "length": 2.14
+      },
+      "mass_kg": 195,
+      "cargo_load_kg": 0,
+      "plate": "KL 07 11",
+      "wheels": [
+        {
+          "name": "Wheel_F",
+          "pos": [
+            0.0,
+            0.31,
+            0.7276
+          ],
+          "radius": 0.31,
+          "width": 0.11,
+          "steer": true
+        },
+        {
+          "name": "Wheel_R",
+          "pos": [
+            0.0,
+            0.31,
+            -0.7062
+          ],
+          "radius": 0.31,
+          "width": 0.11,
+          "steer": false
+        }
+      ],
+      "wheel_radius": 0.31,
+      "physics": {
+        "wheelCount": 2,
+        "driveWheels": "rwd",
+        "steerWheels": [
+          0
+        ],
+        "wheelRadius": 0.31,
+        "wheelWidth": 0.11,
+        "suspensionRest": 0.22,
+        "suspensionStiffness": 46.0,
+        "suspensionCompression": 5.2,
+        "suspensionRelaxation": 4.6,
+        "maxSuspensionTravel": 0.16,
+        "maxSuspensionForce": 14000,
+        "frictionSlip": 2.45,
+        "sideFrictionStiffness": 2.2,
+        "maxEngineForce": 1450,
+        "maxBrakeForce": 34,
+        "handbrakeForce": 50,
+        "maxSteerAngle": 0.62,
+        "topSpeedKmh": 128,
+        "reverseSpeedKmh": 12,
+        "idleRpm": 1100,
+        "redlineRpm": 7200,
+        "gearRatios": [
+          3.2,
+          2.15,
+          1.52,
+          1.18,
+          0.94
+        ],
+        "reverseRatio": -2.5,
+        "finalDrive": 3.4,
+        "fuelCapacityL": 13.5,
+        "fuelBurnRate": 0.025,
+        "cogYOffset": 0.02,
+        "leanAngleMax": 0.48,
+        "gyroStabilize": 1.0,
+        "audioProfile": "bullet_thumper",
+        "description": "2-wheel Indian motorcycle: agile leaning physics, gyro balance assist, thumping exhaust"
+      },
+      "audio_profile": "bullet_thumper",
+      "has_siren": false,
+      "has_air_horn": false,
+      "license": {
+        "spdx": "CC0-1.0",
+        "label": "CC0 1.0 Universal (Public Domain)",
+        "source_url": "https://mint.gg/free-3d-models/vintage-classic-motorcycle",
+        "attribution_required": false
+      },
+      "stats": {
+        "vertices": 19325,
+        "size_kb": 1201.3
+      }
+    },
+    {
+      "id": "moto_re_classic",
+      "name": "Royal Enfield Classic 350",
+      "category": "motorcycles",
+      "profile": "motorcycle",
+      "model_path": "motorcycles/moto_re_classic.glb",
+      "dimensions": {
+        "width": 0.82,
+        "height": 1.12,
+        "length": 2.16
+      },
+      "mass_kg": 198,
+      "cargo_load_kg": 0,
+      "plate": "KL 07 19",
+      "wheels": [
+        {
+          "name": "Wheel_F",
+          "pos": [
+            0.0,
+            0.31,
+            0.7344
+          ],
+          "radius": 0.31,
+          "width": 0.11,
+          "steer": true
+        },
+        {
+          "name": "Wheel_R",
+          "pos": [
+            0.0,
+            0.31,
+            -0.7128
+          ],
+          "radius": 0.31,
+          "width": 0.11,
+          "steer": false
+        }
+      ],
+      "wheel_radius": 0.31,
+      "physics": {
+        "wheelCount": 2,
+        "driveWheels": "rwd",
+        "steerWheels": [
+          0
+        ],
+        "wheelRadius": 0.31,
+        "wheelWidth": 0.11,
+        "suspensionRest": 0.22,
+        "suspensionStiffness": 46.0,
+        "suspensionCompression": 5.2,
+        "suspensionRelaxation": 4.6,
+        "maxSuspensionTravel": 0.16,
+        "maxSuspensionForce": 14000,
+        "frictionSlip": 2.45,
+        "sideFrictionStiffness": 2.2,
+        "maxEngineForce": 1450,
+        "maxBrakeForce": 34,
+        "handbrakeForce": 50,
+        "maxSteerAngle": 0.62,
+        "topSpeedKmh": 128,
+        "reverseSpeedKmh": 12,
+        "idleRpm": 1100,
+        "redlineRpm": 7200,
+        "gearRatios": [
+          3.2,
+          2.15,
+          1.52,
+          1.18,
+          0.94
+        ],
+        "reverseRatio": -2.5,
+        "finalDrive": 3.4,
+        "fuelCapacityL": 13.5,
+        "fuelBurnRate": 0.025,
+        "cogYOffset": 0.02,
+        "leanAngleMax": 0.48,
+        "gyroStabilize": 1.0,
+        "audioProfile": "bullet_thumper",
+        "description": "2-wheel Indian motorcycle: agile leaning physics, gyro balance assist, thumping exhaust"
+      },
+      "audio_profile": "bullet_thumper",
+      "has_siren": false,
+      "has_air_horn": false,
+      "license": {
+        "spdx": "CC0-1.0",
+        "label": "CC0 1.0 Universal (Public Domain)",
+        "source_url": "https://mint.gg/free-3d-models/black-cruiser-motorcycle",
+        "attribution_required": false
+      },
+      "stats": {
+        "vertices": 18207,
+        "size_kb": 1137.4
+      }
+    },
+    {
+      "id": "moto_tvs_xl",
+      "name": "TVS XL 100 Heavy Duty",
+      "category": "motorcycles",
+      "profile": "scooter",
+      "model_path": "motorcycles/moto_tvs_xl.glb",
+      "dimensions": {
+        "width": 0.68,
+        "height": 1.04,
+        "length": 1.89
+      },
+      "mass_kg": 88,
+      "cargo_load_kg": 0,
+      "plate": "KL 07 59",
+      "wheels": [
+        {
+          "name": "Wheel_F",
+          "pos": [
+            0.0,
+            0.23,
+            0.6426
+          ],
+          "radius": 0.23,
+          "width": 0.1,
+          "steer": true
+        },
+        {
+          "name": "Wheel_R",
+          "pos": [
+            0.0,
+            0.23,
+            -0.6237
+          ],
+          "radius": 0.23,
+          "width": 0.1,
+          "steer": false
+        }
+      ],
+      "wheel_radius": 0.23,
+      "physics": {
+        "wheelCount": 2,
+        "driveWheels": "rwd",
+        "steerWheels": [
+          0
+        ],
+        "wheelRadius": 0.23,
+        "wheelWidth": 0.1,
+        "suspensionRest": 0.18,
+        "suspensionStiffness": 42.0,
+        "suspensionCompression": 4.8,
+        "suspensionRelaxation": 4.0,
+        "maxSuspensionTravel": 0.13,
+        "maxSuspensionForce": 11000,
+        "frictionSlip": 2.2,
+        "sideFrictionStiffness": 2.0,
+        "maxEngineForce": 920,
+        "maxBrakeForce": 28,
+        "handbrakeForce": 42,
+        "maxSteerAngle": 0.68,
+        "topSpeedKmh": 82,
+        "reverseSpeedKmh": 10,
+        "idleRpm": 1400,
+        "redlineRpm": 8000,
+        "gearRatios": [
+          2.8,
+          1.85,
+          1.32,
+          1.0
+        ],
+        "reverseRatio": -2.4,
+        "finalDrive": 3.6,
+        "fuelCapacityL": 5.3,
+        "fuelBurnRate": 0.018,
+        "cogYOffset": -0.02,
+        "leanAngleMax": 0.4,
+        "gyroStabilize": 1.0,
+        "audioProfile": "auto_2stroke",
+        "description": "Agile Indian gearless scooter: nimble city turning, smooth CVT hum"
+      },
+      "audio_profile": "auto_2stroke",
+      "has_siren": false,
+      "has_air_horn": false,
+      "license": {
+        "spdx": "CC0-1.0",
+        "label": "CC0 1.0 Universal (Public Domain)",
+        "source_url": "https://mint.gg/free-3d-models/black-moped",
+        "attribution_required": false
+      },
+      "stats": {
+        "vertices": 17314,
+        "size_kb": 1079.4
+      }
+    },
+    {
+      "id": "moto_yamaha_rx100",
+      "name": "Yamaha RX100",
+      "category": "motorcycles",
+      "profile": "motorcycle",
+      "model_path": "motorcycles/moto_yamaha_rx100.glb",
+      "dimensions": {
+        "width": 0.76,
+        "height": 1.06,
+        "length": 1.97
+      },
+      "mass_kg": 103,
+      "cargo_load_kg": 0,
+      "plate": "KL 07 69",
+      "wheels": [
+        {
+          "name": "Wheel_F",
+          "pos": [
+            0.0,
+            0.31,
+            0.6698
+          ],
+          "radius": 0.31,
+          "width": 0.11,
+          "steer": true
+        },
+        {
+          "name": "Wheel_R",
+          "pos": [
+            0.0,
+            0.31,
+            -0.6501
+          ],
+          "radius": 0.31,
+          "width": 0.11,
+          "steer": false
+        }
+      ],
+      "wheel_radius": 0.31,
+      "physics": {
+        "wheelCount": 2,
+        "driveWheels": "rwd",
+        "steerWheels": [
+          0
+        ],
+        "wheelRadius": 0.31,
+        "wheelWidth": 0.11,
+        "suspensionRest": 0.22,
+        "suspensionStiffness": 46.0,
+        "suspensionCompression": 5.2,
+        "suspensionRelaxation": 4.6,
+        "maxSuspensionTravel": 0.16,
+        "maxSuspensionForce": 14000,
+        "frictionSlip": 2.45,
+        "sideFrictionStiffness": 2.2,
+        "maxEngineForce": 1450,
+        "maxBrakeForce": 34,
+        "handbrakeForce": 50,
+        "maxSteerAngle": 0.62,
+        "topSpeedKmh": 128,
+        "reverseSpeedKmh": 12,
+        "idleRpm": 1100,
+        "redlineRpm": 7200,
+        "gearRatios": [
+          3.2,
+          2.15,
+          1.52,
+          1.18,
+          0.94
+        ],
+        "reverseRatio": -2.5,
+        "finalDrive": 3.4,
+        "fuelCapacityL": 13.5,
+        "fuelBurnRate": 0.025,
+        "cogYOffset": 0.02,
+        "leanAngleMax": 0.48,
+        "gyroStabilize": 1.0,
+        "audioProfile": "auto_2stroke",
+        "description": "2-wheel Indian motorcycle: agile leaning physics, gyro balance assist, thumping exhaust"
+      },
+      "audio_profile": "auto_2stroke",
+      "has_siren": false,
+      "has_air_horn": false,
+      "license": {
+        "spdx": "CC0-1.0",
+        "label": "CC0 1.0 Universal (Public Domain)",
+        "source_url": "https://mint.gg/free-3d-models/cafe-racer-motorcycle",
+        "attribution_required": false
+      },
+      "stats": {
+        "vertices": 22003,
+        "size_kb": 1320.3
+      }
+    },
+    {
+      "id": "truck_ashok_leyland",
+      "name": "Ashok Leyland Indian Truck",
+      "category": "trucks",
+      "profile": "truck",
+      "model_path": "trucks/truck_ashok_leyland.glb",
+      "dimensions": {
+        "width": 2.5,
+        "height": 3.55,
+        "length": 8.4
+      },
+      "mass_kg": 11800,
+      "cargo_load_kg": 8000,
+      "plate": "KL 07 95",
+      "wheels": [
+        {
+          "name": "Wheel_FL",
+          "pos": [
+            -1.1125,
+            0.46,
+            2.604
+          ],
+          "radius": 0.46,
+          "width": 0.26,
+          "steer": true
+        },
+        {
+          "name": "Wheel_FR",
+          "pos": [
+            1.1125,
+            0.46,
+            2.604
+          ],
+          "radius": 0.46,
+          "width": 0.26,
+          "steer": true
+        },
+        {
+          "name": "Wheel_RL",
+          "pos": [
+            -1.1125,
+            0.46,
+            -2.52
+          ],
+          "radius": 0.46,
+          "width": 0.26,
+          "steer": false
+        },
+        {
+          "name": "Wheel_RR",
+          "pos": [
+            1.1125,
+            0.46,
+            -2.52
+          ],
+          "radius": 0.46,
+          "width": 0.26,
+          "steer": false
+        }
+      ],
+      "wheel_radius": 0.46,
+      "physics": {
+        "wheelCount": 4,
+        "driveWheels": "rwd",
+        "steerWheels": [
+          0,
+          1
+        ],
+        "wheelRadius": 0.46,
+        "wheelWidth": 0.26,
+        "suspensionRest": 0.4,
+        "suspensionStiffness": 44.0,
+        "suspensionCompression": 6.0,
+        "suspensionRelaxation": 5.0,
+        "maxSuspensionTravel": 0.24,
+        "maxSuspensionForce": 240000,
+        "frictionSlip": 1.65,
+        "sideFrictionStiffness": 1.5,
+        "maxEngineForce": 15000,
+        "maxBrakeForce": 195,
+        "handbrakeForce": 310,
+        "maxSteerAngle": 0.48,
+        "topSpeedKmh": 88,
+        "reverseSpeedKmh": 18,
+        "idleRpm": 650,
+        "redlineRpm": 3200,
+        "gearRatios": [
+          5.4,
+          3.3,
+          2.15,
+          1.45,
+          1.0,
+          0.78
+        ],
+        "reverseRatio": -4.6,
+        "finalDrive": 4.5,
+        "fuelCapacityL": 160.0,
+        "fuelBurnRate": 0.24,
+        "cogYOffset": 0.2,
+        "bodyRollScale": 1.1,
+        "antiRollAssist": 0.8,
+        "audioProfile": "diesel_bus",
+        "description": "Commercial Indian lorry/truck: load-heavy mass, slow acceleration, long braking",
+        "cargoLoadKg": 8000,
+        "hasAirHorn": true
+      },
+      "audio_profile": "diesel_bus",
+      "has_siren": false,
+      "has_air_horn": true,
+      "license": {
+        "spdx": "CC0-1.0",
+        "label": "CC0 1.0 Universal (Public Domain)",
+        "source_url": "https://mint.gg/free-3d-models/indian-decorated-truck",
+        "attribution_required": false
+      },
+      "stats": {
+        "vertices": 24123,
+        "size_kb": 1367.0
+      }
+    },
+    {
+      "id": "truck_delivery_van",
+      "name": "Kerala Mini Delivery Van",
+      "category": "trucks",
+      "profile": "truck",
+      "model_path": "trucks/truck_delivery_van.glb",
+      "dimensions": {
+        "width": 1.82,
+        "height": 2.05,
+        "length": 4.4
+      },
+      "mass_kg": 1850,
+      "cargo_load_kg": 900,
+      "plate": "KL 07 54",
+      "wheels": [
+        {
+          "name": "Wheel_FL",
+          "pos": [
+            -0.8099,
+            0.46,
+            1.364
+          ],
+          "radius": 0.46,
+          "width": 0.26,
+          "steer": true
+        },
+        {
+          "name": "Wheel_FR",
+          "pos": [
+            0.8099,
+            0.46,
+            1.364
+          ],
+          "radius": 0.46,
+          "width": 0.26,
+          "steer": true
+        },
+        {
+          "name": "Wheel_RL",
+          "pos": [
+            -0.8099,
+            0.46,
+            -1.32
+          ],
+          "radius": 0.46,
+          "width": 0.26,
+          "steer": false
+        },
+        {
+          "name": "Wheel_RR",
+          "pos": [
+            0.8099,
+            0.46,
+            -1.32
+          ],
+          "radius": 0.46,
+          "width": 0.26,
+          "steer": false
+        }
+      ],
+      "wheel_radius": 0.46,
+      "physics": {
+        "wheelCount": 4,
+        "driveWheels": "rwd",
+        "steerWheels": [
+          0,
+          1
+        ],
+        "wheelRadius": 0.46,
+        "wheelWidth": 0.26,
+        "suspensionRest": 0.4,
+        "suspensionStiffness": 44.0,
+        "suspensionCompression": 6.0,
+        "suspensionRelaxation": 5.0,
+        "maxSuspensionTravel": 0.24,
+        "maxSuspensionForce": 240000,
+        "frictionSlip": 1.65,
+        "sideFrictionStiffness": 1.5,
+        "maxEngineForce": 15000,
+        "maxBrakeForce": 195,
+        "handbrakeForce": 310,
+        "maxSteerAngle": 0.48,
+        "topSpeedKmh": 88,
+        "reverseSpeedKmh": 18,
+        "idleRpm": 650,
+        "redlineRpm": 3200,
+        "gearRatios": [
+          5.4,
+          3.3,
+          2.15,
+          1.45,
+          1.0,
+          0.78
+        ],
+        "reverseRatio": -4.6,
+        "finalDrive": 4.5,
+        "fuelCapacityL": 160.0,
+        "fuelBurnRate": 0.24,
+        "cogYOffset": 0.2,
+        "bodyRollScale": 1.1,
+        "antiRollAssist": 0.8,
+        "audioProfile": "diesel_bus",
+        "description": "Commercial Indian lorry/truck: load-heavy mass, slow acceleration, long braking",
+        "cargoLoadKg": 900
+      },
+      "audio_profile": "diesel_bus",
+      "has_siren": false,
+      "has_air_horn": false,
+      "license": {
+        "spdx": "CC0-1.0",
+        "label": "CC0 1.0 Universal (Public Domain)",
+        "source_url": "https://mint.gg/free-3d-models/compact-cargo-van",
+        "attribution_required": false
+      },
+      "stats": {
+        "vertices": 16495,
+        "size_kb": 1009.5
+      }
+    },
+    {
+      "id": "truck_eicher_pro",
+      "name": "Eicher Cargo Lorry",
+      "category": "trucks",
+      "profile": "truck",
+      "model_path": "trucks/truck_eicher_pro.glb",
+      "dimensions": {
+        "width": 2.35,
+        "height": 3.05,
+        "length": 6.8
+      },
+      "mass_kg": 6400,
+      "cargo_load_kg": 4000,
+      "plate": "KL 07 19",
+      "wheels": [
+        {
+          "name": "Wheel_FL",
+          "pos": [
+            -1.0457,
+            0.46,
+            2.108
+          ],
+          "radius": 0.46,
+          "width": 0.26,
+          "steer": true
+        },
+        {
+          "name": "Wheel_FR",
+          "pos": [
+            1.0457,
+            0.46,
+            2.108
+          ],
+          "radius": 0.46,
+          "width": 0.26,
+          "steer": true
+        },
+        {
+          "name": "Wheel_RL",
+          "pos": [
+            -1.0457,
+            0.46,
+            -2.04
+          ],
+          "radius": 0.46,
+          "width": 0.26,
+          "steer": false
+        },
+        {
+          "name": "Wheel_RR",
+          "pos": [
+            1.0457,
+            0.46,
+            -2.04
+          ],
+          "radius": 0.46,
+          "width": 0.26,
+          "steer": false
+        }
+      ],
+      "wheel_radius": 0.46,
+      "physics": {
+        "wheelCount": 4,
+        "driveWheels": "rwd",
+        "steerWheels": [
+          0,
+          1
+        ],
+        "wheelRadius": 0.46,
+        "wheelWidth": 0.26,
+        "suspensionRest": 0.4,
+        "suspensionStiffness": 44.0,
+        "suspensionCompression": 6.0,
+        "suspensionRelaxation": 5.0,
+        "maxSuspensionTravel": 0.24,
+        "maxSuspensionForce": 240000,
+        "frictionSlip": 1.65,
+        "sideFrictionStiffness": 1.5,
+        "maxEngineForce": 15000,
+        "maxBrakeForce": 195,
+        "handbrakeForce": 310,
+        "maxSteerAngle": 0.48,
+        "topSpeedKmh": 88,
+        "reverseSpeedKmh": 18,
+        "idleRpm": 650,
+        "redlineRpm": 3200,
+        "gearRatios": [
+          5.4,
+          3.3,
+          2.15,
+          1.45,
+          1.0,
+          0.78
+        ],
+        "reverseRatio": -4.6,
+        "finalDrive": 4.5,
+        "fuelCapacityL": 160.0,
+        "fuelBurnRate": 0.24,
+        "cogYOffset": 0.2,
+        "bodyRollScale": 1.1,
+        "antiRollAssist": 0.8,
+        "audioProfile": "diesel_bus",
+        "description": "Commercial Indian lorry/truck: load-heavy mass, slow acceleration, long braking",
+        "cargoLoadKg": 4000
+      },
+      "audio_profile": "diesel_bus",
+      "has_siren": false,
+      "has_air_horn": false,
+      "license": {
+        "spdx": "CC0-1.0",
+        "label": "CC0 1.0 Universal (Public Domain)",
+        "source_url": "https://mint.gg/free-3d-models/cargo-lorry",
+        "attribution_required": false
+      },
+      "stats": {
+        "vertices": 21771,
+        "size_kb": 1254.4
+      }
+    },
+    {
+      "id": "truck_garbage",
+      "name": "Corporation Garbage Truck",
+      "category": "trucks",
+      "profile": "truck",
+      "model_path": "trucks/truck_garbage.glb",
+      "dimensions": {
+        "width": 2.42,
+        "height": 3.05,
+        "length": 7.2
+      },
+      "mass_kg": 9200,
+      "cargo_load_kg": 0,
+      "plate": "KL 07 79",
+      "wheels": [
+        {
+          "name": "Wheel_FL",
+          "pos": [
+            -1.0769,
+            0.46,
+            2.232
+          ],
+          "radius": 0.46,
+          "width": 0.26,
+          "steer": true
+        },
+        {
+          "name": "Wheel_FR",
+          "pos": [
+            1.0769,
+            0.46,
+            2.232
+          ],
+          "radius": 0.46,
+          "width": 0.26,
+          "steer": true
+        },
+        {
+          "name": "Wheel_RL",
+          "pos": [
+            -1.0769,
+            0.46,
+            -2.16
+          ],
+          "radius": 0.46,
+          "width": 0.26,
+          "steer": false
+        },
+        {
+          "name": "Wheel_RR",
+          "pos": [
+            1.0769,
+            0.46,
+            -2.16
+          ],
+          "radius": 0.46,
+          "width": 0.26,
+          "steer": false
+        }
+      ],
+      "wheel_radius": 0.46,
+      "physics": {
+        "wheelCount": 4,
+        "driveWheels": "rwd",
+        "steerWheels": [
+          0,
+          1
+        ],
+        "wheelRadius": 0.46,
+        "wheelWidth": 0.26,
+        "suspensionRest": 0.4,
+        "suspensionStiffness": 44.0,
+        "suspensionCompression": 6.0,
+        "suspensionRelaxation": 5.0,
+        "maxSuspensionTravel": 0.24,
+        "maxSuspensionForce": 240000,
+        "frictionSlip": 1.65,
+        "sideFrictionStiffness": 1.5,
+        "maxEngineForce": 15000,
+        "maxBrakeForce": 195,
+        "handbrakeForce": 310,
+        "maxSteerAngle": 0.48,
+        "topSpeedKmh": 88,
+        "reverseSpeedKmh": 18,
+        "idleRpm": 650,
+        "redlineRpm": 3200,
+        "gearRatios": [
+          5.4,
+          3.3,
+          2.15,
+          1.45,
+          1.0,
+          0.78
+        ],
+        "reverseRatio": -4.6,
+        "finalDrive": 4.5,
+        "fuelCapacityL": 160.0,
+        "fuelBurnRate": 0.24,
+        "cogYOffset": 0.2,
+        "bodyRollScale": 1.1,
+        "antiRollAssist": 0.8,
+        "audioProfile": "diesel_bus",
+        "description": "Commercial Indian lorry/truck: load-heavy mass, slow acceleration, long braking"
+      },
+      "audio_profile": "diesel_bus",
+      "has_siren": false,
+      "has_air_horn": false,
+      "license": {
+        "spdx": "CC0-1.0",
+        "label": "CC0 1.0 Universal (Public Domain)",
+        "source_url": "https://mint.gg/free-3d-models/green-garbage-truck",
+        "attribution_required": false
+      },
+      "stats": {
+        "vertices": 20167,
+        "size_kb": 1203.8
+      }
+    },
+    {
+      "id": "truck_mahindra_pickup",
+      "name": "Mahindra Bolero Pik-Up",
+      "category": "trucks",
+      "profile": "truck",
+      "model_path": "trucks/truck_mahindra_pickup.glb",
+      "dimensions": {
+        "width": 1.92,
+        "height": 2.02,
+        "length": 4.85
+      },
+      "mass_kg": 1980,
+      "cargo_load_kg": 1200,
+      "plate": "KL 07 12",
+      "wheels": [
+        {
+          "name": "Wheel_FL",
+          "pos": [
+            -0.8544,
+            0.46,
+            1.5035
+          ],
+          "radius": 0.46,
+          "width": 0.26,
+          "steer": true
+        },
+        {
+          "name": "Wheel_FR",
+          "pos": [
+            0.8544,
+            0.46,
+            1.5035
+          ],
+          "radius": 0.46,
+          "width": 0.26,
+          "steer": true
+        },
+        {
+          "name": "Wheel_RL",
+          "pos": [
+            -0.8544,
+            0.46,
+            -1.455
+          ],
+          "radius": 0.46,
+          "width": 0.26,
+          "steer": false
+        },
+        {
+          "name": "Wheel_RR",
+          "pos": [
+            0.8544,
+            0.46,
+            -1.455
+          ],
+          "radius": 0.46,
+          "width": 0.26,
+          "steer": false
+        }
+      ],
+      "wheel_radius": 0.46,
+      "physics": {
+        "wheelCount": 4,
+        "driveWheels": "rwd",
+        "steerWheels": [
+          0,
+          1
+        ],
+        "wheelRadius": 0.46,
+        "wheelWidth": 0.26,
+        "suspensionRest": 0.4,
+        "suspensionStiffness": 44.0,
+        "suspensionCompression": 6.0,
+        "suspensionRelaxation": 5.0,
+        "maxSuspensionTravel": 0.24,
+        "maxSuspensionForce": 240000,
+        "frictionSlip": 1.65,
+        "sideFrictionStiffness": 1.5,
+        "maxEngineForce": 15000,
+        "maxBrakeForce": 195,
+        "handbrakeForce": 310,
+        "maxSteerAngle": 0.48,
+        "topSpeedKmh": 88,
+        "reverseSpeedKmh": 18,
+        "idleRpm": 650,
+        "redlineRpm": 3200,
+        "gearRatios": [
+          5.4,
+          3.3,
+          2.15,
+          1.45,
+          1.0,
+          0.78
+        ],
+        "reverseRatio": -4.6,
+        "finalDrive": 4.5,
+        "fuelCapacityL": 160.0,
+        "fuelBurnRate": 0.24,
+        "cogYOffset": 0.2,
+        "bodyRollScale": 1.1,
+        "antiRollAssist": 0.8,
+        "audioProfile": "diesel_bus",
+        "description": "Commercial Indian lorry/truck: load-heavy mass, slow acceleration, long braking",
+        "cargoLoadKg": 1200
+      },
+      "audio_profile": "diesel_bus",
+      "has_siren": false,
+      "has_air_horn": false,
+      "license": {
+        "spdx": "CC0-1.0",
+        "label": "CC0 1.0 Universal (Public Domain)",
+        "source_url": "https://mint.gg/free-3d-models/farm-pickup-truck",
+        "attribution_required": false
+      },
+      "stats": {
+        "vertices": 19265,
+        "size_kb": 1151.5
+      }
+    },
+    {
+      "id": "truck_tata_407",
+      "name": "Tata 407 Pickup",
+      "category": "trucks",
+      "profile": "truck",
+      "model_path": "trucks/truck_tata_407.glb",
+      "dimensions": {
+        "width": 2.126,
+        "height": 1.9,
+        "length": 4.95
+      },
+      "mass_kg": 2950,
+      "cargo_load_kg": 1200,
+      "plate": "KL 07 29",
+      "wheels": [
+        {
+          "name": "Wheel_FL",
+          "pos": [
+            -0.9461,
+            0.46,
+            1.5345
+          ],
+          "radius": 0.46,
+          "width": 0.26,
+          "steer": true
+        },
+        {
+          "name": "Wheel_FR",
+          "pos": [
+            0.9461,
+            0.46,
+            1.5345
+          ],
+          "radius": 0.46,
+          "width": 0.26,
+          "steer": true
+        },
+        {
+          "name": "Wheel_RL",
+          "pos": [
+            -0.9461,
+            0.46,
+            -1.485
+          ],
+          "radius": 0.46,
+          "width": 0.26,
+          "steer": false
+        },
+        {
+          "name": "Wheel_RR",
+          "pos": [
+            0.9461,
+            0.46,
+            -1.485
+          ],
+          "radius": 0.46,
+          "width": 0.26,
+          "steer": false
+        }
+      ],
+      "wheel_radius": 0.46,
+      "physics": {
+        "wheelCount": 4,
+        "driveWheels": "rwd",
+        "steerWheels": [
+          0,
+          1
+        ],
+        "wheelRadius": 0.46,
+        "wheelWidth": 0.26,
+        "suspensionRest": 0.4,
+        "suspensionStiffness": 44.0,
+        "suspensionCompression": 6.0,
+        "suspensionRelaxation": 5.0,
+        "maxSuspensionTravel": 0.24,
+        "maxSuspensionForce": 240000,
+        "frictionSlip": 1.65,
+        "sideFrictionStiffness": 1.5,
+        "maxEngineForce": 15000,
+        "maxBrakeForce": 195,
+        "handbrakeForce": 310,
+        "maxSteerAngle": 0.48,
+        "topSpeedKmh": 88,
+        "reverseSpeedKmh": 18,
+        "idleRpm": 650,
+        "redlineRpm": 3200,
+        "gearRatios": [
+          5.4,
+          3.3,
+          2.15,
+          1.45,
+          1.0,
+          0.78
+        ],
+        "reverseRatio": -4.6,
+        "finalDrive": 4.5,
+        "fuelCapacityL": 160.0,
+        "fuelBurnRate": 0.24,
+        "cogYOffset": 0.2,
+        "bodyRollScale": 1.1,
+        "antiRollAssist": 0.8,
+        "audioProfile": "diesel_bus",
+        "description": "Commercial Indian lorry/truck: load-heavy mass, slow acceleration, long braking",
+        "cargoLoadKg": 1200
+      },
+      "audio_profile": "diesel_bus",
+      "has_siren": false,
+      "has_air_horn": false,
+      "license": {
+        "spdx": "CC0-1.0",
+        "label": "CC0 1.0 Universal (Public Domain)",
+        "source_url": "https://mint.gg/free-3d-models/1980s-square-body-pickup",
+        "attribution_required": false
+      },
+      "stats": {
+        "vertices": 18055,
+        "size_kb": 1127.8
+      }
+    },
+    {
+      "id": "truck_tata_ace",
+      "name": "Tata Ace Mini Truck",
+      "category": "trucks",
+      "profile": "truck",
+      "model_path": "trucks/truck_tata_ace.glb",
+      "dimensions": {
+        "width": 1.56,
+        "height": 1.962,
+        "length": 3.8
+      },
+      "mass_kg": 1250,
+      "cargo_load_kg": 750,
+      "plate": "KL 07 41",
+      "wheels": [
+        {
+          "name": "Wheel_FL",
+          "pos": [
+            -0.6942,
+            0.46,
+            1.178
+          ],
+          "radius": 0.46,
+          "width": 0.26,
+          "steer": true
+        },
+        {
+          "name": "Wheel_FR",
+          "pos": [
+            0.6942,
+            0.46,
+            1.178
+          ],
+          "radius": 0.46,
+          "width": 0.26,
+          "steer": true
+        },
+        {
+          "name": "Wheel_RL",
+          "pos": [
+            -0.6942,
+            0.46,
+            -1.14
+          ],
+          "radius": 0.46,
+          "width": 0.26,
+          "steer": false
+        },
+        {
+          "name": "Wheel_RR",
+          "pos": [
+            0.6942,
+            0.46,
+            -1.14
+          ],
+          "radius": 0.46,
+          "width": 0.26,
+          "steer": false
+        }
+      ],
+      "wheel_radius": 0.46,
+      "physics": {
+        "wheelCount": 4,
+        "driveWheels": "rwd",
+        "steerWheels": [
+          0,
+          1
+        ],
+        "wheelRadius": 0.46,
+        "wheelWidth": 0.26,
+        "suspensionRest": 0.4,
+        "suspensionStiffness": 44.0,
+        "suspensionCompression": 6.0,
+        "suspensionRelaxation": 5.0,
+        "maxSuspensionTravel": 0.24,
+        "maxSuspensionForce": 240000,
+        "frictionSlip": 1.65,
+        "sideFrictionStiffness": 1.5,
+        "maxEngineForce": 15000,
+        "maxBrakeForce": 195,
+        "handbrakeForce": 310,
+        "maxSteerAngle": 0.48,
+        "topSpeedKmh": 88,
+        "reverseSpeedKmh": 18,
+        "idleRpm": 650,
+        "redlineRpm": 3200,
+        "gearRatios": [
+          5.4,
+          3.3,
+          2.15,
+          1.45,
+          1.0,
+          0.78
+        ],
+        "reverseRatio": -4.6,
+        "finalDrive": 4.5,
+        "fuelCapacityL": 160.0,
+        "fuelBurnRate": 0.24,
+        "cogYOffset": 0.2,
+        "bodyRollScale": 1.1,
+        "antiRollAssist": 0.8,
+        "audioProfile": "diesel_bus",
+        "description": "Commercial Indian lorry/truck: load-heavy mass, slow acceleration, long braking",
+        "cargoLoadKg": 750
+      },
+      "audio_profile": "diesel_bus",
+      "has_siren": false,
+      "has_air_horn": false,
+      "license": {
+        "spdx": "CC0-1.0",
+        "label": "CC0 1.0 Universal (Public Domain)",
+        "source_url": "https://mint.gg/free-3d-models/compact-pickup-truck",
+        "attribution_required": false
+      },
+      "stats": {
+        "vertices": 18756,
+        "size_kb": 1139.2
+      }
+    },
+    {
+      "id": "truck_water_tanker",
+      "name": "Kerala Water Tanker",
+      "category": "trucks",
+      "profile": "truck",
+      "model_path": "trucks/truck_water_tanker.glb",
+      "dimensions": {
+        "width": 1.876,
+        "height": 2.271,
+        "length": 7.6
+      },
+      "mass_kg": 10500,
+      "cargo_load_kg": 6000,
+      "plate": "KL 07 88",
+      "wheels": [
+        {
+          "name": "Wheel_FL",
+          "pos": [
+            -0.8348,
+            0.46,
+            2.356
+          ],
+          "radius": 0.46,
+          "width": 0.26,
+          "steer": true
+        },
+        {
+          "name": "Wheel_FR",
+          "pos": [
+            0.8348,
+            0.46,
+            2.356
+          ],
+          "radius": 0.46,
+          "width": 0.26,
+          "steer": true
+        },
+        {
+          "name": "Wheel_RL",
+          "pos": [
+            -0.8348,
+            0.46,
+            -2.28
+          ],
+          "radius": 0.46,
+          "width": 0.26,
+          "steer": false
+        },
+        {
+          "name": "Wheel_RR",
+          "pos": [
+            0.8348,
+            0.46,
+            -2.28
+          ],
+          "radius": 0.46,
+          "width": 0.26,
+          "steer": false
+        }
+      ],
+      "wheel_radius": 0.46,
+      "physics": {
+        "wheelCount": 4,
+        "driveWheels": "rwd",
+        "steerWheels": [
+          0,
+          1
+        ],
+        "wheelRadius": 0.46,
+        "wheelWidth": 0.26,
+        "suspensionRest": 0.4,
+        "suspensionStiffness": 44.0,
+        "suspensionCompression": 6.0,
+        "suspensionRelaxation": 5.0,
+        "maxSuspensionTravel": 0.24,
+        "maxSuspensionForce": 240000,
+        "frictionSlip": 1.65,
+        "sideFrictionStiffness": 1.5,
+        "maxEngineForce": 15000,
+        "maxBrakeForce": 195,
+        "handbrakeForce": 310,
+        "maxSteerAngle": 0.48,
+        "topSpeedKmh": 88,
+        "reverseSpeedKmh": 18,
+        "idleRpm": 650,
+        "redlineRpm": 3200,
+        "gearRatios": [
+          5.4,
+          3.3,
+          2.15,
+          1.45,
+          1.0,
+          0.78
+        ],
+        "reverseRatio": -4.6,
+        "finalDrive": 4.5,
+        "fuelCapacityL": 160.0,
+        "fuelBurnRate": 0.24,
+        "cogYOffset": 0.2,
+        "bodyRollScale": 1.1,
+        "antiRollAssist": 0.8,
+        "audioProfile": "diesel_bus",
+        "description": "Commercial Indian lorry/truck: load-heavy mass, slow acceleration, long braking",
+        "cargoLoadKg": 6000
+      },
+      "audio_profile": "diesel_bus",
+      "has_siren": false,
+      "has_air_horn": false,
+      "license": {
+        "spdx": "CC0-1.0",
+        "label": "CC0 1.0 Universal (Public Domain)",
+        "source_url": "https://mint.gg/free-3d-models/fuel-tanker-truck",
+        "attribution_required": false
+      },
+      "stats": {
+        "vertices": 17577,
+        "size_kb": 1096.4
+      }
+    },
+    {
+      "id": "emerg_ambulance_108",
+      "name": "108 Kerala Emergency Ambulance",
+      "category": "emergency",
+      "profile": "emergency",
+      "model_path": "emergency/emerg_ambulance_108.glb",
+      "dimensions": {
+        "width": 2.158,
+        "height": 2.613,
+        "length": 5.6
+      },
+      "mass_kg": 2850,
+      "cargo_load_kg": 0,
+      "plate": "KL 07 13",
+      "wheels": [
+        {
+          "name": "Wheel_FL",
+          "pos": [
+            -0.9603,
+            0.36,
+            1.68
+          ],
+          "radius": 0.36,
+          "width": 0.23,
+          "steer": true
+        },
+        {
+          "name": "Wheel_FR",
+          "pos": [
+            0.9603,
+            0.36,
+            1.68
+          ],
+          "radius": 0.36,
+          "width": 0.23,
+          "steer": true
+        },
+        {
+          "name": "Wheel_RL",
+          "pos": [
+            -0.9603,
+            0.36,
+            -1.736
+          ],
+          "radius": 0.36,
+          "width": 0.23,
+          "steer": false
+        },
+        {
+          "name": "Wheel_RR",
+          "pos": [
+            0.9603,
+            0.36,
+            -1.736
+          ],
+          "radius": 0.36,
+          "width": 0.23,
+          "steer": false
+        }
+      ],
+      "wheel_radius": 0.36,
+      "physics": {
+        "wheelCount": 4,
+        "driveWheels": "awd",
+        "steerWheels": [
+          0,
+          1
+        ],
+        "wheelRadius": 0.36,
+        "wheelWidth": 0.23,
+        "suspensionRest": 0.32,
+        "suspensionStiffness": 38.0,
+        "suspensionCompression": 4.8,
+        "suspensionRelaxation": 4.1,
+        "maxSuspensionTravel": 0.22,
+        "maxSuspensionForce": 110000,
+        "frictionSlip": 2.45,
+        "sideFrictionStiffness": 2.1,
+        "maxEngineForce": 6800,
+        "maxBrakeForce": 96,
+        "handbrakeForce": 155,
+        "maxSteerAngle": 0.56,
+        "topSpeedKmh": 155,
+        "reverseSpeedKmh": 36,
+        "idleRpm": 850,
+        "redlineRpm": 6200,
+        "gearRatios": [
+          3.5,
+          2.1,
+          1.38,
+          0.98,
+          0.78
+        ],
+        "reverseRatio": -3.1,
+        "finalDrive": 3.9,
+        "fuelCapacityL": 65.0,
+        "fuelBurnRate": 0.12,
+        "cogYOffset": -0.02,
+        "bodyRollScale": 0.9,
+        "antiRollAssist": 0.8,
+        "audioProfile": "modern_car",
+        "hasSiren": true,
+        "description": "Kerala Police / 108 Ambulance / Fire engine: high-grip pursuit response & siren beacons"
+      },
+      "audio_profile": "modern_car",
+      "has_siren": true,
+      "has_air_horn": false,
+      "license": {
+        "spdx": "CC0-1.0",
+        "label": "CC0 1.0 Universal (Public Domain)",
+        "source_url": "https://mint.gg/free-3d-models/box-ambulance-truck",
+        "attribution_required": false
+      },
+      "stats": {
+        "vertices": 20028,
+        "size_kb": 1218.4
+      }
+    },
+    {
+      "id": "emerg_fire_engine",
+      "name": "Kerala Fire & Rescue Engine",
+      "category": "emergency",
+      "profile": "emergency",
+      "model_path": "emergency/emerg_fire_engine.glb",
+      "dimensions": {
+        "width": 2.5,
+        "height": 3.3,
+        "length": 8.2
+      },
+      "mass_kg": 12400,
+      "cargo_load_kg": 0,
+      "plate": "KL 07 66",
+      "wheels": [
+        {
+          "name": "Wheel_FL",
+          "pos": [
+            -1.1125,
+            0.36,
+            2.46
+          ],
+          "radius": 0.36,
+          "width": 0.23,
+          "steer": true
+        },
+        {
+          "name": "Wheel_FR",
+          "pos": [
+            1.1125,
+            0.36,
+            2.46
+          ],
+          "radius": 0.36,
+          "width": 0.23,
+          "steer": true
+        },
+        {
+          "name": "Wheel_RL",
+          "pos": [
+            -1.1125,
+            0.36,
+            -2.542
+          ],
+          "radius": 0.36,
+          "width": 0.23,
+          "steer": false
+        },
+        {
+          "name": "Wheel_RR",
+          "pos": [
+            1.1125,
+            0.36,
+            -2.542
+          ],
+          "radius": 0.36,
+          "width": 0.23,
+          "steer": false
+        }
+      ],
+      "wheel_radius": 0.36,
+      "physics": {
+        "wheelCount": 4,
+        "driveWheels": "awd",
+        "steerWheels": [
+          0,
+          1
+        ],
+        "wheelRadius": 0.36,
+        "wheelWidth": 0.23,
+        "suspensionRest": 0.32,
+        "suspensionStiffness": 38.0,
+        "suspensionCompression": 4.8,
+        "suspensionRelaxation": 4.1,
+        "maxSuspensionTravel": 0.22,
+        "maxSuspensionForce": 110000,
+        "frictionSlip": 2.45,
+        "sideFrictionStiffness": 2.1,
+        "maxEngineForce": 6800,
+        "maxBrakeForce": 96,
+        "handbrakeForce": 155,
+        "maxSteerAngle": 0.56,
+        "topSpeedKmh": 155,
+        "reverseSpeedKmh": 36,
+        "idleRpm": 850,
+        "redlineRpm": 6200,
+        "gearRatios": [
+          3.5,
+          2.1,
+          1.38,
+          0.98,
+          0.78
+        ],
+        "reverseRatio": -3.1,
+        "finalDrive": 3.9,
+        "fuelCapacityL": 65.0,
+        "fuelBurnRate": 0.12,
+        "cogYOffset": -0.02,
+        "bodyRollScale": 0.9,
+        "antiRollAssist": 0.8,
+        "audioProfile": "diesel_bus",
+        "hasSiren": true,
+        "description": "Kerala Police / 108 Ambulance / Fire engine: high-grip pursuit response & siren beacons"
+      },
+      "audio_profile": "diesel_bus",
+      "has_siren": true,
+      "has_air_horn": false,
+      "license": {
+        "spdx": "CC0-1.0",
+        "label": "CC0 1.0 Universal (Public Domain)",
+        "source_url": "https://mint.gg/free-3d-models/heavy-rescue-fire-truck",
+        "attribution_required": false
+      },
+      "stats": {
+        "vertices": 21210,
+        "size_kb": 1280.8
+      }
+    },
+    {
+      "id": "emerg_kerala_police_car",
+      "name": "Kerala Police Patrol Car",
+      "category": "emergency",
+      "profile": "emergency",
+      "model_path": "emergency/emerg_kerala_police_car.glb",
+      "dimensions": {
+        "width": 1.78,
+        "height": 1.62,
+        "length": 4.35
+      },
+      "mass_kg": 1420,
+      "cargo_load_kg": 0,
+      "plate": "KL 07 83",
+      "wheels": [
+        {
+          "name": "Wheel_FL",
+          "pos": [
+            -0.7921,
+            0.36,
+            1.305
+          ],
+          "radius": 0.36,
+          "width": 0.23,
+          "steer": true
+        },
+        {
+          "name": "Wheel_FR",
+          "pos": [
+            0.7921,
+            0.36,
+            1.305
+          ],
+          "radius": 0.36,
+          "width": 0.23,
+          "steer": true
+        },
+        {
+          "name": "Wheel_RL",
+          "pos": [
+            -0.7921,
+            0.36,
+            -1.3485
+          ],
+          "radius": 0.36,
+          "width": 0.23,
+          "steer": false
+        },
+        {
+          "name": "Wheel_RR",
+          "pos": [
+            0.7921,
+            0.36,
+            -1.3485
+          ],
+          "radius": 0.36,
+          "width": 0.23,
+          "steer": false
+        }
+      ],
+      "wheel_radius": 0.36,
+      "physics": {
+        "wheelCount": 4,
+        "driveWheels": "awd",
+        "steerWheels": [
+          0,
+          1
+        ],
+        "wheelRadius": 0.36,
+        "wheelWidth": 0.23,
+        "suspensionRest": 0.32,
+        "suspensionStiffness": 38.0,
+        "suspensionCompression": 4.8,
+        "suspensionRelaxation": 4.1,
+        "maxSuspensionTravel": 0.22,
+        "maxSuspensionForce": 110000,
+        "frictionSlip": 2.45,
+        "sideFrictionStiffness": 2.1,
+        "maxEngineForce": 6800,
+        "maxBrakeForce": 96,
+        "handbrakeForce": 155,
+        "maxSteerAngle": 0.56,
+        "topSpeedKmh": 155,
+        "reverseSpeedKmh": 36,
+        "idleRpm": 850,
+        "redlineRpm": 6200,
+        "gearRatios": [
+          3.5,
+          2.1,
+          1.38,
+          0.98,
+          0.78
+        ],
+        "reverseRatio": -3.1,
+        "finalDrive": 3.9,
+        "fuelCapacityL": 65.0,
+        "fuelBurnRate": 0.12,
+        "cogYOffset": -0.02,
+        "bodyRollScale": 0.9,
+        "antiRollAssist": 0.8,
+        "audioProfile": "modern_car",
+        "hasSiren": true,
+        "description": "Kerala Police / 108 Ambulance / Fire engine: high-grip pursuit response & siren beacons"
+      },
+      "audio_profile": "modern_car",
+      "has_siren": true,
+      "has_air_horn": false,
+      "license": {
+        "spdx": "CC0-1.0",
+        "label": "CC0 1.0 Universal (Public Domain)",
+        "source_url": "https://mint.gg/free-3d-models/indian-police-car",
+        "attribution_required": false
+      },
+      "stats": {
+        "vertices": 18314,
+        "size_kb": 1118.3
+      }
+    },
+    {
+      "id": "emerg_kerala_police_suv",
+      "name": "Kerala Police Bolero SUV",
+      "category": "emergency",
+      "profile": "emergency",
+      "model_path": "emergency/emerg_kerala_police_suv.glb",
+      "dimensions": {
+        "width": 1.88,
+        "height": 1.95,
+        "length": 4.55
+      },
+      "mass_kg": 1850,
+      "cargo_load_kg": 0,
+      "plate": "KL 07 24",
+      "wheels": [
+        {
+          "name": "Wheel_FL",
+          "pos": [
+            -0.8366,
+            0.36,
+            1.365
+          ],
+          "radius": 0.36,
+          "width": 0.23,
+          "steer": true
+        },
+        {
+          "name": "Wheel_FR",
+          "pos": [
+            0.8366,
+            0.36,
+            1.365
+          ],
+          "radius": 0.36,
+          "width": 0.23,
+          "steer": true
+        },
+        {
+          "name": "Wheel_RL",
+          "pos": [
+            -0.8366,
+            0.36,
+            -1.4105
+          ],
+          "radius": 0.36,
+          "width": 0.23,
+          "steer": false
+        },
+        {
+          "name": "Wheel_RR",
+          "pos": [
+            0.8366,
+            0.36,
+            -1.4105
+          ],
+          "radius": 0.36,
+          "width": 0.23,
+          "steer": false
+        }
+      ],
+      "wheel_radius": 0.36,
+      "physics": {
+        "wheelCount": 4,
+        "driveWheels": "awd",
+        "steerWheels": [
+          0,
+          1
+        ],
+        "wheelRadius": 0.36,
+        "wheelWidth": 0.23,
+        "suspensionRest": 0.32,
+        "suspensionStiffness": 38.0,
+        "suspensionCompression": 4.8,
+        "suspensionRelaxation": 4.1,
+        "maxSuspensionTravel": 0.22,
+        "maxSuspensionForce": 110000,
+        "frictionSlip": 2.45,
+        "sideFrictionStiffness": 2.1,
+        "maxEngineForce": 6800,
+        "maxBrakeForce": 96,
+        "handbrakeForce": 155,
+        "maxSteerAngle": 0.56,
+        "topSpeedKmh": 155,
+        "reverseSpeedKmh": 36,
+        "idleRpm": 850,
+        "redlineRpm": 6200,
+        "gearRatios": [
+          3.5,
+          2.1,
+          1.38,
+          0.98,
+          0.78
+        ],
+        "reverseRatio": -3.1,
+        "finalDrive": 3.9,
+        "fuelCapacityL": 65.0,
+        "fuelBurnRate": 0.12,
+        "cogYOffset": -0.02,
+        "bodyRollScale": 0.9,
+        "antiRollAssist": 0.8,
+        "audioProfile": "modern_car",
+        "hasSiren": true,
+        "description": "Kerala Police / 108 Ambulance / Fire engine: high-grip pursuit response & siren beacons"
+      },
+      "audio_profile": "modern_car",
+      "has_siren": true,
+      "has_air_horn": false,
+      "license": {
+        "spdx": "CC0-1.0",
+        "label": "CC0 1.0 Universal (Public Domain)",
+        "source_url": "https://mint.gg/free-3d-models/police-suv",
+        "attribution_required": false
+      },
+      "stats": {
+        "vertices": 17251,
+        "size_kb": 1038.7
+      }
+    },
+    {
+      "id": "gov_airport_shuttle",
+      "name": "CIAL Kochi Airport Shuttle",
+      "category": "government",
+      "profile": "bus",
+      "model_path": "government/gov_airport_shuttle.glb",
+      "dimensions": {
+        "width": 2.45,
+        "height": 2.95,
+        "length": 8.6
+      },
+      "mass_kg": 7400,
+      "cargo_load_kg": 0,
+      "plate": "KL 07 41",
+      "wheels": [
+        {
+          "name": "Wheel_FL",
+          "pos": [
+            -1.0903,
+            0.5,
+            2.666
+          ],
+          "radius": 0.5,
+          "width": 0.29,
+          "steer": true
+        },
+        {
+          "name": "Wheel_FR",
+          "pos": [
+            1.0903,
+            0.5,
+            2.666
+          ],
+          "radius": 0.5,
+          "width": 0.29,
+          "steer": true
+        },
+        {
+          "name": "Wheel_RL",
+          "pos": [
+            -1.0903,
+            0.5,
+            -2.58
+          ],
+          "radius": 0.5,
+          "width": 0.29,
+          "steer": false
+        },
+        {
+          "name": "Wheel_RR",
+          "pos": [
+            1.0903,
+            0.5,
+            -2.58
+          ],
+          "radius": 0.5,
+          "width": 0.29,
+          "steer": false
+        }
+      ],
+      "wheel_radius": 0.5,
+      "physics": {
+        "wheelCount": 4,
+        "driveWheels": "rwd",
+        "steerWheels": [
+          0,
+          1
+        ],
+        "wheelRadius": 0.5,
+        "wheelWidth": 0.29,
+        "suspensionRest": 0.42,
+        "suspensionStiffness": 42.0,
+        "suspensionCompression": 6.5,
+        "suspensionRelaxation": 5.5,
+        "maxSuspensionTravel": 0.28,
+        "maxSuspensionForce": 280000,
+        "frictionSlip": 1.75,
+        "sideFrictionStiffness": 1.55,
+        "maxEngineForce": 18500,
+        "maxBrakeForce": 220,
+        "handbrakeForce": 340,
+        "maxSteerAngle": 0.46,
+        "topSpeedKmh": 92,
+        "reverseSpeedKmh": 18,
+        "idleRpm": 620,
+        "redlineRpm": 2900,
+        "gearRatios": [
+          5.8,
+          3.6,
+          2.35,
+          1.58,
+          1.05,
+          0.78
+        ],
+        "reverseRatio": -4.8,
+        "finalDrive": 4.6,
+        "fuelCapacityL": 180.0,
+        "fuelBurnRate": 0.28,
+        "cogYOffset": 0.25,
+        "bodyRollScale": 1.0,
+        "antiRollAssist": 0.85,
+        "audioProfile": "diesel_bus",
+        "description": "Heavy KSRTC / private bus: long braking distance, wide turning radius, heavy diesel rumble",
+        "hasAirHorn": true
+      },
+      "audio_profile": "diesel_bus",
+      "has_siren": false,
+      "has_air_horn": true,
+      "license": {
+        "spdx": "CC0-1.0",
+        "label": "CC0 1.0 Universal (Public Domain)",
+        "source_url": "https://mint.gg/free-3d-models/airport-shuttle-bus",
+        "attribution_required": false
+      },
+      "stats": {
+        "vertices": 19122,
+        "size_kb": 1165.0
+      }
+    },
+    {
+      "id": "gov_kerala_tractor",
+      "name": "Kerala Farm & Works Tractor",
+      "category": "government",
+      "profile": "tractor",
+      "model_path": "government/gov_kerala_tractor.glb",
+      "dimensions": {
+        "width": 1.92,
+        "height": 2.38,
+        "length": 3.65
+      },
+      "mass_kg": 2400,
+      "cargo_load_kg": 0,
+      "plate": "KL 07 83",
+      "wheels": [
+        {
+          "name": "Wheel_FL",
+          "pos": [
+            -0.8544,
+            0.52,
+            1.095
+          ],
+          "radius": 0.52,
+          "width": 0.3,
+          "steer": true
+        },
+        {
+          "name": "Wheel_FR",
+          "pos": [
+            0.8544,
+            0.52,
+            1.095
+          ],
+          "radius": 0.52,
+          "width": 0.3,
+          "steer": true
+        },
+        {
+          "name": "Wheel_RL",
+          "pos": [
+            -0.8544,
+            0.52,
+            -1.1315
+          ],
+          "radius": 0.52,
+          "width": 0.3,
+          "steer": false
+        },
+        {
+          "name": "Wheel_RR",
+          "pos": [
+            0.8544,
+            0.52,
+            -1.1315
+          ],
+          "radius": 0.52,
+          "width": 0.3,
+          "steer": false
+        }
+      ],
+      "wheel_radius": 0.52,
+      "physics": {
+        "wheelCount": 4,
+        "driveWheels": "rwd",
+        "steerWheels": [
+          0,
+          1
+        ],
+        "wheelRadius": 0.52,
+        "wheelWidth": 0.3,
+        "suspensionRest": 0.34,
+        "suspensionStiffness": 46.0,
+        "suspensionCompression": 5.5,
+        "suspensionRelaxation": 4.5,
+        "maxSuspensionTravel": 0.2,
+        "maxSuspensionForce": 140000,
+        "frictionSlip": 2.3,
+        "sideFrictionStiffness": 1.6,
+        "maxEngineForce": 7200,
+        "maxBrakeForce": 110,
+        "handbrakeForce": 180,
+        "maxSteerAngle": 0.62,
+        "topSpeedKmh": 42,
+        "reverseSpeedKmh": 14,
+        "idleRpm": 550,
+        "redlineRpm": 2400,
+        "gearRatios": [
+          6.5,
+          4.2,
+          2.8,
+          1.9,
+          1.25
+        ],
+        "reverseRatio": -5.0,
+        "finalDrive": 5.2,
+        "fuelCapacityL": 55.0,
+        "fuelBurnRate": 0.14,
+        "cogYOffset": 0.15,
+        "bodyRollScale": 0.7,
+        "antiRollAssist": 0.85,
+        "audioProfile": "diesel_bus",
+        "description": "Kerala agricultural tractor: immense low-end torque, mud traction, slow top speed"
+      },
+      "audio_profile": "diesel_bus",
+      "has_siren": false,
+      "has_air_horn": false,
+      "license": {
+        "spdx": "CC0-1.0",
+        "label": "CC0 1.0 Universal (Public Domain)",
+        "source_url": "https://mint.gg/free-3d-models/indian-farm-tractor",
+        "attribution_required": false
+      },
+      "stats": {
+        "vertices": 15725,
+        "size_kb": 979.6
+      }
+    },
+    {
+      "id": "gov_official_sedan",
+      "name": "Kerala Govt Official Sedan",
+      "category": "government",
+      "profile": "modern_car",
+      "model_path": "government/gov_official_sedan.glb",
+      "dimensions": {
+        "width": 1.82,
+        "height": 1.507,
+        "length": 4.65
+      },
+      "mass_kg": 1520,
+      "cargo_load_kg": 0,
+      "plate": "KL 07 41",
+      "wheels": [
+        {
+          "name": "Wheel_FL",
+          "pos": [
+            -0.8099,
+            0.3,
+            1.395
+          ],
+          "radius": 0.3,
+          "width": 0.2,
+          "steer": true
+        },
+        {
+          "name": "Wheel_FR",
+          "pos": [
+            0.8099,
+            0.3,
+            1.395
+          ],
+          "radius": 0.3,
+          "width": 0.2,
+          "steer": true
+        },
+        {
+          "name": "Wheel_RL",
+          "pos": [
+            -0.8099,
+            0.3,
+            -1.4415
+          ],
+          "radius": 0.3,
+          "width": 0.2,
+          "steer": false
+        },
+        {
+          "name": "Wheel_RR",
+          "pos": [
+            0.8099,
+            0.3,
+            -1.4415
+          ],
+          "radius": 0.3,
+          "width": 0.2,
+          "steer": false
+        }
+      ],
+      "wheel_radius": 0.3,
+      "physics": {
+        "wheelCount": 4,
+        "driveWheels": "fwd",
+        "steerWheels": [
+          0,
+          1
+        ],
+        "wheelRadius": 0.3,
+        "wheelWidth": 0.2,
+        "suspensionRest": 0.28,
+        "suspensionStiffness": 32.0,
+        "suspensionCompression": 4.2,
+        "suspensionRelaxation": 3.8,
+        "maxSuspensionTravel": 0.18,
+        "maxSuspensionForce": 52000,
+        "frictionSlip": 2.35,
+        "sideFrictionStiffness": 2.0,
+        "maxEngineForce": 3600,
+        "maxBrakeForce": 68,
+        "handbrakeForce": 115,
+        "maxSteerAngle": 0.56,
+        "topSpeedKmh": 155,
+        "reverseSpeedKmh": 34,
+        "idleRpm": 850,
+        "redlineRpm": 6500,
+        "gearRatios": [
+          3.45,
+          1.98,
+          1.32,
+          0.96,
+          0.76
+        ],
+        "reverseRatio": -3.1,
+        "finalDrive": 3.9,
+        "fuelCapacityL": 40.0,
+        "fuelBurnRate": 0.065,
+        "cogYOffset": -0.1,
+        "bodyRollScale": 0.85,
+        "antiRollAssist": 0.75,
+        "audioProfile": "modern_car",
+        "description": "Modern Indian hatchback/sedan: crisp steering, balanced grip, responsive 5-speed"
+      },
+      "audio_profile": "modern_car",
+      "has_siren": false,
+      "has_air_horn": false,
+      "license": {
+        "spdx": "CC0-1.0",
+        "label": "CC0 1.0 Universal (Public Domain)",
+        "source_url": "https://mint.gg/free-3d-models/black-sedan-car",
+        "attribution_required": false
+      },
+      "stats": {
+        "vertices": 17171,
+        "size_kb": 1072.6
+      }
+    },
+    {
+      "id": "gov_police_bike",
+      "name": "Kerala Traffic Police Bike",
+      "category": "government",
+      "profile": "motorcycle",
+      "model_path": "government/gov_police_bike.glb",
+      "dimensions": {
+        "width": 0.84,
+        "height": 1.18,
+        "length": 2.12
+      },
+      "mass_kg": 185,
+      "cargo_load_kg": 0,
+      "plate": "KL 07 25",
+      "wheels": [
+        {
+          "name": "Wheel_F",
+          "pos": [
+            0.0,
+            0.31,
+            0.7208
+          ],
+          "radius": 0.31,
+          "width": 0.11,
+          "steer": true
+        },
+        {
+          "name": "Wheel_R",
+          "pos": [
+            0.0,
+            0.31,
+            -0.6996
+          ],
+          "radius": 0.31,
+          "width": 0.11,
+          "steer": false
+        }
+      ],
+      "wheel_radius": 0.31,
+      "physics": {
+        "wheelCount": 2,
+        "driveWheels": "rwd",
+        "steerWheels": [
+          0
+        ],
+        "wheelRadius": 0.31,
+        "wheelWidth": 0.11,
+        "suspensionRest": 0.22,
+        "suspensionStiffness": 46.0,
+        "suspensionCompression": 5.2,
+        "suspensionRelaxation": 4.6,
+        "maxSuspensionTravel": 0.16,
+        "maxSuspensionForce": 14000,
+        "frictionSlip": 2.45,
+        "sideFrictionStiffness": 2.2,
+        "maxEngineForce": 1450,
+        "maxBrakeForce": 34,
+        "handbrakeForce": 50,
+        "maxSteerAngle": 0.62,
+        "topSpeedKmh": 128,
+        "reverseSpeedKmh": 12,
+        "idleRpm": 1100,
+        "redlineRpm": 7200,
+        "gearRatios": [
+          3.2,
+          2.15,
+          1.52,
+          1.18,
+          0.94
+        ],
+        "reverseRatio": -2.5,
+        "finalDrive": 3.4,
+        "fuelCapacityL": 13.5,
+        "fuelBurnRate": 0.025,
+        "cogYOffset": 0.02,
+        "leanAngleMax": 0.48,
+        "gyroStabilize": 1.0,
+        "audioProfile": "bullet_thumper",
+        "description": "2-wheel Indian motorcycle: agile leaning physics, gyro balance assist, thumping exhaust",
+        "hasSiren": true
+      },
+      "audio_profile": "bullet_thumper",
+      "has_siren": true,
+      "has_air_horn": false,
+      "license": {
+        "spdx": "CC0-1.0",
+        "label": "CC0 1.0 Universal (Public Domain)",
+        "source_url": "https://mint.gg/free-3d-models/police-motorcycle",
+        "attribution_required": false
+      },
+      "stats": {
+        "vertices": 20460,
+        "size_kb": 1218.4
+      }
+    }
+  ]
+}

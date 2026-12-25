@@ -1,0 +1,46 @@
+{
+  "id": "krl_013",
+  "batch": 2,
+  "name": "Ameer Salman",
+  "malayalam_name": "അമീർ സൽമാൻ",
+  "category": "youth",
+  "age_group": "young_adult",
+  "age": 25,
+  "occupation": "Freelance Photographer",
+  "gender": "m",
+  "height_m": 1.78,
+  "build": "average",
+  "skin_hex": "#9d6442",
+  "hair_hex": "#121010",
+  "garment_type": "casual_shirt_trousers",
+  "accessories": [
+    "sunglasses",
+    "watch",
+    "backpack"
+  ],
+  "clothing_description": "Casual Shirt Trousers (solid), top #2f4d3b, bottom #26292e, with sunglasses, watch, backpack",
+  "model_file": "characters/youth/krl_013.glb",
+  "texture_references": [
+    "embedded_pbr_maps"
+  ],
+  "animation_references": {
+    "idle": "animations/M_Standing_Idle_001.glb",
+    "walk": "animations/M_Walk_001.glb",
+    "run": "animations/M_Run_001.glb",
+    "turn": "animations/M_Walk_Strafe_Left_002.glb",
+    "talk": "animations/M_Talking_Variations_001.glb",
+    "sit": "animations/M_Sitting_Idle_001.glb",
+    "gesture": "animations/M_Standing_Expressions_001.glb",
+    "look_around": "animations/M_Standing_Idle_Variations_001.glb"
+  },
+  "behaviour_category": "youth",
+  "dialogue": [
+    "ഫോർട്ട് കൊച്ചിയിൽ നല്ല ലൈറ്റാ!",
+    "ഒരു ഷോട്ട് എടുക്കട്ടെ?"
+  ],
+  "stats": {
+    "vertices": 6964,
+    "joints": 67,
+    "size_kb": 859.6
+  }
+}

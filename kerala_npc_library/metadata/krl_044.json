@@ -1,0 +1,45 @@
+{
+  "id": "krl_044",
+  "batch": 5,
+  "name": "Sajeev Auto",
+  "malayalam_name": "സജീവ് കുമാർ",
+  "category": "drivers",
+  "age_group": "adult",
+  "age": 43,
+  "occupation": "Auto-Rickshaw Driver",
+  "gender": "m",
+  "height_m": 1.72,
+  "build": "average",
+  "skin_hex": "#ad724c",
+  "hair_hex": "#1e1b1a",
+  "garment_type": "khaki_uniform",
+  "accessories": [
+    "thorthu",
+    "watch"
+  ],
+  "clothing_description": "Khaki Uniform (khaki), top #a89062, bottom #7e6a46, with thorthu, watch",
+  "model_file": "characters/drivers/krl_044.glb",
+  "texture_references": [
+    "embedded_pbr_maps"
+  ],
+  "animation_references": {
+    "idle": "animations/M_Standing_Idle_001.glb",
+    "walk": "animations/M_Walk_001.glb",
+    "run": "animations/M_Run_001.glb",
+    "turn": "animations/M_Walk_Strafe_Left_002.glb",
+    "talk": "animations/M_Talking_Variations_001.glb",
+    "sit": "animations/M_Sitting_Idle_001.glb",
+    "gesture": "animations/M_Standing_Expressions_001.glb",
+    "look_around": "animations/M_Standing_Idle_Variations_001.glb"
+  },
+  "behaviour_category": "driver",
+  "dialogue": [
+    "എങ്ങോട്ടാ ചേട്ടാ പോകേണ്ടത്?",
+    "മീറ്റർ ഇട്ടോളാം, കയറൂ!"
+  ],
+  "stats": {
+    "vertices": 6728,
+    "joints": 67,
+    "size_kb": 862.2
+  }
+}

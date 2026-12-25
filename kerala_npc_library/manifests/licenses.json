@@ -1,0 +1,219 @@
+{
+  "project": "Kerala 100 \u2014 Complete 3D NPC Character Library",
+  "license": "MIT (Ready Player Me Animation Library & Sample Rigs) / Original Procedural Garments & Textures",
+  "commercial_use": true,
+  "base_rigs": [
+    {
+      "file": "source_rigs/rpm_female_aurora.glb",
+      "source": "https://raw.githubusercontent.com/AgoraIO-Community/RPM-agora-agent/main/public/models/Avatars/Aurora.glb",
+      "license": "MIT / RPM Sample SDK",
+      "sha256": "fa0c4e591dcc4098d445d3eaf409bd4f32653a6f17f77b97feb39decf30e4382"
+    },
+    {
+      "file": "source_rigs/rpm_female_brunette.glb",
+      "source": "https://raw.githubusercontent.com/met4citizen/TalkingHead/main/avatars/brunette.glb",
+      "license": "MIT / RPM Sample SDK",
+      "sha256": "8864c504b5c11daa2f0037afffdc0815bb0fa2e6062e37a584746116a3c2f538"
+    },
+    {
+      "file": "source_rigs/rpm_female_casual.glb",
+      "source": "https://raw.githubusercontent.com/wass08/r3f-virtual-girlfriend-frontend/main/public/models/64f1a714fe61576b46f27ca2.glb",
+      "license": "MIT / RPM Sample SDK",
+      "sha256": "f02329838ab109bd9a781ea44f3f1af9e41e099c890a3eeac7a47300191f3b99"
+    },
+    {
+      "file": "source_rigs/rpm_female_celeste.glb",
+      "source": "https://raw.githubusercontent.com/AgoraIO-Community/RPM-agora-agent/main/public/models/Avatars/Celeste.glb",
+      "license": "MIT / RPM Sample SDK",
+      "sha256": "b5c3006dfccbc4f0014c82780d95e209ffeb9d752c334e370ff6cc433a120ffa"
+    },
+    {
+      "file": "source_rigs/rpm_male_preview.glb",
+      "source": "https://github.com/readyplayerme/rpm-unity-sdk-core",
+      "license": "MIT / RPM Sample SDK",
+      "sha256": "c2cb25eea108b56cb5b27b38fe609edb6dc1c36c05f04318cc4adb95bc3a10aa"
+    },
+    {
+      "file": "source_rigs/rpm_male_street.glb",
+      "source": "https://raw.githubusercontent.com/readyplayerme/rpm-unity-sdk-core/main/Samples~/QuickStart/PreviewAvatar/PreviewMesh.glb",
+      "license": "MIT / RPM Sample SDK",
+      "sha256": "34bc1bf4d0c7fd913a3bb05265f20fee31b0baae94a1cb8b44eb45c80ea00936"
+    }
+  ],
+  "animations": [
+    {
+      "file": "animations/F_Jog_001.glb",
+      "source": "https://github.com/readyplayerme/animation-library (F_Jog_001.glb)",
+      "license": "MIT",
+      "sha256": "5fdbf92d6a58c6a631e913cf4da996f9c4c238568791959a4f31db5775d6e447"
+    },
+    {
+      "file": "animations/F_Run_001.glb",
+      "source": "https://github.com/readyplayerme/animation-library (F_Run_001.glb)",
+      "license": "MIT",
+      "sha256": "3471b92681ff112534ed84a2635d765c0c606e33e9f364f849c96dbf7abd949e"
+    },
+    {
+      "file": "animations/F_Sitting_Idle_001.glb",
+      "source": "Kerala100 create_sit_anims.py (derived from RPM MIT Standing Idle)",
+      "license": "MIT",
+      "sha256": "0c4ab867b405bafbb92fb35539f28c47e8f9fbf2054baef6c2b89756ed7bd262"
+    },
+    {
+      "file": "animations/F_Standing_Idle_001.glb",
+      "source": "https://github.com/readyplayerme/animation-library (F_Standing_Idle_001.glb)",
+      "license": "MIT",
+      "sha256": "a051ec77516c06463f3905831ba7a6268e2fda5dceda054f39adb7a7f28b49ce"
+    },
+    {
+      "file": "animations/F_Standing_Idle_Variations_001.glb",
+      "source": "https://github.com/readyplayerme/animation-library (F_Standing_Idle_Variations_001.glb)",
+      "license": "MIT",
+      "sha256": "2c6ce50d20ce53373f98cc8c6252c03473db6d663feb944912f8cc97275bef1b"
+    },
+    {
+      "file": "animations/F_Standing_Idle_Variations_003.glb",
+      "source": "https://github.com/readyplayerme/animation-library (F_Standing_Idle_Variations_003.glb)",
+      "license": "MIT",
+      "sha256": "9062f517270b32c64f220539877e7756f80566038ca8cfaf3a3e7b681757d754"
+    },
+    {
+      "file": "animations/F_Talking_Variations_001.glb",
+      "source": "https://github.com/readyplayerme/animation-library (F_Talking_Variations_001.glb)",
+      "license": "MIT",
+      "sha256": "466cb5576ebbc17e83c98bdb4a6df6cfb04559c9a23f114d387f8a7c4eafa347"
+    },
+    {
+      "file": "animations/F_Talking_Variations_002.glb",
+      "source": "https://github.com/readyplayerme/animation-library (F_Talking_Variations_002.glb)",
+      "license": "MIT",
+      "sha256": "87fb286fdcfac657499f8f95a998dfb813ce4dedc1678120f34fb0ae04924afe"
+    },
+    {
+      "file": "animations/F_Talking_Variations_003.glb",
+      "source": "https://github.com/readyplayerme/animation-library (F_Talking_Variations_003.glb)",
+      "license": "MIT",
+      "sha256": "62ec9b6d2a4e2d1db84c218e524e668c4deea40ea9d36df7df2f8da85dd82272"
+    },
+    {
+      "file": "animations/F_Talking_Variations_005.glb",
+      "source": "https://github.com/readyplayerme/animation-library (F_Talking_Variations_005.glb)",
+      "license": "MIT",
+      "sha256": "46c7e22f8dbc91eda9e8a56974bd3bef7714e26fab28bb140287d30efa6e84d7"
+    },
+    {
+      "file": "animations/F_Walk_002.glb",
+      "source": "https://github.com/readyplayerme/animation-library (F_Walk_002.glb)",
+      "license": "MIT",
+      "sha256": "ae51c5aac5f9b0ab41f9c5db14c216d9697f805af18ce87e24945e2e03f93ebb"
+    },
+    {
+      "file": "animations/F_Walk_003.glb",
+      "source": "https://github.com/readyplayerme/animation-library (F_Walk_003.glb)",
+      "license": "MIT",
+      "sha256": "f973eed1101fa3bac9841f69c3d5f86b7a5732a18b13364d06941d1908bfdbe4"
+    },
+    {
+      "file": "animations/F_Walk_Strafe_Left_001.glb",
+      "source": "https://github.com/readyplayerme/animation-library (F_Walk_Strafe_Left_001.glb)",
+      "license": "MIT",
+      "sha256": "cdc291ed74b7ace466c8503bdf5c2c2824d4a701604d3ac9d55105c86dd716cb"
+    },
+    {
+      "file": "animations/F_Walk_Strafe_Right_001.glb",
+      "source": "https://github.com/readyplayerme/animation-library (F_Walk_Strafe_Right_001.glb)",
+      "license": "MIT",
+      "sha256": "f7400707c1d8d56e32ac5937b644ed27e15607b2f6bc502b7380212493ab62fd"
+    },
+    {
+      "file": "animations/M_Jog_001.glb",
+      "source": "https://github.com/readyplayerme/animation-library (M_Jog_001.glb)",
+      "license": "MIT",
+      "sha256": "1a25606c0350db3ec76d7e1b3ad02af2f0c1b7b16417a54169ba670ab814da9b"
+    },
+    {
+      "file": "animations/M_Run_001.glb",
+      "source": "https://github.com/readyplayerme/animation-library (M_Run_001.glb)",
+      "license": "MIT",
+      "sha256": "b04ed39319254c5a3262bc7a6643b657323e68e41876ca5c304b5ba3692e0dfa"
+    },
+    {
+      "file": "animations/M_Sitting_Idle_001.glb",
+      "source": "Kerala100 create_sit_anims.py (derived from RPM MIT Standing Idle)",
+      "license": "MIT",
+      "sha256": "1f341e25e6b2210c9aade1df1c75c8198cb79395d88de9109b1f57768acedad9"
+    },
+    {
+      "file": "animations/M_Standing_Expressions_001.glb",
+      "source": "https://github.com/readyplayerme/animation-library (M_Standing_Expressions_001.glb)",
+      "license": "MIT",
+      "sha256": "d3f80be92cd698a3a5b5793cc06abd2052084f34b7ce346b0360287f880a32e2"
+    },
+    {
+      "file": "animations/M_Standing_Expressions_002.glb",
+      "source": "https://github.com/readyplayerme/animation-library (M_Standing_Expressions_002.glb)",
+      "license": "MIT",
+      "sha256": "864c5af0a0096967c2700ef178c75e71e0761b1e0f25a2ae5250e7f40207f1e1"
+    },
+    {
+      "file": "animations/M_Standing_Idle_001.glb",
+      "source": "https://github.com/readyplayerme/animation-library (M_Standing_Idle_001.glb)",
+      "license": "MIT",
+      "sha256": "6c664e712fc8939c3e2c2193def28d0bec5231c0e7b3a0cacfdfee427740dff4"
+    },
+    {
+      "file": "animations/M_Standing_Idle_002.glb",
+      "source": "https://github.com/readyplayerme/animation-library (M_Standing_Idle_002.glb)",
+      "license": "MIT",
+      "sha256": "420d281d7502062e2255a9e6ce75c78cebb2a7a6a5990c59b8029afdd257081d"
+    },
+    {
+      "file": "animations/M_Standing_Idle_Variations_001.glb",
+      "source": "https://github.com/readyplayerme/animation-library (M_Standing_Idle_Variations_001.glb)",
+      "license": "MIT",
+      "sha256": "b938a508efa2dea5235bee1a9a61e67a7d67147cb6e7a9030c4110ee440ef08b"
+    },
+    {
+      "file": "animations/M_Standing_Idle_Variations_003.glb",
+      "source": "https://github.com/readyplayerme/animation-library (M_Standing_Idle_Variations_003.glb)",
+      "license": "MIT",
+      "sha256": "9cc2221b9f2b72f86a12153d4e852c5a56623d6d01f78b9c05e92ed87934e364"
+    },
+    {
+      "file": "animations/M_Talking_Variations_001.glb",
+      "source": "https://github.com/readyplayerme/animation-library (M_Talking_Variations_001.glb)",
+      "license": "MIT",
+      "sha256": "a2ed8487ba9328070998afd1b1986e4fc6c505b8546cce481bf10ec336e39ac5"
+    },
+    {
+      "file": "animations/M_Talking_Variations_002.glb",
+      "source": "https://github.com/readyplayerme/animation-library (M_Talking_Variations_002.glb)",
+      "license": "MIT",
+      "sha256": "97348c995db73a3328bbe6e7c0dd6963f6d14aa6ecd01d7245930fd7551f7d03"
+    },
+    {
+      "file": "animations/M_Walk_001.glb",
+      "source": "https://github.com/readyplayerme/animation-library (M_Walk_001.glb)",
+      "license": "MIT",
+      "sha256": "26494e403396fcdff668e79b2b9477a11b29e97c71e2a384ea4bc72c1b9b8b0a"
+    },
+    {
+      "file": "animations/M_Walk_002.glb",
+      "source": "https://github.com/readyplayerme/animation-library (M_Walk_002.glb)",
+      "license": "MIT",
+      "sha256": "1a668ee3ba87049740a668c41700b8b4961d2821428674a78b1dfa00a13f5bc5"
+    },
+    {
+      "file": "animations/M_Walk_Strafe_Left_002.glb",
+      "source": "https://github.com/readyplayerme/animation-library (M_Walk_Strafe_Left_002.glb)",
+      "license": "MIT",
+      "sha256": "dc15b56017867212642b04207d527737de2d1e609976d6630f178e5fa3bf092a"
+    },
+    {
+      "file": "animations/M_Walk_Strafe_Right_002.glb",
+      "source": "https://github.com/readyplayerme/animation-library (M_Walk_Strafe_Right_002.glb)",
+      "license": "MIT",
+      "sha256": "71bf12627bf3df78f6447c9798572bc717d0ad0957c7054c70ecb4c748867e8e"
+    }
+  ]
+}

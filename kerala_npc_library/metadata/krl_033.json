@@ -1,0 +1,45 @@
+{
+  "id": "krl_033",
+  "batch": 4,
+  "name": "Shilpa Vincent",
+  "malayalam_name": "ശിൽപ്പ വിൻസെന്റ്",
+  "category": "students",
+  "age_group": "young_adult",
+  "age": 19,
+  "occupation": "Fine Arts Student",
+  "gender": "f",
+  "height_m": 1.59,
+  "build": "slim",
+  "skin_hex": "#b77d56",
+  "hair_hex": "#181414",
+  "garment_type": "streetwear",
+  "accessories": [
+    "backpack",
+    "book"
+  ],
+  "clothing_description": "Streetwear (solid), top #c98d28, bottom #2a3441, with backpack, book",
+  "model_file": "characters/students/krl_033.glb",
+  "texture_references": [
+    "embedded_pbr_maps"
+  ],
+  "animation_references": {
+    "idle": "animations/F_Standing_Idle_001.glb",
+    "walk": "animations/F_Walk_002.glb",
+    "run": "animations/F_Run_001.glb",
+    "turn": "animations/F_Walk_Strafe_Left_001.glb",
+    "talk": "animations/F_Talking_Variations_001.glb",
+    "sit": "animations/F_Sitting_Idle_001.glb",
+    "gesture": "animations/F_Talking_Variations_003.glb",
+    "look_around": "animations/F_Standing_Idle_Variations_001.glb"
+  },
+  "behaviour_category": "student",
+  "dialogue": [
+    "സ്കെച്ച് ബുക്ക് മറന്നിട്ടില്ല.",
+    "ഫോർട്ട് കൊച്ചി വരയ്ക്കാം."
+  ],
+  "stats": {
+    "vertices": 8146,
+    "joints": 67,
+    "size_kb": 2904.4
+  }
+}

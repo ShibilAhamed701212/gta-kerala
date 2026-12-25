@@ -1,0 +1,45 @@
+{
+  "id": "krl_087",
+  "batch": 9,
+  "name": "Shibu Electrician",
+  "malayalam_name": "ഷിബു",
+  "category": "workers",
+  "age_group": "adult",
+  "age": 34,
+  "occupation": "KSEB Lineman",
+  "gender": "m",
+  "height_m": 1.75,
+  "build": "average",
+  "skin_hex": "#b27750",
+  "hair_hex": "#151313",
+  "garment_type": "worker_gear",
+  "accessories": [
+    "hardhat",
+    "watch"
+  ],
+  "clothing_description": "Worker Gear (solid), top #c9a61c, bottom #29323d, with hardhat, watch",
+  "model_file": "characters/workers/krl_087.glb",
+  "texture_references": [
+    "embedded_pbr_maps"
+  ],
+  "animation_references": {
+    "idle": "animations/M_Standing_Idle_001.glb",
+    "walk": "animations/M_Walk_001.glb",
+    "run": "animations/M_Run_001.glb",
+    "turn": "animations/M_Walk_Strafe_Left_002.glb",
+    "talk": "animations/M_Talking_Variations_001.glb",
+    "sit": "animations/M_Sitting_Idle_001.glb",
+    "gesture": "animations/M_Standing_Expressions_001.glb",
+    "look_around": "animations/M_Standing_Idle_Variations_001.glb"
+  },
+  "behaviour_category": "worker",
+  "dialogue": [
+    "ലൈൻ കട്ട് ചെയ്തിട്ടുണ്ട്, പേടിക്കണ്ട.",
+    "കണക്ഷൻ ഇപ്പൊ ശരിയാക്കാം."
+  ],
+  "stats": {
+    "vertices": 7137,
+    "joints": 67,
+    "size_kb": 873.0
+  }
+}

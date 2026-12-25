@@ -1,0 +1,45 @@
+{
+  "id": "krl_054",
+  "batch": 6,
+  "name": "Vijayan Fish",
+  "malayalam_name": "വിജയൻ",
+  "category": "fishermen",
+  "age_group": "adult",
+  "age": 36,
+  "occupation": "Harbour Worker",
+  "gender": "m",
+  "height_m": 1.73,
+  "build": "average",
+  "skin_hex": "#945c3b",
+  "hair_hex": "#151313",
+  "garment_type": "lungi",
+  "accessories": [
+    "thorthu"
+  ],
+  "clothing_description": "Lungi (checks), top #2f3d47, bottom #35614c, with thorthu",
+  "model_file": "characters/fishermen/krl_054.glb",
+  "texture_references": [
+    "lungi_krl_054_diff",
+    "lungi_norm"
+  ],
+  "animation_references": {
+    "idle": "animations/M_Standing_Idle_001.glb",
+    "walk": "animations/M_Walk_001.glb",
+    "run": "animations/M_Run_001.glb",
+    "turn": "animations/M_Walk_Strafe_Left_002.glb",
+    "talk": "animations/M_Talking_Variations_001.glb",
+    "sit": "animations/M_Sitting_Idle_001.glb",
+    "gesture": "animations/M_Standing_Expressions_001.glb",
+    "look_around": "animations/M_Standing_Idle_Variations_001.glb"
+  },
+  "behaviour_category": "fisherman",
+  "dialogue": [
+    "അയിലയും കരിമീനും ഫ്രഷ് ആ!",
+    "ഐസ് ബോക്സ് ഇങ്ങെടുക്ക്."
+  ],
+  "stats": {
+    "vertices": 8196,
+    "joints": 67,
+    "size_kb": 1298.0
+  }
+}

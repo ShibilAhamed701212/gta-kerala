@@ -151,7 +151,8 @@ export function directory({maps,player,ground,scene,geo,cam,mini}){
  const m=board(p),h=p.house,f=h.front,count=min(3,h.places.length),width=min(8,f.L/count*.92)
  const shift=(min(2,h.places.indexOf(p))-(count-1)/2)*width
  m.scale.set(width,min(.84,width*.205),1)
- m.position.set(f.x+f.nx*.282-shift*f.nz,ground((h.x0+h.x1)/2,(h.z0+h.z1)/2)+3.18,f.z+f.nz*.282+shift*f.nx)
+ const bBase=h._baseElev??ground((h.x0+h.x1)/2,(h.z0+h.z1)/2)+.22
+ m.position.set(f.x+f.nx*.282-shift*f.nz,bBase+2.95,f.z+f.nz*.282+shift*f.nx)
  m.rotation.y=Math.atan2(f.nx,f.nz);scene.add(m);active.set(p,m)
  }
  }

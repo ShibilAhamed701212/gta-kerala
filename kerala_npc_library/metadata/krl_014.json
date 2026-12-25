@@ -1,0 +1,46 @@
+{
+  "id": "krl_014",
+  "batch": 2,
+  "name": "Divya Krishnan",
+  "malayalam_name": "ദിവ്യ കൃഷ്ണൻ",
+  "category": "youth",
+  "age_group": "young_adult",
+  "age": 23,
+  "occupation": "Boutique Stylist",
+  "gender": "f",
+  "height_m": 1.64,
+  "build": "slim",
+  "skin_hex": "#a86e49",
+  "hair_hex": "#131010",
+  "garment_type": "kasavu_saree",
+  "accessories": [
+    "mullappoo",
+    "watch"
+  ],
+  "clothing_description": "Kasavu Saree (kasavu), top #8c1e34, bottom #f6f0e2, with mullappoo, watch",
+  "model_file": "characters/youth/krl_014.glb",
+  "texture_references": [
+    "kasavu_saree_krl_014_diff",
+    "kasavu_saree_norm"
+  ],
+  "animation_references": {
+    "idle": "animations/F_Standing_Idle_001.glb",
+    "walk": "animations/F_Walk_002.glb",
+    "run": "animations/F_Run_001.glb",
+    "turn": "animations/F_Walk_Strafe_Left_001.glb",
+    "talk": "animations/F_Talking_Variations_001.glb",
+    "sit": "animations/F_Sitting_Idle_001.glb",
+    "gesture": "animations/F_Talking_Variations_003.glb",
+    "look_around": "animations/F_Standing_Idle_Variations_001.glb"
+  },
+  "behaviour_category": "youth",
+  "dialogue": [
+    "ഓണം കളക്ഷൻ എത്തിയിട്ടുണ്ട്!",
+    "സെറ്റ് മുണ്ട് സൂപ്പർ അല്ലേ?"
+  ],
+  "stats": {
+    "vertices": 9220,
+    "joints": 67,
+    "size_kb": 3060.3
+  }
+}

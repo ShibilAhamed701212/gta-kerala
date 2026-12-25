@@ -1,0 +1,46 @@
+{
+  "id": "krl_070",
+  "batch": 7,
+  "name": "Thomas Advocate",
+  "malayalam_name": "തോമസ് മാത്യു",
+  "category": "professionals",
+  "age_group": "adult",
+  "age": 44,
+  "occupation": "High Court Advocate",
+  "gender": "m",
+  "height_m": 1.76,
+  "build": "average",
+  "skin_hex": "#c1865f",
+  "hair_hex": "#292625",
+  "garment_type": "casual_shirt_trousers",
+  "accessories": [
+    "glasses",
+    "watch",
+    "book"
+  ],
+  "clothing_description": "Casual Shirt Trousers (solid), top #f4f6f8, bottom #1c1e21, with glasses, watch, book",
+  "model_file": "characters/professionals/krl_070.glb",
+  "texture_references": [
+    "embedded_pbr_maps"
+  ],
+  "animation_references": {
+    "idle": "animations/M_Standing_Idle_001.glb",
+    "walk": "animations/M_Walk_001.glb",
+    "run": "animations/M_Run_001.glb",
+    "turn": "animations/M_Walk_Strafe_Left_002.glb",
+    "talk": "animations/M_Talking_Variations_001.glb",
+    "sit": "animations/M_Sitting_Idle_001.glb",
+    "gesture": "animations/M_Standing_Expressions_001.glb",
+    "look_around": "animations/M_Standing_Idle_Variations_001.glb"
+  },
+  "behaviour_category": "professional",
+  "dialogue": [
+    "കോടതിയിലേക്ക് ലേറ്റായി.",
+    "ഫയലുകൾ എടുത്തു."
+  ],
+  "stats": {
+    "vertices": 7090,
+    "joints": 67,
+    "size_kb": 871.6
+  }
+}

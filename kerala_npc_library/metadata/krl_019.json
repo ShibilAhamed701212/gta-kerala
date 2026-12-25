@@ -1,0 +1,45 @@
+{
+  "id": "krl_019",
+  "batch": 2,
+  "name": "Vishnu Prasad",
+  "malayalam_name": "വിഷ്ണു പ്രസാദ്",
+  "category": "youth",
+  "age_group": "young_adult",
+  "age": 23,
+  "occupation": "Delivery Partner",
+  "gender": "m",
+  "height_m": 1.74,
+  "build": "average",
+  "skin_hex": "#8b5435",
+  "hair_hex": "#151312",
+  "garment_type": "casual_shirt_trousers",
+  "accessories": [
+    "backpack",
+    "watch"
+  ],
+  "clothing_description": "Casual Shirt Trousers (solid), top #d9761c, bottom #1e2126, with backpack, watch",
+  "model_file": "characters/youth/krl_019.glb",
+  "texture_references": [
+    "embedded_pbr_maps"
+  ],
+  "animation_references": {
+    "idle": "animations/M_Standing_Idle_001.glb",
+    "walk": "animations/M_Walk_001.glb",
+    "run": "animations/M_Run_001.glb",
+    "turn": "animations/M_Walk_Strafe_Left_002.glb",
+    "talk": "animations/M_Talking_Variations_001.glb",
+    "sit": "animations/M_Sitting_Idle_001.glb",
+    "gesture": "animations/M_Standing_Expressions_001.glb",
+    "look_around": "animations/M_Standing_Idle_Variations_001.glb"
+  },
+  "behaviour_category": "youth",
+  "dialogue": [
+    "ഓർഡർ ലേറ്റാവാതെ എത്തിക്കണം!",
+    "ട്രാഫിക് ബ്ലോക്ക് ഉണ്ട്."
+  ],
+  "stats": {
+    "vertices": 6824,
+    "joints": 67,
+    "size_kb": 858.4
+  }
+}

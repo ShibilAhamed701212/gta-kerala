@@ -1,0 +1,45 @@
+{
+  "id": "krl_095",
+  "batch": 10,
+  "name": "Aadhi Teen",
+  "malayalam_name": "ആദി",
+  "category": "children",
+  "age_group": "teen",
+  "age": 15,
+  "occupation": "High School Teen",
+  "gender": "m",
+  "height_m": 1.59,
+  "build": "youth",
+  "skin_hex": "#a16845",
+  "hair_hex": "#141212",
+  "garment_type": "streetwear",
+  "accessories": [
+    "backpack",
+    "headphones"
+  ],
+  "clothing_description": "Streetwear (jersey), top #2b5876, bottom #212428, with backpack, headphones",
+  "model_file": "characters/children/krl_095.glb",
+  "texture_references": [
+    "embedded_pbr_maps"
+  ],
+  "animation_references": {
+    "idle": "animations/M_Standing_Idle_001.glb",
+    "walk": "animations/M_Walk_001.glb",
+    "run": "animations/M_Run_001.glb",
+    "turn": "animations/M_Walk_Strafe_Left_002.glb",
+    "talk": "animations/M_Talking_Variations_001.glb",
+    "sit": "animations/M_Sitting_Idle_001.glb",
+    "gesture": "animations/M_Standing_Expressions_001.glb",
+    "look_around": "animations/M_Standing_Idle_Variations_001.glb"
+  },
+  "behaviour_category": "child",
+  "dialogue": [
+    "ഫുട്ബോൾ മാച്ച് കണ്ടോ?",
+    "പുതിയ ഫോൺ കിട്ടി!"
+  ],
+  "stats": {
+    "vertices": 6850,
+    "joints": 67,
+    "size_kb": 858.3
+  }
+}

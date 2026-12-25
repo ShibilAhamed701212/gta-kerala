@@ -1,0 +1,46 @@
+{
+  "id": "krl_028",
+  "batch": 3,
+  "name": "Midhun Das",
+  "malayalam_name": "മിഥുൻ ദാസ്",
+  "category": "students",
+  "age_group": "young_adult",
+  "age": 21,
+  "occupation": "Computer Science Student",
+  "gender": "m",
+  "height_m": 1.75,
+  "build": "slim",
+  "skin_hex": "#bc8159",
+  "hair_hex": "#171312",
+  "garment_type": "streetwear",
+  "accessories": [
+    "backpack",
+    "glasses",
+    "lanyard"
+  ],
+  "clothing_description": "Streetwear (solid), top #2b476e, bottom #202328, with backpack, glasses, lanyard",
+  "model_file": "characters/students/krl_028.glb",
+  "texture_references": [
+    "embedded_pbr_maps"
+  ],
+  "animation_references": {
+    "idle": "animations/M_Standing_Idle_001.glb",
+    "walk": "animations/M_Walk_001.glb",
+    "run": "animations/M_Run_001.glb",
+    "turn": "animations/M_Walk_Strafe_Left_002.glb",
+    "talk": "animations/M_Talking_Variations_001.glb",
+    "sit": "animations/M_Sitting_Idle_001.glb",
+    "gesture": "animations/M_Standing_Expressions_001.glb",
+    "look_around": "animations/M_Standing_Idle_Variations_001.glb"
+  },
+  "behaviour_category": "student",
+  "dialogue": [
+    "പ്രോജക്റ്റ് സബ്മിഷൻ നാളെയാ!",
+    "കാന്റീനിൽ പഴംപൊരി തീർന്നിട്ടില്ല."
+  ],
+  "stats": {
+    "vertices": 7184,
+    "joints": 67,
+    "size_kb": 869.0
+  }
+}

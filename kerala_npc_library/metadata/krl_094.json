@@ -1,0 +1,45 @@
+{
+  "id": "krl_094",
+  "batch": 10,
+  "name": "Diya Mol",
+  "malayalam_name": "ദിയ മോൾ",
+  "category": "children",
+  "age_group": "child",
+  "age": 12,
+  "occupation": "School Girl",
+  "gender": "f",
+  "height_m": 1.44,
+  "build": "child",
+  "skin_hex": "#c1865f",
+  "hair_hex": "#151212",
+  "garment_type": "school_uniform",
+  "accessories": [
+    "backpack",
+    "book"
+  ],
+  "clothing_description": "School Uniform (solid), top #f2f5f7, bottom #5e2330, with backpack, book",
+  "model_file": "characters/children/krl_094.glb",
+  "texture_references": [
+    "embedded_pbr_maps"
+  ],
+  "animation_references": {
+    "idle": "animations/F_Standing_Idle_001.glb",
+    "walk": "animations/F_Walk_002.glb",
+    "run": "animations/F_Run_001.glb",
+    "turn": "animations/F_Walk_Strafe_Left_001.glb",
+    "talk": "animations/F_Talking_Variations_001.glb",
+    "sit": "animations/F_Sitting_Idle_001.glb",
+    "gesture": "animations/F_Talking_Variations_003.glb",
+    "look_around": "animations/F_Standing_Idle_Variations_001.glb"
+  },
+  "behaviour_category": "child",
+  "dialogue": [
+    "അമ്മ വരാറായി.",
+    "പൂച്ചക്കുട്ടിയെ കണ്ടോ?"
+  ],
+  "stats": {
+    "vertices": 8146,
+    "joints": 67,
+    "size_kb": 2915.0
+  }
+}

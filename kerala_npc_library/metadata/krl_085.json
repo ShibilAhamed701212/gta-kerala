@@ -1,0 +1,45 @@
+{
+  "id": "krl_085",
+  "batch": 9,
+  "name": "Guard Balakrishnan",
+  "malayalam_name": "ബാലകൃഷ്ണൻ",
+  "category": "police",
+  "age_group": "adult",
+  "age": 55,
+  "occupation": "Security Guard",
+  "gender": "m",
+  "height_m": 1.72,
+  "build": "average",
+  "skin_hex": "#9d6442",
+  "hair_hex": "#595653",
+  "garment_type": "khaki_uniform",
+  "accessories": [
+    "police_cap",
+    "watch"
+  ],
+  "clothing_description": "Khaki Uniform (solid), top #466a8f, bottom #253140, with police_cap, watch",
+  "model_file": "characters/police/krl_085.glb",
+  "texture_references": [
+    "embedded_pbr_maps"
+  ],
+  "animation_references": {
+    "idle": "animations/M_Standing_Idle_001.glb",
+    "walk": "animations/M_Walk_001.glb",
+    "run": "animations/M_Run_001.glb",
+    "turn": "animations/M_Walk_Strafe_Left_002.glb",
+    "talk": "animations/M_Talking_Variations_001.glb",
+    "sit": "animations/M_Sitting_Idle_001.glb",
+    "gesture": "animations/M_Standing_Expressions_001.glb",
+    "look_around": "animations/M_Standing_Idle_Variations_001.glb"
+  },
+  "behaviour_category": "police",
+  "dialogue": [
+    "വിസിറ്റർ രജിസ്റ്ററിൽ ഒപ്പിടൂ.",
+    "പാർക്കിംഗ് അപ്പുറത്താണ്."
+  ],
+  "stats": {
+    "vertices": 7135,
+    "joints": 67,
+    "size_kb": 871.9
+  }
+}

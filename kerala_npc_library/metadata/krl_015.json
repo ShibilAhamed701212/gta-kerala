@@ -1,0 +1,44 @@
+{
+  "id": "krl_015",
+  "batch": 2,
+  "name": "Jithu Sebastian",
+  "malayalam_name": "ജിത്തു സെബാസ്റ്റ്യൻ",
+  "category": "youth",
+  "age_group": "young_adult",
+  "age": 22,
+  "occupation": "Local Footballer",
+  "gender": "m",
+  "height_m": 1.81,
+  "build": "youth",
+  "skin_hex": "#b27750",
+  "hair_hex": "#151212",
+  "garment_type": "streetwear",
+  "accessories": [
+    "watch"
+  ],
+  "clothing_description": "Streetwear (jersey), top #c92127, bottom #f0eadb, with watch",
+  "model_file": "characters/youth/krl_015.glb",
+  "texture_references": [
+    "embedded_pbr_maps"
+  ],
+  "animation_references": {
+    "idle": "animations/M_Standing_Idle_001.glb",
+    "walk": "animations/M_Walk_001.glb",
+    "run": "animations/M_Run_001.glb",
+    "turn": "animations/M_Walk_Strafe_Left_002.glb",
+    "talk": "animations/M_Talking_Variations_001.glb",
+    "sit": "animations/M_Sitting_Idle_001.glb",
+    "gesture": "animations/M_Standing_Expressions_001.glb",
+    "look_around": "animations/M_Standing_Idle_Variations_001.glb"
+  },
+  "behaviour_category": "youth",
+  "dialogue": [
+    "വൈകിട്ട് സെവൻസ് കളിക്കാൻ വാ!",
+    "ഇന്ന് നമ്മൾ ജയിക്കും!"
+  ],
+  "stats": {
+    "vertices": 7266,
+    "joints": 67,
+    "size_kb": 1174.2
+  }
+}

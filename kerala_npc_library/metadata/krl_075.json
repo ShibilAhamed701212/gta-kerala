@@ -1,0 +1,46 @@
+{
+  "id": "krl_075",
+  "batch": 8,
+  "name": "Vidya Journalist",
+  "malayalam_name": "വിദ്യ ലാൽ",
+  "category": "professionals",
+  "age_group": "young_adult",
+  "age": 29,
+  "occupation": "News Reporter",
+  "gender": "f",
+  "height_m": 1.62,
+  "build": "slim",
+  "skin_hex": "#b27750",
+  "hair_hex": "#171313",
+  "garment_type": "churidar",
+  "accessories": [
+    "lanyard",
+    "backpack"
+  ],
+  "clothing_description": "Churidar (solid), top #b83227, bottom #23262b, with lanyard, backpack",
+  "model_file": "characters/professionals/krl_075.glb",
+  "texture_references": [
+    "churidar_krl_075_diff",
+    "churidar_norm"
+  ],
+  "animation_references": {
+    "idle": "animations/F_Standing_Idle_001.glb",
+    "walk": "animations/F_Walk_002.glb",
+    "run": "animations/F_Run_001.glb",
+    "turn": "animations/F_Walk_Strafe_Left_001.glb",
+    "talk": "animations/F_Talking_Variations_001.glb",
+    "sit": "animations/F_Sitting_Idle_001.glb",
+    "gesture": "animations/F_Talking_Variations_003.glb",
+    "look_around": "animations/F_Standing_Idle_Variations_001.glb"
+  },
+  "behaviour_category": "professional",
+  "dialogue": [
+    "ലൈവ് റിപ്പോർട്ടിന് സമയമായി!",
+    "കൃത്യമായ വിവരം വേണം."
+  ],
+  "stats": {
+    "vertices": 8932,
+    "joints": 67,
+    "size_kb": 3013.8
+  }
+}

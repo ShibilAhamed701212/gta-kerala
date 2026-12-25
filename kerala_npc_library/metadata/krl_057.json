@@ -1,0 +1,45 @@
+{
+  "id": "krl_057",
+  "batch": 6,
+  "name": "Sali Backwater",
+  "malayalam_name": "സാലി",
+  "category": "fishermen",
+  "age_group": "adult",
+  "age": 34,
+  "occupation": "Backwater Oarsman",
+  "gender": "m",
+  "height_m": 1.74,
+  "build": "average",
+  "skin_hex": "#b77d56",
+  "hair_hex": "#141212",
+  "garment_type": "lungi",
+  "accessories": [
+    "thorthu"
+  ],
+  "clothing_description": "Lungi (stripes), top #8f3a2e, bottom #2d4e5e, with thorthu",
+  "model_file": "characters/fishermen/krl_057.glb",
+  "texture_references": [
+    "lungi_krl_057_diff",
+    "lungi_norm"
+  ],
+  "animation_references": {
+    "idle": "animations/M_Standing_Idle_001.glb",
+    "walk": "animations/M_Walk_001.glb",
+    "run": "animations/M_Run_001.glb",
+    "turn": "animations/M_Walk_Strafe_Left_002.glb",
+    "talk": "animations/M_Talking_Variations_001.glb",
+    "sit": "animations/M_Sitting_Idle_001.glb",
+    "gesture": "animations/M_Standing_Expressions_001.glb",
+    "look_around": "animations/M_Standing_Idle_Variations_001.glb"
+  },
+  "behaviour_category": "fisherman",
+  "dialogue": [
+    "വള്ളത്തിൽ കയറൂ, കായൽ കാണാം!",
+    "ആലപ്പുഴ കായൽ ഭംഗിയല്ലേ?"
+  ],
+  "stats": {
+    "vertices": 8196,
+    "joints": 67,
+    "size_kb": 1290.6
+  }
+}

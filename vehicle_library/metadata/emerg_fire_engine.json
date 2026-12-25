@@ -1,0 +1,118 @@
+{
+  "id": "emerg_fire_engine",
+  "name": "Kerala Fire & Rescue Engine",
+  "category": "emergency",
+  "profile": "emergency",
+  "model_path": "emergency/emerg_fire_engine.glb",
+  "dimensions": {
+    "width": 2.5,
+    "height": 3.3,
+    "length": 8.2
+  },
+  "mass_kg": 12400,
+  "cargo_load_kg": 0,
+  "plate": "KL 07 66",
+  "wheels": [
+    {
+      "name": "Wheel_FL",
+      "pos": [
+        -1.1125,
+        0.36,
+        2.46
+      ],
+      "radius": 0.36,
+      "width": 0.23,
+      "steer": true
+    },
+    {
+      "name": "Wheel_FR",
+      "pos": [
+        1.1125,
+        0.36,
+        2.46
+      ],
+      "radius": 0.36,
+      "width": 0.23,
+      "steer": true
+    },
+    {
+      "name": "Wheel_RL",
+      "pos": [
+        -1.1125,
+        0.36,
+        -2.542
+      ],
+      "radius": 0.36,
+      "width": 0.23,
+      "steer": false
+    },
+    {
+      "name": "Wheel_RR",
+      "pos": [
+        1.1125,
+        0.36,
+        -2.542
+      ],
+      "radius": 0.36,
+      "width": 0.23,
+      "steer": false
+    }
+  ],
+  "wheel_radius": 0.36,
+  "physics": {
+    "wheelCount": 4,
+    "driveWheels": "awd",
+    "steerWheels": [
+      0,
+      1
+    ],
+    "wheelRadius": 0.36,
+    "wheelWidth": 0.23,
+    "suspensionRest": 0.32,
+    "suspensionStiffness": 38.0,
+    "suspensionCompression": 4.8,
+    "suspensionRelaxation": 4.1,
+    "maxSuspensionTravel": 0.22,
+    "maxSuspensionForce": 110000,
+    "frictionSlip": 2.45,
+    "sideFrictionStiffness": 2.1,
+    "maxEngineForce": 6800,
+    "maxBrakeForce": 96,
+    "handbrakeForce": 155,
+    "maxSteerAngle": 0.56,
+    "topSpeedKmh": 155,
+    "reverseSpeedKmh": 36,
+    "idleRpm": 850,
+    "redlineRpm": 6200,
+    "gearRatios": [
+      3.5,
+      2.1,
+      1.38,
+      0.98,
+      0.78
+    ],
+    "reverseRatio": -3.1,
+    "finalDrive": 3.9,
+    "fuelCapacityL": 65.0,
+    "fuelBurnRate": 0.12,
+    "cogYOffset": -0.02,
+    "bodyRollScale": 0.9,
+    "antiRollAssist": 0.8,
+    "audioProfile": "diesel_bus",
+    "hasSiren": true,
+    "description": "Kerala Police / 108 Ambulance / Fire engine: high-grip pursuit response & siren beacons"
+  },
+  "audio_profile": "diesel_bus",
+  "has_siren": true,
+  "has_air_horn": false,
+  "license": {
+    "spdx": "CC0-1.0",
+    "label": "CC0 1.0 Universal (Public Domain)",
+    "source_url": "https://mint.gg/free-3d-models/heavy-rescue-fire-truck",
+    "attribution_required": false
+  },
+  "stats": {
+    "vertices": 21210,
+    "size_kb": 1280.8
+  }
+}

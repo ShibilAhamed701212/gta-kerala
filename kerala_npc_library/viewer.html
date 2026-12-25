@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kerala 100 — 3D NPC Character Library Studio</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#12171e;color:#eef2f7;font:13px/1.4 system-ui,-apple-system,sans-serif;overflow:hidden;height:100vh}
+  #view{display:block;width:100vw;height:100vh;cursor:grab}
+  #view:active{cursor:grabbing}
+  .panel{position:fixed;background:#0e141be6;border:1px solid #ffffff22;border-radius:14px;backdrop-filter:blur(12px);padding:12px;box-shadow:0 10px 36px #0008;z-index:5}
+  #left{top:14px;left:14px;bottom:14px;width:270px;display:flex;flex-direction:column;gap:8px}
+  #right{top:14px;right:14px;width:236px;display:flex;flex-direction:column;gap:8px}
+  h1{font:600 16px/1.2 Georgia,serif;color:#ffe29c}
+  small{color:#9eb0c2;font-size:11px;display:block}
+  select,input,button{font:inherit;color:#eef2f7;background:#1a232e;border:1px solid #ffffff22;border-radius:8px;padding:6px 8px;cursor:pointer}
+  button:hover{background:#2a3747}
+  button.active{background:#8b2b2b;border-color:#ff7e6e;color:#fff}
+  #list{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:4px;padding-right:2px}
+  .row{display:flex;justify-content:space-between;align-items:center;text-align:left;padding:7px 9px;background:#161e27;border:1px solid #ffffff14;border-radius:8px}
+  .row.active{background:#5a1f24;border-color:#ff7b6b}
+  .row span{color:#ffd27e;font-size:11px;white-space:nowrap;margin-left:6px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+  .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+  #status{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);background:#0e141be6;border:1px solid #ffffff24;border-radius:99px;padding:7px 16px;font-size:12px;color:#ffe4a8;z-index:5;white-space:nowrap}
+  #labels{position:fixed;inset:0;pointer-events:none;z-index:3}
+  .lbl{position:absolute;transform:translate(-50%,0);background:#0c1118d9;border:1px solid #ffffff24;border-radius:6px;padding:2px 6px;font-size:10px;text-align:center;line-height:1.25;color:#f4ede0;white-space:nowrap}
+  .lbl b{color:#ffcf78}
+  body.sheet #left,body.sheet #right{display:none}
+  body.sheet #status{top:12px;bottom:auto;font-size:13px;font-weight:600}
+</style>
+</head>
+<body>
+<canvas id="view"></canvas>
+<div id="labels"></div>
+
+<aside id="left" class="panel">
+  <div>
+    <h1>Kerala 100 Studio</h1>
+    <small id="sub">Loading manifest…</small>
+  </div>
+  <div class="grid2">
+    <button id="modeSingle" class="active">Single NPC</button>
+    <button id="modeBatch">Batch Sheet (10)</button>
+  </div>
+  <select id="batchSel" aria-label="Batch"></select>
+  <select id="catSel" aria-label="Category"></select>
+  <input id="search" placeholder="Search name, job, garment…">
+  <div id="list"></div>
+</aside>
+
+<aside id="right" class="panel">
+  <div>
+    <small>CAMERA ANGLES</small>
+    <div class="grid4" style="margin-top:4px">
+      <button data-cam="front" class="active">Front</button>
+      <button data-cam="side">Side</button>
+      <button data-cam="back">Back</button>
+      <button data-cam="elev">3/4 Top</button>
+      <button data-cam="close">Face</button>
+    </div>
+  </div>
+  <div>
+    <small>SHARED 8-STATE ANIMATIONS</small>
+    <div class="grid2" style="margin-top:4px" id="animBtns"></div>
+  </div>
+  <div id="metaBox" style="border-top:1px solid #ffffff1a;padding-top:8px;font-size:11.5px;color:#c9d6e2;line-height:1.45"></div>
+</aside>
+
+<div id="status">Initializing Kerala 100 Studio…</div>
+
+<script type="importmap">{"imports":{"three":"../vendor/three/three.module.min.js"}}</script>
+<script type="module">
+import * as T from 'three';
+import {
+  Kerala100AssetCache,
+  Kerala100NPCController,
+  KERALA_CATEGORIES,
+  NPC_STATES,
+  disposeObject3D,
+} from './runtime/kerala-npc-library.js?v=solid3';
+
+const params = new URLSearchParams(location.search);
+const $ = id => document.getElementById(id);
+const canvas = $('view');
+const renderer = new T.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = T.PCFSoftShadowMap;
+renderer.toneMapping = T.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.12;
+
+const scene = new T.Scene();
+scene.background = new T.Color(0x18212b);
+const cam = new T.PerspectiveCamera(42, innerWidth / innerHeight, 0.1, 80);
+
+// 3-point + strong back rim studio lighting so front, side, and back all read crisply
+const hemi = new T.HemisphereLight(0xeef5ff, 0x3b3328, 1.45);
+const key = new T.DirectionalLight(0xfff0d8, 2.3);
+key.position.set(4, 7, 6);
+key.castShadow = true;
+key.shadow.mapSize.set(2048, 2048);
+Object.assign(key.shadow.camera, { left: -7, right: 7, top: 6, bottom: -6, near: 1, far: 25 });
+const fill = new T.DirectionalLight(0xbfd8f5, 0.95);
+fill.position.set(-5, 4, 4);
+const rim = new T.DirectionalLight(0xffe2be, 1.75);
+rim.position.set(0, 4.5, -6);
+scene.add(hemi, key, fill, rim);
+
+// Clean studio floor
+const floor = new T.Mesh(
+  new T.PlaneGeometry(40, 40).rotateX(-Math.PI / 2),
+  new T.MeshStandardMaterial({ color: 0x26303b, roughness: 0.85, metalness: 0.05 })
+);
+floor.receiveShadow = true;
+scene.add(floor);
+const grid = new T.GridHelper(32, 32, 0x4b5b6b, 0x2f3a47);
+grid.position.y = 0.004;
+scene.add(grid);
+
+function resize() {
+  renderer.setSize(innerWidth, innerHeight);
+  cam.aspect = innerWidth / innerHeight;
+  cam.updateProjectionMatrix();
+}
+onresize = resize;
+resize();
+
+// Simple orbit camera state
+let target = new T.Vector3(0, 0.92, 0);
+let yaw = 0, pitch = 0.12, dist = 3.2;
+let dragging = false, lx = 0, ly = 0;
+canvas.onpointerdown = e => { dragging = true; lx = e.clientX; ly = e.clientY; };
+window.onpointerup = () => dragging = false;
+window.onpointermove = e => {
+  if (!dragging) return;
+  yaw -= (e.clientX - lx) * 0.007;
+  pitch = Math.max(-0.2, Math.min(1.1, pitch + (e.clientY - ly) * 0.005));
+  lx = e.clientX; ly = e.clientY;
+};
+canvas.onwheel = e => { dist = Math.max(1.0, Math.min(18, dist + e.deltaY * 0.005)); };
+
+const cache = new Kerala100AssetCache(T, './', 28);
+let manifest = null;
+let mode = params.has('batch') ? 'batch' : 'single';
+let isSheet = params.get('sheet') === '1';
+if (isSheet) document.body.classList.add('sheet');
+let activeBatch = Number(params.get('batch') || 1);
+let activeCam = params.get('view') || 'front';
+let activeAnim = params.get('anim') || 'idle';
+let activeId = params.get('id') || null;
+const stageGroup = new T.Group();
+scene.add(stageGroup);
+let liveCtrls = [];
+let labelEls = [];
+
+function clearStage() {
+  for (const c of liveCtrls) c.mixer.stopAllAction();
+  liveCtrls = [];
+  for (const el of labelEls) el.remove();
+  labelEls = [];
+  while (stageGroup.children.length) {
+    const o = stageGroup.children[0];
+    stageGroup.remove(o);
+    disposeObject3D(o);
+  }
+}
+
+function updateStatusText() {
+  if (mode === 'batch') {
+    $('status').textContent = `Batch ${activeBatch} · ${liveCtrls.length} NPCs · View: ${activeCam} · Anim: ${activeAnim}`;
+    $('metaBox').innerHTML = `<b style="color:#ffd88c">Batch ${activeBatch} Contact Sheet</b><br>${liveCtrls.length} unique characters rendered.<br>View: ${activeCam} · Anim: ${activeAnim}`;
+  } else if (liveCtrls[0]) {
+    const m = liveCtrls[0].meta;
+    $('status').textContent = `${m.id} · ${m.name} · View: ${activeCam} · Anim: ${activeAnim}`;
+  }
+}
+
+function setCamView(v) {
+  activeCam = v;
+  document.querySelectorAll('[data-cam]').forEach(b => b.classList.toggle('active', b.dataset.cam === v));
+  if (mode === 'batch') {
+    // Rotate characters individually so all 10 profiles are clearly visible side-by-side without overlapping!
+    const charRot = v === 'back' ? Math.PI : v === 'side' ? Math.PI * 0.5 : 0;
+    for (const c of liveCtrls) c.yaw = charRot;
+    target.set(0, 0.88, 0);
+    pitch = 0.08;
+    dist = 9.9;
+    yaw = 0;
+  } else {
+    target.set(0, v === 'close' ? 1.48 : v === 'elev' ? 1.05 : 0.92, 0);
+    pitch = v === 'close' ? 0.05 : v === 'elev' ? 0.62 : 0.12;
+    dist = v === 'close' ? 1.12 : v === 'elev' ? 2.45 : 3.15;
+    yaw = v === 'back' ? Math.PI : v === 'side' ? Math.PI * 0.5 : v === 'elev' ? 0.45 : 0;
+  }
+  updateStatusText();
+}
+
+function setAnimState(st) {
+  activeAnim = st;
+  document.querySelectorAll('#animBtns button').forEach(b => b.classList.toggle('active', b.dataset.anim === st));
+  for (const c of liveCtrls) c.setState(st);
+  updateStatusText();
+}
+
+function renderList() {
+  const cat = $('catSel').value;
+  const q = $('search').value.trim().toLowerCase();
+  const rows = manifest.characters.filter(c => {
+    if (mode === 'batch' && c.batch !== activeBatch) return false;
+    if (cat !== 'all' && c.category !== cat) return false;
+    if (q && ![c.id, c.name, c.occupation, c.garment_type, c.category].join(' ').toLowerCase().includes(q)) return false;
+    return true;
+  });
+  $('list').innerHTML = '';
+  for (const c of rows) {
+    const b = document.createElement('button');
+    b.className = 'row' + (c.id === activeId && mode === 'single' ? ' active' : '');
+    b.innerHTML = `<div><b>${c.id}</b> · ${c.name}<small>${c.occupation}</small></div><span>${c.height_m}m</span>`;
+    b.onclick = () => {
+      mode = 'single';
+      $('modeSingle').classList.add('active'); $('modeBatch').classList.remove('active');
+      showSingle(c.id);
+    };
+    $('list').append(b);
+  }
+}
+
+async function showSingle(id) {
+  activeId = id;
+  clearStage();
+  $('status').textContent = `Loading ${id}…`;
+  renderList();
+  try {
+    const ch = await cache.loadCharacter(id);
+    const ctrl = new Kerala100NPCController(T, ch, { getGroundY: () => 0 });
+    ctrl.setState(activeAnim);
+    stageGroup.add(ch.root);
+    liveCtrls = [ctrl];
+    setCamView(activeCam);
+    const m = ch.meta;
+    $('metaBox').innerHTML =
+      `<b style="color:#ffd88c">${m.name} (${m.malayalam_name})</b><br>` +
+      `ID: <code>${m.id}</code> · Batch ${m.batch} · ${m.height_m}m<br>` +
+      `Category: ${m.category} · ${m.age_group} (${m.age})<br>` +
+      `Job: ${m.occupation}<br>` +
+      `Outfit: ${m.clothing_description}<br>` +
+      `Stats: ${m.stats?.vertices || '?'} verts · ${m.stats?.joints || 67} joints · ${m.stats?.size_kb || '?'} KB`;
+    $('status').textContent = `${m.id} · ${m.name} · Anim: ${activeAnim} · ${m.stats?.vertices} verts`;
+  } catch (e) {
+    console.error(e);
+    $('status').textContent = `Error loading ${id}: ${e.message}`;
+  }
+}
+
+async function showBatch(batchNum) {
+  activeBatch = batchNum;
+  $('batchSel').value = String(batchNum);
+  document.body.classList.add('batch');
+  clearStage();
+  const chars = manifest.characters.filter(c => c.batch === batchNum);
+  $('status').textContent = `Loading Batch ${batchNum} (${chars.length} NPCs)…`;
+  renderList();
+
+  // Arrange 10 characters cleanly in a staggered 5x2 showcase stage (all 10 cleanly inside frame!)
+  const cols = 5, sx = 1.62;
+  for (let i = 0; i < chars.length; i++) {
+    const c = chars[i];
+    try {
+      const ch = await cache.loadCharacter(c);
+      const col = i % cols, row = Math.floor(i / cols);
+      const px = (col - (cols - 1) / 2) * sx + (row === 1 ? 0.58 : -0.35);
+      const pz = row === 0 ? -1.15 : 0.85;
+      ch.root.position.set(px, 0, pz);
+      const ctrl = new Kerala100NPCController(T, ch, { getGroundY: () => 0 });
+      ctrl.setState(activeAnim);
+      stageGroup.add(ch.root);
+      liveCtrls.push(ctrl);
+
+      const lbl = document.createElement('div');
+      lbl.className = 'lbl';
+      lbl.innerHTML = `<b>${c.id}</b> ${c.name.split(' ')[0]}<br>${c.garment_type.replaceAll('_', ' ')}`;
+      $('labels').append(lbl);
+      labelEls.push(Object.assign(lbl, { _pos: new T.Vector3(px, 0.02, pz) }));
+    } catch (e) {
+      console.warn('Batch load error:', c.id, e);
+    }
+  }
+  setCamView(activeCam);
+}
+
+async function init() {
+  manifest = await cache.loadManifest();
+  $('sub').textContent = `${manifest.total_built} / ${manifest.total_planned} built · 13 categories`;
+
+  for (let b = 1; b <= 10; b++) {
+    const o = document.createElement('option');
+    o.value = String(b);
+    const has = manifest.characters.filter(c => c.batch === b).length;
+    o.textContent = `Batch ${b} (${has} NPCs)`;
+    $('batchSel').append(o);
+  }
+  for (const cat of KERALA_CATEGORIES) {
+    const o = document.createElement('option');
+    o.value = cat.id;
+    o.textContent = cat.label;
+    $('catSel').append(o);
+  }
+  for (const st of NPC_STATES) {
+    const b = document.createElement('button');
+    b.dataset.anim = st;
+    b.textContent = st.replace('_', ' ');
+    if (st === activeAnim) b.classList.add('active');
+    b.onclick = () => setAnimState(st);
+    $('animBtns').append(b);
+  }
+  document.querySelectorAll('[data-cam]').forEach(b => b.onclick = () => setCamView(b.dataset.cam));
+  $('batchSel').onchange = () => {
+    activeBatch = Number($('batchSel').value);
+    if (mode === 'batch') showBatch(activeBatch);
+    else renderList();
+  };
+  $('catSel').onchange = renderList;
+  $('search').oninput = renderList;
+  $('modeSingle').onclick = () => {
+    mode = 'single';
+    document.body.classList.remove('batch');
+    $('modeSingle').classList.add('active'); $('modeBatch').classList.remove('active');
+    showSingle(activeId || manifest.characters[0].id);
+  };
+  $('modeBatch').onclick = () => {
+    mode = 'batch';
+    $('modeBatch').classList.add('active'); $('modeSingle').classList.remove('active');
+    showBatch(activeBatch);
+  };
+
+  if (mode === 'batch') {
+    $('modeBatch').classList.add('active'); $('modeSingle').classList.remove('active');
+    await showBatch(activeBatch);
+  } else {
+    const first = activeId || manifest.characters[0]?.id;
+    if (first) await showSingle(first);
+  }
+}
+
+let last = performance.now();
+function loop(now) {
+  const dt = Math.min(0.05, (now - last) / 1000);
+  last = now;
+  for (const c of liveCtrls) c.update(dt);
+  cam.position.set(
+    target.x + Math.sin(yaw) * Math.cos(pitch) * dist,
+    target.y + Math.sin(pitch) * dist,
+    target.z + Math.cos(yaw) * Math.cos(pitch) * dist
+  );
+  cam.lookAt(target);
+  renderer.render(scene, cam);
+
+  // Project batch labels cleanly
+  if (mode === 'batch' && labelEls.length) {
+    const p = new T.Vector3();
+    for (const el of labelEls) {
+      p.copy(el._pos).project(cam);
+      const sx = (p.x * 0.5 + 0.5) * innerWidth;
+      const sy = (-p.y * 0.5 + 0.5) * innerHeight;
+      el.style.left = sx + 'px';
+      el.style.top = (sy + 4) + 'px';
+      el.style.display = p.z < 1 ? 'block' : 'none';
+    }
+  }
+  requestAnimationFrame(loop);
+}
+init().catch(e => { console.error(e); $('status').textContent = 'Init error: ' + e.message; });
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+{
+  "id": "krl_068",
+  "batch": 7,
+  "name": "Arjun Nair IT",
+  "malayalam_name": "അർജുൻ നായർ",
+  "category": "professionals",
+  "age_group": "young_adult",
+  "age": 29,
+  "occupation": "Software Engineer",
+  "gender": "m",
+  "height_m": 1.78,
+  "build": "average",
+  "skin_hex": "#ad724c",
+  "hair_hex": "#151212",
+  "garment_type": "casual_shirt_trousers",
+  "accessories": [
+    "lanyard",
+    "watch",
+    "backpack"
+  ],
+  "clothing_description": "Casual Shirt Trousers (solid), top #547aa5, bottom #21262d, with lanyard, watch, backpack",
+  "model_file": "characters/professionals/krl_068.glb",
+  "texture_references": [
+    "embedded_pbr_maps"
+  ],
+  "animation_references": {
+    "idle": "animations/M_Standing_Idle_001.glb",
+    "walk": "animations/M_Walk_001.glb",
+    "run": "animations/M_Run_001.glb",
+    "turn": "animations/M_Walk_Strafe_Left_002.glb",
+    "talk": "animations/M_Talking_Variations_001.glb",
+    "sit": "animations/M_Sitting_Idle_001.glb",
+    "gesture": "animations/M_Standing_Expressions_001.glb",
+    "look_around": "animations/M_Standing_Idle_Variations_001.glb"
+  },
+  "behaviour_category": "professional",
+  "dialogue": [
+    "ഇൻഫോപാർക്കിൽ മീറ്റിംഗ് ഉണ്ട്.",
+    "വർക്ക് ഫ്രം ഹോം കഴിഞ്ഞു."
+  ],
+  "stats": {
+    "vertices": 6896,
+    "joints": 67,
+    "size_kb": 860.1
+  }
+}

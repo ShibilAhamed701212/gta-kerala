@@ -1,0 +1,46 @@
+{
+  "id": "krl_097",
+  "batch": 10,
+  "name": "Fr. Antony",
+  "malayalam_name": "ഫാ. ആന്റണി",
+  "category": "community_figures",
+  "age_group": "adult",
+  "age": 52,
+  "occupation": "Parish Priest",
+  "gender": "m",
+  "height_m": 1.75,
+  "build": "average",
+  "skin_hex": "#9d6442",
+  "hair_hex": "#4c4a48",
+  "garment_type": "kurta_mundu",
+  "accessories": [
+    "glasses",
+    "book"
+  ],
+  "clothing_description": "Kurta Mundu (solid), top #f2f3f5, bottom #f0f1f3, with glasses, book",
+  "model_file": "characters/community_figures/krl_097.glb",
+  "texture_references": [
+    "kurta_mundu_krl_097_diff",
+    "kurta_mundu_norm"
+  ],
+  "animation_references": {
+    "idle": "animations/M_Standing_Idle_001.glb",
+    "walk": "animations/M_Walk_001.glb",
+    "run": "animations/M_Run_001.glb",
+    "turn": "animations/M_Walk_Strafe_Left_002.glb",
+    "talk": "animations/M_Talking_Variations_001.glb",
+    "sit": "animations/M_Sitting_Idle_001.glb",
+    "gesture": "animations/M_Standing_Expressions_001.glb",
+    "look_around": "animations/M_Standing_Idle_Variations_001.glb"
+  },
+  "behaviour_category": "community_figure",
+  "dialogue": [
+    "സമാധാനവും നന്മയും ഉണ്ടാകട്ടെ.",
+    "പെരുന്നാളിന് എല്ലാവരും വരണം."
+  ],
+  "stats": {
+    "vertices": 8118,
+    "joints": 67,
+    "size_kb": 1008.6
+  }
+}

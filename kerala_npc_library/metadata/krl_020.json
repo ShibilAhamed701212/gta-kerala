@@ -1,0 +1,46 @@
+{
+  "id": "krl_020",
+  "batch": 2,
+  "name": "Mariyam Sulfikar",
+  "malayalam_name": "മറിയം സുൽഫിക്കർ",
+  "category": "youth",
+  "age_group": "young_adult",
+  "age": 24,
+  "occupation": "Architect Intern",
+  "gender": "f",
+  "height_m": 1.64,
+  "build": "slim",
+  "skin_hex": "#ad724c",
+  "hair_hex": "#141110",
+  "garment_type": "churidar",
+  "accessories": [
+    "glasses",
+    "backpack"
+  ],
+  "clothing_description": "Churidar (stripes), top #b89448, bottom #f2ebdc, with glasses, backpack",
+  "model_file": "characters/youth/krl_020.glb",
+  "texture_references": [
+    "churidar_krl_020_diff",
+    "churidar_norm"
+  ],
+  "animation_references": {
+    "idle": "animations/F_Standing_Idle_001.glb",
+    "walk": "animations/F_Walk_002.glb",
+    "run": "animations/F_Run_001.glb",
+    "turn": "animations/F_Walk_Strafe_Left_001.glb",
+    "talk": "animations/F_Talking_Variations_001.glb",
+    "sit": "animations/F_Sitting_Idle_001.glb",
+    "gesture": "animations/F_Talking_Variations_003.glb",
+    "look_around": "animations/F_Standing_Idle_Variations_001.glb"
+  },
+  "behaviour_category": "youth",
+  "dialogue": [
+    "ലേറ്ററൈറ്റ് ഭിത്തികൾ സൂപ്പർ ആകും.",
+    "സൈറ്റ് വിസിറ്റിന് പോകുവാ."
+  ],
+  "stats": {
+    "vertices": 8860,
+    "joints": 67,
+    "size_kb": 3032.4
+  }
+}

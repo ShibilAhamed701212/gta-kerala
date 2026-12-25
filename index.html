@@ -1905,7 +1905,7 @@ function citizen(name,x,z,color,role,homeZ=z,presetOverride=null){
  const preset=presetOverride||(role==='Kerala Police'?'police':name==='Maya Chechi'?'maya':role==='Auto Driver'?'auto_driver':isWoman?'saree':'casual_m');
  const built=buildKeralaHuman(preset,color);
  const {root,torso,head,legs,arms}=built;
- root.position.set(x,streetY,z);town.add(root);
+ root.position.set(x,streetY,z);root.visible=false;town.add(root);
  // Monsoon umbrella held overhead automatically when storm > 0.45
  const umb=new T.Group();
  const umbCol=pick([0xc43828,0x1d6870,0x27407a,0xc98b24,0x426e3a,0x8c3a56]);
@@ -4234,7 +4234,7 @@ requestAnimationFrame(frame);
 </script>
 <script type="importmap">{"imports":{"three":"./vendor/three/three.module.min.js"}}</script>
 <script type="module" src="src/loaders-bridge.js"></script>
-<script type="module" src="src/kerala-openworld.js"></script>
+<script type="module" src="src/kerala-openworld.js?v=veh2"></script>
 <script type="module" src="src/kerala-districts.js"></script>
 <script type="module" src="src/kerala-sanandreas.js"></script>
 </body></html>

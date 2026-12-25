@@ -1,0 +1,47 @@
+{
+  "id": "krl_009",
+  "batch": 1,
+  "name": "Vasudevan Menon",
+  "malayalam_name": "വാസുദേവൻ മേനോൻ",
+  "category": "elders",
+  "age_group": "senior",
+  "age": 75,
+  "occupation": "Retired Bank Manager",
+  "gender": "m",
+  "height_m": 1.71,
+  "build": "elder",
+  "skin_hex": "#b77d56",
+  "hair_hex": "#d9d7d4",
+  "garment_type": "kurta_mundu",
+  "accessories": [
+    "glasses",
+    "cane",
+    "watch"
+  ],
+  "clothing_description": "Kurta Mundu (kasavu), top #f0e7d0, bottom #f4efe0, with glasses, cane, watch",
+  "model_file": "characters/elders/krl_009.glb",
+  "texture_references": [
+    "kurta_mundu_krl_009_diff",
+    "kurta_mundu_norm"
+  ],
+  "animation_references": {
+    "idle": "animations/M_Standing_Idle_001.glb",
+    "walk": "animations/M_Walk_001.glb",
+    "run": "animations/M_Run_001.glb",
+    "turn": "animations/M_Walk_Strafe_Left_002.glb",
+    "talk": "animations/M_Talking_Variations_001.glb",
+    "sit": "animations/M_Sitting_Idle_001.glb",
+    "gesture": "animations/M_Standing_Expressions_001.glb",
+    "look_around": "animations/M_Standing_Idle_Variations_001.glb"
+  },
+  "behaviour_category": "elder",
+  "dialogue": [
+    "പത്രം വായിച്ചോ ഇന്ന്?",
+    "വൈകിട്ട് നടക്കാൻ പോകണം."
+  ],
+  "stats": {
+    "vertices": 8728,
+    "joints": 67,
+    "size_kb": 1323.4
+  }
+}

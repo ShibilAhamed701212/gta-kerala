@@ -1,0 +1,47 @@
+{
+  "id": "krl_076",
+  "batch": 8,
+  "name": "Latha Teacher",
+  "malayalam_name": "ലത ടീച്ചർ",
+  "category": "teachers_healthcare",
+  "age_group": "adult",
+  "age": 43,
+  "occupation": "High School Teacher",
+  "gender": "f",
+  "height_m": 1.6,
+  "build": "average",
+  "skin_hex": "#bc8159",
+  "hair_hex": "#211d1c",
+  "garment_type": "kasavu_saree",
+  "accessories": [
+    "glasses",
+    "mullappoo",
+    "book"
+  ],
+  "clothing_description": "Kasavu Saree (kasavu), top #1e4d35, bottom #f5efe0, with glasses, mullappoo, book",
+  "model_file": "characters/teachers_healthcare/krl_076.glb",
+  "texture_references": [
+    "kasavu_saree_krl_076_diff",
+    "kasavu_saree_norm"
+  ],
+  "animation_references": {
+    "idle": "animations/F_Standing_Idle_001.glb",
+    "walk": "animations/F_Walk_002.glb",
+    "run": "animations/F_Run_001.glb",
+    "turn": "animations/F_Walk_Strafe_Left_001.glb",
+    "talk": "animations/F_Talking_Variations_001.glb",
+    "sit": "animations/F_Sitting_Idle_001.glb",
+    "gesture": "animations/F_Talking_Variations_003.glb",
+    "look_around": "animations/F_Standing_Idle_Variations_001.glb"
+  },
+  "behaviour_category": "teacher_healthcare",
+  "dialogue": [
+    "ക്ലാസ്സിൽ നിശബ്ദത പാലിക്കൂ!",
+    "നാളെ ടെസ്റ്റ് ഉണ്ട്."
+  ],
+  "stats": {
+    "vertices": 9194,
+    "joints": 67,
+    "size_kb": 3058.0
+  }
+}

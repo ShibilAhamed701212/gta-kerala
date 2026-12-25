@@ -1,0 +1,43 @@
+{
+  "id": "krl_042",
+  "batch": 5,
+  "name": "Amina Fruit Stall",
+  "malayalam_name": "ആമിന ബീവി",
+  "category": "shopkeepers",
+  "age_group": "adult",
+  "age": 44,
+  "occupation": "Fruit Vendor",
+  "gender": "f",
+  "height_m": 1.59,
+  "build": "average",
+  "skin_hex": "#945c3b",
+  "hair_hex": "#201c1c",
+  "garment_type": "cotton_saree",
+  "accessories": [],
+  "clothing_description": "Cotton Saree (floral_border), top #2f6d52, bottom #35785b",
+  "model_file": "characters/shopkeepers/krl_042.glb",
+  "texture_references": [
+    "cotton_saree_krl_042_diff",
+    "cotton_saree_norm"
+  ],
+  "animation_references": {
+    "idle": "animations/F_Standing_Idle_001.glb",
+    "walk": "animations/F_Walk_002.glb",
+    "run": "animations/F_Run_001.glb",
+    "turn": "animations/F_Walk_Strafe_Left_001.glb",
+    "talk": "animations/F_Talking_Variations_001.glb",
+    "sit": "animations/F_Sitting_Idle_001.glb",
+    "gesture": "animations/F_Talking_Variations_003.glb",
+    "look_around": "animations/F_Standing_Idle_Variations_001.glb"
+  },
+  "behaviour_category": "shopkeeper",
+  "dialogue": [
+    "നല്ല നേന്ത്രപ്പഴം ഉണ്ട്!",
+    "ഒരു കിലോ ആക്കട്ടെ?"
+  ],
+  "stats": {
+    "vertices": 9104,
+    "joints": 67,
+    "size_kb": 3035.1
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "id": "krl_022",
+  "batch": 3,
+  "name": "Sneha George",
+  "malayalam_name": "സ്നേഹ ജോർജ്",
+  "category": "youth",
+  "age_group": "young_adult",
+  "age": 22,
+  "occupation": "Dance Choreographer",
+  "gender": "f",
+  "height_m": 1.61,
+  "build": "youth",
+  "skin_hex": "#c1865f",
+  "hair_hex": "#181414",
+  "garment_type": "churidar",
+  "accessories": [
+    "watch"
+  ],
+  "clothing_description": "Churidar (floral_border), top #9e2e5c, bottom #f5e8dc, with watch",
+  "model_file": "characters/youth/krl_022.glb",
+  "texture_references": [
+    "churidar_krl_022_diff",
+    "churidar_norm"
+  ],
+  "animation_references": {
+    "idle": "animations/F_Standing_Idle_001.glb",
+    "walk": "animations/F_Walk_002.glb",
+    "run": "animations/F_Run_001.glb",
+    "turn": "animations/F_Walk_Strafe_Left_001.glb",
+    "talk": "animations/F_Talking_Variations_001.glb",
+    "sit": "animations/F_Sitting_Idle_001.glb",
+    "gesture": "animations/F_Talking_Variations_003.glb",
+    "look_around": "animations/F_Standing_Idle_Variations_001.glb"
+  },
+  "behaviour_category": "youth",
+  "dialogue": [
+    "സ്റ്റെപ്പ് ഒന്നുകൂടി പ്രാക്ടീസ് ചെയ്യാം!",
+    "കലോത്സവം വരുന്നുണ്ടല്ലോ."
+  ],
+  "stats": {
+    "vertices": 14432,
+    "joints": 67,
+    "size_kb": 3412.5
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "id": "krl_089",
+  "batch": 9,
+  "name": "Kamala Worker",
+  "malayalam_name": "കമല",
+  "category": "workers",
+  "age_group": "adult",
+  "age": 44,
+  "occupation": "Road Maintenance Worker",
+  "gender": "f",
+  "height_m": 1.56,
+  "build": "average",
+  "skin_hex": "#c58c64",
+  "hair_hex": "#24201f",
+  "garment_type": "cotton_saree",
+  "accessories": [
+    "headwrap",
+    "thorthu"
+  ],
+  "clothing_description": "Cotton Saree (solid), top #e08b22, bottom #c76f1c, with headwrap, thorthu",
+  "model_file": "characters/workers/krl_089.glb",
+  "texture_references": [
+    "cotton_saree_krl_089_diff",
+    "cotton_saree_norm"
+  ],
+  "animation_references": {
+    "idle": "animations/F_Standing_Idle_001.glb",
+    "walk": "animations/F_Walk_002.glb",
+    "run": "animations/F_Run_001.glb",
+    "turn": "animations/F_Walk_Strafe_Left_001.glb",
+    "talk": "animations/F_Talking_Variations_001.glb",
+    "sit": "animations/F_Sitting_Idle_001.glb",
+    "gesture": "animations/F_Talking_Variations_003.glb",
+    "look_around": "animations/F_Standing_Idle_Variations_001.glb"
+  },
+  "behaviour_category": "worker",
+  "dialogue": [
+    "വെയിൽ മൂത്തു, കുറച്ചു വെള്ളം കുടിക്കാം.",
+    "പണി വൈകുന്നേരം തീരും."
+  ],
+  "stats": {
+    "vertices": 9403,
+    "joints": 67,
+    "size_kb": 3049.4
+  }
+}

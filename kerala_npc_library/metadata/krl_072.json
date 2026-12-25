@@ -1,0 +1,45 @@
+{
+  "id": "krl_072",
+  "batch": 8,
+  "name": "Gautham CA",
+  "malayalam_name": "ഗൗതം കൃഷ്ണ",
+  "category": "professionals",
+  "age_group": "adult",
+  "age": 33,
+  "occupation": "Chartered Accountant",
+  "gender": "m",
+  "height_m": 1.77,
+  "build": "slim",
+  "skin_hex": "#ca936c",
+  "hair_hex": "#161313",
+  "garment_type": "casual_shirt_trousers",
+  "accessories": [
+    "glasses",
+    "watch"
+  ],
+  "clothing_description": "Casual Shirt Trousers (solid), top #e9edf0, bottom #2a2e35, with glasses, watch",
+  "model_file": "characters/professionals/krl_072.glb",
+  "texture_references": [
+    "embedded_pbr_maps"
+  ],
+  "animation_references": {
+    "idle": "animations/M_Standing_Idle_001.glb",
+    "walk": "animations/M_Walk_001.glb",
+    "run": "animations/M_Run_001.glb",
+    "turn": "animations/M_Walk_Strafe_Left_002.glb",
+    "talk": "animations/M_Talking_Variations_001.glb",
+    "sit": "animations/M_Sitting_Idle_001.glb",
+    "gesture": "animations/M_Standing_Expressions_001.glb",
+    "look_around": "animations/M_Standing_Idle_Variations_001.glb"
+  },
+  "behaviour_category": "professional",
+  "dialogue": [
+    "ടാക്സ് ഫയലിംഗ് ലാസ്റ്റ് ഡേറ്റ് അടുത്തു.",
+    "എല്ലാം ഓക്കേ ആണ്."
+  ],
+  "stats": {
+    "vertices": 7066,
+    "joints": 67,
+    "size_kb": 870.2
+  }
+}

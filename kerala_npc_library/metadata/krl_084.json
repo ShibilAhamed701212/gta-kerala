@@ -1,0 +1,45 @@
+{
+  "id": "krl_084",
+  "batch": 9,
+  "name": "WCPO Soumya",
+  "malayalam_name": "സൗമ്യ പോലീസ്",
+  "category": "police",
+  "age_group": "adult",
+  "age": 31,
+  "occupation": "Kerala Police Officer",
+  "gender": "f",
+  "height_m": 1.66,
+  "build": "average",
+  "skin_hex": "#ca936c",
+  "hair_hex": "#161212",
+  "garment_type": "police_uniform",
+  "accessories": [
+    "police_cap",
+    "watch"
+  ],
+  "clothing_description": "Police Uniform (khaki), top #a89062, bottom #7d6945, with police_cap, watch",
+  "model_file": "characters/police/krl_084.glb",
+  "texture_references": [
+    "embedded_pbr_maps"
+  ],
+  "animation_references": {
+    "idle": "animations/F_Standing_Idle_001.glb",
+    "walk": "animations/F_Walk_002.glb",
+    "run": "animations/F_Run_001.glb",
+    "turn": "animations/F_Walk_Strafe_Left_001.glb",
+    "talk": "animations/F_Talking_Variations_001.glb",
+    "sit": "animations/F_Sitting_Idle_001.glb",
+    "gesture": "animations/F_Talking_Variations_003.glb",
+    "look_around": "animations/F_Standing_Idle_Variations_001.glb"
+  },
+  "behaviour_category": "police",
+  "dialogue": [
+    "എന്താണ് പ്രശ്നം? ധൈര്യമായി പറയൂ.",
+    "സേഫ്റ്റി ഫസ്റ്റ്!"
+  ],
+  "stats": {
+    "vertices": 8483,
+    "joints": 67,
+    "size_kb": 2935.0
+  }
+}

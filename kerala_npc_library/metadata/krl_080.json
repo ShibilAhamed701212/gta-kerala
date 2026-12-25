@@ -1,0 +1,46 @@
+{
+  "id": "krl_080",
+  "batch": 8,
+  "name": "Dr. Fathima Beevi",
+  "malayalam_name": "ഡോ. ഫാത്തിമ ബീവി",
+  "category": "teachers_healthcare",
+  "age_group": "adult",
+  "age": 36,
+  "occupation": "Pediatrician",
+  "gender": "f",
+  "height_m": 1.62,
+  "build": "average",
+  "skin_hex": "#ad724c",
+  "hair_hex": "#171313",
+  "garment_type": "doctor_coat",
+  "accessories": [
+    "stethoscope",
+    "glasses"
+  ],
+  "clothing_description": "Doctor Coat (solid), top #f4f7f7, bottom #1f5a66, with stethoscope, glasses",
+  "model_file": "characters/teachers_healthcare/krl_080.glb",
+  "texture_references": [
+    "doctor_coat_krl_080_diff",
+    "doctor_coat_norm"
+  ],
+  "animation_references": {
+    "idle": "animations/F_Standing_Idle_001.glb",
+    "walk": "animations/F_Walk_002.glb",
+    "run": "animations/F_Run_001.glb",
+    "turn": "animations/F_Walk_Strafe_Left_001.glb",
+    "talk": "animations/F_Talking_Variations_001.glb",
+    "sit": "animations/F_Sitting_Idle_001.glb",
+    "gesture": "animations/F_Talking_Variations_003.glb",
+    "look_around": "animations/F_Standing_Idle_Variations_001.glb"
+  },
+  "behaviour_category": "teacher_healthcare",
+  "dialogue": [
+    "പേടിക്കണ്ട മോളേ, ഇപ്പൊ ശരിയാവും.",
+    "വാക്സിനേഷൻ റെക്കോർഡ് നോക്കാം."
+  ],
+  "stats": {
+    "vertices": 14613,
+    "joints": 67,
+    "size_kb": 3416.8
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "id": "krl_069",
+  "batch": 7,
+  "name": "Meera Raj IT",
+  "malayalam_name": "മീര രാജ്",
+  "category": "professionals",
+  "age_group": "young_adult",
+  "age": 28,
+  "occupation": "Product Manager",
+  "gender": "f",
+  "height_m": 1.63,
+  "build": "slim",
+  "skin_hex": "#b77d56",
+  "hair_hex": "#161212",
+  "garment_type": "churidar",
+  "accessories": [
+    "lanyard",
+    "glasses",
+    "watch"
+  ],
+  "clothing_description": "Churidar (solid), top #2d586e, bottom #eef0f2, with lanyard, glasses, watch",
+  "model_file": "characters/professionals/krl_069.glb",
+  "texture_references": [
+    "churidar_krl_069_diff",
+    "churidar_norm"
+  ],
+  "animation_references": {
+    "idle": "animations/F_Standing_Idle_001.glb",
+    "walk": "animations/F_Walk_002.glb",
+    "run": "animations/F_Run_001.glb",
+    "turn": "animations/F_Walk_Strafe_Left_001.glb",
+    "talk": "animations/F_Talking_Variations_001.glb",
+    "sit": "animations/F_Sitting_Idle_001.glb",
+    "gesture": "animations/F_Talking_Variations_003.glb",
+    "look_around": "animations/F_Standing_Idle_Variations_001.glb"
+  },
+  "behaviour_category": "professional",
+  "dialogue": [
+    "ഡെമോ 4 മണിക്കാണ്.",
+    "കോഫി കുടിക്കാം!"
+  ],
+  "stats": {
+    "vertices": 8886,
+    "joints": 67,
+    "size_kb": 3019.2
+  }
+}

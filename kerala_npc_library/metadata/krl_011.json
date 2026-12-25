@@ -1,0 +1,45 @@
+{
+  "id": "krl_011",
+  "batch": 2,
+  "name": "Nikhil Raj",
+  "malayalam_name": "നിഖിൽ രാജ്",
+  "category": "youth",
+  "age_group": "young_adult",
+  "age": 24,
+  "occupation": "Kochi Street Rider",
+  "gender": "m",
+  "height_m": 1.8,
+  "build": "youth",
+  "skin_hex": "#a16845",
+  "hair_hex": "#141212",
+  "garment_type": "streetwear",
+  "accessories": [
+    "sunglasses",
+    "watch"
+  ],
+  "clothing_description": "Streetwear (solid), top #b9262a, bottom #1b1c20, with sunglasses, watch",
+  "model_file": "characters/youth/krl_011.glb",
+  "texture_references": [
+    "embedded_pbr_maps"
+  ],
+  "animation_references": {
+    "idle": "animations/M_Standing_Idle_001.glb",
+    "walk": "animations/M_Walk_001.glb",
+    "run": "animations/M_Run_001.glb",
+    "turn": "animations/M_Walk_Strafe_Left_002.glb",
+    "talk": "animations/M_Talking_Variations_001.glb",
+    "sit": "animations/M_Sitting_Idle_001.glb",
+    "gesture": "animations/M_Standing_Expressions_001.glb",
+    "look_around": "animations/M_Standing_Idle_Variations_001.glb"
+  },
+  "behaviour_category": "youth",
+  "dialogue": [
+    "റൈഡിന് ഇറങ്ങുന്നോ?",
+    "ഇന്ന് ബ്രോഡ്‌വേയിൽ തിരക്കാണ്."
+  ],
+  "stats": {
+    "vertices": 7406,
+    "joints": 67,
+    "size_kb": 1168.5
+  }
+}

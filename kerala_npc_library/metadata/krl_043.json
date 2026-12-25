@@ -1,0 +1,45 @@
+{
+  "id": "krl_043",
+  "batch": 5,
+  "name": "Suresh Electronics",
+  "malayalam_name": "സുരേഷ് കുമാർ",
+  "category": "shopkeepers",
+  "age_group": "adult",
+  "age": 36,
+  "occupation": "Mobile Repair Shop",
+  "gender": "m",
+  "height_m": 1.75,
+  "build": "slim",
+  "skin_hex": "#8b5435",
+  "hair_hex": "#151313",
+  "garment_type": "casual_shirt_trousers",
+  "accessories": [
+    "glasses",
+    "watch"
+  ],
+  "clothing_description": "Casual Shirt Trousers (solid), top #344c63, bottom #23262b, with glasses, watch",
+  "model_file": "characters/shopkeepers/krl_043.glb",
+  "texture_references": [
+    "embedded_pbr_maps"
+  ],
+  "animation_references": {
+    "idle": "animations/M_Standing_Idle_001.glb",
+    "walk": "animations/M_Walk_001.glb",
+    "run": "animations/M_Run_001.glb",
+    "turn": "animations/M_Walk_Strafe_Left_002.glb",
+    "talk": "animations/M_Talking_Variations_001.glb",
+    "sit": "animations/M_Sitting_Idle_001.glb",
+    "gesture": "animations/M_Standing_Expressions_001.glb",
+    "look_around": "animations/M_Standing_Idle_Variations_001.glb"
+  },
+  "behaviour_category": "shopkeeper",
+  "dialogue": [
+    "ഡിസ്പ്ലേ അര മണിക്കൂറിൽ ശരിയാക്കാം.",
+    "ചാർജർ ചെക്ക് ചെയ്യാം."
+  ],
+  "stats": {
+    "vertices": 7066,
+    "joints": 67,
+    "size_kb": 864.2
+  }
+}

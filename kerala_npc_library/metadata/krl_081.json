@@ -1,0 +1,46 @@
+{
+  "id": "krl_081",
+  "batch": 9,
+  "name": "Asha Worker Suma",
+  "malayalam_name": "സുമ",
+  "category": "teachers_healthcare",
+  "age_group": "adult",
+  "age": 38,
+  "occupation": "ASHA Health Worker",
+  "gender": "f",
+  "height_m": 1.58,
+  "build": "average",
+  "skin_hex": "#b77d56",
+  "hair_hex": "#1e1a1a",
+  "garment_type": "cotton_saree",
+  "accessories": [
+    "book",
+    "lanyard"
+  ],
+  "clothing_description": "Cotton Saree (floral_border), top #2f6b99, bottom #2b618c, with book, lanyard",
+  "model_file": "characters/teachers_healthcare/krl_081.glb",
+  "texture_references": [
+    "cotton_saree_krl_081_diff",
+    "cotton_saree_norm"
+  ],
+  "animation_references": {
+    "idle": "animations/F_Standing_Idle_001.glb",
+    "walk": "animations/F_Walk_002.glb",
+    "run": "animations/F_Run_001.glb",
+    "turn": "animations/F_Walk_Strafe_Left_001.glb",
+    "talk": "animations/F_Talking_Variations_001.glb",
+    "sit": "animations/F_Sitting_Idle_001.glb",
+    "gesture": "animations/F_Talking_Variations_003.glb",
+    "look_around": "animations/F_Standing_Idle_Variations_001.glb"
+  },
+  "behaviour_category": "teacher_healthcare",
+  "dialogue": [
+    "വീട്ടിൽ ആർക്കെങ്കിലും പനിയുണ്ടോ?",
+    "പൾസ് പോളിയോ ക്യാമ്പ് ഉണ്ട്."
+  ],
+  "stats": {
+    "vertices": 9200,
+    "joints": 67,
+    "size_kb": 3041.9
+  }
+}

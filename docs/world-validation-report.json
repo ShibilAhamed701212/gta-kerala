@@ -1,0 +1,112 @@
+{
+  "generatedAt": "2026-12-25T06:45:47.672Z",
+  "sites": [
+    {
+      "id": "fort_kochi",
+      "name": "Fort Kochi",
+      "roadSegments": 294,
+      "sourceBuildings": 2051,
+      "buildings": 2046,
+      "validFootprints": 2046,
+      "invalidDropped": 8,
+      "roadIntersections": 0,
+      "buildingOverlaps": 0,
+      "terrainIntersections": 0,
+      "floatingFoundations": 0,
+      "pitchedRoofs": 2030,
+      "flatRoofs": 16,
+      "missingComponents": 0,
+      "byFamily": {
+        "heritage_warehouse": 120,
+        "traditional": 1320,
+        "heritage_colonial": 583,
+        "heritage_shophouse": 16,
+        "flats": 7
+      }
+    },
+    {
+      "id": "mattancherry",
+      "name": "Mattancherry & Jew Town",
+      "roadSegments": 715,
+      "sourceBuildings": 6757,
+      "buildings": 6714,
+      "validFootprints": 6714,
+      "invalidDropped": 56,
+      "roadIntersections": 0,
+      "buildingOverlaps": 0,
+      "terrainIntersections": 0,
+      "floatingFoundations": 0,
+      "pitchedRoofs": 6672,
+      "flatRoofs": 42,
+      "missingComponents": 0,
+      "byFamily": {
+        "heritage_warehouse": 419,
+        "flats": 1,
+        "nalukettu": 1,
+        "traditional": 1465,
+        "heritage_shophouse": 3614,
+        "heritage_colonial": 1214
+      }
+    },
+    {
+      "id": "ernakulam_market",
+      "name": "Ernakulam Market & Broadway",
+      "roadSegments": 606,
+      "sourceBuildings": 2162,
+      "buildings": 2160,
+      "validFootprints": 2160,
+      "invalidDropped": 7,
+      "roadIntersections": 0,
+      "buildingOverlaps": 0,
+      "terrainIntersections": 0,
+      "floatingFoundations": 0,
+      "pitchedRoofs": 1180,
+      "flatRoofs": 980,
+      "missingComponents": 1,
+      "byFamily": {
+        "flats": 323,
+        "market_hall": 203,
+        "modern": 145,
+        "shop": 1148,
+        "office": 3,
+        "bakery": 144,
+        "tea": 194
+      }
+    },
+    {
+      "id": "panampilly_nagar",
+      "name": "Panampilly Nagar",
+      "roadSegments": 1381,
+      "sourceBuildings": 3849,
+      "buildings": 3856,
+      "validFootprints": 3856,
+      "invalidDropped": 13,
+      "roadIntersections": 0,
+      "buildingOverlaps": 0,
+      "terrainIntersections": 0,
+      "floatingFoundations": 0,
+      "pitchedRoofs": 374,
+      "flatRoofs": 3482,
+      "missingComponents": 0,
+      "byFamily": {
+        "flats": 443,
+        "shop": 85,
+        "modern_villa": 1274,
+        "modern": 1733,
+        "traditional": 321
+      }
+    }
+  ],
+  "totals": {
+    "buildings": 14776,
+    "validFootprints": 14776,
+    "invalidDropped": 84,
+    "roadIntersections": 0,
+    "buildingOverlaps": 0,
+    "terrainIntersections": 0,
+    "floatingFoundations": 0,
+    "pitchedRoofs": 10256,
+    "flatRoofs": 4520,
+    "missingComponents": 1
+  }
+}

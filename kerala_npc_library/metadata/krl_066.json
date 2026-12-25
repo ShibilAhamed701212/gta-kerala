@@ -1,0 +1,43 @@
+{
+  "id": "krl_066",
+  "batch": 7,
+  "name": "Shobhana",
+  "malayalam_name": "ശോഭന",
+  "category": "farmers",
+  "age_group": "adult",
+  "age": 42,
+  "occupation": "Vegetable Grower",
+  "gender": "f",
+  "height_m": 1.58,
+  "build": "average",
+  "skin_hex": "#945c3b",
+  "hair_hex": "#1c1818",
+  "garment_type": "cotton_saree",
+  "accessories": [],
+  "clothing_description": "Cotton Saree (floral_border), top #8f3f52, bottom #e8d8c2",
+  "model_file": "characters/farmers/krl_066.glb",
+  "texture_references": [
+    "cotton_saree_krl_066_diff",
+    "cotton_saree_norm"
+  ],
+  "animation_references": {
+    "idle": "animations/F_Standing_Idle_001.glb",
+    "walk": "animations/F_Walk_002.glb",
+    "run": "animations/F_Run_001.glb",
+    "turn": "animations/F_Walk_Strafe_Left_001.glb",
+    "talk": "animations/F_Talking_Variations_001.glb",
+    "sit": "animations/F_Sitting_Idle_001.glb",
+    "gesture": "animations/F_Talking_Variations_003.glb",
+    "look_around": "animations/F_Standing_Idle_Variations_001.glb"
+  },
+  "behaviour_category": "farmer",
+  "dialogue": [
+    "നാടൻ ചീരയും വഴുതനങ്ങയും ഉണ്ട്.",
+    "തോട്ടത്തിൽ നിന്ന് നേരെ കൊണ്ടുവന്നതാ."
+  ],
+  "stats": {
+    "vertices": 9104,
+    "joints": 67,
+    "size_kb": 3039.0
+  }
+}

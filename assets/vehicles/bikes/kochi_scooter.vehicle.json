@@ -1,0 +1,17 @@
+{
+  "id": "kochi_scooter",
+  "name": "Kochi Commuter Scooter",
+  "maxSpeed": 20,
+  "accel": 7.2,
+  "brake": 15,
+  "massKg": 110,
+  "wheels": 2,
+  "turnRadius": 2.4,
+  "audioProfile": "scooter",
+  "colorPalette": [
+    "#c43828",
+    "#25688c",
+    "#2c6e46",
+    "#d69628"
+  ]
+}

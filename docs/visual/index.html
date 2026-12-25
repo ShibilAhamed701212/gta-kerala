@@ -1,0 +1,28 @@
+<!doctype html><html lang="en"><meta name="viewport" content="width=device-width,initial-scale=1"><meta charset="utf-8"><title>Kerala • Street comparison</title>
+<style>
+*{box-sizing:border-box}body{background:#101917;color:#f7f0df;margin:4vw auto;padding:0 4vw;max-width:1260px;font:16px/1.52 system-ui}
+h1,h2{font:normal clamp(26px,4vw,48px) Georgia;margin:16px 0}h2{font-size:26px}p{color:#bec9c2}a{color:#ffdb9f;text-decoration:none}nav,header{display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+header{border-bottom:1px solid #525b56;padding-bottom:12px}section{margin-top:44px}
+figure{position:relative;overflow:hidden;margin:12px 0;border-radius:9px}img{display:block;width:100%}
+.over{position:absolute;inset:0;clip-path:inset(0 50% 0 0)}i{position:absolute;left:50%;top:0;bottom:0;border-right:2px solid white;pointer-events:none}i:after{content:'↔';color:black;background:white;border-radius:50%;width:36px;height:36px;display:grid;place-items:center;position:absolute;top:46%;left:-17px}
+input{position:absolute;inset:0;margin:0;width:100%;height:100%;cursor:ew-resize;opacity:0}figure:focus-within{outline:3px solid #ffdb9f}
+b{position:absolute;top:16%;left:2%;font-size:13px;background:#081713dd;padding:4px 12px;border-radius:4px}b+b{left:auto;right:2%}
+</style>
+<header><h1>Kerala on foot</h1><a href="../../world.html">Open world map ↗</a></header>
+<p>Drag across each pair of gameplay captures to compare the same location. Moving traffic and weather vary between frames.</p>
+<main></main>
+<script>
+const list=[['Manjalikkulam Road, Thiruvananthapuram','city','lat=8.4880614388&lon=76.9492077827&name=Thiruvananthapuram','Original streets and the rebuilt architecture.'],['School courtyard, Bekkal','school','lat=12.400810553&lon=75.037484765&name=Khiliriya+Jama-ath+English+Medium+School%2C+Bekkal&poi=1','The earlier lighting pass compared with the structural rebuild. The school location is mapped and the facade is inferred.'],['Market Road, Kochi','kochi','lat=9.976&lon=76.2808&name=Kochi','Street level in daylight and a raised orbit at sunset. Shop types without mapped names are illustrative.']]
+for(const [title,id,q,desc] of list){
+ const sec=document.createElement('section')
+ sec.innerHTML='<nav><h2>'+title+'</h2><a href="../../roam.html?v=district4&'+q+'">Walk here ↗</a></nav><p>'+desc+'</p>'
+ if(id==='kochi')sec.innerHTML+='<figure><img alt="Market Road in daylight" src="kochi-after.jpg"></figure><figure><img alt="Kochi at sunset" src="kochi-high.jpg"></figure>'
+ else{
+ sec.innerHTML+='<figure><img alt="Rebuilt '+title+'" src="'+id+'-after.jpg"><img alt="Earlier '+title+'" class="over" src="'+id+'-before.jpg"><b>Earlier</b><b>Rebuilt</b><i></i><input aria-label="Compare '+title+'" type="range" min="0" max="100" value="50"></figure>'
+ sec.querySelector('input').oninput=e=>{const n=+e.target.value;sec.querySelector('.over').style.clipPath='inset(0 '+(100-n)+'% 0 0)';sec.querySelector('i').style.left=n+'%'}
+ }
+ document.querySelector('main').append(sec)
+}
+</script>
+<section><h2>Bekkal during monsoon</h2><figure><img alt="School entrance in the rain" src="school-monsoon.jpg"></figure></section>
+</html>

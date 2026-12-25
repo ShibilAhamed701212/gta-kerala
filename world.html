@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kerala • Explore</title>
+<link rel="stylesheet" href="vendor/maplibre/maplibre-gl.css">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#18332e;color:#fff;font:14px system-ui,sans-serif}#map,.shade{position:fixed;inset:0}.shade{pointer-events:none;background:linear-gradient(#07181150,transparent 22%,transparent 62%,#051611b8)}
+button,a,input{color:inherit;font:inherit}button,a{cursor:pointer;text-decoration:none}button{border:0;background:transparent;padding:10px 14px;border-radius:24px}button:hover,a:hover,button.on{background:#ffffff25}button:focus-visible{outline:2px solid #ffd087}
+.glass,details{background:#0c211ee8;border:1px solid #ffffff35;box-shadow:0 6px 26px #00100830;backdrop-filter:blur(14px);border-radius:24px}
+header,footer{position:fixed;left:3vw;right:3vw;display:flex;justify-content:space-between;align-items:center;pointer-events:none}header{top:24px;align-items:start}header>*,footer>*{pointer-events:auto}
+#browse{font-weight:600;display:flex;align-items:center;gap:12px;padding:11px 18px}
+svg{vertical-align:middle;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+nav{display:flex;align-items:center;padding:4px;gap:2px;font-weight:550;font-size:13px}nav a{padding:9px 14px;border-radius:24px}#state{background:#f6dda6;color:#142f28}
+aside{position:fixed;left:3vw;top:84px;bottom:auto;width:min(346px,94vw);max-height:calc(100dvh - 128px);padding:20px;overflow:auto;scrollbar-width:thin}input{display:block;width:100%;border:1px solid #ffffff38;border-radius:12px;background:#ffffff0a;padding:12px;margin:14px 0}
+small,#coords{font:600 11px/1.6 system-ui;letter-spacing:1.8px;text-transform:uppercase;color:#ffe1a7}#list button{display:flex;justify-content:space-between;width:100%;padding:10px 6px;text-align:left;border-radius:8px}#list span{color:#bbcdc5;font-size:12px}
+footer{bottom:53px;align-items:end}h1{font:normal clamp(36px,5vw,74px)/1 Georgia;margin:8px 0 14px;letter-spacing:-1px}#caption{text-shadow:0 2px 8px #0009}#coords{font:12px monospace;letter-spacing:.4px;color:white}
+#scenes{display:flex;gap:6px;padding:4px}#scenes button{font-size:13px}
+#controls{position:fixed;right:3vw;top:43%;transform:translateY(-40%);display:grid;padding:4px}#controls button{padding:10px;font-size:18px}#controls button:first-child{color:#ffda8d}
+#note{position:fixed;right:3vw;top:85px;padding:20px;line-height:1.7;width:min(310px,94vw);max-height:65dvh;overflow:auto}#note a{text-decoration:underline}#status{position:fixed;top:90px;left:50%;transform:translateX(-50%);padding:8px 14px;font-size:12px;pointer-events:none}
+button.maplibregl-marker{opacity:1!important;background:#08191088;border-radius:5px}button.maplibregl-marker:hover{background:#184638}.maplibregl-ctrl-scale{background:none;border-color:white;color:white;text-shadow:0 1px 3px #000}.maplibregl-ctrl-attrib a{color:#203832}
+@media(max-width:850px){footer{display:block}#scenes{margin-top:18px;width:max-content;max-width:94vw;overflow:auto}#scenes button{padding:9px 11px}header{top:14px}footer{bottom:42px}nav a{display:none}#browse{padding:11px}nav button{padding:9px}#coords{font-size:11px}#controls{top:36%}}
+#walk{position:fixed;left:50%;transform:translateX(-50%);top:26px;background:#ffe3ab;color:#16342f;font-weight:bold;border:1px solid #ffefc9;padding:12px 22px;border-radius:30px;box-shadow:0 3px 14px #0004}
+@media(max-width:970px){#walk{top:76px;left:3vw;transform:none}#panel{z-index:3}#status{top:140px}}
+</style>
+<div id="map"></div><div class="shade"></div>
+<a id="walk" href="roam.html">Walk here ↗</a><header><button class="glass" id="browse"><svg viewBox="0 0 24 24"><path d="M2 6l7-3 6 3 7-3v15l-7 3-6-3-7 3zM9 3v15m6-12v15"/></svg>Explore Kerala <span>⌄</span></button>
+<nav class="glass"><button id="state">All Kerala</button><button id="tilt">2D</button><button id="help" aria-label="Layers and flight controls"><svg viewBox="0 0 24 24"><path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg></button><a href="./?play=1">Game ↗</a></nav></header>
+<div class="glass" id="controls"><button id="north" title="Face north">↑</button><button id="plus" aria-label="Zoom in">+</button><button id="minus" aria-label="Zoom out">−</button></div>
+<footer><div id="caption"><small id="region">Kerala · India</small><h1 id="place">Western Ghats</h1><div id="coords"></div></div><div id="scenes" class="glass"></div></footer>
+<div id="status" class="glass">Loading landscape…</div>
+<aside hidden class="glass" id="panel"><small>14 districts &nbsp; / &nbsp; 78 taluks · Locality search</small><input type="search" id="search" placeholder="District, taluk or village" aria-label="District, taluk or village"><div id="list"></div></aside>
+<div hidden class="glass" id="note"><small>World flight</small><p>WASD to fly · Shift to speed up<br>Q / E to turn · R / F to zoom<br>Drag to move · Right-drag to tilt and rotate · Scroll to zoom</p>
+<div id="layers"></div><p>Building coverage varies. Heights may be estimated. Attappadi and Chalakudy splits are approximate.</p><a href="./?play=1">Return to game ↗</a></div>
+<script src="vendor/maplibre/maplibre-gl.js"></script><script src="src/flight.js?v=settlements3"></script>
+</html>

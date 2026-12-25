@@ -1,0 +1,11 @@
+{
+  "source": "assets/animations/locomotion/AnimationLibrary_Godot_Standard.gltf",
+  "clips": [
+    "Interact",
+    "PickUp",
+    "Wave",
+    "Talk",
+    "Sit_Down",
+    "Idle_Talking"
+  ]
+}

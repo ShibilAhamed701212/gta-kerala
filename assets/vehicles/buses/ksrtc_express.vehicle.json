@@ -1,0 +1,16 @@
+{
+  "id": "ksrtc_express",
+  "name": "KSRTC Fast Passenger Express",
+  "maxSpeed": 22,
+  "accel": 3.6,
+  "brake": 10,
+  "massKg": 9200,
+  "wheels": 6,
+  "turnRadius": 7.5,
+  "audioProfile": "diesel_bus",
+  "colorPalette": [
+    "#c4221a",
+    "#f2be22",
+    "#f0ece0"
+  ]
+}

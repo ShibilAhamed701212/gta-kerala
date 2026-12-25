@@ -1,0 +1,42 @@
+{
+  "asphalt": {
+    "dir": "assets/textures/asphalt",
+    "repeat": 0.24,
+    "roughness": 0.78
+  },
+  "pavers": {
+    "dir": "assets/textures/pavers",
+    "repeat": 0.45,
+    "roughness": 0.8
+  },
+  "plaster": {
+    "dir": "assets/textures/plaster",
+    "repeat": 0.28,
+    "roughness": 0.84
+  },
+  "roof": {
+    "dir": "assets/textures/roof",
+    "repeat": 0.55,
+    "roughness": 0.74
+  },
+  "rock": {
+    "dir": "assets/textures/rock",
+    "repeat": 0.12,
+    "roughness": 0.88
+  },
+  "sand": {
+    "dir": "assets/textures/sand",
+    "repeat": 0.18,
+    "roughness": 0.86
+  },
+  "grass": {
+    "dir": "assets/textures/grass",
+    "repeat": 0.22,
+    "roughness": 0.9
+  },
+  "wood": {
+    "dir": "assets/textures/wood",
+    "repeat": 0.35,
+    "roughness": 0.72
+  }
+}

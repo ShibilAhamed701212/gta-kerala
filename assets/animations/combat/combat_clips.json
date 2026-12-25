@@ -1,0 +1,11 @@
+{
+  "source": "assets/animations/locomotion/AnimationLibrary_Godot_Standard.gltf",
+  "clips": [
+    "Punch_Jab",
+    "Punch_Cross",
+    "Kick",
+    "Hit_Chest",
+    "Dodge",
+    "Block"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "kerala_police_suv",
+  "name": "Kerala Police Patrol SUV",
+  "maxSpeed": 26,
+  "accel": 7.5,
+  "brake": 16,
+  "massKg": 1950,
+  "wheels": 4,
+  "siren": true,
+  "audioProfile": "suv_siren",
+  "colorPalette": [
+    "#e8ebe8",
+    "#13316b"
+  ]
+}

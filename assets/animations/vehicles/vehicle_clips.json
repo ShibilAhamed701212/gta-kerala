@@ -1,0 +1,9 @@
+{
+  "source": "assets/animations/locomotion/AnimationLibrary_Godot_Standard.gltf",
+  "clips": [
+    "Sit_Idle",
+    "Drive_Steer",
+    "Enter_Car",
+    "Exit_Car"
+  ]
+}

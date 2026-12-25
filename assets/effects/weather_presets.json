@@ -1,0 +1,21 @@
+{
+  "clear": {
+    "fogDensity": 0.001,
+    "cloudCover": 0.38,
+    "wetness": 0.0,
+    "rain": false
+  },
+  "cloudy": {
+    "fogDensity": 0.0018,
+    "cloudCover": 0.68,
+    "wetness": 0.45,
+    "rain": false
+  },
+  "monsoon": {
+    "fogDensity": 0.0034,
+    "cloudCover": 0.92,
+    "wetness": 1.0,
+    "rain": true,
+    "lightning": true
+  }
+}

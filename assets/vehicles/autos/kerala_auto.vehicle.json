@@ -1,0 +1,15 @@
+{
+  "id": "kerala_auto",
+  "name": "Kerala Auto-Rickshaw (KL-07)",
+  "maxSpeed": 18,
+  "accel": 6.4,
+  "brake": 14,
+  "massKg": 380,
+  "wheels": 3,
+  "turnRadius": 3.0,
+  "audioProfile": "two_stroke",
+  "colorPalette": [
+    "#f2b91b",
+    "#181b1e"
+  ]
+}

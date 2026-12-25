@@ -1,0 +1,50 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<link rel="icon" href="data:,"><title>Kerala · On foot</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#162d2c;color:white;font:14px system-ui;overflow:hidden;user-select:none;touch-action:none}
+canvas{display:block}#view{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}#view:active{cursor:grabbing}
+#shade{position:absolute;inset:0;background:linear-gradient(#091e2d60,transparent 18%,transparent 68%,#071419ad);pointer-events:none}
+header,footer{position:absolute;left:3vw;right:3vw;display:flex;align-items:center;justify-content:space-between;pointer-events:none}header{top:24px}footer{bottom:30px;align-items:end}
+button,a{font:inherit;color:inherit;cursor:pointer;text-decoration:none;pointer-events:auto}button,.pill{padding:11px 16px;background:#0b2624db;border-radius:30px;border:1px solid #ffffff40}button:hover,.pill:hover{background:#25453e}
+#atlas{background:#ffe3ab;color:#16342f;font-weight:650}small{letter-spacing:2px;text-transform:uppercase;color:#ffe2a3;font-size:11px;font-weight:bold}h1{font:normal clamp(28px,4vw,52px) Georgia;margin:3px 0 8px}
+#mini{width:145px;height:145px;border-radius:50%;border:2px solid #ffedc8;box-shadow:0 4px 20px #0007}#pos{font:12px monospace}
+#loading{position:absolute;inset:0;background:radial-gradient(ellipse at top,#416658,#102929 75%);display:grid;place-content:center;text-align:center;line-height:2}#loading[hidden],#tips[hidden]{display:none}
+#tips{position:absolute;right:3vw;top:82px;background:#102923ec;padding:18px;line-height:2;border-radius:16px}
+#credits{position:absolute;bottom:4px;right:3vw;font-size:10px;color:#fffe;text-shadow:0 1px 3px #000}#touch{display:none}#hint{font-size:12px;letter-spacing:.3px;text-shadow:0 1px 6px #000}
+@media(max-width:850px){#hint{display:none}#mini{width:104px;height:104px}footer{bottom:36px}}
+@media(pointer:coarse){#touch{display:flex;position:absolute;bottom:152px;left:5vw;right:5vw;align-items:center;justify-content:space-between;pointer-events:none}#stick{border:1px solid #fff9;border-radius:50%;background:#0004;padding:32px;pointer-events:auto}#knob{display:block;background:#fff9;border-radius:50%;width:36px;height:36px}#jump{height:64px}}
+#nearby,#guide{position:fixed;background:#0a211ff2;color:white;border-radius:20px;border:1px solid #ffffff35;padding:18px;box-shadow:0 12px 52px #0006;backdrop-filter:blur(15px)}
+#nearby{top:80px;right:3vw;width:min(390px,94vw);bottom:38px;display:flex;flex-direction:column;z-index:4;touch-action:pan-y}
+#nearby[hidden],#guide[hidden]{display:none}#dismiss,#clear{position:absolute;right:10px;top:10px;font-size:21px;padding:2px 10px}
+#nearby h2{font:32px Georgia;margin:6px 0 14px}#types{display:flex;gap:5px;flex-wrap:wrap;margin:12px 0}#types button{padding:6px 10px;font-size:12px}
+#types .chosen,#places{background:#ffdfa4;color:#123b32}#find{padding:11px;border-radius:10px;border:1px solid #fff4;background:#ffffff0e;color:white;font:inherit}
+#count,#results span,#detail{font-size:12px;color:#bdcfc9;display:block;margin:4px 0}
+#results{overflow:auto;scrollbar-width:thin;touch-action:pan-y}
+#results button{display:block;width:100%;border:0;border-top:1px solid #ffffff20;text-align:left;border-radius:0;padding:12px 5px;font-weight:600}
+#results span{font-weight:400}
+#guide{left:3vw;top:82px;width:min(320px,94vw);padding-right:39px}
+#visit{display:inline-block;font-size:13px;color:#ffde9a;padding-top:8px}
+#arrow{float:left;font-size:23px;margin:0 12px 6px 0;color:#ffde9a}
+#shade{background:radial-gradient(ellipse at 50% 48%,transparent 46%,#07151d45 100%),linear-gradient(#091e2d57,transparent 22%,transparent 70%,#06151bb0)}
+@media(max-width:1020px){#hint{display:none}}@media(max-width:480px){header button,#atlas{padding:9px;font-size:12px}}
+footer>div{max-width:66vw;text-shadow:0 2px 7px #0009}#place{font-size:clamp(24px,3.5vw,48px);text-wrap:balance}#guide{font-size:13px}#guide strong{display:block;line-height:1.35}#pos{line-height:1.45}
+#road{margin:0 0 5px;color:#ffe4b2;font-size:13px;font-weight:600;max-width:58vw}
+@media(max-width:1180px){#hint{display:none}}@media(max-width:520px){#reset{display:none}#weather{padding:9px 7px}#road{font-size:11px}}
+@media(max-width:610px){header button,#atlas{font-size:11px;padding:8px 6px}header{left:1vw;right:1vw}#atlas{max-width:64px}#weather{padding:8px 4px}}
+</style>
+<canvas id="view"></canvas><div id="shade"></div>
+<header><a class="pill" id="atlas" href="world.html?v=settlements3">↖ World map</a><div id="hint">WASD move　 ·　 Shift sprint　 ·　 Space jump　 ·　 Drag to look</div><div><button id="hour" title="Change daylight">Cycle</button> <button id="weather" title="Change weather">Auto · Sun</button> <button id="places">Nearby</button> <button id="reset">Respawn</button> <button id="help">?</button></div></header>
+<footer><div><small id="mode">On foot</small><h1 id="place">Kerala</h1><div id="road"></div><div id="pos"></div></div><canvas width="300" height="300" id="mini"></canvas></footer>
+<div id="touch"><div id="stick"><i id="knob"></i></div><button id="jump">Jump</button></div>
+<div id="tips" hidden><small>On foot</small><br>WASD or arrows · Move<br>Shift · Sprint　 C · Crouch<br>Space · Jump　 Q / E · Turn<br>Drag · Orbit　 Wheel · Zoom<br>R · Respawn　 M · World map<br>Choose a new spot and press Walk here.<br>Use Cycle for daylight or sunset.<br>Weather cycles automatically. Tap the weather<br>button for sun, rain, mist or clouds.<br>≈ marks estimated widths.</div>
+<section id="nearby" hidden>
+<button id="dismiss" aria-label="Close nearby places">×</button>
+<small>Local directory</small><h2>Nearby places</h2>
+<input id="find" placeholder="Search by name or type" aria-label="Search nearby">
+<div id="types"></div><div id="count"></div><div id="results"></div>
+</section>
+<div id="guide" hidden><button id="clear" aria-label="Clear destination">×</button><b id="arrow">↑</b><strong id="goal"></strong><span id="detail"></span><a id="visit">Travel here ↗</a></div>
+<div id="credits"><a href="https://openfreemap.org">OpenFreeMap</a> · OpenMapTiles · <a href="https://osm.org/copyright">© OpenStreetMap contributors</a> · <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">Mapzen</a></div>
+<div id="loading"><small>Kerala　 /　 On foot</small><h1>Preparing the landscape</h1><div id="status">Reading roads and elevation…</div><a href="world.html?v=settlements3">Return to world map</a></div>
+<script type="importmap">{"imports":{"three":"./vendor/three/three.module.min.js"}}</script>
+<script type="module" src="src/roam.js?v=district4"></script></html>

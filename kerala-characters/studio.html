@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kerala GLB Character Studio · Sculpted Humanoid &amp; Mocap</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;overflow:hidden;background:#0e1419;color:#f4f7f5;font:13px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;user-select:none}
+  #c{position:fixed;inset:0;width:100%;height:100%;display:block;cursor:grab}
+  #c:active{cursor:grabbing}
+  .panel{position:fixed;top:14px;background:#0a1216dc;backdrop-filter:blur(16px);border:1px solid #ff4d5744;border-radius:14px;padding:14px;box-shadow:0 14px 40px #000b;z-index:10;max-height:calc(100vh - 28px);overflow:auto}
+  #left{left:14px;width:276px}
+  #right{right:14px;width:252px}
+  h1{font:700 17px/1.15 Georgia,serif;margin:0 0 4px;color:#ffd8a6;letter-spacing:.02em}
+  small{color:#9ab6c2;font-size:11px;display:block;margin-bottom:8px}
+  .sec{font-size:10px;letter-spacing:.1em;color:#ff6b72;text-transform:uppercase;margin:10px 0 5px;font-weight:700}
+  .btnGrid{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+  .camGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+  button{background:#172229;color:#f2f6f4;border:1px solid #ffffff20;border-radius:7px;padding:6px 8px;font:600 11.5px/1.2 sans-serif;cursor:pointer;text-align:left;transition:.15s}
+  button:hover{background:#243540;border-color:#ff6b72aa}
+  button.active{background:#c9232b40;border-color:#ff5b63;color:#ffe6e8}
+  .full{width:100%;margin-bottom:5px;display:flex;justify-content:space-between;align-items:center}
+  .charBtn small{margin:0;font-size:10px;color:#9ab6c2}
+  #desc{font-size:11.5px;color:#d6e4e8;background:#ffffff0a;border-radius:8px;padding:8px;margin-top:8px;line-height:1.45}
+  #hud{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);background:#0a1216e0;border:1px solid #ff5b6355;border-radius:99px;padding:6px 16px;font:600 11.5px/1.2 ui-monospace,Menlo,monospace;color:#ffe6a8;z-index:10;white-space:nowrap}
+  #bubbles{position:fixed;inset:0;pointer-events:none;z-index:8;overflow:hidden}
+  .bub{position:absolute;transform:translate(-50%,-100%);background:#0c171ce8;border:1px solid #ffd27088;color:#fff6dc;padding:5px 10px;border-radius:10px;font:600 11.5px/1.25 sans-serif;white-space:nowrap;box-shadow:0 4px 14px #0008}
+  #loading{position:fixed;inset:0;display:grid;place-items:center;background:#0c1419f0;color:#ffe6a8;font:600 16px/1.4 sans-serif;z-index:30}
+  #loading[hidden]{display:none}
+</style>
+</head>
+<body>
+<div id="loading">Loading Sculpted Humanoid GLB &amp; Mocap Animations…</div>
+<canvas id="c"></canvas>
+<div id="bubbles"></div>
+
+<div class="panel" id="left">
+  <h1>Kerala GLB Studio</h1>
+  <small>Real Sculpted Humanoid GLBs · PBR Maps · Mocap Blending</small>
+  <div class="btnGrid" style="margin-bottom:8px">
+    <button id="modeShow" class="active" style="text-align:center">Showcase</button>
+    <button id="modeCrowd" style="text-align:center">Living Crowd</button>
+  </div>
+  <div class="sec">Sculpted GLB Characters</div>
+  <div id="charList"></div>
+  <div id="desc"></div>
+</div>
+
+<div class="panel" id="right">
+  <div class="sec" style="margin-top:0">Motion-Capture Blending</div>
+  <div class="btnGrid" id="stateGrid"></div>
+  <div class="sec">Camera Angles</div>
+  <div class="camGrid">
+    <button data-cam="front" style="text-align:center">Front</button>
+    <button data-cam="right" style="text-align:center">Right</button>
+    <button data-cam="back" style="text-align:center">Back</button>
+    <button data-cam="left" style="text-align:center">Left</button>
+  </div>
+  <div class="sec">Playable Controls</div>
+  <button id="togPlay" class="full"><span>Playable WASD Control</span><b id="playLbl">OFF</b></button>
+  <button id="togClose" class="full"><span>Portrait Close-Up</span><b id="closeLbl">OFF</b></button>
+  <div style="font-size:11px;color:#b4ccd4;line-height:1.6;margin-top:6px">
+    Drag mouse: Orbit · Scroll: Zoom<br>
+    <b>W A S D</b>: Move · <b>Shift</b>: Run<br>
+    <b>Space</b>: Jump · <b>C</b>: Crouch · <b>T</b>: Talk
+  </div>
+</div>
+
+<div id="hud">Loading…</div>
+
+<script type="importmap">{"imports":{"three":"../vendor/three/three.module.min.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {
+  KERALA_GLB_PRESETS,
+  GLBAssetManager,
+  loadKeralaGLBCharacter,
+  GLBCharacterController,
+  GLBCrowdManager,
+} from './index.js';
+
+const canvas = document.getElementById('c');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.08;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x1f2833);
+scene.fog = new THREE.FogExp2(0x1f2833, 0.032);
+
+// Procedural HDR studio environment using PMREMGenerator for realistic PBR skin/metal/leather reflections!
+const pmrem = new THREE.PMREMGenerator(renderer);
+const envScene = new THREE.Scene();
+envScene.background = new THREE.Color(0x283546);
+const topPanel = new THREE.Mesh(new THREE.PlaneGeometry(18, 18), new THREE.MeshBasicMaterial({ color: 0xffe4c4, side: THREE.DoubleSide }));
+topPanel.position.set(0, 8, 4); topPanel.rotation.x = Math.PI / 2; envScene.add(topPanel);
+const warmSide = new THREE.Mesh(new THREE.PlaneGeometry(12, 12), new THREE.MeshBasicMaterial({ color: 0xffa67a, side: THREE.DoubleSide }));
+warmSide.position.set(9, 3, 6); warmSide.lookAt(0, 1, 0); envScene.add(warmSide);
+const coolSide = new THREE.Mesh(new THREE.PlaneGeometry(12, 12), new THREE.MeshBasicMaterial({ color: 0x6ea8ff, side: THREE.DoubleSide }));
+coolSide.position.set(-9, 3, -5); coolSide.lookAt(0, 1, 0); envScene.add(coolSide);
+scene.environment = pmrem.fromScene(envScene, 0.04).texture;
+pmrem.dispose();
+
+const camera = new THREE.PerspectiveCamera(40, window.innerWidth / window.innerHeight, 0.08, 100);
+
+// Studio 3-point lighting
+scene.add(new THREE.HemisphereLight(0xdceeff, 0x3b302a, 0.72));
+const keyLight = new THREE.DirectionalLight(0xffe1bc, 2.35);
+keyLight.position.set(4.5, 7.5, 5.5);
+keyLight.castShadow = true;
+keyLight.shadow.mapSize.set(2048, 2048);
+keyLight.shadow.camera.left = -8; keyLight.shadow.camera.right = 8;
+keyLight.shadow.camera.top = 8; keyLight.shadow.camera.bottom = -8;
+keyLight.shadow.bias = -0.0004;
+scene.add(keyLight);
+
+const rimLight = new THREE.DirectionalLight(0xa4ccff, 1.85);
+rimLight.position.set(-4, 5.0, -5.5);
+scene.add(rimLight);
+const backFill = new THREE.DirectionalLight(0xffe0be, 0.85);
+backFill.position.set(4, 3.5, -5.0);
+scene.add(backFill);
+
+const fillLight = new THREE.DirectionalLight(0xffb8a0, 0.52);
+fillLight.position.set(-4, 2.2, 4);
+scene.add(fillLight);
+
+// Glossy dark concrete studio floor with subtle grid
+const fCan = document.createElement('canvas'); fCan.width = fCan.height = 512;
+const fg = fCan.getContext('2d');
+fg.fillStyle = '#252c34'; fg.fillRect(0, 0, 512, 512);
+fg.strokeStyle = 'rgba(255,255,255,0.06)'; fg.lineWidth = 2;
+for (let i = 0; i <= 512; i += 64) { fg.beginPath(); fg.moveTo(i, 0); fg.lineTo(i, 512); fg.stroke(); fg.beginPath(); fg.moveTo(0, i); fg.lineTo(512, i); fg.stroke(); }
+const fTex = new THREE.CanvasTexture(fCan);
+fTex.wrapS = fTex.wrapT = THREE.RepeatWrapping; fTex.repeat.set(8, 8); fTex.colorSpace = THREE.SRGBColorSpace;
+const floor = new THREE.Mesh(
+  new THREE.CircleGeometry(18, 48).rotateX(-Math.PI / 2),
+  new THREE.MeshStandardMaterial({ map: fTex, roughness: 0.62, metalness: 0.12 })
+);
+floor.receiveShadow = true;
+scene.add(floor);
+
+// Subtle circular stage podium ring
+const ring = new THREE.Mesh(
+  new THREE.RingGeometry(1.18, 1.24, 64).rotateX(-Math.PI / 2),
+  new THREE.MeshBasicMaterial({ color: 0xd9383f, transparent: true, opacity: 0.72 })
+);
+ring.position.y = 0.005;
+scene.add(ring);
+
+// Asset manager & state
+const assetMgr = new GLBAssetManager(THREE, './');
+const stageGroup = new THREE.Group();
+scene.add(stageGroup);
+
+let mode = 'show';
+let playable = false;
+let closeUp = false;
+let selectedId = 'sera_hero';
+let activeCtrl = null;
+let allCtrls = [];
+let crowdMgr = null;
+
+// Camera orbit
+let orbitYaw = 0.18, orbitPitch = 0.10, orbitDist = 3.15;
+let dragging = false, lastX = 0, lastY = 0;
+canvas.addEventListener('pointerdown', e => { dragging = true; lastX = e.clientX; lastY = e.clientY; });
+window.addEventListener('pointerup', () => dragging = false);
+window.addEventListener('pointermove', e => {
+  if (!dragging) return;
+  orbitYaw -= (e.clientX - lastX) * 0.007;
+  orbitPitch = Math.max(-0.18, Math.min(0.95, orbitPitch + (e.clientY - lastY) * 0.006));
+  lastX = e.clientX; lastY = e.clientY;
+});
+canvas.addEventListener('wheel', e => {
+  orbitDist = Math.max(0.85, Math.min(12, orbitDist + e.deltaY * 0.003));
+}, { passive: true });
+
+// Keyboard
+const keys = {};
+window.addEventListener('keydown', e => {
+  keys[e.code] = true;
+  if (e.code === 'KeyT' && activeCtrl) {
+    activeCtrl.say(activeCtrl.preset.dialogue[Math.floor(Math.random() * activeCtrl.preset.dialogue.length)], 3.4);
+  }
+});
+window.addEventListener('keyup', e => keys[e.code] = false);
+
+function clearStage() {
+  while (stageGroup.children.length) stageGroup.remove(stageGroup.children[0]);
+  allCtrls = []; activeCtrl = null; crowdMgr = null;
+  document.getElementById('bubbles').innerHTML = '';
+}
+
+async function buildShowcase(id) {
+  document.getElementById('loading').hidden = false;
+  clearStage();
+  selectedId = id;
+  const charData = await loadKeralaGLBCharacter(THREE, assetMgr, id);
+  stageGroup.add(charData.root);
+  const ctrl = new GLBCharacterController(THREE, charData, { getGroundY: () => 0, yaw: 0 });
+  allCtrls.push(ctrl);
+  activeCtrl = ctrl;
+  closeUp = false;
+  document.getElementById('closeLbl').textContent = 'OFF';
+  orbitYaw = 0.16; orbitPitch = 0.08; orbitDist = 3.1;
+  document.getElementById('desc').textContent = charData.preset.description;
+  refreshCharButtons();
+  document.getElementById('loading').hidden = true;
+}
+
+async function buildCrowd() {
+  document.getElementById('loading').hidden = false;
+  clearStage();
+  const ids = ['sera_hero', 'si_rajesh', 'akhil_student', 'jithu_football', 'maya_kerala'];
+  const ctrls = [];
+  for (let i = 0; i < ids.length; i++) {
+    const ch = await loadKeralaGLBCharacter(THREE, assetMgr, ids[i]);
+    const a = (i / ids.length) * Math.PI * 2;
+    const rad = i === 0 ? 0 : 2.8;
+    ch.root.position.set(Math.sin(a) * rad, 0, Math.cos(a) * rad);
+    stageGroup.add(ch.root);
+    const ctrl = new GLBCharacterController(THREE, ch, { getGroundY: () => 0, yaw: a + Math.PI });
+    ctrls.push(ctrl);
+    if (i === 0) activeCtrl = ctrl;
+  }
+  allCtrls = ctrls;
+  crowdMgr = new GLBCrowdManager(ctrls, { minX: -6, maxX: 6, minZ: -6, maxZ: 6 });
+  playable = true;
+  document.getElementById('playLbl').textContent = 'ON';
+  document.getElementById('togPlay').classList.add('active');
+  orbitYaw = 0.45; orbitPitch = 0.28; orbitDist = 7.4;
+  document.getElementById('loading').hidden = true;
+}
+
+// UI
+const charList = document.getElementById('charList');
+function refreshCharButtons() {
+  charList.innerHTML = KERALA_GLB_PRESETS.map(p =>
+    `<button class="full charBtn ${p.id === selectedId && mode === 'show' ? 'active' : ''}" data-id="${p.id}">
+      <span><b>${p.name}</b><small>${p.ml} · ${p.role}</small></span>
+      <span style="font-size:10px;color:#ffd270">${p.height}m</span>
+    </button>`
+  ).join('');
+  charList.querySelectorAll('button').forEach(b => {
+    b.onclick = () => {
+      mode = 'show';
+      document.getElementById('modeShow').classList.add('active');
+      document.getElementById('modeCrowd').classList.remove('active');
+      buildShowcase(b.dataset.id);
+    };
+  });
+}
+
+const ANIMS = [
+  ['idle', 'Idle'], ['walk', 'Walk'], ['jog', 'Jog'], ['run', 'Run'],
+  ['jump', 'Jump'], ['fall', 'Fall'], ['crouch', 'Crouch'], ['talk', 'Talk'],
+  ['express', 'Express'],
+];
+const stateGrid = document.getElementById('stateGrid');
+stateGrid.innerHTML = ANIMS.map(([id, lbl]) => `<button data-st="${id}">${lbl}</button>`).join('');
+stateGrid.querySelectorAll('button').forEach(b => {
+  b.onclick = () => {
+    if (!activeCtrl) return;
+    stateGrid.querySelectorAll('button').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    activeCtrl.setState(b.dataset.st);
+    if (b.dataset.st === 'talk') activeCtrl.say(activeCtrl.preset.dialogue[0], 3.5);
+  };
+});
+
+document.querySelectorAll('[data-cam]').forEach(b => {
+  b.onclick = () => {
+    const a = b.dataset.cam;
+    if (a === 'front') { orbitYaw = 0; orbitPitch = 0.06; }
+    else if (a === 'right') { orbitYaw = -Math.PI / 2; orbitPitch = 0.06; }
+    else if (a === 'back') { orbitYaw = Math.PI; orbitPitch = 0.08; }
+    else if (a === 'left') { orbitYaw = Math.PI / 2; orbitPitch = 0.06; }
+  };
+});
+
+document.getElementById('modeShow').onclick = () => {
+  mode = 'show';
+  document.getElementById('modeShow').classList.add('active');
+  document.getElementById('modeCrowd').classList.remove('active');
+  buildShowcase(selectedId);
+};
+document.getElementById('modeCrowd').onclick = () => {
+  mode = 'crowd';
+  document.getElementById('modeCrowd').classList.add('active');
+  document.getElementById('modeShow').classList.remove('active');
+  buildCrowd();
+};
+document.getElementById('togPlay').onclick = () => {
+  playable = !playable;
+  document.getElementById('playLbl').textContent = playable ? 'ON' : 'OFF';
+  document.getElementById('togPlay').classList.toggle('active', playable);
+};
+document.getElementById('togClose').onclick = () => {
+  closeUp = !closeUp;
+  document.getElementById('closeLbl').textContent = closeUp ? 'ON' : 'OFF';
+  document.getElementById('togClose').classList.toggle('active', closeUp);
+  orbitDist = closeUp ? 1.15 : 3.1;
+  orbitPitch = closeUp ? 0.02 : 0.08;
+};
+
+window.addEventListener('resize', () => {
+  camera.aspect = window.innerWidth / window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth, window.innerHeight);
+});
+
+buildShowcase('sera_hero');
+
+let prev = performance.now(), fpsF = 0, fpsT = 0, curFps = 60;
+const bubblesDiv = document.getElementById('bubbles');
+const projV = new THREE.Vector3();
+
+function tick(now) {
+  const dt = Math.min(0.05, (now - prev) / 1000);
+  prev = now;
+  fpsF++; fpsT += dt;
+  if (fpsT >= 0.4) { curFps = Math.round(fpsF / fpsT); fpsF = 0; fpsT = 0; }
+
+  if (activeCtrl) {
+    let input = null;
+    if (playable) {
+      let mx = 0, mz = 0;
+      if (keys.KeyW || keys.ArrowUp) mz -= 1;
+      if (keys.KeyS || keys.ArrowDown) mz += 1;
+      if (keys.KeyA || keys.ArrowLeft) mx -= 1;
+      if (keys.KeyD || keys.ArrowRight) mx += 1;
+      const sy = Math.sin(orbitYaw), cy = Math.cos(orbitYaw);
+      input = {
+        moveX: mx * cy + mz * sy,
+        moveZ: -mx * sy + mz * cy,
+        run: !!(keys.ShiftLeft || keys.ShiftRight),
+        sprint: !!(keys.ShiftLeft || keys.ShiftRight),
+        crouch: !!(keys.KeyC || keys.ControlLeft),
+        jump: !!keys.Space,
+      };
+    }
+    activeCtrl.update(dt, input);
+    if (mode === 'show' && !playable) {
+      activeCtrl.pos.x = 0;
+      activeCtrl.pos.z = 0;
+    }
+  }
+
+  if (mode === 'crowd' && crowdMgr) crowdMgr.update(dt, activeCtrl);
+
+  const lookY = closeUp ? 1.54 : 0.96;
+  const target = activeCtrl
+    ? new THREE.Vector3(activeCtrl.pos.x, activeCtrl.pos.y + lookY, activeCtrl.pos.z)
+    : new THREE.Vector3(0, 1, 0);
+  camera.position.set(
+    target.x + Math.sin(orbitYaw) * Math.cos(orbitPitch) * orbitDist,
+    Math.max(0.22, target.y + Math.sin(orbitPitch) * orbitDist),
+    target.z + Math.cos(orbitYaw) * Math.cos(orbitPitch) * orbitDist
+  );
+  camera.lookAt(target);
+
+  renderer.render(scene, camera);
+
+  let bHtml = '';
+  for (const c of allCtrls) {
+    if (c.speechTimer > 0 && c.speech) {
+      projV.set(c.pos.x, c.pos.y + 1.98, c.pos.z).project(camera);
+      if (projV.z < 1) {
+        bHtml += `<div class="bub" style="left:${(projV.x * 0.5 + 0.5) * innerWidth}px;top:${(-projV.y * 0.5 + 0.5) * innerHeight}px">${c.preset.name.split(' ')[0]}: ${c.speech}</div>`;
+      }
+    }
+  }
+  bubblesDiv.innerHTML = bHtml;
+
+  document.getElementById('hud').textContent =
+    `${curFps} FPS · ${activeCtrl?.preset.name || ''} · Anim: ${activeCtrl?.state || 'idle'} · Sculpted GLB Pipeline`;
+
+  requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
+</script>
+</body>
+</html>

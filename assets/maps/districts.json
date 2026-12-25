@@ -1,0 +1,85 @@
+{
+  "version": 1,
+  "districts": [
+    {
+      "id": 0,
+      "name": "Alappuzha",
+      "region": "Backwaters",
+      "center": [
+        -29,
+        -48
+      ],
+      "streamRadius": 145
+    },
+    {
+      "id": 1,
+      "name": "Munnar",
+      "region": "Western Ghats",
+      "center": [
+        289,
+        -218
+      ],
+      "streamRadius": 170
+    },
+    {
+      "id": 2,
+      "name": "Athirappilly",
+      "region": "Waterfalls",
+      "center": [
+        244,
+        120
+      ],
+      "streamRadius": 150
+    },
+    {
+      "id": 3,
+      "name": "Varkala",
+      "region": "Malabar Coast",
+      "center": [
+        -154,
+        164
+      ],
+      "streamRadius": 150
+    },
+    {
+      "id": 4,
+      "name": "Fort Kochi",
+      "region": "Historic Harbour",
+      "center": [
+        -178,
+        -171
+      ],
+      "streamRadius": 150
+    },
+    {
+      "id": 5,
+      "name": "Thekkady",
+      "region": "Forest Reserve",
+      "center": [
+        387,
+        282
+      ],
+      "streamRadius": 165
+    },
+    {
+      "id": 6,
+      "name": "Sabarimala",
+      "region": "Pilgrimage Hills",
+      "center": [
+        407,
+        -14
+      ],
+      "streamRadius": 140
+    },
+    {
+      "id": 7,
+      "name": "Market Road",
+      "region": "Kochi",
+      "center": [
+        -104,
+        -20
+      ],
+      "streamRadius": 160
+    }
+  ]
+}

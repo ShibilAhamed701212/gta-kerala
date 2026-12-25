@@ -1,0 +1,23 @@
+# Kerala street environment
+
+[Compare screenshots](visual/index.html) from the on-foot renderer. The administrative flyover in world.html still uses MapLibre extrusions. Enter street mode and raise the orbit camera with drag and scroll to see roof geometry.
+
+## Audit and scope
+
+The earlier renderer placed glass, doors, frames, downpipes and trim on uninterrupted wall polygons. It used the same windows across most plots, horizontal strips for curbs and a single palm silhouette. Nearby and distant buildings were built together. Signs were independent meshes with no fascia. Roads and terrain remain sourced from the existing map. No changes to the map extent or save data.
+
+The current renderer cuts openings by emitting the surrounding wall pieces. Near facades have reveals, jambs, sills, glass or door panels. Frontage follows a POI's assigned edge or a street-facing edge where possible. The family selector uses mapped POIs, compatible land use, market street names and seeded fallback styles. These are artistic estimates. Names on generic fascia boards describe the kind of shop. The signs do not register inferred businesses in search.
+
+A single family can cover many sites. Bus terminals, fuel stations and community sites use shared building modules with different roof, canopy, pillar or finish choices. They do not reproduce site-specific equipment, religious landmarks or interiors. Verandas and roadside furniture are conditional on available clearance. Coarse elevation and simplified building outlines can still cause visible clipping, especially on slopes and tile boundaries. Gates, shutters and doors are scenery. Road signs and lights are visual props and do not control traffic. Not all props have collision volumes. Reflections use a shader approximation. Some streets remain sparsely furnished.
+
+## Data and asset provenance
+
+- [Kerala Tourism's Fort Kochi guide](https://www.keralatourism.org/ktadmin/img/file_upload/lowres/ebfortkochi.pdf) informed architectural proportions and roof treatments. No imagery from the guide is embedded.
+- [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) supply the ODbL map data. Run `python3 scripts/street_nodes.py /path/to/kerala.osm.pbf` with pyosmium to rebuild the street node index from the [Kerala extract](https://download.openstreetmap.fr/extracts/asia/india/). The index contains 26,870 records, including 15,373 bus stops, 5,802 street lamps, 2,136 crossings, 1,138 transformers and 604 traffic lights. It does not imply all nodes have room for a model.
+- [Poly Haven's CC0 license](https://polyhaven.com/license) covers the following project downloads. Files were checked against sizes and checksums from the asset API. Source glTF files include [bench](https://polyhaven.com/a/painted_wooden_bench), [chair](https://polyhaven.com/a/plastic_monobloc_chair_01), [barrier](https://polyhaven.com/a/concrete_road_barrier) and [bananas](https://polyhaven.com/a/bananas). Geometry is normalized and shared between instances. The fruit display uses a single mesh.
+- The material atlas includes [brick](https://polyhaven.com/a/brick_wall_001), [concrete block](https://polyhaven.com/a/concrete_block_wall), [brushed concrete](https://polyhaven.com/a/brushed_concrete), [granite](https://polyhaven.com/a/granite_tile), [shutter](https://polyhaven.com/a/rusted_shutter) and [anti-skid tile](https://polyhaven.com/a/anti_skid_tiles). The red laterite finish uses tinted blockwork. Run `python3 scripts/atlas.py SOURCE` with Pillow and original 1K JPG files named ASSETDiffuse.jpg, ASSETnor_gl.jpg and ASSETarm.jpg. ARM stores occlusion, roughness and metalness. The renderer also reuses existing [ambientCG CC0](https://docs.ambientcg.com/license/) textures. Trim, glass, markings and metal do not all have individual scanned PBR sets.
+- Geometry is batched per material. Detailed buildings are grouped in 48 m blocks with separate switch-in and switch-out distances. The game uses frustum and fog culling, hardware depth testing, shared mesh assets and JPEG textures. There is no dedicated occlusion-query system. The lite URL flag disables the HDR depth pass and reduces shadow and pixel resolution.
+
+## Validation
+
+Run `node scripts/facade-check.mjs` for 90 synthetic geometry cases. These check finite vertex coordinates and attribute lengths, not intersections. Browser captures in visual/ include Thiruvananthapuram, Bekkal and Kochi. The camera distance, weather and player position were changed during testing. Screenshot comparison pairs use the same spawn point but dynamic lighting and traffic can differ.

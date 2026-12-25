@@ -4,6 +4,29 @@
   "category": "motorcycles",
   "profile": "scooter",
   "model_path": "motorcycles/moto_tvs_xl.glb",
+  "lods": {
+    "lod0": {
+      "path": "motorcycles/moto_tvs_xl.glb",
+      "tris": 18676,
+      "verts": 17342,
+      "size_kb": 1620.8,
+      "tex_res": "2048x2048"
+    },
+    "lod1": {
+      "path": "motorcycles/lod1/moto_tvs_xl.glb",
+      "tris": 9212,
+      "verts": 4099,
+      "size_kb": 458.9,
+      "tex_res": "1024x1024"
+    },
+    "lod2": {
+      "path": "motorcycles/lod2/moto_tvs_xl.glb",
+      "tris": 2142,
+      "verts": 956,
+      "size_kb": 137.4,
+      "tex_res": "512x512"
+    }
+  },
   "dimensions": {
     "width": 0.68,
     "height": 1.04,
@@ -11,29 +34,31 @@
   },
   "mass_kg": 88,
   "cargo_load_kg": 0,
-  "plate": "KL 07 59",
+  "plate": "KL 07 58",
   "wheels": [
     {
       "name": "Wheel_F",
       "pos": [
         0.0,
         0.23,
-        0.6426
+        0.5899
       ],
       "radius": 0.23,
       "width": 0.1,
-      "steer": true
+      "steer": true,
+      "extracted_tris": 0
     },
     {
       "name": "Wheel_R",
       "pos": [
         0.0,
         0.23,
-        -0.6237
+        -0.5933
       ],
       "radius": 0.23,
       "width": 0.1,
-      "steer": false
+      "steer": false,
+      "extracted_tris": 0
     }
   ],
   "wheel_radius": 0.23,
@@ -87,7 +112,9 @@
     "attribution_required": false
   },
   "stats": {
-    "vertices": 17314,
-    "size_kb": 1079.4
+    "vertices": 17342,
+    "triangles": 18676,
+    "size_kb": 1620.8,
+    "tex_res": "2048x2048"
   }
 }

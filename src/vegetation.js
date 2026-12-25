@@ -242,6 +242,36 @@ export function vegetationProfile({ zoneCharacter = null, landuseKind = null, el
   if (zoneCharacter === 'planned_residential') {
     return { treeCount: 82, palmChance: 0.32, arecaChance: 0.20, rainChance: 0.16, bananaChance: 0.14, shrubLimit: 170, tuftDensity: 0.65 };
   }
+  if (zoneCharacter === 'western_ghats_highland') {
+    return { treeCount: 118, palmChance: 0.06, arecaChance: 0.06, rainChance: 0.05, bananaChance: 0.06, shrubLimit: 215, tuftDensity: 0.78 };
+  }
+  if (zoneCharacter === 'foothill_plantation') {
+    return { treeCount: 108, palmChance: 0.20, arecaChance: 0.22, rainChance: 0.08, bananaChance: 0.16, shrubLimit: 195, tuftDensity: 0.72 };
+  }
+  if (zoneCharacter === 'backwater_lowland') {
+    return { treeCount: 84, palmChance: 0.72, arecaChance: 0.06, rainChance: 0.06, bananaChance: 0.12, shrubLimit: 120, tuftDensity: 0.65 };
+  }
+  if (zoneCharacter === 'palakkad_plains') {
+    return { treeCount: 44, palmChance: 0.44, arecaChance: 0.06, rainChance: 0.14, bananaChance: 0.08, shrubLimit: 95, tuftDensity: 0.55 };
+  }
+  if (zoneCharacter === 'thrissur_cultural') {
+    return { treeCount: 72, palmChance: 0.48, arecaChance: 0.14, rainChance: 0.18, bananaChance: 0.14, shrubLimit: 145, tuftDensity: 0.62 };
+  }
+  if (zoneCharacter === 'malabar_laterite_coast') {
+    return { treeCount: 74, palmChance: 0.56, arecaChance: 0.12, rainChance: 0.20, bananaChance: 0.10, shrubLimit: 135, tuftDensity: 0.58 };
+  }
+  if (zoneCharacter === 'malabar_midland_town') {
+    return { treeCount: 68, palmChance: 0.34, arecaChance: 0.26, rainChance: 0.10, bananaChance: 0.16, shrubLimit: 150, tuftDensity: 0.60 };
+  }
+  if (zoneCharacter === 'central_travancore_villa') {
+    return { treeCount: 86, palmChance: 0.32, arecaChance: 0.22, rainChance: 0.12, bananaChance: 0.18, shrubLimit: 170, tuftDensity: 0.68 };
+  }
+  if (zoneCharacter === 'kochi_metro_urban') {
+    return { treeCount: 28, palmChance: 0.30, arecaChance: 0.08, rainChance: 0.32, bananaChance: 0.05, shrubLimit: 45, tuftDensity: 0.28 };
+  }
+  if (zoneCharacter === 'travancore_heritage_capital') {
+    return { treeCount: 54, palmChance: 0.42, arecaChance: 0.10, rainChance: 0.28, bananaChance: 0.08, shrubLimit: 100, tuftDensity: 0.45 };
+  }
   if (landuseKind === 'wood' || landuseKind === 'forest') {
     return { treeCount: 145, palmChance: 0.30, arecaChance: 0.18, rainChance: 0.12, bananaChance: 0.12, shrubLimit: 240, tuftDensity: 0.8 };
   }

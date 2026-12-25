@@ -4,6 +4,29 @@
   "category": "retro_cars",
   "profile": "retro_car",
   "model_path": "retro_cars/retro_ambassador_classic.glb",
+  "lods": {
+    "lod0": {
+      "path": "retro_cars/retro_ambassador_classic.glb",
+      "tris": 19892,
+      "verts": 16256,
+      "size_kb": 1646.0,
+      "tex_res": "2048x2048"
+    },
+    "lod1": {
+      "path": "retro_cars/lod1/retro_ambassador_classic.glb",
+      "tris": 13802,
+      "verts": 6663,
+      "size_kb": 560.4,
+      "tex_res": "1024x1024"
+    },
+    "lod2": {
+      "path": "retro_cars/lod2/retro_ambassador_classic.glb",
+      "tris": 4100,
+      "verts": 1901,
+      "size_kb": 172.8,
+      "tex_res": "512x512"
+    }
+  },
   "dimensions": {
     "width": 1.72,
     "height": 1.609,
@@ -11,51 +34,55 @@
   },
   "mass_kg": 1210,
   "cargo_load_kg": 0,
-  "plate": "KL 07 47",
+  "plate": "KL 07 41",
   "wheels": [
     {
       "name": "Wheel_FL",
       "pos": [
-        -0.7654,
+        -0.7051,
         0.31,
-        1.314
+        1.4243
       ],
       "radius": 0.31,
       "width": 0.19,
-      "steer": true
+      "steer": true,
+      "extracted_tris": 0
     },
     {
       "name": "Wheel_FR",
       "pos": [
-        0.7654,
+        0.7051,
         0.31,
-        1.314
+        1.4243
       ],
       "radius": 0.31,
       "width": 0.19,
-      "steer": true
+      "steer": true,
+      "extracted_tris": 0
     },
     {
       "name": "Wheel_RL",
       "pos": [
-        -0.7654,
+        -0.7051,
         0.31,
-        -1.3578
+        -1.1212
       ],
       "radius": 0.31,
       "width": 0.19,
-      "steer": false
+      "steer": false,
+      "extracted_tris": 0
     },
     {
       "name": "Wheel_RR",
       "pos": [
-        0.7654,
+        0.7051,
         0.31,
-        -1.3578
+        -1.1212
       ],
       "radius": 0.31,
       "width": 0.19,
-      "steer": false
+      "steer": false,
+      "extracted_tris": 0
     }
   ],
   "wheel_radius": 0.31,
@@ -111,7 +138,9 @@
     "attribution_required": false
   },
   "stats": {
-    "vertices": 15653,
-    "size_kb": 1009.5
+    "vertices": 16256,
+    "triangles": 19892,
+    "size_kb": 1646.0,
+    "tex_res": "2048x2048"
   }
 }

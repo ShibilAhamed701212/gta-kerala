@@ -550,7 +550,111 @@ export function classifyZoneAndTypology(o, { zoneId = null, zoneCharacter = null
     return 'traditional';
   }
 
-  // Fallback for general Kerala outside the 4 Kochi zones
+  // 7b. Statewide 10 Kerala regional archetype profiles (outside the 4 Kochi reference zones)
+  if (zChar === 'malabar_laterite_coast') {
+    if (hist) return 'heritage_colonial';
+    if (hasHole && area >= 120) return 'nalukettu';
+    if (zoneHit?.kind === 'industrial') return 'warehouse';
+    if (roadNearMarket || zoneHit?.kind === 'retail' || zoneHit?.kind === 'commercial') {
+      return levels >= 3 ? 'office' : (seed % 3 === 0 ? 'shop' : 'heritage_shophouse');
+    }
+    if (area > 420 && levels <= 2) return 'heritage_warehouse';
+    if (levels >= 4) return 'flats';
+    return seed % 10 < 6 ? 'traditional' : (seed % 10 < 8 ? 'modern' : 'heritage_shophouse');
+  }
+
+  if (zChar === 'malabar_midland_town') {
+    if (zoneHit?.kind === 'industrial') return 'warehouse';
+    if (roadNearMarket || zoneHit?.kind === 'retail' || zoneHit?.kind === 'commercial') {
+      return levels >= 3 ? 'office' : (seed % 7 === 0 ? 'bakery' : seed % 8 === 0 ? 'tea' : 'shop');
+    }
+    if (levels >= 4) return 'flats';
+    if (area >= 120 && seed % 10 < 4) return 'modern_villa';
+    return seed % 10 < 5 ? 'modern' : 'traditional';
+  }
+
+  if (zChar === 'western_ghats_highland') {
+    if (area > 360 && levels <= 2) return 'warehouse';
+    if (roadNearMarket || zoneHit?.kind === 'retail' || zoneHit?.kind === 'commercial') {
+      return seed % 5 === 0 ? 'tea' : 'shop';
+    }
+    if (hist || (area >= 160 && area <= 420 && seed % 10 < 2)) return 'heritage_colonial';
+    if (levels <= 2 && seed % 10 < 2) return 'lodge';
+    if (levels >= 3) return 'lodge';
+    return seed % 10 < 7 ? 'traditional' : 'modern';
+  }
+
+  if (zChar === 'foothill_plantation') {
+    if (hasHole && area >= 120) return 'nalukettu';
+    if (zoneHit?.kind === 'industrial') return 'warehouse';
+    if (roadNearMarket || zoneHit?.kind === 'retail' || zoneHit?.kind === 'commercial') return 'shop';
+    if (levels >= 4) return 'flats';
+    if (area >= 130 && seed % 10 < 3) return 'modern_villa';
+    return seed % 10 < 6 ? 'traditional' : 'modern';
+  }
+
+  if (zChar === 'palakkad_plains') {
+    if (hasHole && area >= 100) return 'nalukettu';
+    if (zoneHit?.kind === 'industrial') return 'warehouse';
+    if (roadNearMarket || zoneHit?.kind === 'retail' || zoneHit?.kind === 'commercial') {
+      return levels >= 3 ? 'office' : (seed % 6 === 0 ? 'tea' : 'shop');
+    }
+    if (levels >= 4) return 'flats';
+    return seed % 10 < 7 ? 'traditional' : 'modern';
+  }
+
+  if (zChar === 'thrissur_cultural') {
+    if (hasHole && area >= 110) return 'nalukettu';
+    if (zoneHit?.kind === 'industrial') return 'warehouse';
+    if (roadNearMarket || zoneHit?.kind === 'retail' || zoneHit?.kind === 'commercial') {
+      return levels >= 3 ? 'office' : (seed % 6 === 0 ? 'bakery' : 'shop');
+    }
+    if (levels >= 4) return 'flats';
+    if (area >= 125 && seed % 10 < 3) return 'modern_villa';
+    return seed % 10 < 6 ? 'traditional' : 'modern';
+  }
+
+  if (zChar === 'backwater_lowland') {
+    if (hasHole && area >= 120) return 'nalukettu';
+    if (roadNearMarket || zoneHit?.kind === 'retail' || zoneHit?.kind === 'commercial') {
+      return area < 48 ? 'kiosk' : 'shop';
+    }
+    if (area >= 220 && levels <= 2 && nearWater) return 'lodge';
+    if (levels >= 4) return 'flats';
+    return seed % 10 < 7 ? 'traditional' : 'modern';
+  }
+
+  if (zChar === 'central_travancore_villa') {
+    if (zoneHit?.kind === 'industrial') return 'warehouse';
+    if (roadNearMarket || zoneHit?.kind === 'retail' || zoneHit?.kind === 'commercial') {
+      return levels >= 3 ? 'office' : 'shop';
+    }
+    if (levels >= 4) return 'flats';
+    if (area >= 115 && seed % 10 < 5) return 'modern_villa';
+    return seed % 10 < 7 ? 'modern' : 'traditional';
+  }
+
+  if (zChar === 'kochi_metro_urban') {
+    if (zoneHit?.kind === 'industrial') return 'warehouse';
+    if (levels >= 4) return h > 16 ? 'office' : 'flats';
+    if (roadNearMarket || zoneHit?.kind === 'retail' || zoneHit?.kind === 'commercial') {
+      return levels >= 3 ? 'office' : 'shop';
+    }
+    return seed % 10 < 4 ? 'flats' : (seed % 10 < 8 ? 'modern' : 'traditional');
+  }
+
+  if (zChar === 'travancore_heritage_capital') {
+    if (hist) return 'heritage_colonial';
+    if (zoneHit?.kind === 'industrial') return 'warehouse';
+    if (roadNearMarket || zoneHit?.kind === 'retail' || zoneHit?.kind === 'commercial') {
+      return levels >= 3 ? 'office' : (seed % 4 === 0 ? 'heritage_shophouse' : 'shop');
+    }
+    if (levels >= 4) return h > 16 ? 'office' : 'flats';
+    if (area >= 140 && seed % 10 < 2) return 'heritage_colonial';
+    return seed % 10 < 5 ? 'modern' : 'traditional';
+  }
+
+  // Fallback for general Kerala outside mapped profiles
   if (zoneHit?.kind === 'industrial') return 'warehouse';
   if (zoneHit?.kind === 'retail' || zoneHit?.kind === 'commercial' || roadNearMarket) {
     return levels >= 3 ? 'office' : 'shop';

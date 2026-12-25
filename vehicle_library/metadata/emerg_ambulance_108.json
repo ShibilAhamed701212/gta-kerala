@@ -4,6 +4,29 @@
   "category": "emergency",
   "profile": "emergency",
   "model_path": "emergency/emerg_ambulance_108.glb",
+  "lods": {
+    "lod0": {
+      "path": "emergency/emerg_ambulance_108.glb",
+      "tris": 20336,
+      "verts": 20735,
+      "size_kb": 1953.5,
+      "tex_res": "2048x2048"
+    },
+    "lod1": {
+      "path": "emergency/lod1/emerg_ambulance_108.glb",
+      "tris": 13818,
+      "verts": 6536,
+      "size_kb": 608.5,
+      "tex_res": "1024x1024"
+    },
+    "lod2": {
+      "path": "emergency/lod2/emerg_ambulance_108.glb",
+      "tris": 4984,
+      "verts": 2288,
+      "size_kb": 203.5,
+      "tex_res": "512x512"
+    }
+  },
   "dimensions": {
     "width": 2.158,
     "height": 2.613,
@@ -11,51 +34,55 @@
   },
   "mass_kg": 2850,
   "cargo_load_kg": 0,
-  "plate": "KL 07 13",
+  "plate": "KL 07 72",
   "wheels": [
     {
       "name": "Wheel_FL",
       "pos": [
-        -0.9603,
+        -0.8238,
         0.36,
-        1.68
+        2.037
       ],
       "radius": 0.36,
       "width": 0.23,
-      "steer": true
+      "steer": true,
+      "extracted_tris": 0
     },
     {
       "name": "Wheel_FR",
       "pos": [
-        0.9603,
+        0.8238,
         0.36,
-        1.68
+        2.037
       ],
       "radius": 0.36,
       "width": 0.23,
-      "steer": true
+      "steer": true,
+      "extracted_tris": 0
     },
     {
       "name": "Wheel_RL",
       "pos": [
-        -0.9603,
+        -0.8238,
         0.36,
-        -1.736
+        -1.3973
       ],
       "radius": 0.36,
       "width": 0.23,
-      "steer": false
+      "steer": false,
+      "extracted_tris": 0
     },
     {
       "name": "Wheel_RR",
       "pos": [
-        0.9603,
+        0.8238,
         0.36,
-        -1.736
+        -1.3973
       ],
       "radius": 0.36,
       "width": 0.23,
-      "steer": false
+      "steer": false,
+      "extracted_tris": 0
     }
   ],
   "wheel_radius": 0.36,
@@ -112,7 +139,9 @@
     "attribution_required": false
   },
   "stats": {
-    "vertices": 20028,
-    "size_kb": 1218.4
+    "vertices": 20735,
+    "triangles": 20336,
+    "size_kb": 1953.5,
+    "tex_res": "2048x2048"
   }
 }

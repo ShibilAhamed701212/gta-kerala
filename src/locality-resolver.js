@@ -69,7 +69,7 @@ function indexSettlements(settlements) {
   return { grid, step };
 }
 
-export function createLocalityResolver({ boundariesGeoJson = null, settlements = [], kochiZones = [] } = {}) {
+export function createLocalityResolver({ boundariesGeoJson = null, settlements = [], kochiZones = [], profiles = null } = {}) {
   const features = normalizeFeatures(boundariesGeoJson);
   const districts = features.filter(f => !f.p.t);
   const taluks = features.filter(f => !!f.p.t);
@@ -135,6 +135,18 @@ export function createLocalityResolver({ boundariesGeoJson = null, settlements =
     if (approxBoundary) parts.push('≈ approx boundary');
     const displaySubtitle = parts.join(' · ') || 'Outside Kerala boundary';
 
+    const talukProfile = (district && taluk && profiles?.taluks?.[`${district}::${taluk}`]) || null;
+    const districtProfile = (district && profiles?.districts?.[district]) || null;
+    const archetype = talukProfile?.archetype || districtProfile?.archetype || null;
+    const archInfo = (archetype && profiles?.archetypes?.[archetype]) || null;
+
+    const districtIdentity = districtProfile ? {
+      tagline: districtProfile.tagline || null,
+      landmark: districtProfile.landmark || null,
+      signSlots: Array.isArray(districtProfile.signSlots) ? districtProfile.signSlots : null,
+      accentHex: districtProfile.accentHex || null,
+    } : null;
+
     return {
       inKerala,
       district,
@@ -144,7 +156,12 @@ export function createLocalityResolver({ boundariesGeoJson = null, settlements =
       localityDistM: local?.distM ?? null,
       zoneId: zone?.id || null,
       zoneName: zone?.name || null,
-      zoneCharacter: zone?.character || null,
+      zoneCharacter: zone?.character || archetype || null,
+      archetype,
+      archetypeLabel: archInfo?.label || null,
+      lookSummary: archInfo?.lookSummary || null,
+      districtIdentity,
+      talukProfile,
       displayTitle,
       displaySubtitle,
     };
@@ -154,7 +171,7 @@ export function createLocalityResolver({ boundariesGeoJson = null, settlements =
     return findZone(lat, lon)?.id || null;
   }
 
-  return { resolve, resolveZoneId, zones };
+  return { resolve, resolveZoneId, zones, profiles };
 }
 
 /**
@@ -162,14 +179,16 @@ export function createLocalityResolver({ boundariesGeoJson = null, settlements =
  */
 export async function loadLocalityResolver(baseUrl = './assets/maps/') {
   const safeJson = url => fetch(url).then(r => (r.ok ? r.json() : null)).catch(() => null);
-  const [boundariesGeoJson, settlements, kochiMeta] = await Promise.all([
+  const [boundariesGeoJson, settlements, kochiMeta, profiles] = await Promise.all([
     safeJson(baseUrl + 'kerala.geojson'),
     safeJson(baseUrl + 'settlements.json'),
     safeJson(baseUrl + 'kochi/zones-meta.json'),
+    safeJson(baseUrl + 'kerala-profiles.json'),
   ]);
   return createLocalityResolver({
     boundariesGeoJson,
     settlements: settlements || [],
     kochiZones: kochiMeta?.zones || [],
+    profiles,
   });
 }

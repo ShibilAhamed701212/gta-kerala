@@ -4,58 +4,85 @@
   "category": "retro_cars",
   "profile": "retro_car",
   "model_path": "retro_cars/retro_premier_padmini.glb",
+  "lods": {
+    "lod0": {
+      "path": "retro_cars/retro_premier_padmini.glb",
+      "tris": 20066,
+      "verts": 16353,
+      "size_kb": 1532.9,
+      "tex_res": "2048x2048"
+    },
+    "lod1": {
+      "path": "retro_cars/lod1/retro_premier_padmini.glb",
+      "tris": 13724,
+      "verts": 6504,
+      "size_kb": 528.5,
+      "tex_res": "1024x1024"
+    },
+    "lod2": {
+      "path": "retro_cars/lod2/retro_premier_padmini.glb",
+      "tris": 4036,
+      "verts": 1820,
+      "size_kb": 162.9,
+      "tex_res": "512x512"
+    }
+  },
   "dimensions": {
-    "width": 1.455,
-    "height": 1.068,
+    "width": 1.62,
+    "height": 1.281,
     "length": 4.05
   },
   "mass_kg": 960,
   "cargo_load_kg": 0,
-  "plate": "KL 07 29",
+  "plate": "KL 07 26",
   "wheels": [
     {
       "name": "Wheel_FL",
       "pos": [
-        -0.6475,
+        -0.6544,
         0.31,
-        1.215
+        1.2402
       ],
       "radius": 0.31,
       "width": 0.19,
-      "steer": true
+      "steer": true,
+      "extracted_tris": 0
     },
     {
       "name": "Wheel_FR",
       "pos": [
-        0.6475,
+        0.6544,
         0.31,
-        1.215
+        1.2402
       ],
       "radius": 0.31,
       "width": 0.19,
-      "steer": true
+      "steer": true,
+      "extracted_tris": 0
     },
     {
       "name": "Wheel_RL",
       "pos": [
-        -0.6475,
+        -0.6544,
         0.31,
-        -1.2555
+        -1.1414
       ],
       "radius": 0.31,
       "width": 0.19,
-      "steer": false
+      "steer": false,
+      "extracted_tris": 0
     },
     {
       "name": "Wheel_RR",
       "pos": [
-        0.6475,
+        0.6544,
         0.31,
-        -1.2555
+        -1.1414
       ],
       "radius": 0.31,
       "width": 0.19,
-      "steer": false
+      "steer": false,
+      "extracted_tris": 0
     }
   ],
   "wheel_radius": 0.31,
@@ -107,11 +134,13 @@
   "license": {
     "spdx": "CC0-1.0",
     "label": "CC0 1.0 Universal (Public Domain)",
-    "source_url": "https://mint.gg/free-3d-models/1960s-luxury-sedan",
+    "source_url": "https://mint.gg/free-3d-models/beige-sedan-car",
     "attribution_required": false
   },
   "stats": {
-    "vertices": 14801,
-    "size_kb": 969.9
+    "vertices": 16353,
+    "triangles": 20066,
+    "size_kb": 1532.9,
+    "tex_res": "2048x2048"
   }
 }

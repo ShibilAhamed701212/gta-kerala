@@ -4,58 +4,85 @@
   "category": "retro_cars",
   "profile": "retro_car",
   "model_path": "retro_cars/retro_maruti_omni.glb",
+  "lods": {
+    "lod0": {
+      "path": "retro_cars/retro_maruti_omni.glb",
+      "tris": 20872,
+      "verts": 19489,
+      "size_kb": 1511.2,
+      "tex_res": "2048x2048"
+    },
+    "lod1": {
+      "path": "retro_cars/lod1/retro_maruti_omni.glb",
+      "tris": 16552,
+      "verts": 11130,
+      "size_kb": 668.6,
+      "tex_res": "1024x1024"
+    },
+    "lod2": {
+      "path": "retro_cars/lod2/retro_maruti_omni.glb",
+      "tris": 5262,
+      "verts": 2420,
+      "size_kb": 180.9,
+      "tex_res": "512x512"
+    }
+  },
   "dimensions": {
-    "width": 1.46,
-    "height": 1.29,
+    "width": 1.48,
+    "height": 1.68,
     "length": 3.37
   },
   "mass_kg": 785,
   "cargo_load_kg": 0,
-  "plate": "KL 07 97",
+  "plate": "KL 07 12",
   "wheels": [
     {
       "name": "Wheel_FL",
       "pos": [
-        -0.6497,
-        0.31,
-        1.011
+        -0.5491,
+        0.2402,
+        1.0909
       ],
-      "radius": 0.31,
-      "width": 0.19,
-      "steer": true
+      "radius": 0.3237,
+      "width": 0.1437,
+      "steer": true,
+      "extracted_tris": 1470
     },
     {
       "name": "Wheel_FR",
       "pos": [
-        0.6497,
-        0.31,
-        1.011
+        0.5495,
+        0.2409,
+        1.091
       ],
-      "radius": 0.31,
-      "width": 0.19,
-      "steer": true
+      "radius": 0.3241,
+      "width": 0.1462,
+      "steer": true,
+      "extracted_tris": 1454
     },
     {
       "name": "Wheel_RL",
       "pos": [
-        -0.6497,
-        0.31,
-        -1.0447
+        -0.549,
+        0.2401,
+        -1.1728
       ],
-      "radius": 0.31,
-      "width": 0.19,
-      "steer": false
+      "radius": 0.3226,
+      "width": 0.143,
+      "steer": false,
+      "extracted_tris": 1474
     },
     {
       "name": "Wheel_RR",
       "pos": [
-        0.6497,
-        0.31,
-        -1.0447
+        0.5499,
+        0.2412,
+        -1.1724
       ],
-      "radius": 0.31,
-      "width": 0.19,
-      "steer": false
+      "radius": 0.3234,
+      "width": 0.1442,
+      "steer": false,
+      "extracted_tris": 1502
     }
   ],
   "wheel_radius": 0.31,
@@ -107,11 +134,13 @@
   "license": {
     "spdx": "CC0-1.0",
     "label": "CC0 1.0 Universal (Public Domain)",
-    "source_url": "https://mint.gg/free-3d-models/1990s-minivan",
+    "source_url": "https://mint.gg/free-3d-models/compact-boxy-minivan",
     "attribution_required": false
   },
   "stats": {
-    "vertices": 14589,
-    "size_kb": 932.9
+    "vertices": 19489,
+    "triangles": 20872,
+    "size_kb": 1511.2,
+    "tex_res": "2048x2048"
   }
 }

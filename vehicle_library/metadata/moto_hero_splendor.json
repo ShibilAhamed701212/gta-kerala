@@ -4,6 +4,29 @@
   "category": "motorcycles",
   "profile": "motorcycle",
   "model_path": "motorcycles/moto_hero_splendor.glb",
+  "lods": {
+    "lod0": {
+      "path": "motorcycles/moto_hero_splendor.glb",
+      "tris": 19576,
+      "verts": 21527,
+      "size_kb": 2158.4,
+      "tex_res": "2048x2048"
+    },
+    "lod1": {
+      "path": "motorcycles/lod1/moto_hero_splendor.glb",
+      "tris": 11970,
+      "verts": 6972,
+      "size_kb": 650.0,
+      "tex_res": "1024x1024"
+    },
+    "lod2": {
+      "path": "motorcycles/lod2/moto_hero_splendor.glb",
+      "tris": 3306,
+      "verts": 1384,
+      "size_kb": 173.8,
+      "tex_res": "512x512"
+    }
+  },
   "dimensions": {
     "width": 0.74,
     "height": 1.06,
@@ -11,29 +34,31 @@
   },
   "mass_kg": 112,
   "cargo_load_kg": 0,
-  "plate": "KL 07 21",
+  "plate": "KL 07 30",
   "wheels": [
     {
       "name": "Wheel_F",
       "pos": [
         0.0,
-        0.31,
-        0.68
+        0.2737,
+        0.6629
       ],
-      "radius": 0.31,
-      "width": 0.11,
-      "steer": true
+      "radius": 0.3371,
+      "width": 0.0911,
+      "steer": true,
+      "extracted_tris": 1834
     },
     {
       "name": "Wheel_R",
       "pos": [
-        0.0,
-        0.31,
-        -0.66
+        -0.0004,
+        0.2556,
+        -0.6725
       ],
-      "radius": 0.31,
-      "width": 0.11,
-      "steer": false
+      "radius": 0.3196,
+      "width": 0.071,
+      "steer": false,
+      "extracted_tris": 1288
     }
   ],
   "wheel_radius": 0.31,
@@ -88,7 +113,9 @@
     "attribution_required": false
   },
   "stats": {
-    "vertices": 21499,
-    "size_kb": 1289.8
+    "vertices": 21527,
+    "triangles": 19576,
+    "size_kb": 2158.4,
+    "tex_res": "2048x2048"
   }
 }

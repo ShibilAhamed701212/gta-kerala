@@ -4,6 +4,29 @@
   "category": "modern_cars",
   "profile": "suv",
   "model_path": "modern_cars/mod_mahindra_scorpio.glb",
+  "lods": {
+    "lod0": {
+      "path": "modern_cars/mod_mahindra_scorpio.glb",
+      "tris": 21358,
+      "verts": 19458,
+      "size_kb": 1620.2,
+      "tex_res": "2048x2048"
+    },
+    "lod1": {
+      "path": "modern_cars/lod1/mod_mahindra_scorpio.glb",
+      "tris": 16776,
+      "verts": 9942,
+      "size_kb": 649.4,
+      "tex_res": "1024x1024"
+    },
+    "lod2": {
+      "path": "modern_cars/lod2/mod_mahindra_scorpio.glb",
+      "tris": 5178,
+      "verts": 2360,
+      "size_kb": 183.2,
+      "tex_res": "512x512"
+    }
+  },
   "dimensions": {
     "width": 1.82,
     "height": 1.973,
@@ -11,51 +34,55 @@
   },
   "mass_kg": 1820,
   "cargo_load_kg": 0,
-  "plate": "KL 07 84",
+  "plate": "KL 07 19",
   "wheels": [
     {
       "name": "Wheel_FL",
       "pos": [
-        -0.8099,
-        0.38,
-        1.338
+        -0.7023,
+        0.4334,
+        1.3886
       ],
-      "radius": 0.38,
-      "width": 0.24,
-      "steer": true
+      "radius": 0.4334,
+      "width": 0.3121,
+      "steer": true,
+      "extracted_tris": 1584
     },
     {
       "name": "Wheel_FR",
       "pos": [
-        0.8099,
-        0.38,
-        1.338
+        0.7076,
+        0.4337,
+        1.3883
       ],
-      "radius": 0.38,
-      "width": 0.24,
-      "steer": true
+      "radius": 0.4323,
+      "width": 0.3117,
+      "steer": true,
+      "extracted_tris": 1660
     },
     {
       "name": "Wheel_RL",
       "pos": [
-        -0.8099,
-        0.38,
-        -1.3826
+        -0.702,
+        0.4342,
+        -1.253
       ],
-      "radius": 0.38,
-      "width": 0.24,
-      "steer": false
+      "radius": 0.433,
+      "width": 0.3108,
+      "steer": false,
+      "extracted_tris": 1488
     },
     {
       "name": "Wheel_RR",
       "pos": [
-        0.8099,
-        0.38,
-        -1.3826
+        0.7079,
+        0.4338,
+        -1.2531
       ],
-      "radius": 0.38,
-      "width": 0.24,
-      "steer": false
+      "radius": 0.4327,
+      "width": 0.3114,
+      "steer": false,
+      "extracted_tris": 1594
     }
   ],
   "wheel_radius": 0.38,
@@ -112,7 +139,9 @@
     "attribution_required": false
   },
   "stats": {
-    "vertices": 17563,
-    "size_kb": 1085.4
+    "vertices": 19458,
+    "triangles": 21358,
+    "size_kb": 1620.2,
+    "tex_res": "2048x2048"
   }
 }

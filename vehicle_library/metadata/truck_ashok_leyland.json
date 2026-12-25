@@ -4,6 +4,29 @@
   "category": "trucks",
   "profile": "truck",
   "model_path": "trucks/truck_ashok_leyland.glb",
+  "lods": {
+    "lod0": {
+      "path": "trucks/truck_ashok_leyland.glb",
+      "tris": 19524,
+      "verts": 24694,
+      "size_kb": 2208.4,
+      "tex_res": "2048x2048"
+    },
+    "lod1": {
+      "path": "trucks/lod1/truck_ashok_leyland.glb",
+      "tris": 12848,
+      "verts": 6067,
+      "size_kb": 560.7,
+      "tex_res": "1024x1024"
+    },
+    "lod2": {
+      "path": "trucks/lod2/truck_ashok_leyland.glb",
+      "tris": 5132,
+      "verts": 2073,
+      "size_kb": 181.0,
+      "tex_res": "512x512"
+    }
+  },
   "dimensions": {
     "width": 2.5,
     "height": 3.55,
@@ -11,51 +34,55 @@
   },
   "mass_kg": 11800,
   "cargo_load_kg": 8000,
-  "plate": "KL 07 95",
+  "plate": "KL 07 25",
   "wheels": [
     {
       "name": "Wheel_FL",
       "pos": [
-        -1.1125,
+        -0.9063,
         0.46,
-        2.604
+        2.3483
       ],
       "radius": 0.46,
       "width": 0.26,
-      "steer": true
+      "steer": true,
+      "extracted_tris": 0
     },
     {
       "name": "Wheel_FR",
       "pos": [
-        1.1125,
+        0.9063,
         0.46,
-        2.604
+        2.3483
       ],
       "radius": 0.46,
       "width": 0.26,
-      "steer": true
+      "steer": true,
+      "extracted_tris": 0
     },
     {
       "name": "Wheel_RL",
       "pos": [
-        -1.1125,
+        -0.9063,
         0.46,
-        -2.52
+        -2.4955
       ],
       "radius": 0.46,
       "width": 0.26,
-      "steer": false
+      "steer": false,
+      "extracted_tris": 0
     },
     {
       "name": "Wheel_RR",
       "pos": [
-        1.1125,
+        0.9063,
         0.46,
-        -2.52
+        -2.4955
       ],
       "radius": 0.46,
       "width": 0.26,
-      "steer": false
+      "steer": false,
+      "extracted_tris": 0
     }
   ],
   "wheel_radius": 0.46,
@@ -114,7 +141,9 @@
     "attribution_required": false
   },
   "stats": {
-    "vertices": 24123,
-    "size_kb": 1367.0
+    "vertices": 24694,
+    "triangles": 19524,
+    "size_kb": 2208.4,
+    "tex_res": "2048x2048"
   }
 }

@@ -4,6 +4,29 @@
   "category": "retro_cars",
   "profile": "suv",
   "model_path": "retro_cars/retro_tata_sierra.glb",
+  "lods": {
+    "lod0": {
+      "path": "retro_cars/retro_tata_sierra.glb",
+      "tris": 21266,
+      "verts": 21398,
+      "size_kb": 1439.8,
+      "tex_res": "2048x2048"
+    },
+    "lod1": {
+      "path": "retro_cars/lod1/retro_tata_sierra.glb",
+      "tris": 16222,
+      "verts": 10951,
+      "size_kb": 633.3,
+      "tex_res": "1024x1024"
+    },
+    "lod2": {
+      "path": "retro_cars/lod2/retro_tata_sierra.glb",
+      "tris": 4570,
+      "verts": 2085,
+      "size_kb": 158.4,
+      "tex_res": "512x512"
+    }
+  },
   "dimensions": {
     "width": 1.78,
     "height": 1.888,
@@ -11,51 +34,55 @@
   },
   "mass_kg": 1640,
   "cargo_load_kg": 0,
-  "plate": "KL 07 60",
+  "plate": "KL 07 67",
   "wheels": [
     {
       "name": "Wheel_FL",
       "pos": [
-        -0.7921,
-        0.38,
-        1.323
+        -0.6242,
+        0.4041,
+        1.4067
       ],
-      "radius": 0.38,
-      "width": 0.24,
-      "steer": true
+      "radius": 0.4033,
+      "width": 0.2312,
+      "steer": true,
+      "extracted_tris": 1606
     },
     {
       "name": "Wheel_FR",
       "pos": [
-        0.7921,
-        0.38,
-        1.323
+        0.6226,
+        0.4037,
+        1.4062
       ],
-      "radius": 0.38,
-      "width": 0.24,
-      "steer": true
+      "radius": 0.4037,
+      "width": 0.223,
+      "steer": true,
+      "extracted_tris": 1542
     },
     {
       "name": "Wheel_RL",
       "pos": [
-        -0.7921,
-        0.38,
-        -1.3671
+        -0.6238,
+        0.4052,
+        -1.08
       ],
-      "radius": 0.38,
-      "width": 0.24,
-      "steer": false
+      "radius": 0.4018,
+      "width": 0.2292,
+      "steer": false,
+      "extracted_tris": 1480
     },
     {
       "name": "Wheel_RR",
       "pos": [
-        0.7921,
-        0.38,
-        -1.3671
+        0.623,
+        0.4045,
+        -1.08
       ],
-      "radius": 0.38,
-      "width": 0.24,
-      "steer": false
+      "radius": 0.4034,
+      "width": 0.2218,
+      "steer": false,
+      "extracted_tris": 1504
     }
   ],
   "wheel_radius": 0.38,
@@ -112,7 +139,9 @@
     "attribution_required": false
   },
   "stats": {
-    "vertices": 19532,
-    "size_kb": 1153.3
+    "vertices": 21398,
+    "triangles": 21266,
+    "size_kb": 1439.8,
+    "tex_res": "2048x2048"
   }
 }

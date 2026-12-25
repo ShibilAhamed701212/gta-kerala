@@ -4,6 +4,29 @@
   "category": "trucks",
   "profile": "truck",
   "model_path": "trucks/truck_mahindra_pickup.glb",
+  "lods": {
+    "lod0": {
+      "path": "trucks/truck_mahindra_pickup.glb",
+      "tris": 20006,
+      "verts": 19796,
+      "size_kb": 1981.1,
+      "tex_res": "2048x2048"
+    },
+    "lod1": {
+      "path": "trucks/lod1/truck_mahindra_pickup.glb",
+      "tris": 14608,
+      "verts": 6991,
+      "size_kb": 570.9,
+      "tex_res": "1024x1024"
+    },
+    "lod2": {
+      "path": "trucks/lod2/truck_mahindra_pickup.glb",
+      "tris": 5560,
+      "verts": 2377,
+      "size_kb": 183.3,
+      "tex_res": "512x512"
+    }
+  },
   "dimensions": {
     "width": 1.92,
     "height": 2.02,
@@ -11,51 +34,55 @@
   },
   "mass_kg": 1980,
   "cargo_load_kg": 1200,
-  "plate": "KL 07 12",
+  "plate": "KL 07 26",
   "wheels": [
     {
       "name": "Wheel_FL",
       "pos": [
-        -0.8544,
+        -0.8206,
         0.46,
-        1.5035
+        1.5545
       ],
       "radius": 0.46,
       "width": 0.26,
-      "steer": true
+      "steer": true,
+      "extracted_tris": 0
     },
     {
       "name": "Wheel_FR",
       "pos": [
-        0.8544,
+        0.8206,
         0.46,
-        1.5035
+        1.5545
       ],
       "radius": 0.46,
       "width": 0.26,
-      "steer": true
+      "steer": true,
+      "extracted_tris": 0
     },
     {
       "name": "Wheel_RL",
       "pos": [
-        -0.8544,
+        -0.8206,
         0.46,
-        -1.455
+        -1.3531
       ],
       "radius": 0.46,
       "width": 0.26,
-      "steer": false
+      "steer": false,
+      "extracted_tris": 0
     },
     {
       "name": "Wheel_RR",
       "pos": [
-        0.8544,
+        0.8206,
         0.46,
-        -1.455
+        -1.3531
       ],
       "radius": 0.46,
       "width": 0.26,
-      "steer": false
+      "steer": false,
+      "extracted_tris": 0
     }
   ],
   "wheel_radius": 0.46,
@@ -113,7 +140,9 @@
     "attribution_required": false
   },
   "stats": {
-    "vertices": 19265,
-    "size_kb": 1151.5
+    "vertices": 19796,
+    "triangles": 20006,
+    "size_kb": 1981.1,
+    "tex_res": "2048x2048"
   }
 }

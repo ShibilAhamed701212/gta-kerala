@@ -38,9 +38,7 @@ export function emitVerifiedBarrier(barrier, b, ground) {
     batch.quad(p(a.x + nx, bot, a.y + nz), p(c.x + nx, bot, c.y + nz), p(c.x + nx, top, c.y + nz), p(a.x + nx, top, a.y + nz), isFence ? 0x383a38 : col);
     batch.quad(p(c.x - nx, bot, c.y - nz), p(a.x - nx, bot, a.y - nz), p(a.x - nx, top, a.y - nz), p(c.x - nx, top, c.y - nz), isFence ? 0x383a38 : col);
     if (!isFence) {
-      if (batch.slots) {
-        for (let s = 0; s < 12; s++) batch.slots.push(slot);
-      }
+      ;(batch.slots ??= []).push(slot, slot, slot, slot, slot, slot, slot, slot, slot, slot, slot, slot);
       b.walls.quad(p(a.x + nx * 1.25, top, a.y + nz * 1.25), p(c.x + nx * 1.25, top, c.y + nz * 1.25), p(c.x - nx * 1.25, top, c.y - nz * 1.25), p(a.x - nx * 1.25, top, a.y - nz * 1.25), 0xd8ccb5);
     }
     emitted++;

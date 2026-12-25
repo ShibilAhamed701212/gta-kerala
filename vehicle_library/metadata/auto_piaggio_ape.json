@@ -4,6 +4,29 @@
   "category": "autos",
   "profile": "auto",
   "model_path": "autos/auto_piaggio_ape.glb",
+  "lods": {
+    "lod0": {
+      "path": "autos/auto_piaggio_ape.glb",
+      "tris": 20034,
+      "verts": 21542,
+      "size_kb": 2374.6,
+      "tex_res": "2048x2048"
+    },
+    "lod1": {
+      "path": "autos/lod1/auto_piaggio_ape.glb",
+      "tris": 14104,
+      "verts": 6657,
+      "size_kb": 645.8,
+      "tex_res": "1024x1024"
+    },
+    "lod2": {
+      "path": "autos/lod2/auto_piaggio_ape.glb",
+      "tris": 5616,
+      "verts": 2353,
+      "size_kb": 211.5,
+      "tex_res": "512x512"
+    }
+  },
   "dimensions": {
     "width": 1.297,
     "height": 1.82,
@@ -11,40 +34,43 @@
   },
   "mass_kg": 420,
   "cargo_load_kg": 0,
-  "plate": "KL 07 38",
+  "plate": "KL 07 36",
   "wheels": [
     {
       "name": "Wheel_F",
       "pos": [
         0.0,
         0.22,
-        0.969
+        1.0347
       ],
       "radius": 0.22,
       "width": 0.14,
-      "steer": true
+      "steer": true,
+      "extracted_tris": 0
     },
     {
       "name": "Wheel_RL",
       "pos": [
-        -0.5707,
+        -0.558,
         0.22,
-        -0.8835
+        -0.9178
       ],
       "radius": 0.22,
       "width": 0.14,
-      "steer": false
+      "steer": false,
+      "extracted_tris": 0
     },
     {
       "name": "Wheel_RR",
       "pos": [
-        0.5707,
+        0.558,
         0.22,
-        -0.8835
+        -0.9178
       ],
       "radius": 0.22,
       "width": 0.14,
-      "steer": false
+      "steer": false,
+      "extracted_tris": 0
     }
   ],
   "wheel_radius": 0.22,
@@ -98,7 +124,9 @@
     "attribution_required": false
   },
   "stats": {
-    "vertices": 21438,
-    "size_kb": 1285.4
+    "vertices": 21542,
+    "triangles": 20034,
+    "size_kb": 2374.6,
+    "tex_res": "2048x2048"
   }
 }

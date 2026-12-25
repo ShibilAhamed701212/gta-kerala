@@ -8,6 +8,8 @@ const { min, max, abs, hypot } = Math;
 
 let metaCache = null;
 const bundleCache = new Map();
+let taluksMetaCache = null;
+const talukBundleCache = new Map();
 
 export async function loadKochiZonesMeta(baseUrl = './assets/maps/kochi/') {
   if (metaCache) return metaCache;
@@ -19,6 +21,48 @@ export async function loadKochiZonesMeta(baseUrl = './assets/maps/kochi/') {
   } catch {
     return null;
   }
+}
+
+export async function loadTaluksMeta(baseUrl = './assets/maps/taluks/') {
+  if (taluksMetaCache) return taluksMetaCache;
+  try {
+    const res = await fetch(baseUrl + 'taluks-meta.json');
+    if (!res.ok) return null;
+    taluksMetaCache = await res.json();
+    return taluksMetaCache;
+  } catch {
+    return null;
+  }
+}
+
+export function findOverlappingTaluks(taluksMeta, bboxS, bboxW, bboxN, bboxE) {
+  if (!taluksMeta?.taluks) return [];
+  return taluksMeta.taluks.filter(z => {
+    const [s, w, n, e] = z.bbox;
+    return !(e < bboxW || w > bboxE || n < bboxS || s > bboxN);
+  });
+}
+
+export async function loadTalukBundle(talukId, baseUrl = './assets/maps/taluks/') {
+  if (talukBundleCache.has(talukId)) return talukBundleCache.get(talukId);
+  const p = (async () => {
+    const res = await fetch(`${baseUrl}${talukId}.bin`);
+    if (!res.ok) throw new Error(`Taluk DB ${talukId} ${res.status}`);
+    if (typeof DecompressionStream !== 'undefined' && res.body) {
+      return await new Response(res.body.pipeThrough(new DecompressionStream('gzip'))).json();
+    }
+    return await res.json();
+  })().catch(err => {
+    console.warn('Taluk bundle unavailable:', talukId, err.message);
+    return null;
+  });
+  // Keep cache bounded (~24 taluk bundles)
+  if (talukBundleCache.size >= 24) {
+    const oldest = talukBundleCache.keys().next().value;
+    talukBundleCache.delete(oldest);
+  }
+  talukBundleCache.set(talukId, p);
+  return p;
 }
 
 export function findOverlappingZones(zonesMeta, bboxS, bboxW, bboxN, bboxE) {
@@ -109,9 +153,9 @@ export function inferMissingAttributes(bld, { zoneCharacter = 'residential', nei
 
   // Roof shape if missing
   if (!bld.roofShape) {
-    if (zoneCharacter === 'coastal_heritage' || zoneCharacter === 'historic_trade') {
+    if (['coastal_heritage', 'historic_trade', 'malabar_laterite_coast', 'backwater_lowland', 'western_ghats_highland', 'foothill_plantation', 'palakkad_plains'].includes(zoneCharacter)) {
       inferred.roofShape = effectiveLevels <= 2 ? 'hipped' : 'gabled';
-    } else if (zoneCharacter === 'planned_residential') {
+    } else if (['planned_residential', 'kochi_metro_urban', 'central_travancore_villa'].includes(zoneCharacter)) {
       inferred.roofShape = 'flat';
     } else {
       inferred.roofShape = effectiveLevels <= 2 ? 'hipped' : 'flat';
@@ -132,8 +176,8 @@ export function inferMissingAttributes(bld, { zoneCharacter = 'residential', nei
  */
 export function projectZoneBundle(bundle, frame, Vector2Ctor, bboxFilter = null) {
   if (!bundle) return { buildings: [], waterways: [], water: [], landuse: [], barriers: [], pois: [] };
-  const zoneId = bundle.zone.id;
-  const zoneChar = bundle.zone.character;
+  const zoneId = bundle.zone?.id || bundle.id;
+  const zoneChar = bundle.zone?.character || bundle.character;
   const inFilter = b => {
     if (!bboxFilter || !b) return true;
     const [s, w, n, e] = b;

@@ -40,4 +40,14 @@ The 498,245 accepted ways include paths. Of these, 3,967 had usable width or car
 
 Footprints near roads are cut back to keep the carriageway clear. Tiny remnants may be omitted. This can change the displayed outline. Generated awnings, bridges, intersections and tile seams may still have local inaccuracies. To test, run `node scripts/road-check.mjs` with Node 22+ and curl. The [sample report](road-clearance.csv) checks one tile per taluk. It samples exterior and interior wall edges at intervals up to one metre against road centreline segments and half widths. It excludes generated decoration, inferred new buildings and adjoining tiles. Processed near roads counts candidate footprints passed through clipping, including unchanged results.
 
-Weather is simulated. Automatic mode cycles over 220 seconds. Manual modes are clear, monsoon, mist and cloudy. Wetness persists as roads dry and affects movement and braking. Auto-rickshaws follow eligible roads on the left and slow for obstacles. Pedestrians use road edges. The simulation limits the active cast to six nearby actors for performance. It does not simulate a complete transport network or real traffic conditions.
+Weather is simulated. Automatic mode cycles over 220 seconds. Manual modes are clear, monsoon, mist and cloudy. Wetness persists as roads dry and affects movement and braking. Traffic drives on the left and includes five Kerala vehicle types (auto-rickshaws, KSRTC buses, cars, scooters, and commercial delivery tempos) routed by road width and zone context, alongside zone-aware Kerala 100 sculpted GLB pedestrians. URL query flags `clear=1`, `day=1`, and `shot=4` select clear daylight and aerial overview modes.
+
+## Kochi 4-Zone Verified Reconstruction & Audit
+
+Four real-world Kochi reference zones are backed by a live Overpass OpenStreetMap spatial database (`assets/maps/kochi/*.bin`, `zones-meta.json`, `kochi-spatial-db.geojson`, 8,555 verified features) and AWS Terrarium zoom-14 elevation tiles:
+- **Fort Kochi** (`9.96580° N, 76.24280° E`) — colonial heritage quarter, warehouses, rain-tree avenues.
+- **Mattancherry & Jew Town** (`9.95770° N, 76.25980° E`) — dense historic shophouses, spice warehouses, courtyards.
+- **Ernakulam Market & Broadway** (`9.97592° N, 76.28046° E`) — dense commercial streetwalls, bilingual signboards, markets.
+- **Panampilly Nagar** (`9.96000° N, 76.29500° E`) — planned modern residential grid, villas, apartments, compound walls, solar PV.
+
+Unified coordinates (`src/geo-coords.js`), dynamic district/taluk/zone locality resolution (`src/locality-resolver.js`), multi-zoom DEM & hydrology (`src/terrain-hydro.js`), parcel boundaries (`src/parcels.js`), and biome-aware Kerala vegetation (`src/vegetation.js`) power `roam.html`. Run `node world/validation/world-audit.js` for the 9-module audit (`docs/world-audit-report.json`), `node scripts/facade-check.mjs` for 156 architectural cases, and open [docs/comparisons/index.html](comparisons/index.html) / [VISUAL_COMPARISON_REPORT.md](VISUAL_COMPARISON_REPORT.md) for side-by-side reference vs in-game comparisons.

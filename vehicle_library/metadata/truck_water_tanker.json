@@ -4,6 +4,29 @@
   "category": "trucks",
   "profile": "truck",
   "model_path": "trucks/truck_water_tanker.glb",
+  "lods": {
+    "lod0": {
+      "path": "trucks/truck_water_tanker.glb",
+      "tris": 20160,
+      "verts": 18115,
+      "size_kb": 1780.6,
+      "tex_res": "2048x2048"
+    },
+    "lod1": {
+      "path": "trucks/lod1/truck_water_tanker.glb",
+      "tris": 12458,
+      "verts": 5942,
+      "size_kb": 538.2,
+      "tex_res": "1024x1024"
+    },
+    "lod2": {
+      "path": "trucks/lod2/truck_water_tanker.glb",
+      "tris": 3392,
+      "verts": 1495,
+      "size_kb": 155.9,
+      "tex_res": "512x512"
+    }
+  },
   "dimensions": {
     "width": 1.876,
     "height": 2.271,
@@ -11,51 +34,55 @@
   },
   "mass_kg": 10500,
   "cargo_load_kg": 6000,
-  "plate": "KL 07 88",
+  "plate": "KL 07 80",
   "wheels": [
     {
       "name": "Wheel_FL",
       "pos": [
-        -0.8348,
+        -0.7444,
         0.46,
-        2.356
+        1.9034
       ],
       "radius": 0.46,
       "width": 0.26,
-      "steer": true
+      "steer": true,
+      "extracted_tris": 0
     },
     {
       "name": "Wheel_FR",
       "pos": [
-        0.8348,
+        0.7444,
         0.46,
-        2.356
+        1.9034
       ],
       "radius": 0.46,
       "width": 0.26,
-      "steer": true
+      "steer": true,
+      "extracted_tris": 0
     },
     {
       "name": "Wheel_RL",
       "pos": [
-        -0.8348,
+        -0.7444,
         0.46,
-        -2.28
+        -2.6356
       ],
       "radius": 0.46,
       "width": 0.26,
-      "steer": false
+      "steer": false,
+      "extracted_tris": 0
     },
     {
       "name": "Wheel_RR",
       "pos": [
-        0.8348,
+        0.7444,
         0.46,
-        -2.28
+        -2.6356
       ],
       "radius": 0.46,
       "width": 0.26,
-      "steer": false
+      "steer": false,
+      "extracted_tris": 0
     }
   ],
   "wheel_radius": 0.46,
@@ -113,7 +140,9 @@
     "attribution_required": false
   },
   "stats": {
-    "vertices": 17577,
-    "size_kb": 1096.4
+    "vertices": 18115,
+    "triangles": 20160,
+    "size_kb": 1780.6,
+    "tex_res": "2048x2048"
   }
 }

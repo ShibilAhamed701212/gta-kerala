@@ -1,0 +1,2488 @@
+{
+  "version": 1,
+  "generatedFrom": [
+    "assets/maps/kerala.geojson",
+    "assets/maps/settlements.json",
+    "docs/taluk-samples.csv",
+    "vehicle_library/vehicle_manifest.json"
+  ],
+  "notes": "Boundaries, settlements, and sample counts are verified from local repo datasets. Regional archetype labels, architectural priors, GLB prop mixes, and vehicle pools are inferred regional classifications.",
+  "counts": {
+    "districts": 14,
+    "taluks": 78,
+    "archetypes": 10
+  },
+  "archetypes": {
+    "malabar_laterite_coast": {
+      "label": "Malabar Laterite Coast",
+      "lookSummary": "Red laterite walls, Mangalore clay-tiled roofs, coastal trade bazaars, forts, mosques & fishing harbors.",
+      "biome": "coastal_laterite",
+      "glbSets": {
+        "boats": [
+          "boat",
+          "sailboat",
+          "lifeboat"
+        ],
+        "rocks": [
+          "rock_1",
+          "moss_rock_1"
+        ],
+        "crops": [
+          "bush_1",
+          "bush_3"
+        ],
+        "fauna": [],
+        "roadside": [
+          "lamp_single",
+          "traffic_light",
+          "sign_stop",
+          "sign_noparking",
+          "sign_warning",
+          "sign_dir"
+        ]
+      },
+      "vehiclePool": [
+        "auto_bajaj_re",
+        "auto_kerala_classic",
+        "bus_kerala_private",
+        "bus_ksrtc_red_ordinary",
+        "moto_yamaha_rx100",
+        "moto_re_bullet",
+        "moto_honda_activa",
+        "mod_maruti_swift",
+        "retro_ambassador_mk4",
+        "truck_tata_ace",
+        "emerg_kerala_police_suv"
+      ],
+      "npcPattern": "fisherman|merchant|trader|shop|vendor|baker|student|teacher|driver|elder",
+      "vegetationHint": "Coconut groves, rain trees, coastal shrubs & areca gardens"
+    },
+    "malabar_midland_town": {
+      "label": "Malabar Midland & Market Town",
+      "lookSummary": "Dense bazaar junctions, Gulf-influenced modern villas, mosques, laterite compounds & rubber/areca hills.",
+      "biome": "midland_commercial",
+      "glbSets": {
+        "boats": [
+          "boat"
+        ],
+        "rocks": [
+          "rock_1",
+          "moss_rock_1"
+        ],
+        "crops": [
+          "crop_spice",
+          "bush_1",
+          "bush_3"
+        ],
+        "fauna": [
+          "cow"
+        ],
+        "roadside": [
+          "lamp_single",
+          "traffic_light",
+          "sign_stop",
+          "sign_noparking",
+          "sign_warning",
+          "sign_dir"
+        ]
+      },
+      "vehiclePool": [
+        "auto_bajaj_re",
+        "auto_bajaj_compact",
+        "bus_kerala_private",
+        "bus_ksrtc_fast",
+        "mod_tata_nexon",
+        "mod_mahindra_scorpio",
+        "mod_maruti_swift",
+        "moto_hero_splendor",
+        "moto_honda_activa",
+        "moto_bajaj_pulsar",
+        "truck_tata_407",
+        "retro_maruti_omni"
+      ],
+      "npcPattern": "merchant|shop|vendor|driver|student|engineer|homemaker|office|baker|trader",
+      "vegetationHint": "Areca nut palms, rubber estates, banana clusters & mango trees"
+    },
+    "western_ghats_highland": {
+      "label": "Western Ghats Highlands",
+      "lookSummary": "Steep misty hills, tea & coffee estates, stone bungalows, sloped roofs, moss boulders & forest wildlife.",
+      "biome": "highland_plantation",
+      "glbSets": {
+        "boats": [],
+        "rocks": [
+          "moss_rock_1",
+          "moss_rock_2",
+          "moss_rock_3",
+          "rock_1",
+          "rock_2"
+        ],
+        "crops": [
+          "crop_spice",
+          "bush_1",
+          "bush_3"
+        ],
+        "fauna": [
+          "deer",
+          "cow"
+        ],
+        "roadside": [
+          "lamp_single",
+          "sign_warning",
+          "sign_stop",
+          "sign_dir"
+        ]
+      },
+      "vehiclePool": [
+        "mod_mahindra_bolero",
+        "mod_mahindra_thar",
+        "truck_mahindra_pickup",
+        "bus_ksrtc_red_ordinary",
+        "bus_kerala_mini",
+        "auto_bajaj_re",
+        "moto_re_classic",
+        "moto_re_bullet",
+        "mod_mahindra_scorpio",
+        "retro_tata_sierra",
+        "emerg_ambulance_108"
+      ],
+      "npcPattern": "farmer|worker|guide|tourist|driver|ranger|teacher|shop|elder|vendor",
+      "vegetationHint": "Tea & coffee bushes, shola canopy, moss rocks & bamboo-like shrubs"
+    },
+    "foothill_plantation": {
+      "label": "Foothill Spice & Rubber Belt",
+      "lookSummary": "Rolling hills, rubber & spice plantations, terracotta residences, winding town roads & mossy outcrops.",
+      "biome": "foothill_plantation",
+      "glbSets": {
+        "boats": [
+          "boat"
+        ],
+        "rocks": [
+          "moss_rock_1",
+          "moss_rock_2",
+          "rock_1",
+          "rock_2"
+        ],
+        "crops": [
+          "crop_spice",
+          "crop_paddy",
+          "bush_1",
+          "bush_3"
+        ],
+        "fauna": [
+          "cow",
+          "bull"
+        ],
+        "roadside": [
+          "lamp_single",
+          "sign_warning",
+          "sign_stop",
+          "sign_dir"
+        ]
+      },
+      "vehiclePool": [
+        "mod_mahindra_bolero",
+        "truck_mahindra_pickup",
+        "bus_kerala_mini",
+        "bus_ksrtc_red_ordinary",
+        "auto_bajaj_re",
+        "auto_piaggio_ape",
+        "moto_hero_splendor",
+        "moto_tvs_xl",
+        "mod_maruti_alto",
+        "mod_tata_tiago",
+        "truck_tata_407"
+      ],
+      "npcPattern": "farmer|plantation|worker|driver|shop|teacher|resident|elder|vendor",
+      "vegetationHint": "Rubber plantations, pepper vines, banana plots, jackfruit & mango shade"
+    },
+    "palakkad_plains": {
+      "label": "Palakkad Gap Plains",
+      "lookSummary": "Wide paddy plains, agraharam tiled-roof rows, warm ochre plaster, palmyra/coconut groves & farm roads.",
+      "biome": "paddy_plains",
+      "glbSets": {
+        "boats": [],
+        "rocks": [
+          "rock_1",
+          "rock_2"
+        ],
+        "crops": [
+          "crop_paddy",
+          "bush_1"
+        ],
+        "fauna": [
+          "cow",
+          "bull"
+        ],
+        "roadside": [
+          "lamp_single",
+          "traffic_light",
+          "sign_stop",
+          "sign_warning",
+          "sign_dir"
+        ]
+      },
+      "vehiclePool": [
+        "gov_kerala_tractor",
+        "auto_bajaj_re",
+        "bus_ksrtc_red_ordinary",
+        "bus_kerala_private",
+        "moto_hero_splendor",
+        "moto_tvs_xl",
+        "retro_ambassador_mk4",
+        "mod_maruti_alto",
+        "truck_ashok_leyland",
+        "truck_tata_407",
+        "retro_maruti_800"
+      ],
+      "npcPattern": "farmer|elder|teacher|priest|shop|vendor|worker|resident|student",
+      "vegetationHint": "Paddy fields, scattered coconut/palmyra palms, mango & tamarind shade"
+    },
+    "thrissur_cultural": {
+      "label": "Thrissur Cultural Plains",
+      "lookSummary": "Temple-town tiled roofs, nalukettu courtyards, bustling roundabouts, broad avenues & lush homesteads.",
+      "biome": "cultural_plains",
+      "glbSets": {
+        "boats": [
+          "boat"
+        ],
+        "rocks": [
+          "rock_1"
+        ],
+        "crops": [
+          "crop_paddy",
+          "bush_1",
+          "bush_3"
+        ],
+        "fauna": [
+          "cow"
+        ],
+        "roadside": [
+          "lamp_single",
+          "lamp_double",
+          "traffic_light",
+          "sign_stop",
+          "sign_noparking",
+          "sign_dir"
+        ]
+      },
+      "vehiclePool": [
+        "bus_kerala_private",
+        "bus_ksrtc_fast",
+        "auto_bajaj_re",
+        "auto_electric_eauto",
+        "mod_tata_nexon",
+        "mod_maruti_swift",
+        "moto_honda_activa",
+        "moto_re_bullet",
+        "retro_ambassador_mk4",
+        "mod_hyundai_santro",
+        "emerg_kerala_police_car"
+      ],
+      "npcPattern": "teacher|artisan|artist|shop|merchant|student|resident|priest|doctor|vendor",
+      "vegetationHint": "Lush homestead coconut, jackfruit, rain trees & lowland paddy edges"
+    },
+    "backwater_lowland": {
+      "label": "Kuttanad & Backwater Lowlands",
+      "lookSummary": "Flat emerald canals, Vembanad jetties, wooden/tiled canal houses, country boats & dense coconut bunds.",
+      "biome": "backwater_lowland",
+      "glbSets": {
+        "boats": [
+          "boat",
+          "sailboat",
+          "lifeboat"
+        ],
+        "rocks": [],
+        "crops": [
+          "crop_paddy",
+          "bush_1"
+        ],
+        "fauna": [],
+        "roadside": [
+          "lamp_single",
+          "traffic_light",
+          "sign_stop",
+          "sign_warning",
+          "sign_dir"
+        ]
+      },
+      "vehiclePool": [
+        "auto_bajaj_re",
+        "auto_electric_eauto",
+        "bus_ksrtc_red_ordinary",
+        "bus_kerala_private",
+        "moto_honda_activa",
+        "moto_hero_splendor",
+        "mod_maruti_alto",
+        "mod_tata_tiago",
+        "truck_delivery_van",
+        "auto_cargo_ape",
+        "emerg_ambulance_108"
+      ],
+      "npcPattern": "fisherman|boat|farmer|tourist|shop|vendor|teacher|homemaker|student|elder",
+      "vegetationHint": "Dense coconut palm bunds, paddy fields & marshland water-edge shrubs"
+    },
+    "central_travancore_villa": {
+      "label": "Central Travancore Villa Belt",
+      "lookSummary": "Spacious walled plots, contemporary two-storey villas, sloped tile accents, churches & leafy lanes.",
+      "biome": "residential_midland",
+      "glbSets": {
+        "boats": [
+          "boat"
+        ],
+        "rocks": [
+          "rock_1",
+          "moss_rock_1"
+        ],
+        "crops": [
+          "crop_spice",
+          "bush_1",
+          "bush_3"
+        ],
+        "fauna": [
+          "cow"
+        ],
+        "roadside": [
+          "lamp_single",
+          "traffic_light",
+          "sign_stop",
+          "sign_noparking",
+          "sign_dir"
+        ]
+      },
+      "vehiclePool": [
+        "mod_tata_nexon",
+        "mod_mahindra_scorpio",
+        "mod_maruti_swift",
+        "bus_ksrtc_fast",
+        "bus_kerala_school",
+        "auto_bajaj_re",
+        "moto_honda_activa",
+        "moto_re_classic",
+        "mod_tata_tiago",
+        "gov_official_sedan",
+        "emerg_kerala_police_suv"
+      ],
+      "npcPattern": "doctor|nurse|engineer|teacher|homemaker|resident|student|lawyer|office|bank",
+      "vegetationHint": "Home-garden coconut, areca, banana, jackfruit & ornamental shrubs"
+    },
+    "kochi_metro_urban": {
+      "label": "Kochi Metro Urban Corridor",
+      "lookSummary": "Modern apartments, glass offices, busy commercial strips, metro feeders, bridges & urban street furniture.",
+      "biome": "urban_coastal",
+      "glbSets": {
+        "boats": [
+          "boat",
+          "sailboat"
+        ],
+        "rocks": [],
+        "crops": [
+          "bush_1"
+        ],
+        "fauna": [],
+        "roadside": [
+          "lamp_double",
+          "lamp_single",
+          "traffic_light",
+          "sign_stop",
+          "sign_noparking",
+          "sign_dir"
+        ]
+      },
+      "vehiclePool": [
+        "mod_tata_nexon",
+        "mod_mahindra_scorpio",
+        "mod_maruti_swift",
+        "bus_tata_lowfloor",
+        "bus_ksrtc_fast",
+        "auto_bajaj_re",
+        "auto_electric_eauto",
+        "moto_honda_activa",
+        "truck_delivery_van",
+        "gov_official_sedan",
+        "emerg_kerala_police_suv"
+      ],
+      "npcPattern": "engineer|office|student|doctor|commuter|shop|vendor|driver|lawyer|bank",
+      "vegetationHint": "Avenue rain trees, pocket coconut palms & landscaped urban shrubs"
+    },
+    "travancore_heritage_capital": {
+      "label": "Travancore Heritage & Coast",
+      "lookSummary": "Cream & terracotta colonial/royal facades, shaded civic avenues, coastal cliffs, dense markets & modern blocks.",
+      "biome": "travancore_urban",
+      "glbSets": {
+        "boats": [
+          "boat",
+          "sailboat",
+          "lifeboat"
+        ],
+        "rocks": [
+          "rock_1"
+        ],
+        "crops": [
+          "bush_1",
+          "bush_3"
+        ],
+        "fauna": [],
+        "roadside": [
+          "lamp_double",
+          "lamp_single",
+          "traffic_light",
+          "sign_stop",
+          "sign_noparking",
+          "sign_warning",
+          "sign_dir"
+        ]
+      },
+      "vehiclePool": [
+        "gov_official_sedan",
+        "bus_tata_lowfloor",
+        "bus_ksrtc_fast",
+        "auto_bajaj_re",
+        "auto_electric_eauto",
+        "mod_tata_nexon",
+        "mod_maruti_swift",
+        "moto_honda_activa",
+        "moto_re_bullet",
+        "retro_ambassador_mk4",
+        "emerg_kerala_police_car"
+      ],
+      "npcPattern": "officer|student|teacher|lawyer|doctor|merchant|tourist|shop|commuter|resident",
+      "vegetationHint": "Avenue rain trees, coconut palms, coastal cliffs & tropical shade canopy"
+    }
+  },
+  "districts": {
+    "Alappuzha": {
+      "district": "Alappuzha",
+      "archetype": "backwater_lowland",
+      "approxBoundary": false,
+      "tagline": "Venice of the East — Vembanad Canals & Country Boats",
+      "landmark": "Alappuzha Canals & Kuttanad",
+      "signSlots": [
+        12,
+        22,
+        0,
+        2,
+        7
+      ],
+      "accentHex": "#1a6570",
+      "taluks": [
+        "Alappuzha::Ambalappuzha",
+        "Alappuzha::Chengannur",
+        "Alappuzha::Cherthala",
+        "Alappuzha::Karthikappally",
+        "Alappuzha::Kuttanad",
+        "Alappuzha::Mavelikkara"
+      ]
+    },
+    "Ernakulam": {
+      "district": "Ernakulam",
+      "archetype": "kochi_metro_urban",
+      "approxBoundary": false,
+      "tagline": "Fort Kochi Heritage, Broadway Markets & Metro Hub",
+      "landmark": "Fort Kochi, Mattancherry & Ernakulam",
+      "signSlots": [
+        16,
+        17,
+        18,
+        3,
+        22
+      ],
+      "accentHex": "#235963",
+      "taluks": [
+        "Ernakulam::Aluva",
+        "Ernakulam::Kanayannur",
+        "Ernakulam::Kochi",
+        "Ernakulam::Kothamangalam",
+        "Ernakulam::Kunnathunad",
+        "Ernakulam::Muvattupuzha",
+        "Ernakulam::Paravur"
+      ]
+    },
+    "Idukki": {
+      "district": "Idukki",
+      "archetype": "western_ghats_highland",
+      "approxBoundary": false,
+      "tagline": "Munnar High-Range Tea Estates & Misty Bungalows",
+      "landmark": "Munnar & Idukki High Ranges",
+      "signSlots": [
+        18,
+        19,
+        22,
+        0,
+        7
+      ],
+      "accentHex": "#285241",
+      "taluks": [
+        "Idukki::Devikulam",
+        "Idukki::Idukki",
+        "Idukki::Peerumade",
+        "Idukki::Thodupuzha",
+        "Idukki::Udumbanchola"
+      ]
+    },
+    "Kannur": {
+      "district": "Kannur",
+      "archetype": "malabar_laterite_coast",
+      "approxBoundary": false,
+      "tagline": "Thalassery Bakeries, Handloom & Laterite Heritage",
+      "landmark": "Thalassery & St. Angelo Coast",
+      "signSlots": [
+        4,
+        5,
+        8,
+        0,
+        17
+      ],
+      "accentHex": "#a83226",
+      "taluks": [
+        "Kannur::Iritty",
+        "Kannur::Kannur",
+        "Kannur::Payyannur",
+        "Kannur::Taliparamba",
+        "Kannur::Thalassery"
+      ]
+    },
+    "Kasaragod": {
+      "district": "Kasaragod",
+      "archetype": "malabar_laterite_coast",
+      "approxBoundary": false,
+      "tagline": "Bekal Laterite Forts & Northern Saree Bazaars",
+      "landmark": "Bekal & Kasaragod Coast",
+      "signSlots": [
+        5,
+        2,
+        0,
+        12,
+        8
+      ],
+      "accentHex": "#9c3f28",
+      "taluks": [
+        "Kasaragod::Hosdurg",
+        "Kasaragod::Kasaragod",
+        "Kasaragod::Manjeswaram",
+        "Kasaragod::Vellarikkundu"
+      ]
+    },
+    "Kollam": {
+      "district": "Kollam",
+      "archetype": "travancore_heritage_capital",
+      "approxBoundary": false,
+      "tagline": "Ashtamudi Backwaters, Cashew Port & Coastal Trade",
+      "landmark": "Ashtamudi & Kollam Port",
+      "signSlots": [
+        12,
+        3,
+        2,
+        9,
+        14
+      ],
+      "accentHex": "#8c4a2b",
+      "taluks": [
+        "Kollam::Karunagappally",
+        "Kollam::Kollam",
+        "Kollam::Kottarakkara",
+        "Kollam::Kunnathur",
+        "Kollam::Pathanapuram",
+        "Kollam::Punalur"
+      ]
+    },
+    "Kottayam": {
+      "district": "Kottayam",
+      "archetype": "central_travancore_villa",
+      "approxBoundary": false,
+      "tagline": "Rubber Estates, Letters & Syrian Heritage Villas",
+      "landmark": "Kottayam Town & Rubber Belt",
+      "signSlots": [
+        11,
+        15,
+        1,
+        4,
+        14
+      ],
+      "accentHex": "#36536b",
+      "taluks": [
+        "Kottayam::Changanassery",
+        "Kottayam::Kanjirappally",
+        "Kottayam::Kottayam",
+        "Kottayam::Meenachil",
+        "Kottayam::Vaikom"
+      ]
+    },
+    "Kozhikode": {
+      "district": "Kozhikode",
+      "archetype": "malabar_laterite_coast",
+      "approxBoundary": false,
+      "tagline": "Mittayi Theruvu Halwa, Malabar Spices & Beypore Boats",
+      "landmark": "SM Street & Kozhikode Beach",
+      "signSlots": [
+        8,
+        3,
+        4,
+        7,
+        12
+      ],
+      "accentHex": "#b04628",
+      "taluks": [
+        "Kozhikode::Koyilandi",
+        "Kozhikode::Kozhikode",
+        "Kozhikode::Thamarassery",
+        "Kozhikode::Vatakara"
+      ]
+    },
+    "Malappuram": {
+      "district": "Malappuram",
+      "archetype": "malabar_midland_town",
+      "approxBoundary": false,
+      "tagline": "Nilambur Teak, Ayurveda & Busy Midland Bazaars",
+      "landmark": "Manjeri, Kottakkal & Nilambur",
+      "signSlots": [
+        13,
+        10,
+        5,
+        4,
+        20
+      ],
+      "accentHex": "#226149",
+      "taluks": [
+        "Malappuram::Ernad",
+        "Malappuram::Kondotty",
+        "Malappuram::Nilambur",
+        "Malappuram::Perinthalmanna",
+        "Malappuram::Ponnani",
+        "Malappuram::Tirur",
+        "Malappuram::Tirurangadi"
+      ]
+    },
+    "Palakkad": {
+      "district": "Palakkad",
+      "archetype": "palakkad_plains",
+      "approxBoundary": false,
+      "tagline": "Palakkad Gap Paddy Plains & Kalpathy Agraharams",
+      "landmark": "Palakkad Fort & Kalpathy",
+      "signSlots": [
+        23,
+        2,
+        0,
+        9,
+        14
+      ],
+      "accentHex": "#c4862b",
+      "taluks": [
+        "Palakkad::Alathur",
+        "Palakkad::Attappadi",
+        "Palakkad::Chittur",
+        "Palakkad::Mannarkad",
+        "Palakkad::Ottappalam",
+        "Palakkad::Palakkad",
+        "Palakkad::Pattambi"
+      ]
+    },
+    "Pathanamthitta": {
+      "district": "Pathanamthitta",
+      "archetype": "central_travancore_villa",
+      "approxBoundary": false,
+      "tagline": "River Valleys, Aranmula Heritage & Modern Villas",
+      "landmark": "Thiruvalla, Aranmula & Ranni",
+      "signSlots": [
+        10,
+        14,
+        1,
+        21,
+        5
+      ],
+      "accentHex": "#3c5e4e",
+      "taluks": [
+        "Pathanamthitta::Adoor",
+        "Pathanamthitta::Konni",
+        "Pathanamthitta::Kozhenchery",
+        "Pathanamthitta::Mallappally",
+        "Pathanamthitta::Ranni",
+        "Pathanamthitta::Thiruvalla"
+      ]
+    },
+    "Thiruvananthapuram": {
+      "district": "Thiruvananthapuram",
+      "archetype": "travancore_heritage_capital",
+      "approxBoundary": false,
+      "tagline": "Travancore Royal Avenues, Civic Heritage & Cliffs",
+      "landmark": "East Fort, Kowdiar & Varkala",
+      "signSlots": [
+        11,
+        17,
+        5,
+        7,
+        13
+      ],
+      "accentHex": "#7d3927",
+      "taluks": [
+        "Thiruvananthapuram::Chirayinkeezhu",
+        "Thiruvananthapuram::Kattakkada",
+        "Thiruvananthapuram::Nedumangad",
+        "Thiruvananthapuram::Neyyattinkara",
+        "Thiruvananthapuram::Thiruvananthapuram",
+        "Thiruvananthapuram::Varkala"
+      ]
+    },
+    "Thrissur": {
+      "district": "Thrissur",
+      "archetype": "thrissur_cultural",
+      "approxBoundary": false,
+      "tagline": "Swaraj Round Temple Town & Cultural Gold Capital",
+      "landmark": "Vadakkunnathan & Swaraj Round",
+      "signSlots": [
+        10,
+        5,
+        11,
+        4,
+        7
+      ],
+      "accentHex": "#8f2c2e",
+      "taluks": [
+        "Thrissur::Chalakudy",
+        "Thrissur::Chavakkad",
+        "Thrissur::Kodungallur",
+        "Thrissur::Kunnamkulam",
+        "Thrissur::Mukundapuram",
+        "Thrissur::Talappilly",
+        "Thrissur::Thrissur"
+      ]
+    },
+    "Wayanad": {
+      "district": "Wayanad",
+      "archetype": "western_ghats_highland",
+      "approxBoundary": false,
+      "tagline": "Western Ghats Coffee, Pepper & Forest Estates",
+      "landmark": "Kalpetta & Chembra Hills",
+      "signSlots": [
+        18,
+        19,
+        0,
+        22,
+        1
+      ],
+      "accentHex": "#2e5c3e",
+      "taluks": [
+        "Wayanad::Mananthavady",
+        "Wayanad::Sulthanbathery",
+        "Wayanad::Vythiri"
+      ]
+    }
+  },
+  "taluks": {
+    "Alappuzha::Ambalappuzha": {
+      "id": "Alappuzha::Ambalappuzha",
+      "district": "Alappuzha",
+      "taluk": "Ambalappuzha",
+      "archetype": "backwater_lowland",
+      "approxBoundary": false,
+      "spawnLat": 9.4981,
+      "spawnLon": 76.3388,
+      "spawnName": "Alappuzha",
+      "spawnSource": "curated-hq",
+      "metrics": {
+        "footprints": 6617,
+        "namedPois": 527,
+        "education": 28,
+        "retail": 164
+      },
+      "provenance": {
+        "boundary": "assets/maps/kerala.geojson (Survey of India / OSM)",
+        "spawn": "assets/maps/settlements.json (curated-hq)",
+        "regionalProfile": "inferred Kerala architectural/biome archetype"
+      }
+    },
+    "Alappuzha::Chengannur": {
+      "id": "Alappuzha::Chengannur",
+      "district": "Alappuzha",
+      "taluk": "Chengannur",
+      "archetype": "central_travancore_villa",
+      "approxBoundary": false,
+      "spawnLat": 9.31704,
+      "spawnLon": 76.61735,
+      "spawnName": "Chengannur",
+      "spawnSource": "soi-settlement-hq",
+      "metrics": {
+        "footprints": 1480,
+        "namedPois": 123,
+        "education": 17,
+        "retail": 38
+      },
+      "provenance": {
+        "boundary": "assets/maps/kerala.geojson (Survey of India / OSM)",
+        "spawn": "assets/maps/settlements.json (soi-settlement-hq)",
+        "regionalProfile": "inferred Kerala architectural/biome archetype"
+      }
+    },
+    "Alappuzha::Cherthala": {
+      "id": "Alappuzha::Cherthala",
+      "district": "Alappuzha",
+      "taluk": "Cherthala",
+      "archetype": "backwater_lowland",
+      "approxBoundary": false,
+      "spawnLat": 9.74884,
+      "spawnLon": 76.34851,
+      "spawnName": "Thaikattusseri",
+      "spawnSource": "soi-settlement-near-sample",
+      "metrics": {
+        "footprints": 1380,
+        "namedPois": 41,
+        "education": 3,
+        "retail": 7
+      },
+      "provenance": {
+        "boundary": "assets/maps/kerala.geojson (Survey of India / OSM)",
+        "spawn": "assets/maps/settlements.json (soi-settlement-near-sample)",
+        "regionalProfile": "inferred Kerala architectural/biome archetype"
+      }
+    },
+    "Alappuzha::Karthikappally": {
+      "id": "Alappuzha::Karthikappally",
+      "district": "Alappuzha",
+      "taluk": "Karthikappally",
+      "archetype": "backwater_lowland",
+      "approxBoundary": false,
+      "spawnLat": 9.28321,
+      "spawnLon": 76.45828,
+      "spawnName": "Haripad",
+      "spawnSource": "soi-settlement-hq",
+      "metrics": {
+        "footprints": 84,
+        "namedPois": 90,
+        "education": 13,
+        "retail": 24
+      },
+      "provenance": {
+        "boundary": "assets/maps/kerala.geojson (Survey of India / OSM)",
+        "spawn": "assets/maps/settlements.json (soi-settlement-hq)",
+        "regionalProfile": "inferred Kerala architectural/biome archetype"
+      }
+    },
+    "Alappuzha::Kuttanad": {
+      "id": "Alappuzha::Kuttanad",
+      "district": "Alappuzha",
+      "taluk": "Kuttanad",
+      "archetype": "backwater_lowland",
+      "approxBoundary": false,
+      "spawnLat": 9.4192,
+      "spawnLon": 76.4328,
+      "spawnName": "Champakulam",
+      "spawnSource": "curated-hq",
+      "metrics": {
+        "footprints": 752,
+        "namedPois": 70,
+        "education": 4,
+        "retail": 12
+      },
+      "provenance": {
+        "boundary": "assets/maps/kerala.geojson (Survey of India / OSM)",
+        "spawn": "assets/maps/settlements.json (curated-hq)",
+        "regionalProfile": "inferred Kerala architectural/biome archetype"
+      }
+    },
+    "Alappuzha::Mavelikkara": {
+      "id": "Alappuzha::Mavelikkara",
+      "district": "Alappuzha",
+      "taluk": "Mavelikkara",
+      "archetype": "central_travancore_villa",
+      "approxBoundary": false,
+      "spawnLat": 9.20196,
+      "spawnLon": 76.5803,
+      "spawnName": "Pallikkal Kizhakkekara",
+      "spawnSource": "soi-settlement-near-sample",
+      "metrics": {
+        "footprints": 680,
+        "namedPois": 56,
+        "education": 5,
+        "retail": 9
+      },
+      "provenance": {
+        "boundary": "assets/maps/kerala.geojson (Survey of India / OSM)",
+        "spawn": "assets/maps/settlements.json (soi-settlement-near-sample)",
+        "regionalProfile": "inferred Kerala architectural/biome archetype"
+      }
+    },
+    "Ernakulam::Aluva": {
+      "id": "Ernakulam::Aluva",
+      "district": "Ernakulam",
+      "taluk": "Aluva",
+      "archetype": "kochi_metro_urban",
+      "approxBoundary": false,
+      "spawnLat": 10.10507,
+      "spawnLon": 76.36659,
+      "spawnName": "Aluva",
+      "spawnSource": "soi-settlement-hq",
+      "metrics": {
+        "footprints": 262,
+        "namedPois": 65,
+        "education": 6,
+        "retail": 19
+      },
+      "provenance": {
+        "boundary": "assets/maps/kerala.geojson (Survey of India / OSM)",
+        "spawn": "assets/maps/settlements.json (soi-settlement-hq)",
+        "regionalProfile": "inferred Kerala architectural/biome archetype"
+      }
+    },
+    "Ernakulam::Kanayannur": {
+      "id": "Ernakulam::Kanayannur",
+      "district": "Ernakulam",
+      "taluk": "Kanayannur",
+      "archetype": "kochi_metro_urban",
+      "approxBoundary": false,
+      "spawnLat": 9.9816,
+      "spawnLon": 76.2999,
+      "spawnName": "Ernakulam",
+      "spawnSource": "curated-hq",
+      "metrics": {
+        "footprints": 623,
+        "namedPois": 520,
+        "education": 36,
+        "retail": 134
+      },
+      "provenance": {
+        "boundary": "assets/maps/kerala.geojson (Survey of India / OSM)",
+        "spawn": "assets/maps/settlements.json (curated-hq)",
+        "regionalProfile": "inferred Kerala architectural/biome archetype"
+      }
+    },
+    "Ernakulam::Kochi": {
+      "id": "Ernakulam::Kochi",
+      "district": "Ernakulam",
+      "taluk": "Kochi",
+      "archetype": "kochi_metro_urban",
+      "approxBoundary": false,
+      "spawnLat": 9.9658,
+      "spawnLon": 76.2421,
+      "spawnName": "Fort Kochi",
+      "spawnSource": "curated-hq",
+      "metrics": {
+        "footprints": 2061,
+        "namedPois": 517,
+        "education": 23,
+        "retail": 115
+      },
+      "provenance": {
+        "boundary": "assets/maps/kerala.geojson (Survey of India / OSM)",
+        "spawn": "assets/maps/settlements.json (curated-hq)",
+        "regionalProfile": "inferred Kerala architectural/biome archetype"
+      }
+    },
+    "Ernakulam::Kothamangalam": {
+      "id": "Ernakulam::Kothamangalam",
+      "district": "Ernakulam",
+      "taluk": "Kothamangalam",
+      "archetype": "foothill_plantation",
+      "approxBoundary": false,
+      "spawnLat": 10.15527,
+      "spawnLon": 76.80936,
+      "spawnName": "Vellarankuttu",
+      "spawnSource": "soi-settlement-near-sample",
+      "metrics": {
+        "footprints": 16,
+        "namedPois": 7,
+        "education": 1,
+        "retail": 1
+      },
+      "provenance": {
+        "boundary": "assets/maps/kerala.geojson (Survey of India / OSM)",
+        "spawn": "assets/maps/settlements.json (soi-settlement-near-sample)",
+        "regionalProfile": "inferred Kerala architectural/biome archetype"
+      }
+    },
+    "Ernakulam::Kunnathunad": {
+      "id": "Ernakulam::Kunnathunad",
+      "district": "Ernakulam",
+      "taluk": "Kunnathunad",
+      "archetype": "central_travancore_villa",
+      "approxBoundary": false,
+      "spawnLat": 10.03029,
+      "spawnLon": 76.50075,
+      "spawnName": "Ayirapuram",
+      "spawnSource": "soi-settlement-near-sample",
+      "metrics": {
+        "footprints": 1600,
+        "namedPois": 67,
+        "education": 4,
+        "retail": 18
+      },
+      "provenance": {
+        "boundary": "assets/maps/kerala.geojson (Survey of India / OSM)",
+        "spawn": "assets/maps/settlements.json (soi-settlement-near-sample)",
+        "regionalProfile": "inferred Kerala architectural/biome archetype"
+      }
+    },
+    "Ernakulam::Muvattupuzha": {
+      "id": "Ernakulam::Muvattupuzha",
+      "district": "Ernakulam",
+      "taluk": "Muvattupuzha",
+      "archetype": "central_travancore_villa",
+      "approxBoundary": false,
+      "spawnLat": 9.97856,
+      "spawnLon": 76.58037,
+      "spawnName": "Muvattupuzha",
+      "spawnSource": "soi-settlement-hq",
+      "metrics": {
+        "footprints": 38,
+        "namedPois": 39,
+        "education": 5,
+        "retail": 4
+      },
+      "provenance": {
+        "boundary": "assets/maps/kerala.geojson (Survey of India / OSM)",
+        "spawn": "assets/maps/settlements.json (soi-settlement-hq)",
+        "regionalProfile": "inferred Kerala architectural/biome archetype"
+      }
+    },
+    "Ernakulam::Paravur": {
+      "id": "Ernakulam::Paravur",
+      "district": "Ernakulam",
+      "taluk": "Paravur",
+      "archetype": "backwater_lowland",
+      "approxBoundary": false,
+      "spawnLat": 10.1518,
+      "spawnLon": 76.22603,
+      "spawnName": "Paravur",
+      "spawnSource": "soi-settlement-hq",
+      "metrics": {
+        "footprints": 42,
+        "namedPois": 183,
+        "education": 17,
+        "retail": 26
+      },
+      "provenance": {
+        "boundary": "assets/maps/kerala.geojson (Survey of India / OSM)",
+        "spawn": "assets/maps/settlements.json (soi-settlement-hq)",
+        "regionalProfile": "inferred Kerala architectural/biome archetype"
+      }
+    },
+    "Idukki::Devikulam": {
+      "id": "Idukki::Devikulam",
+      "district": "Idukki",
+      "taluk": "Devikulam",
+      "archetype": "western_ghats_highland",
+      "approxBoundary": false,
+      "spawnLat": 10.0889,
+      "spawnLon": 77.0595,
+      "spawnName": "Munnar",
+      "spawnSource": "curated-hq",
+      "metrics": {
+        "footprints": 0,
+        "namedPois": 1,
+        "education": 0,
+        "retail": 0
+      },
+      "provenance": {
+        "boundary": "assets/maps/kerala.geojson (Survey of India / OSM)",
+        "spawn": "assets/maps/settlements.json (curated-hq)",
+        "regionalProfile": "inferred Kerala architectural/biome archetype"
+      }
+    },
+    "Idukki::Idukki": {
+      "id": "Idukki::Idukki",
+      "district": "Idukki",
+      "taluk": "Idukki",
+      "archetype": "western_ghats_highland",
+      "approxBoundary": false,
+      "spawnLat": 9.8564,
+      "spawnLon": 76.94762,
+      "spawnName": "Painavu",
+      "spawnSource": "soi-settlement-hq",
+      "metrics": {
+        "footprints": 8,
+        "namedPois": 9,
+        "education": 1,
+        "retail": 1
+      },
+      "provenance": {
+        "boundary": "assets/maps/kerala.geojson (Survey of India / OSM)",
+        "spawn": "assets/maps/settlements.json (soi-settlement-hq)",
+        "regionalProfile": "inferred Kerala architectural/biome archetype"
+      }
+    },
+    "Idukki::Peerumade": {
+      "id": "Idukki::Peerumade",
+      "district": "Idukki",
+      "taluk": "Peerumade",
+      "archetype": "western_ghats_highland",
+      "approxBoundary": false,
+      "spawnLat": 9.57141,
+      "spawnLon": 77.09264,
+      "spawnName": "Vandiperiyar",
+      "spawnSource": "soi-settlement-hq",
+      "metrics": {
+        "footprints": 0,
+        "namedPois": 1,
+        "education": 0,
+        "retail": 0
+      },
+      "provenance": {
+        "boundary": "assets/maps/kerala.geojson (Survey of India / OSM)",
+        "spawn": "assets/maps/settlements.json (soi-settlement-hq)",
+        "regionalProfile": "inferred Kerala architectural/biome archetype"
+      }
+    },
+    "Idukki::Thodupuzha": {
+      "id": "Idukki::Thodupuzha",
+      "district": "Idukki",
+      "taluk": "Thodupuzha",
+      "archetype": "foothill_plantation",
+      "approxBoundary": false,
+      "spawnLat": 9.88998,
+      "spawnLon": 76.78518,
+      "spawnName": "Chilavu",
+      "spawnSource": "soi-settlement-near-sample",
+      "metrics": {
+        "footprints": 25,
+        "namedPois": 19,
+        "education": 3,
+        "retail": 0
+      },
+      "provenance": {
+        "boundary": "assets/maps/kerala.geojson (Survey of India / OSM)",
+        "spawn": "assets/maps/settlements.json (soi-settlement-near-sample)",
+        "regionalProfile": "inferred Kerala architectural/biome archetype"
+      }
+    },
+    "Idukki::Udumbanchola": {
+      "id": "Idukki::Udumbanchola",
+      "district": "Idukki",
+      "taluk": "Udumbanchola",
+      "archetype": "western_ghats_highland",
+      "approxBoundary": false,
+      "spawnLat": 9.83738,
+      "spawnLon": 77.16204,
+      "spawnName": "Nedumkandam",
+      "spawnSource": "soi-settlement-hq",
+      "metrics": {
+        "footprints": 12,
+        "namedPois": 9,
+        "education": 1,
+        "retail": 0
+      },
+      "provenance": {
+        "boundary": "assets/maps/kerala.geojson (Survey of India / OSM)",
+        "spawn": "assets/maps/settlements.json (soi-settlement-hq)",
+        "regionalProfile": "inferred Kerala architectural/biome archetype"
+      }
+    },
+    "Kannur::Iritty": {
+      "id": "Kannur::Iritty",
+      "district": "Kannur",
+      "taluk": "Iritty",
+      "archetype": "malabar_midland_town",
+      "approxBoundary": false,
+      "spawnLat": 11.99082,
+      "spawnLon": 75.67968,
+      "spawnName": "Iritty",
+      "spawnSource": "soi-settlement-hq",
+      "metrics": {
+        "footprints": 1473,
+        "namedPois": 14,
+        "education": 3,
+        "retail": 7
+      },
+      "provenance": {
+        "boundary": "assets/maps/kerala.geojson (Survey of India / OSM)",
+        "spawn": "assets/maps/settlements.json (soi-settlement-hq)",
+        "regionalProfile": "inferred Kerala architectural/biome archetype"
+      }
+    },
+    "Kannur::Kannur": {
+      "id": "Kannur::Kannur",
+      "district": "Kannur",
+      "taluk": "Kannur",
+      "archetype": "malabar_laterite_coast",
+      "approxBoundary": false,
+      "spawnLat": 11.8745,
+      "spawnLon": 75.3704,
+      "spawnName": "Kannur",
+      "spawnSource": "curated-hq",
+      "metrics": {
+        "footprints": 4185,
+        "namedPois": 131,
+        "education": 15,
+        "retail": 24
+      },
+      "provenance": {
+        "boundary": "assets/maps/kerala.geojson (Survey of India / OSM)",
+        "spawn": "assets/maps/settlements.json (curated-hq)",
+        "regionalProfile": "inferred Kerala architectural/biome archetype"
+      }
+    },
+    "Kannur::Payyannur": {
+      "id": "Kannur::Payyannur",
+      "district": "Kannur",
+      "taluk": "Payyannur",
+      "archetype": "malabar_laterite_coast",
+      "approxBoundary": false,
+      "spawnLat": 12.10171,
+      "spawnLon": 75.21166,
+      "spawnName": "Payyannur",
+      "spawnSource": "soi-settlement-hq",
+      "metrics": {
+        "footprints": 656,
+        "namedPois": 14,
+        "education": 4,
+        "retail": 1
+      },
+      "provenance": {
+        "boundary": "assets/maps/kerala.geojson (Survey of India / OSM)",
+        "spawn": "assets/maps/settlements.json (soi-settlement-hq)",
+        "regionalProfile": "inferred Kerala architectural/biome archetype"
+      }
+    },
+    "Kannur::Taliparamba": {
+      "id": "Kannur::Taliparamba",
+      "district": "Kannur",
+      "taluk": "Taliparamba",
+      "archetype": "malabar_midland_town",
+      "approxBoundary": false,
+      "spawnLat": 12.09238,
+      "spawnLon": 75.46443,
+      "spawnName": "Viyyal",
+      "spawnSource": "soi-settlement-near-sample",
+      "metrics": {
+        "footprints": 358,
+        "namedPois": 2,
+        "education": 0,
+        "retail": 1
+      },
+      "provenance": {
+        "boundary": "assets/maps/kerala.geojson (Survey of India / OSM)",
+        "spawn": "assets/maps/settlements.json (soi-settlement-near-sample)",
+        "regionalProfile": "inferred Kerala architectural/biome archetype"
+      }
+    },
+    "Kannur::Thalassery": {
+      "id": "Kannur::Thalassery",
+      "district": "Kannur",
+      "taluk": "Thalassery",
+      "archetype": "malabar_laterite_coast",
+      "approxBoundary": false,
+      "spawnLat": 11.748,
+      "spawnLon": 75.4929,
+      "spawnName": "Thalassery",
+      "spawnSource": "curated-hq",
+      "metrics": {
+        "footprints": 1219,
+        "namedPois": 14,
+        "education": 5,
+        "retail": 3
+      },
+      "provenance": {
+        "boundary": "assets/maps/kerala.geojson (Survey of India / OSM)",
+        "spawn": "assets/maps/settlements.json (curated-hq)",
+        "regionalProfile": "inferred Kerala architectural/biome archetype"
+      }
+    },
+    "Kasaragod::Hosdurg": {
+      "id": "Kasaragod::Hosdurg",
+      "district": "Kasaragod",
+      "taluk": "Hosdurg",
+      "archetype": "malabar_laterite_coast",
+      "approxBoundary": false,
+      "spawnLat": 12.29618,
+      "spawnLon": 75.10513,
+      "spawnName": "Kanhangad",
+      "spawnSource": "soi-settlement-hq",
+      "metrics": {
+        "footprints": 81,
+        "namedPois": 44,
+        "education": 5,
+        "retail": 5
+      },
+      "provenance": {
+        "boundary": "assets/maps/kerala.geojson (Survey of India / OSM)",
+        "spawn": "assets/maps/settlements.json (soi-settlement-hq)",
+        "regionalProfile": "inferred Kerala architectural/biome archetype"
+      }
+    },
+    "Kasaragod::Kasaragod": {
+      "id": "Kasaragod::Kasaragod",
+      "district": "Kasaragod",
+      "taluk": "Kasaragod",
+      "archetype": "malabar_laterite_coast",
+      "approxBoundary": false,
+      "spawnLat": 12.4996,
+      "spawnLon": 74.9869,
+      "spawnName": "Kasaragod",
+      "spawnSource": "curated-hq",
+      "metrics": {
+        "footprints": 10,
+        "namedPois": 9,
+        "education": 3,
+        "retail": 0
+      },
+      "provenance": {
+        "boundary": "assets/maps/kerala.geojson (Survey of India / OSM)",
+        "spawn": "assets/maps/settlements.json (curated-hq)",
+        "regionalProfile": "inferred Kerala architectural/biome archetype"
+      }
+    },
+    "Kasaragod::Manjeswaram": {
+      "id": "Kasaragod::Manjeswaram",
+      "district": "Kasaragod",
+      "taluk": "Manjeswaram",
+      "archetype": "malabar_laterite_coast",
+      "approxBoundary": false,
+      "spawnLat": 12.66869,
+      "spawnLon": 74.90975,
+      "spawnName": "Uppala",
+      "spawnSource": "soi-settlement-hq",
+      "metrics": {
+        "footprints": 18,
+        "namedPois": 7,
+        "education": 1,
+        "retail": 0
+      },
+      "provenance": {
+        "boundary": "assets/maps/kerala.geojson (Survey of India / OSM)",
+        "spawn": "assets/maps/settlements.json (soi-settlement-hq)",
+        "regionalProfile": "inferred Kerala architectural/biome archetype"
+      }
+    },
+    "Kasaragod::Vellarikkundu": {
+      "id": "Kasaragod::Vellarikkundu",
+      "district": "Kasaragod",
+      "taluk": "Vellarikkundu",
+      "archetype": "malabar_midland_town",
+      "approxBoundary": false,
+      "spawnLat": 12.3723,
+      "spawnLon": 75.28039,
+      "spawnName": "Mankayam",
+      "spawnSource": "soi-settlement-near-sample",
+      "metrics": {
+        "footprints": 25,
+        "namedPois": 24,
+        "education": 4,
+        "retail": 2
+      },
+      "provenance": {
+        "boundary": "assets/maps/kerala.geojson (Survey of India / OSM)",
+        "spawn": "assets/maps/settlements.json (soi-settlement-near-sample)",
+        "regionalProfile": "inferred Kerala architectural/biome archetype"
+      }
+    },
+    "Kollam::Karunagappally": {
+      "id": "Kollam::Karunagappally",
+      "district": "Kollam",
+      "taluk": "Karunagappally",
+      "archetype": "travancore_heritage_capital",
+      "approxBoundary": false,
+      "spawnLat": 9.04686,
+      "spawnLon": 76.5397,
+      "spawnName": "Ayanivelikkulangara Vadakku",
+      "spawnSource": "soi-settlement-near-sample",
+      "metrics": {
+        "footprints": 319,
+        "namedPois": 270,
+        "education": 18,
+        "retail": 90
+      },
+      "provenance": {
+        "boundary": "assets/maps/kerala.geojson (Survey of India / OSM)",
+        "spawn": "assets/maps/settlements.json (soi-settlement-near-sample)",
+        "regionalProfile": "inferred Kerala architectural/biome archetype"
+      }
+    },
+    "Kollam::Kollam": {
+      "id": "Kollam::Kollam",
+      "district": "Kollam",
+      "taluk": "Kollam",
+      "archetype": "travancore_heritage_capital",
+      "approxBoundary": false,
+      "spawnLat": 8.8932,
+      "spawnLon": 76.6141,
+      "spawnName": "Kollam",
+      "spawnSource": "curated-hq",
+      "metrics": {
+        "footprints": 432,
+        "namedPois": 137,
+        "education": 21,
+        "retail": 28
+      },
+      "provenance": {
+        "boundary": "assets/maps/kerala.geojson (Survey of India / OSM)",
+        "spawn": "assets/maps/settlements.json (curated-hq)",
+        "regionalProfile": "inferred Kerala architectural/biome archetype"
+      }
+    },
+    "Kollam::Kottarakkara": {
+      "id": "Kollam::Kottarakkara",
+      "district": "Kollam",
+      "taluk": "Kottarakkara",
+      "archetype": "travancore_heritage_capital",
+      "approxBoundary": false,
+      "spawnLat": 8.91218,
+      "spawnLon": 76.83137,
+      "spawnName": "Tevannur",
+      "spawnSource": "soi-settlement-near-sample",
+      "metrics": {
+        "footprints": 39,
+        "namedPois": 20,
+        "education": 8,
+        "retail": 4
+      },
+      "provenance": {
+        "boundary": "assets/maps/kerala.geojson (Survey of India / OSM)",
+        "spawn": "assets/maps/settlements.json (soi-settlement-near-sample)",
+        "regionalProfile": "inferred Kerala architectural/biome archetype"
+      }
+    },
+    "Kollam::Kunnathur": {
+      "id": "Kollam::Kunnathur",
+      "district": "Kollam",
+      "taluk": "Kunnathur",
+      "archetype": "travancore_heritage_capital",
+      "approxBoundary": false,
+      "spawnLat": 9.06818,
+      "spawnLon": 76.63043,
+      "spawnName": "Inchakkad",
+      "spawnSource": "soi-settlement-near-sample",
+      "metrics": {
+        "footprints": 132,
+        "namedPois": 126,
+        "education": 8,
+        "retail": 59
+      },
+      "provenance": {
+        "boundary": "assets/maps/kerala.geojson (Survey of India / OSM)",
+        "spawn": "assets/maps/settlements.json (soi-settlement-near-sample)",
+        "regionalProfile": "inferred Kerala architectural/biome archetype"
+      }
+    },
+    "Kollam::Pathanapuram": {
+      "id": "Kollam::Pathanapuram",
+      "district": "Kollam",
+      "taluk": "Pathanapuram",
+      "archetype": "foothill_plantation",
+      "approxBoundary": false,
+      "spawnLat": 9.09041,
+      "spawnLon": 76.89347,
+      "spawnName": "Kariyampalur",
+      "spawnSource": "soi-settlement-near-sample",
+      "metrics": {
+        "footprints": 4,
+        "namedPois": 3,
+        "education": 0,
+        "retail": 2
+      },
+      "provenance": {
+        "boundary": "assets/maps/kerala.geojson (Survey of India / OSM)",
+        "spawn": "assets/maps/settlements.json (soi-settlement-near-sample)",
+        "regionalProfile": "inferred Kerala architectural/biome archetype"
+      }
+    },
+    "Kollam::Punalur": {
+      "id": "Kollam::Punalur",
+      "district": "Kollam",
+      "taluk": "Punalur",
+      "archetype": "foothill_plantation",
+      "approxBoundary": false,
+      "spawnLat": 9.01908,
+      "spawnLon": 76.92326,
+      "spawnName": "Punalur",
+      "spawnSource": "soi-settlement-hq",
+      "metrics": {
+        "footprints": 2,
+        "namedPois": 3,
+        "education": 0,
+        "retail": 1
+      },
+      "provenance": {
+        "boundary": "assets/maps/kerala.geojson (Survey of India / OSM)",
+        "spawn": "assets/maps/settlements.json (soi-settlement-hq)",
+        "regionalProfile": "inferred Kerala architectural/biome archetype"
+      }
+    },
+    "Kottayam::Changanassery": {
+      "id": "Kottayam::Changanassery",
+      "district": "Kottayam",
+      "taluk": "Changanassery",
+      "archetype": "central_travancore_villa",
+      "approxBoundary": false,
+      "spawnLat": 9.50062,
+      "spawnLon": 76.63352,
+      "spawnName": "Kutrappalli",
+      "spawnSource": "soi-settlement-near-sample",
+      "metrics": {
+        "footprints": 280,
+        "namedPois": 193,
+        "education": 10,
+        "retail": 65
+      },
+      "provenance": {
+        "boundary": "assets/maps/kerala.geojson (Survey of India / OSM)",
+        "spawn": "assets/maps/settlements.json (soi-settlement-near-sample)",
+        "regionalProfile": "inferred Kerala architectural/biome archetype"
+      }
+    },
+    "Kottayam::Kanjirappally": {
+      "id": "Kottayam::Kanjirappally",
+      "district": "Kottayam",
+      "taluk": "Kanjirappally",
+      "archetype": "foothill_plantation",
+      "approxBoundary": false,
+      "spawnLat": 9.54826,
+      "spawnLon": 76.82398,
+      "spawnName": "Palampra",
+      "spawnSource": "soi-settlement-near-sample",
+      "metrics": {
+        "footprints": 48,
+        "namedPois": 47,
+        "education": 4,
+        "retail": 7
+      },
+      "provenance": {
+        "boundary": "assets/maps/kerala.geojson (Survey of India / OSM)",
+        "spawn": "assets/maps/settlements.json (soi-settlement-near-sample)",
+        "regionalProfile": "inferred Kerala architectural/biome archetype"
+      }
+    },
+    "Kottayam::Kottayam": {
+      "id": "Kottayam::Kottayam",
+      "district": "Kottayam",
+      "taluk": "Kottayam",
+      "archetype": "central_travancore_villa",
+      "approxBoundary": false,
+      "spawnLat": 9.5916,
+      "spawnLon": 76.5222,
+      "spawnName": "Kottayam",
+      "spawnSource": "curated-hq",
+      "metrics": {
+        "footprints": 4863,
+        "namedPois": 270,
+        "education": 10,
+        "retail": 68
+      },
+      "provenance": {
+        "boundary": "assets/maps/kerala.geojson (Survey of India / OSM)",
+        "spawn": "assets/maps/settlements.json (curated-hq)",
+        "regionalProfile": "inferred Kerala architectural/biome archetype"
+      }
+    },
+    "Kottayam::Meenachil": {
+      "id": "Kottayam::Meenachil",
+      "district": "Kottayam",
+      "taluk": "Meenachil",
+      "archetype": "foothill_plantation",
+      "approxBoundary": false,
+      "spawnLat": 9.69241,
+      "spawnLon": 76.69108,
+      "spawnName": "Palakad",
+      "spawnSource": "soi-settlement-hq",
+      "metrics": {
+        "footprints": 100,
+        "namedPois": 66,
+        "education": 5,
+        "retail": 8
+      },
+      "provenance": {
+        "boundary": "assets/maps/kerala.geojson (Survey of India / OSM)",
+        "spawn": "assets/maps/settlements.json (soi-settlement-hq)",
+        "regionalProfile": "inferred Kerala architectural/biome archetype"
+      }
+    },
+    "Kottayam::Vaikom": {
+      "id": "Kottayam::Vaikom",
+      "district": "Kottayam",
+      "taluk": "Vaikom",
+      "archetype": "backwater_lowland",
+      "approxBoundary": false,
+      "spawnLat": 9.75063,
+      "spawnLon": 76.45119,
+      "spawnName": "Karipadam",
+      "spawnSource": "soi-settlement-near-sample",
+      "metrics": {
+        "footprints": 0,
+        "namedPois": 13,
+        "education": 3,
+        "retail": 4
+      },
+      "provenance": {
+        "boundary": "assets/maps/kerala.geojson (Survey of India / OSM)",
+        "spawn": "assets/maps/settlements.json (soi-settlement-near-sample)",
+        "regionalProfile": "inferred Kerala architectural/biome archetype"
+      }
+    },
+    "Kozhikode::Koyilandi": {
+      "id": "Kozhikode::Koyilandi",
+      "district": "Kozhikode",
+      "taluk": "Koyilandi",
+      "archetype": "malabar_laterite_coast",
+      "approxBoundary": false,
+      "spawnLat": 11.44061,
+      "spawnLon": 75.68913,
+      "spawnName": "Koyilandi",
+      "spawnSource": "soi-settlement-hq",
+      "metrics": {
+        "footprints": 26,
+        "namedPois": 26,
+        "education": 5,
+        "retail": 1
+      },
+      "provenance": {
+        "boundary": "assets/maps/kerala.geojson (Survey of India / OSM)",
+        "spawn": "assets/maps/settlements.json (soi-settlement-hq)",
+        "regionalProfile": "inferred Kerala architectural/biome archetype"
+      }
+    },
+    "Kozhikode::Kozhikode": {
+      "id": "Kozhikode::Kozhikode",
+      "district": "Kozhikode",
+      "taluk": "Kozhikode",
+      "archetype": "malabar_laterite_coast",
+      "approxBoundary": false,
+      "spawnLat": 11.2588,
+      "spawnLon": 75.7804,
+      "spawnName": "Kozhikode",
+      "spawnSource": "curated-hq",
+      "metrics": {
+        "footprints": 66,
+        "namedPois": 132,
+        "education": 21,
+        "retail": 18
+      },
+      "provenance": {
+        "boundary": "assets/maps/kerala.geojson (Survey of India / OSM)",
+        "spawn": "assets/maps/settlements.json (curated-hq)",
+        "regionalProfile": "inferred Kerala architectural/biome archetype"
+      }
+    },
+    "Kozhikode::Thamarassery": {
+      "id": "Kozhikode::Thamarassery",
+      "district": "Kozhikode",
+      "taluk": "Thamarassery",
+      "archetype": "malabar_midland_town",
+      "approxBoundary": false,
+      "spawnLat": 11.44277,
+      "spawnLon": 75.95864,
+      "spawnName": "Perumpalli",
+      "spawnSource": "soi-settlement-centroid",
+      "metrics": {
+        "footprints": 5,
+        "namedPois": 41,
+        "education": 5,
+        "retail": 1
+      },
+      "provenance": {
+        "boundary": "assets/maps/kerala.geojson (Survey of India / OSM)",
+        "spawn": "assets/maps/settlements.json (soi-settlement-centroid)",
+        "regionalProfile": "inferred Kerala architectural/biome archetype"
+      }
+    },
+    "Kozhikode::Vatakara": {
+      "id": "Kozhikode::Vatakara",
+      "district": "Kozhikode",
+      "taluk": "Vatakara",
+      "archetype": "malabar_laterite_coast",
+      "approxBoundary": false,
+      "spawnLat": 11.6849,
+      "spawnLon": 75.71091,
+      "spawnName": "Patirippara",
+      "spawnSource": "soi-settlement-near-sample",
+      "metrics": {
+        "footprints": 122,
+        "namedPois": 58,
+        "education": 11,
+        "retail": 8
+      },
+      "provenance": {
+        "boundary": "assets/maps/kerala.geojson (Survey of India / OSM)",
+        "spawn": "assets/maps/settlements.json (soi-settlement-near-sample)",
+        "regionalProfile": "inferred Kerala architectural/biome archetype"
+      }
+    },
+    "Malappuram::Ernad": {
+      "id": "Malappuram::Ernad",
+      "district": "Malappuram",
+      "taluk": "Ernad",
+      "archetype": "malabar_midland_town",
+      "approxBoundary": false,
+      "spawnLat": 11.12,
+      "spawnLon": 76.12,
+      "spawnName": "Manjeri",
+      "spawnSource": "curated-hq",
+      "metrics": {
+        "footprints": 215,
+        "namedPois": 39,
+        "education": 5,
+        "retail": 9
+      },
+      "provenance": {
+        "boundary": "assets/maps/kerala.geojson (Survey of India / OSM)",
+        "spawn": "assets/maps/settlements.json (curated-hq)",
+        "regionalProfile": "inferred Kerala architectural/biome archetype"
+      }
+    },
+    "Malappuram::Kondotty": {
+      "id": "Malappuram::Kondotty",
+      "district": "Malappuram",
+      "taluk": "Kondotty",
+      "archetype": "malabar_midland_town",
+      "approxBoundary": false,
+      "spawnLat": 11.16137,
+      "spawnLon": 75.94702,
+      "spawnName": "Kolattur",
+      "spawnSource": "soi-settlement-near-sample",
+      "metrics": {
+        "footprints": 194,
+        "namedPois": 48,
+        "education": 14,
+        "retail": 5
+      },
+      "provenance": {
+        "boundary": "assets/maps/kerala.geojson (Survey of India / OSM)",
+        "spawn": "assets/maps/settlements.json (soi-settlement-near-sample)",
+        "regionalProfile": "inferred Kerala architectural/biome archetype"
+      }
+    },
+    "Malappuram::Nilambur": {
+      "id": "Malappuram::Nilambur",
+      "district": "Malappuram",
+      "taluk": "Nilambur",
+      "archetype": "malabar_midland_town",
+      "approxBoundary": false,
+      "spawnLat": 11.27244,
+      "spawnLon": 76.22992,
+      "spawnName": "Nilambur",
+      "spawnSource": "soi-settlement-hq",
+      "metrics": {
+        "footprints": 66,
+        "namedPois": 36,
+        "education": 11,
+        "retail": 4
+      },
+      "provenance": {
+        "boundary": "assets/maps/kerala.geojson (Survey of India / OSM)",
+        "spawn": "assets/maps/settlements.json (soi-settlement-hq)",
+        "regionalProfile": "inferred Kerala architectural/biome archetype"
+      }
+    },
+    "Malappuram::Perinthalmanna": {
+      "id": "Malappuram::Perinthalmanna",
+      "district": "Malappuram",
+      "taluk": "Perinthalmanna",
+      "archetype": "malabar_midland_town",
+      "approxBoundary": false,
+      "spawnLat": 11.00854,
+      "spawnLon": 76.20171,
+      "spawnName": "Valambur",
+      "spawnSource": "soi-settlement-near-sample",
+      "metrics": {
+        "footprints": 501,
+        "namedPois": 89,
+        "education": 16,
+        "retail": 11
+      },
+      "provenance": {
+        "boundary": "assets/maps/kerala.geojson (Survey of India / OSM)",
+        "spawn": "assets/maps/settlements.json (soi-settlement-near-sample)",
+        "regionalProfile": "inferred Kerala architectural/biome archetype"
+      }
+    },
+    "Malappuram::Ponnani": {
+      "id": "Malappuram::Ponnani",
+      "district": "Malappuram",
+      "taluk": "Ponnani",
+      "archetype": "malabar_midland_town",
+      "approxBoundary": false,
+      "spawnLat": 10.77903,
+      "spawnLon": 75.92513,
+      "spawnName": "Ponnani",
+      "spawnSource": "soi-settlement-hq",
+      "metrics": {
+        "footprints": 168,
+        "namedPois": 26,
+        "education": 8,
+        "retail": 4
+      },
+      "provenance": {
+        "boundary": "assets/maps/kerala.geojson (Survey of India / OSM)",
+        "spawn": "assets/maps/settlements.json (soi-settlement-hq)",
+        "regionalProfile": "inferred Kerala architectural/biome archetype"
+      }
+    },
+    "Malappuram::Tirur": {
+      "id": "Malappuram::Tirur",
+      "district": "Malappuram",
+      "taluk": "Tirur",
+      "archetype": "malabar_midland_town",
+      "approxBoundary": false,
+      "spawnLat": 10.91452,
+      "spawnLon": 75.93371,
+      "spawnName": "Tirur",
+      "spawnSource": "soi-settlement-hq",
+      "metrics": {
+        "footprints": 125,
+        "namedPois": 25,
+        "education": 9,
+        "retail": 7
+      },
+      "provenance": {
+        "boundary": "assets/maps/kerala.geojson (Survey of India / OSM)",
+        "spawn": "assets/maps/settlements.json (soi-settlement-hq)",
+        "regionalProfile": "inferred Kerala architectural/biome archetype"
+      }
+    },
+    "Malappuram::Tirurangadi": {
+      "id": "Malappuram::Tirurangadi",
+      "district": "Malappuram",
+      "taluk": "Tirurangadi",
+      "archetype": "malabar_midland_town",
+      "approxBoundary": false,
+      "spawnLat": 11.03945,
+      "spawnLon": 75.92495,
+      "spawnName": "Tirurangadi",
+      "spawnSource": "soi-settlement-hq",
+      "metrics": {
+        "footprints": 1115,
+        "namedPois": 97,
+        "education": 8,
+        "retail": 27
+      },
+      "provenance": {
+        "boundary": "assets/maps/kerala.geojson (Survey of India / OSM)",
+        "spawn": "assets/maps/settlements.json (soi-settlement-hq)",
+        "regionalProfile": "inferred Kerala architectural/biome archetype"
+      }
+    },
+    "Palakkad::Alathur": {
+      "id": "Palakkad::Alathur",
+      "district": "Palakkad",
+      "taluk": "Alathur",
+      "archetype": "palakkad_plains",
+      "approxBoundary": false,
+      "spawnLat": 10.65506,
+      "spawnLon": 76.4888,
+      "spawnName": "Kazhani",
+      "spawnSource": "soi-settlement-near-sample",
+      "metrics": {
+        "footprints": 6,
+        "namedPois": 9,
+        "education": 3,
+        "retail": 0
+      },
+      "provenance": {
+        "boundary": "assets/maps/kerala.geojson (Survey of India / OSM)",
+        "spawn": "assets/maps/settlements.json (soi-settlement-near-sample)",
+        "regionalProfile": "inferred Kerala architectural/biome archetype"
+      }
+    },
+    "Palakkad::Attappadi": {
+      "id": "Palakkad::Attappadi",
+      "district": "Palakkad",
+      "taluk": "Attappadi",
+      "archetype": "western_ghats_highland",
+      "approxBoundary": true,
+      "spawnLat": 11.10511,
+      "spawnLon": 76.64742,
+      "spawnName": "Agali",
+      "spawnSource": "soi-settlement-hq",
+      "metrics": {
+        "footprints": 4,
+        "namedPois": 7,
+        "education": 3,
+        "retail": 0
+      },
+      "provenance": {
+        "boundary": "assets/maps/kerala.geojson (Survey of India / OSM)",
+        "spawn": "assets/maps/settlements.json (soi-settlement-hq)",
+        "regionalProfile": "inferred Kerala architectural/biome archetype"
+      }
+    },
+    "Palakkad::Chittur": {
+      "id": "Palakkad::Chittur",
+      "district": "Palakkad",
+      "taluk": "Chittur",
+      "archetype": "palakkad_plains",
+      "approxBoundary": false,
+      "spawnLat": 10.57823,
+      "spawnLon": 76.72397,
+      "spawnName": "Chilakkad",
+      "spawnSource": "soi-settlement-near-sample",
+      "metrics": {
+        "footprints": 6,
+        "namedPois": 1,
+        "education": 0,
+        "retail": 0
+      },
+      "provenance": {
+        "boundary": "assets/maps/kerala.geojson (Survey of India / OSM)",
+        "spawn": "assets/maps/settlements.json (soi-settlement-near-sample)",
+        "regionalProfile": "inferred Kerala architectural/biome archetype"
+      }
+    },
+    "Palakkad::Mannarkad": {
+      "id": "Palakkad::Mannarkad",
+      "district": "Palakkad",
+      "taluk": "Mannarkad",
+      "archetype": "foothill_plantation",
+      "approxBoundary": true,
+      "spawnLat": 11.01242,
+      "spawnLon": 76.44926,
+      "spawnName": "Arakurussi",
+      "spawnSource": "soi-settlement-near-sample",
+      "metrics": {
+        "footprints": 351,
+        "namedPois": 338,
+        "education": 19,
+        "retail": 152
+      },
+      "provenance": {
+        "boundary": "assets/maps/kerala.geojson (Survey of India / OSM)",
+        "spawn": "assets/maps/settlements.json (soi-settlement-near-sample)",
+        "regionalProfile": "inferred Kerala architectural/biome archetype"
+      }
+    },
+    "Palakkad::Ottappalam": {
+      "id": "Palakkad::Ottappalam",
+      "district": "Palakkad",
+      "taluk": "Ottappalam",
+      "archetype": "palakkad_plains",
+      "approxBoundary": false,
+      "spawnLat": 10.83763,
+      "spawnLon": 76.36986,
+      "spawnName": "Melur",
+      "spawnSource": "soi-settlement-near-sample",
+      "metrics": {
+        "footprints": 17,
+        "namedPois": 18,
+        "education": 8,
+        "retail": 2
+      },
+      "provenance": {
+        "boundary": "assets/maps/kerala.geojson (Survey of India / OSM)",
+        "spawn": "assets/maps/settlements.json (soi-settlement-near-sample)",
+        "regionalProfile": "inferred Kerala architectural/biome archetype"
+      }
+    },
+    "Palakkad::Palakkad": {
+      "id": "Palakkad::Palakkad",
+      "district": "Palakkad",
+      "taluk": "Palakkad",
+      "archetype": "palakkad_plains",
+      "approxBoundary": false,
+      "spawnLat": 10.7867,
+      "spawnLon": 76.6548,
+      "spawnName": "Palakkad",
+      "spawnSource": "curated-hq",
+      "metrics": {
+        "footprints": 1481,
+        "namedPois": 164,
+        "education": 15,
+        "retail": 21
+      },
+      "provenance": {
+        "boundary": "assets/maps/kerala.geojson (Survey of India / OSM)",
+        "spawn": "assets/maps/settlements.json (curated-hq)",
+        "regionalProfile": "inferred Kerala architectural/biome archetype"
+      }
+    },
+    "Palakkad::Pattambi": {
+      "id": "Palakkad::Pattambi",
+      "district": "Palakkad",
+      "taluk": "Pattambi",
+      "archetype": "palakkad_plains",
+      "approxBoundary": false,
+      "spawnLat": 10.80396,
+      "spawnLon": 76.18751,
+      "spawnName": "Pattambi",
+      "spawnSource": "soi-settlement-hq",
+      "metrics": {
+        "footprints": 16,
+        "namedPois": 30,
+        "education": 5,
+        "retail": 1
+      },
+      "provenance": {
+        "boundary": "assets/maps/kerala.geojson (Survey of India / OSM)",
+        "spawn": "assets/maps/settlements.json (soi-settlement-hq)",
+        "regionalProfile": "inferred Kerala architectural/biome archetype"
+      }
+    },
+    "Pathanamthitta::Adoor": {
+      "id": "Pathanamthitta::Adoor",
+      "district": "Pathanamthitta",
+      "taluk": "Adoor",
+      "archetype": "central_travancore_villa",
+      "approxBoundary": false,
+      "spawnLat": 9.15005,
+      "spawnLon": 76.73531,
+      "spawnName": "Kannankodu",
+      "spawnSource": "soi-settlement-near-sample",
+      "metrics": {
+        "footprints": 396,
+        "namedPois": 466,
+        "education": 15,
+        "retail": 144
+      },
+      "provenance": {
+        "boundary": "assets/maps/kerala.geojson (Survey of India / OSM)",
+        "spawn": "assets/maps/settlements.json (soi-settlement-near-sample)",
+        "regionalProfile": "inferred Kerala architectural/biome archetype"
+      }
+    },
+    "Pathanamthitta::Konni": {
+      "id": "Pathanamthitta::Konni",
+      "district": "Pathanamthitta",
+      "taluk": "Konni",
+      "archetype": "foothill_plantation",
+      "approxBoundary": false,
+      "spawnLat": 9.22494,
+      "spawnLon": 76.84989,
+      "spawnName": "Konni",
+      "spawnSource": "soi-settlement-hq",
+      "metrics": {
+        "footprints": 0,
+        "namedPois": 0,
+        "education": 0,
+        "retail": 0
+      },
+      "provenance": {
+        "boundary": "assets/maps/kerala.geojson (Survey of India / OSM)",
+        "spawn": "assets/maps/settlements.json (soi-settlement-hq)",
+        "regionalProfile": "inferred Kerala architectural/biome archetype"
+      }
+    },
+    "Pathanamthitta::Kozhenchery": {
+      "id": "Pathanamthitta::Kozhenchery",
+      "district": "Pathanamthitta",
+      "taluk": "Kozhenchery",
+      "archetype": "central_travancore_villa",
+      "approxBoundary": false,
+      "spawnLat": 9.2648,
+      "spawnLon": 76.787,
+      "spawnName": "Pathanamthitta",
+      "spawnSource": "curated-hq",
+      "metrics": {
+        "footprints": 116,
+        "namedPois": 94,
+        "education": 5,
+        "retail": 23
+      },
+      "provenance": {
+        "boundary": "assets/maps/kerala.geojson (Survey of India / OSM)",
+        "spawn": "assets/maps/settlements.json (curated-hq)",
+        "regionalProfile": "inferred Kerala architectural/biome archetype"
+      }
+    },
+    "Pathanamthitta::Mallappally": {
+      "id": "Pathanamthitta::Mallappally",
+      "district": "Pathanamthitta",
+      "taluk": "Mallappally",
+      "archetype": "central_travancore_villa",
+      "approxBoundary": false,
+      "spawnLat": 9.43604,
+      "spawnLon": 76.69834,
+      "spawnName": "Chengaramala",
+      "spawnSource": "soi-settlement-near-sample",
+      "metrics": {
+        "footprints": 16,
+        "namedPois": 43,
+        "education": 3,
+        "retail": 6
+      },
+      "provenance": {
+        "boundary": "assets/maps/kerala.geojson (Survey of India / OSM)",
+        "spawn": "assets/maps/settlements.json (soi-settlement-near-sample)",
+        "regionalProfile": "inferred Kerala architectural/biome archetype"
+      }
+    },
+    "Pathanamthitta::Ranni": {
+      "id": "Pathanamthitta::Ranni",
+      "district": "Pathanamthitta",
+      "taluk": "Ranni",
+      "archetype": "foothill_plantation",
+      "approxBoundary": false,
+      "spawnLat": 9.376,
+      "spawnLon": 76.77863,
+      "spawnName": "Ranni",
+      "spawnSource": "soi-settlement-hq",
+      "metrics": {
+        "footprints": 0,
+        "namedPois": 1,
+        "education": 0,
+        "retail": 0
+      },
+      "provenance": {
+        "boundary": "assets/maps/kerala.geojson (Survey of India / OSM)",
+        "spawn": "assets/maps/settlements.json (soi-settlement-hq)",
+        "regionalProfile": "inferred Kerala architectural/biome archetype"
+      }
+    },
+    "Pathanamthitta::Thiruvalla": {
+      "id": "Pathanamthitta::Thiruvalla",
+      "district": "Pathanamthitta",
+      "taluk": "Thiruvalla",
+      "archetype": "central_travancore_villa",
+      "approxBoundary": false,
+      "spawnLat": 9.37311,
+      "spawnLon": 76.5879,
+      "spawnName": "Iruvallipra",
+      "spawnSource": "soi-settlement-near-sample",
+      "metrics": {
+        "footprints": 2215,
+        "namedPois": 406,
+        "education": 41,
+        "retail": 105
+      },
+      "provenance": {
+        "boundary": "assets/maps/kerala.geojson (Survey of India / OSM)",
+        "spawn": "assets/maps/settlements.json (soi-settlement-near-sample)",
+        "regionalProfile": "inferred Kerala architectural/biome archetype"
+      }
+    },
+    "Thiruvananthapuram::Chirayinkeezhu": {
+      "id": "Thiruvananthapuram::Chirayinkeezhu",
+      "district": "Thiruvananthapuram",
+      "taluk": "Chirayinkeezhu",
+      "archetype": "travancore_heritage_capital",
+      "approxBoundary": false,
+      "spawnLat": 8.69634,
+      "spawnLon": 76.81445,
+      "spawnName": "Attingal",
+      "spawnSource": "soi-settlement-hq",
+      "metrics": {
+        "footprints": 10,
+        "namedPois": 58,
+        "education": 10,
+        "retail": 9
+      },
+      "provenance": {
+        "boundary": "assets/maps/kerala.geojson (Survey of India / OSM)",
+        "spawn": "assets/maps/settlements.json (soi-settlement-hq)",
+        "regionalProfile": "inferred Kerala architectural/biome archetype"
+      }
+    },
+    "Thiruvananthapuram::Kattakkada": {
+      "id": "Thiruvananthapuram::Kattakkada",
+      "district": "Thiruvananthapuram",
+      "taluk": "Kattakkada",
+      "archetype": "foothill_plantation",
+      "approxBoundary": false,
+      "spawnLat": 8.50571,
+      "spawnLon": 77.08136,
+      "spawnName": "Kattakkada",
+      "spawnSource": "soi-settlement-hq",
+      "metrics": {
+        "footprints": 13,
+        "namedPois": 31,
+        "education": 8,
+        "retail": 6
+      },
+      "provenance": {
+        "boundary": "assets/maps/kerala.geojson (Survey of India / OSM)",
+        "spawn": "assets/maps/settlements.json (soi-settlement-hq)",
+        "regionalProfile": "inferred Kerala architectural/biome archetype"
+      }
+    },
+    "Thiruvananthapuram::Nedumangad": {
+      "id": "Thiruvananthapuram::Nedumangad",
+      "district": "Thiruvananthapuram",
+      "taluk": "Nedumangad",
+      "archetype": "foothill_plantation",
+      "approxBoundary": false,
+      "spawnLat": 8.60526,
+      "spawnLon": 77.00594,
+      "spawnName": "Nedumangad",
+      "spawnSource": "soi-settlement-hq",
+      "metrics": {
+        "footprints": 15,
+        "namedPois": 11,
+        "education": 2,
+        "retail": 2
+      },
+      "provenance": {
+        "boundary": "assets/maps/kerala.geojson (Survey of India / OSM)",
+        "spawn": "assets/maps/settlements.json (soi-settlement-hq)",
+        "regionalProfile": "inferred Kerala architectural/biome archetype"
+      }
+    },
+    "Thiruvananthapuram::Neyyattinkara": {
+      "id": "Thiruvananthapuram::Neyyattinkara",
+      "district": "Thiruvananthapuram",
+      "taluk": "Neyyattinkara",
+      "archetype": "travancore_heritage_capital",
+      "approxBoundary": false,
+      "spawnLat": 8.4009,
+      "spawnLon": 77.07581,
+      "spawnName": "Neyyattinkara",
+      "spawnSource": "soi-settlement-hq",
+      "metrics": {
+        "footprints": 646,
+        "namedPois": 238,
+        "education": 22,
+        "retail": 57
+      },
+      "provenance": {
+        "boundary": "assets/maps/kerala.geojson (Survey of India / OSM)",
+        "spawn": "assets/maps/settlements.json (soi-settlement-hq)",
+        "regionalProfile": "inferred Kerala architectural/biome archetype"
+      }
+    },
+    "Thiruvananthapuram::Thiruvananthapuram": {
+      "id": "Thiruvananthapuram::Thiruvananthapuram",
+      "district": "Thiruvananthapuram",
+      "taluk": "Thiruvananthapuram",
+      "archetype": "travancore_heritage_capital",
+      "approxBoundary": false,
+      "spawnLat": 8.4875,
+      "spawnLon": 76.9525,
+      "spawnName": "Thiruvananthapuram",
+      "spawnSource": "curated-hq",
+      "metrics": {
+        "footprints": 5746,
+        "namedPois": 376,
+        "education": 15,
+        "retail": 94
+      },
+      "provenance": {
+        "boundary": "assets/maps/kerala.geojson (Survey of India / OSM)",
+        "spawn": "assets/maps/settlements.json (curated-hq)",
+        "regionalProfile": "inferred Kerala architectural/biome archetype"
+      }
+    },
+    "Thiruvananthapuram::Varkala": {
+      "id": "Thiruvananthapuram::Varkala",
+      "district": "Thiruvananthapuram",
+      "taluk": "Varkala",
+      "archetype": "travancore_heritage_capital",
+      "approxBoundary": false,
+      "spawnLat": 8.73365,
+      "spawnLon": 76.72554,
+      "spawnName": "Varkala",
+      "spawnSource": "soi-settlement-hq",
+      "metrics": {
+        "footprints": 59,
+        "namedPois": 73,
+        "education": 9,
+        "retail": 20
+      },
+      "provenance": {
+        "boundary": "assets/maps/kerala.geojson (Survey of India / OSM)",
+        "spawn": "assets/maps/settlements.json (soi-settlement-hq)",
+        "regionalProfile": "inferred Kerala architectural/biome archetype"
+      }
+    },
+    "Thrissur::Chalakudy": {
+      "id": "Thrissur::Chalakudy",
+      "district": "Thrissur",
+      "taluk": "Chalakudy",
+      "archetype": "thrissur_cultural",
+      "approxBoundary": true,
+      "spawnLat": 10.29233,
+      "spawnLon": 76.53375,
+      "spawnName": "Pillapara",
+      "spawnSource": "soi-settlement-near-sample",
+      "metrics": {
+        "footprints": 0,
+        "namedPois": 0,
+        "education": 0,
+        "retail": 0
+      },
+      "provenance": {
+        "boundary": "assets/maps/kerala.geojson (Survey of India / OSM)",
+        "spawn": "assets/maps/settlements.json (soi-settlement-near-sample)",
+        "regionalProfile": "inferred Kerala architectural/biome archetype"
+      }
+    },
+    "Thrissur::Chavakkad": {
+      "id": "Thrissur::Chavakkad",
+      "district": "Thrissur",
+      "taluk": "Chavakkad",
+      "archetype": "thrissur_cultural",
+      "approxBoundary": false,
+      "spawnLat": 10.54962,
+      "spawnLon": 76.06096,
+      "spawnName": "Payinkanniyur",
+      "spawnSource": "soi-settlement-near-sample",
+      "metrics": {
+        "footprints": 80,
+        "namedPois": 26,
+        "education": 7,
+        "retail": 3
+      },
+      "provenance": {
+        "boundary": "assets/maps/kerala.geojson (Survey of India / OSM)",
+        "spawn": "assets/maps/settlements.json (soi-settlement-near-sample)",
+        "regionalProfile": "inferred Kerala architectural/biome archetype"
+      }
+    },
+    "Thrissur::Kodungallur": {
+      "id": "Thrissur::Kodungallur",
+      "district": "Thrissur",
+      "taluk": "Kodungallur",
+      "archetype": "thrissur_cultural",
+      "approxBoundary": true,
+      "spawnLat": 10.27282,
+      "spawnLon": 76.16791,
+      "spawnName": "Panangad",
+      "spawnSource": "soi-settlement-near-sample",
+      "metrics": {
+        "footprints": 549,
+        "namedPois": 50,
+        "education": 7,
+        "retail": 7
+      },
+      "provenance": {
+        "boundary": "assets/maps/kerala.geojson (Survey of India / OSM)",
+        "spawn": "assets/maps/settlements.json (soi-settlement-near-sample)",
+        "regionalProfile": "inferred Kerala architectural/biome archetype"
+      }
+    },
+    "Thrissur::Kunnamkulam": {
+      "id": "Thrissur::Kunnamkulam",
+      "district": "Thrissur",
+      "taluk": "Kunnamkulam",
+      "archetype": "thrissur_cultural",
+      "approxBoundary": false,
+      "spawnLat": 10.66167,
+      "spawnLon": 76.10557,
+      "spawnName": "Putiyamattur",
+      "spawnSource": "soi-settlement-near-sample",
+      "metrics": {
+        "footprints": 457,
+        "namedPois": 119,
+        "education": 13,
+        "retail": 39
+      },
+      "provenance": {
+        "boundary": "assets/maps/kerala.geojson (Survey of India / OSM)",
+        "spawn": "assets/maps/settlements.json (soi-settlement-near-sample)",
+        "regionalProfile": "inferred Kerala architectural/biome archetype"
+      }
+    },
+    "Thrissur::Mukundapuram": {
+      "id": "Thrissur::Mukundapuram",
+      "district": "Thrissur",
+      "taluk": "Mukundapuram",
+      "archetype": "thrissur_cultural",
+      "approxBoundary": true,
+      "spawnLat": 10.32815,
+      "spawnLon": 76.23868,
+      "spawnName": "Kaduppisheri",
+      "spawnSource": "soi-settlement-near-sample",
+      "metrics": {
+        "footprints": 934,
+        "namedPois": 207,
+        "education": 17,
+        "retail": 58
+      },
+      "provenance": {
+        "boundary": "assets/maps/kerala.geojson (Survey of India / OSM)",
+        "spawn": "assets/maps/settlements.json (soi-settlement-near-sample)",
+        "regionalProfile": "inferred Kerala architectural/biome archetype"
+      }
+    },
+    "Thrissur::Talappilly": {
+      "id": "Thrissur::Talappilly",
+      "district": "Thrissur",
+      "taluk": "Talappilly",
+      "archetype": "thrissur_cultural",
+      "approxBoundary": false,
+      "spawnLat": 10.705,
+      "spawnLon": 76.32057,
+      "spawnName": "Udadi",
+      "spawnSource": "soi-settlement-near-sample",
+      "metrics": {
+        "footprints": 139,
+        "namedPois": 65,
+        "education": 9,
+        "retail": 12
+      },
+      "provenance": {
+        "boundary": "assets/maps/kerala.geojson (Survey of India / OSM)",
+        "spawn": "assets/maps/settlements.json (soi-settlement-near-sample)",
+        "regionalProfile": "inferred Kerala architectural/biome archetype"
+      }
+    },
+    "Thrissur::Thrissur": {
+      "id": "Thrissur::Thrissur",
+      "district": "Thrissur",
+      "taluk": "Thrissur",
+      "archetype": "thrissur_cultural",
+      "approxBoundary": false,
+      "spawnLat": 10.5276,
+      "spawnLon": 76.2144,
+      "spawnName": "Thrissur",
+      "spawnSource": "curated-hq",
+      "metrics": {
+        "footprints": 1836,
+        "namedPois": 327,
+        "education": 13,
+        "retail": 96
+      },
+      "provenance": {
+        "boundary": "assets/maps/kerala.geojson (Survey of India / OSM)",
+        "spawn": "assets/maps/settlements.json (curated-hq)",
+        "regionalProfile": "inferred Kerala architectural/biome archetype"
+      }
+    },
+    "Wayanad::Mananthavady": {
+      "id": "Wayanad::Mananthavady",
+      "district": "Wayanad",
+      "taluk": "Mananthavady",
+      "archetype": "western_ghats_highland",
+      "approxBoundary": false,
+      "spawnLat": 11.81655,
+      "spawnLon": 75.96901,
+      "spawnName": "Mandakamula",
+      "spawnSource": "soi-settlement-near-sample",
+      "metrics": {
+        "footprints": 35,
+        "namedPois": 27,
+        "education": 6,
+        "retail": 1
+      },
+      "provenance": {
+        "boundary": "assets/maps/kerala.geojson (Survey of India / OSM)",
+        "spawn": "assets/maps/settlements.json (soi-settlement-near-sample)",
+        "regionalProfile": "inferred Kerala architectural/biome archetype"
+      }
+    },
+    "Wayanad::Sulthanbathery": {
+      "id": "Wayanad::Sulthanbathery",
+      "district": "Wayanad",
+      "taluk": "Sulthanbathery",
+      "archetype": "western_ghats_highland",
+      "approxBoundary": false,
+      "spawnLat": 11.70392,
+      "spawnLon": 76.26557,
+      "spawnName": "Kettumula",
+      "spawnSource": "soi-settlement-near-sample",
+      "metrics": {
+        "footprints": 1,
+        "namedPois": 10,
+        "education": 0,
+        "retail": 1
+      },
+      "provenance": {
+        "boundary": "assets/maps/kerala.geojson (Survey of India / OSM)",
+        "spawn": "assets/maps/settlements.json (soi-settlement-near-sample)",
+        "regionalProfile": "inferred Kerala architectural/biome archetype"
+      }
+    },
+    "Wayanad::Vythiri": {
+      "id": "Wayanad::Vythiri",
+      "district": "Wayanad",
+      "taluk": "Vythiri",
+      "archetype": "western_ghats_highland",
+      "approxBoundary": false,
+      "spawnLat": 11.6103,
+      "spawnLon": 76.0827,
+      "spawnName": "Kalpetta",
+      "spawnSource": "curated-hq",
+      "metrics": {
+        "footprints": 13,
+        "namedPois": 17,
+        "education": 5,
+        "retail": 0
+      },
+      "provenance": {
+        "boundary": "assets/maps/kerala.geojson (Survey of India / OSM)",
+        "spawn": "assets/maps/settlements.json (curated-hq)",
+        "regionalProfile": "inferred Kerala architectural/biome archetype"
+      }
+    }
+  }
+}

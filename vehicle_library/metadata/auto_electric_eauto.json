@@ -4,6 +4,29 @@
   "category": "autos",
   "profile": "auto",
   "model_path": "autos/auto_electric_eauto.glb",
+  "lods": {
+    "lod0": {
+      "path": "autos/auto_electric_eauto.glb",
+      "tris": 19744,
+      "verts": 18060,
+      "size_kb": 1619.1,
+      "tex_res": "2048x2048"
+    },
+    "lod1": {
+      "path": "autos/lod1/auto_electric_eauto.glb",
+      "tris": 15810,
+      "verts": 7661,
+      "size_kb": 610.4,
+      "tex_res": "1024x1024"
+    },
+    "lod2": {
+      "path": "autos/lod2/auto_electric_eauto.glb",
+      "tris": 7144,
+      "verts": 3272,
+      "size_kb": 239.4,
+      "tex_res": "512x512"
+    }
+  },
   "dimensions": {
     "width": 1.227,
     "height": 1.78,
@@ -11,40 +34,43 @@
   },
   "mass_kg": 410,
   "cargo_load_kg": 0,
-  "plate": "KL 07 66",
+  "plate": "KL 07 18",
   "wheels": [
     {
       "name": "Wheel_F",
       "pos": [
         0.0,
         0.22,
-        0.918
+        1.0562
       ],
       "radius": 0.22,
       "width": 0.14,
-      "steer": true
+      "steer": true,
+      "extracted_tris": 0
     },
     {
       "name": "Wheel_RL",
       "pos": [
-        -0.5399,
+        -0.528,
         0.22,
-        -0.837
+        -0.8989
       ],
       "radius": 0.22,
       "width": 0.14,
-      "steer": false
+      "steer": false,
+      "extracted_tris": 0
     },
     {
       "name": "Wheel_RR",
       "pos": [
-        0.5399,
+        0.528,
         0.22,
-        -0.837
+        -0.8989
       ],
       "radius": 0.22,
       "width": 0.14,
-      "steer": false
+      "steer": false,
+      "extracted_tris": 0
     }
   ],
   "wheel_radius": 0.22,
@@ -98,7 +124,9 @@
     "attribution_required": false
   },
   "stats": {
-    "vertices": 17956,
-    "size_kb": 1118.6
+    "vertices": 18060,
+    "triangles": 19744,
+    "size_kb": 1619.1,
+    "tex_res": "2048x2048"
   }
 }

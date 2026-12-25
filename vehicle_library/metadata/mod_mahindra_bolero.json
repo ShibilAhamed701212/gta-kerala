@@ -4,6 +4,29 @@
   "category": "modern_cars",
   "profile": "suv",
   "model_path": "modern_cars/mod_mahindra_bolero.glb",
+  "lods": {
+    "lod0": {
+      "path": "modern_cars/mod_mahindra_bolero.glb",
+      "tris": 19564,
+      "verts": 20782,
+      "size_kb": 1416.9,
+      "tex_res": "2048x2048"
+    },
+    "lod1": {
+      "path": "modern_cars/lod1/mod_mahindra_bolero.glb",
+      "tris": 15176,
+      "verts": 7442,
+      "size_kb": 485.5,
+      "tex_res": "1024x1024"
+    },
+    "lod2": {
+      "path": "modern_cars/lod2/mod_mahindra_bolero.glb",
+      "tris": 6380,
+      "verts": 2770,
+      "size_kb": 178.2,
+      "tex_res": "512x512"
+    }
+  },
   "dimensions": {
     "width": 1.75,
     "height": 1.88,
@@ -11,51 +34,55 @@
   },
   "mass_kg": 1620,
   "cargo_load_kg": 0,
-  "plate": "KL 07 21",
+  "plate": "KL 07 93",
   "wheels": [
     {
       "name": "Wheel_FL",
       "pos": [
-        -0.7788,
+        -0.7868,
         0.38,
-        1.2
+        1.2768
       ],
       "radius": 0.38,
       "width": 0.24,
-      "steer": true
+      "steer": true,
+      "extracted_tris": 0
     },
     {
       "name": "Wheel_FR",
       "pos": [
-        0.7788,
+        0.7868,
         0.38,
-        1.2
+        1.2768
       ],
       "radius": 0.38,
       "width": 0.24,
-      "steer": true
+      "steer": true,
+      "extracted_tris": 0
     },
     {
       "name": "Wheel_RL",
       "pos": [
-        -0.7788,
+        -0.7868,
         0.38,
-        -1.24
+        -1.0917
       ],
       "radius": 0.38,
       "width": 0.24,
-      "steer": false
+      "steer": false,
+      "extracted_tris": 0
     },
     {
       "name": "Wheel_RR",
       "pos": [
-        0.7788,
+        0.7868,
         0.38,
-        -1.24
+        -1.0917
       ],
       "radius": 0.38,
       "width": 0.24,
-      "steer": false
+      "steer": false,
+      "extracted_tris": 0
     }
   ],
   "wheel_radius": 0.38,
@@ -112,7 +139,9 @@
     "attribution_required": false
   },
   "stats": {
-    "vertices": 19400,
-    "size_kb": 1124.1
+    "vertices": 20782,
+    "triangles": 19564,
+    "size_kb": 1416.9,
+    "tex_res": "2048x2048"
   }
 }

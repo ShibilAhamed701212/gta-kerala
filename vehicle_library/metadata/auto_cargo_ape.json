@@ -4,6 +4,29 @@
   "category": "autos",
   "profile": "auto",
   "model_path": "autos/auto_cargo_ape.glb",
+  "lods": {
+    "lod0": {
+      "path": "autos/auto_cargo_ape.glb",
+      "tris": 19124,
+      "verts": 19355,
+      "size_kb": 1894.8,
+      "tex_res": "2048x2048"
+    },
+    "lod1": {
+      "path": "autos/lod1/auto_cargo_ape.glb",
+      "tris": 14828,
+      "verts": 7090,
+      "size_kb": 576.5,
+      "tex_res": "1024x1024"
+    },
+    "lod2": {
+      "path": "autos/lod2/auto_cargo_ape.glb",
+      "tris": 6362,
+      "verts": 2657,
+      "size_kb": 201.6,
+      "tex_res": "512x512"
+    }
+  },
   "dimensions": {
     "width": 1.48,
     "height": 1.86,
@@ -11,40 +34,43 @@
   },
   "mass_kg": 560,
   "cargo_load_kg": 280,
-  "plate": "KL 07 84",
+  "plate": "KL 07 85",
   "wheels": [
     {
       "name": "Wheel_F",
       "pos": [
         0.0,
         0.22,
-        1.037
+        1.1607
       ],
       "radius": 0.22,
       "width": 0.14,
-      "steer": true
+      "steer": true,
+      "extracted_tris": 0
     },
     {
       "name": "Wheel_RL",
       "pos": [
-        -0.6512,
+        -0.636,
         0.22,
-        -0.9455
+        -0.8839
       ],
       "radius": 0.22,
       "width": 0.14,
-      "steer": false
+      "steer": false,
+      "extracted_tris": 0
     },
     {
       "name": "Wheel_RR",
       "pos": [
-        0.6512,
+        0.636,
         0.22,
-        -0.9455
+        -0.8839
       ],
       "radius": 0.22,
       "width": 0.14,
-      "steer": false
+      "steer": false,
+      "extracted_tris": 0
     }
   ],
   "wheel_radius": 0.22,
@@ -99,7 +125,9 @@
     "attribution_required": false
   },
   "stats": {
-    "vertices": 19251,
-    "size_kb": 1152.1
+    "vertices": 19355,
+    "triangles": 19124,
+    "size_kb": 1894.8,
+    "tex_res": "2048x2048"
   }
 }

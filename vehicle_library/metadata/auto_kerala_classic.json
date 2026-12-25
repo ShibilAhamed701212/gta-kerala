@@ -4,6 +4,29 @@
   "category": "autos",
   "profile": "auto",
   "model_path": "autos/auto_kerala_classic.glb",
+  "lods": {
+    "lod0": {
+      "path": "autos/auto_kerala_classic.glb",
+      "tris": 19866,
+      "verts": 19269,
+      "size_kb": 1813.0,
+      "tex_res": "2048x2048"
+    },
+    "lod1": {
+      "path": "autos/lod1/auto_kerala_classic.glb",
+      "tris": 16710,
+      "verts": 8144,
+      "size_kb": 672.4,
+      "tex_res": "1024x1024"
+    },
+    "lod2": {
+      "path": "autos/lod2/auto_kerala_classic.glb",
+      "tris": 8090,
+      "verts": 3535,
+      "size_kb": 265.0,
+      "tex_res": "512x512"
+    }
+  },
   "dimensions": {
     "width": 1.36,
     "height": 1.949,
@@ -11,40 +34,43 @@
   },
   "mass_kg": 395,
   "cargo_load_kg": 0,
-  "plate": "KL 07 25",
+  "plate": "KL 07 27",
   "wheels": [
     {
       "name": "Wheel_F",
       "pos": [
         0.0,
         0.22,
-        0.935
+        1.0658
       ],
       "radius": 0.22,
       "width": 0.14,
-      "steer": true
+      "steer": true,
+      "extracted_tris": 0
     },
     {
       "name": "Wheel_RL",
       "pos": [
-        -0.5984,
+        -0.585,
         0.22,
-        -0.8525
+        -0.73
       ],
       "radius": 0.22,
       "width": 0.14,
-      "steer": false
+      "steer": false,
+      "extracted_tris": 0
     },
     {
       "name": "Wheel_RR",
       "pos": [
-        0.5984,
+        0.585,
         0.22,
-        -0.8525
+        -0.73
       ],
       "radius": 0.22,
       "width": 0.14,
-      "steer": false
+      "steer": false,
+      "extracted_tris": 0
     }
   ],
   "wheel_radius": 0.22,
@@ -98,7 +124,9 @@
     "attribution_required": false
   },
   "stats": {
-    "vertices": 19165,
-    "size_kb": 1186.6
+    "vertices": 19269,
+    "triangles": 19866,
+    "size_kb": 1813.0,
+    "tex_res": "2048x2048"
   }
 }

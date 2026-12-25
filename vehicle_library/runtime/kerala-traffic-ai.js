@@ -192,7 +192,7 @@ export class KeralaTrafficManager {
       if (this.actors.length < this.maxVehicles && roads.length > 0 && !this.loading) {
         this.loading = true;
         const vid = pickTrafficId();
-        this.cache.instantiate(vid).then(inst => {
+        this.cache.instantiate(vid, { lod: 'lod1' }).then(inst => {
           this.scene.add(inst.root);
           inst.root.visible = false;
           const actor = {

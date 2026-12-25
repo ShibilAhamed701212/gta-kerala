@@ -4,10 +4,13 @@ export function climate({scene,sky,sun,cam,mats,leafMaterial,player}){
  const hemi=scene.children.find(x=>x.isHemisphereLight)
  const $=id=>document.getElementById(id)
  const labels=['Auto','Clear','Monsoon','Mist','Cloudy']
- let season=0,daylight=0,mode=0,time=0,wet=0,cloud=0,fog=0,rain=0
+ const urlP=new URLSearchParams(location.search)
+ let season=urlP.has('day')?1:0,daylight=0,mode=urlP.has('clear')?1:0,time=0,wet=0,cloud=0,fog=0,rain=0
+ const isAerial=urlP.get('shot')==='4'
  const color=new T.Color(),sunDir=new T.Vector3()
  const times=['Cycle','Day','Sunset']
  $('hour').onclick=()=>{season=(season+1)%3;$('hour').textContent=times[season]}
+ $('hour').textContent=times[season]
  const base=mats.street.color.clone()
  $('weather').onclick=()=>{mode=(mode+1)%labels.length;updateTitle()}
  function updateTitle(){
@@ -57,7 +60,7 @@ export function climate({scene,sky,sun,cam,mats,leafMaterial,player}){
  sun.color.setHex(0xffdfb5).lerp(color.setHex(0xff9754),daylight).lerp(color.setHex(0xe2edff),cloud)
  hemi.intensity=1.72-.58*daylight+.43*cloud-.23*rain;hemi.color.setHex(0xd3e8ff).lerp(color.setHex(0xafc6e0),cloud)
  scene.fog.color.setHex(0xd4ddd5).lerp(color.setHex(0xf4b58e),daylight).lerp(color.setHex(0x8092a7),cloud).lerp(color.setHex(0xc9d0ce),fog)
- scene.fog.density=.0041+.0046*rain+.014*fog
+ scene.fog.density=(.0041+.0046*rain+.014*fog)*(isAerial?.14:1)
  mats.street.roughness=.98-wet*.7;mats.street.color.copy(base).multiplyScalar(1-wet*.47)
  mats.pavers.roughness=1-wet*.61;mats.roof.roughness=1-wet*.53
  drops.visible=rain>.01

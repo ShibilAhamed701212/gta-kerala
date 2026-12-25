@@ -4,6 +4,29 @@
   "category": "trucks",
   "profile": "truck",
   "model_path": "trucks/truck_tata_ace.glb",
+  "lods": {
+    "lod0": {
+      "path": "trucks/truck_tata_ace.glb",
+      "tris": 20234,
+      "verts": 19375,
+      "size_kb": 1518.6,
+      "tex_res": "2048x2048"
+    },
+    "lod1": {
+      "path": "trucks/lod1/truck_tata_ace.glb",
+      "tris": 14988,
+      "verts": 7245,
+      "size_kb": 552.8,
+      "tex_res": "1024x1024"
+    },
+    "lod2": {
+      "path": "trucks/lod2/truck_tata_ace.glb",
+      "tris": 5886,
+      "verts": 2456,
+      "size_kb": 194.3,
+      "tex_res": "512x512"
+    }
+  },
   "dimensions": {
     "width": 1.56,
     "height": 1.962,
@@ -11,51 +34,55 @@
   },
   "mass_kg": 1250,
   "cargo_load_kg": 750,
-  "plate": "KL 07 41",
+  "plate": "KL 07 59",
   "wheels": [
     {
       "name": "Wheel_FL",
       "pos": [
-        -0.6942,
+        -0.5757,
         0.46,
-        1.178
+        1.0945
       ],
       "radius": 0.46,
       "width": 0.26,
-      "steer": true
+      "steer": true,
+      "extracted_tris": 0
     },
     {
       "name": "Wheel_FR",
       "pos": [
-        0.6942,
+        0.5757,
         0.46,
-        1.178
+        1.0945
       ],
       "radius": 0.46,
       "width": 0.26,
-      "steer": true
+      "steer": true,
+      "extracted_tris": 0
     },
     {
       "name": "Wheel_RL",
       "pos": [
-        -0.6942,
+        -0.5757,
         0.46,
-        -1.14
+        -1.0626
       ],
       "radius": 0.46,
       "width": 0.26,
-      "steer": false
+      "steer": false,
+      "extracted_tris": 0
     },
     {
       "name": "Wheel_RR",
       "pos": [
-        0.6942,
+        0.5757,
         0.46,
-        -1.14
+        -1.0626
       ],
       "radius": 0.46,
       "width": 0.26,
-      "steer": false
+      "steer": false,
+      "extracted_tris": 0
     }
   ],
   "wheel_radius": 0.46,
@@ -113,7 +140,9 @@
     "attribution_required": false
   },
   "stats": {
-    "vertices": 18756,
-    "size_kb": 1139.2
+    "vertices": 19375,
+    "triangles": 20234,
+    "size_kb": 1518.6,
+    "tex_res": "2048x2048"
   }
 }

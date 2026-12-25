@@ -4,6 +4,29 @@
   "category": "government",
   "profile": "motorcycle",
   "model_path": "government/gov_police_bike.glb",
+  "lods": {
+    "lod0": {
+      "path": "government/gov_police_bike.glb",
+      "tris": 19658,
+      "verts": 20488,
+      "size_kb": 1850.2,
+      "tex_res": "2048x2048"
+    },
+    "lod1": {
+      "path": "government/lod1/gov_police_bike.glb",
+      "tris": 13762,
+      "verts": 6544,
+      "size_kb": 556.3,
+      "tex_res": "1024x1024"
+    },
+    "lod2": {
+      "path": "government/lod2/gov_police_bike.glb",
+      "tris": 4822,
+      "verts": 2008,
+      "size_kb": 179.6,
+      "tex_res": "512x512"
+    }
+  },
   "dimensions": {
     "width": 0.84,
     "height": 1.18,
@@ -11,29 +34,31 @@
   },
   "mass_kg": 185,
   "cargo_load_kg": 0,
-  "plate": "KL 07 25",
+  "plate": "KL 07 76",
   "wheels": [
     {
       "name": "Wheel_F",
       "pos": [
         0.0,
         0.31,
-        0.7208
+        0.7385
       ],
       "radius": 0.31,
       "width": 0.11,
-      "steer": true
+      "steer": true,
+      "extracted_tris": 0
     },
     {
       "name": "Wheel_R",
       "pos": [
         0.0,
         0.31,
-        -0.6996
+        -0.6942
       ],
       "radius": 0.31,
       "width": 0.11,
-      "steer": false
+      "steer": false,
+      "extracted_tris": 0
     }
   ],
   "wheel_radius": 0.31,
@@ -89,7 +114,9 @@
     "attribution_required": false
   },
   "stats": {
-    "vertices": 20460,
-    "size_kb": 1218.4
+    "vertices": 20488,
+    "triangles": 19658,
+    "size_kb": 1850.2,
+    "tex_res": "2048x2048"
   }
 }

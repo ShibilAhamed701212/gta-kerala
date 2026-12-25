@@ -4,6 +4,29 @@
   "category": "motorcycles",
   "profile": "scooter",
   "model_path": "motorcycles/moto_bajaj_chetak.glb",
+  "lods": {
+    "lod0": {
+      "path": "motorcycles/moto_bajaj_chetak.glb",
+      "tris": 19076,
+      "verts": 15657,
+      "size_kb": 1408.8,
+      "tex_res": "2048x2048"
+    },
+    "lod1": {
+      "path": "motorcycles/lod1/moto_bajaj_chetak.glb",
+      "tris": 12098,
+      "verts": 5770,
+      "size_kb": 467.3,
+      "tex_res": "1024x1024"
+    },
+    "lod2": {
+      "path": "motorcycles/lod2/moto_bajaj_chetak.glb",
+      "tris": 3312,
+      "verts": 1491,
+      "size_kb": 145.3,
+      "tex_res": "512x512"
+    }
+  },
   "dimensions": {
     "width": 0.72,
     "height": 1.1,
@@ -11,29 +34,31 @@
   },
   "mass_kg": 108,
   "cargo_load_kg": 0,
-  "plate": "KL 07 97",
+  "plate": "KL 07 20",
   "wheels": [
     {
       "name": "Wheel_F",
       "pos": [
         0.0,
         0.23,
-        0.6188
+        0.6783
       ],
       "radius": 0.23,
       "width": 0.1,
-      "steer": true
+      "steer": true,
+      "extracted_tris": 0
     },
     {
       "name": "Wheel_R",
       "pos": [
         0.0,
         0.23,
-        -0.6006
+        -0.5746
       ],
       "radius": 0.23,
       "width": 0.1,
-      "steer": false
+      "steer": false,
+      "extracted_tris": 0
     }
   ],
   "wheel_radius": 0.23,
@@ -87,7 +112,9 @@
     "attribution_required": false
   },
   "stats": {
-    "vertices": 15629,
-    "size_kb": 992.4
+    "vertices": 15657,
+    "triangles": 19076,
+    "size_kb": 1408.8,
+    "tex_res": "2048x2048"
   }
 }

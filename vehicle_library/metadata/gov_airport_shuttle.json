@@ -4,6 +4,29 @@
   "category": "government",
   "profile": "bus",
   "model_path": "government/gov_airport_shuttle.glb",
+  "lods": {
+    "lod0": {
+      "path": "government/gov_airport_shuttle.glb",
+      "tris": 20426,
+      "verts": 20141,
+      "size_kb": 1720.1,
+      "tex_res": "2048x2048"
+    },
+    "lod1": {
+      "path": "government/lod1/gov_airport_shuttle.glb",
+      "tris": 12524,
+      "verts": 5918,
+      "size_kb": 526.0,
+      "tex_res": "1024x1024"
+    },
+    "lod2": {
+      "path": "government/lod2/gov_airport_shuttle.glb",
+      "tris": 3528,
+      "verts": 1635,
+      "size_kb": 163.6,
+      "tex_res": "512x512"
+    }
+  },
   "dimensions": {
     "width": 2.45,
     "height": 2.95,
@@ -11,51 +34,55 @@
   },
   "mass_kg": 7400,
   "cargo_load_kg": 0,
-  "plate": "KL 07 41",
+  "plate": "KL 07 67",
   "wheels": [
     {
       "name": "Wheel_FL",
       "pos": [
-        -1.0903,
+        -0.882,
         0.5,
-        2.666
+        3.268
       ],
       "radius": 0.5,
       "width": 0.29,
-      "steer": true
+      "steer": true,
+      "extracted_tris": 0
     },
     {
       "name": "Wheel_FR",
       "pos": [
-        1.0903,
+        0.882,
         0.5,
-        2.666
+        3.268
       ],
       "radius": 0.5,
       "width": 0.29,
-      "steer": true
+      "steer": true,
+      "extracted_tris": 0
     },
     {
       "name": "Wheel_RL",
       "pos": [
-        -1.0903,
+        -0.882,
         0.5,
-        -2.58
+        -1.9343
       ],
       "radius": 0.5,
       "width": 0.29,
-      "steer": false
+      "steer": false,
+      "extracted_tris": 0
     },
     {
       "name": "Wheel_RR",
       "pos": [
-        1.0903,
+        0.882,
         0.5,
-        -2.58
+        -1.9343
       ],
       "radius": 0.5,
       "width": 0.29,
-      "steer": false
+      "steer": false,
+      "extracted_tris": 0
     }
   ],
   "wheel_radius": 0.5,
@@ -113,7 +140,9 @@
     "attribution_required": false
   },
   "stats": {
-    "vertices": 19122,
-    "size_kb": 1165.0
+    "vertices": 20141,
+    "triangles": 20426,
+    "size_kb": 1720.1,
+    "tex_res": "2048x2048"
   }
 }

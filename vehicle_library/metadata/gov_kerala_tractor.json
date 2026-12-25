@@ -4,6 +4,29 @@
   "category": "government",
   "profile": "tractor",
   "model_path": "government/gov_kerala_tractor.glb",
+  "lods": {
+    "lod0": {
+      "path": "government/gov_kerala_tractor.glb",
+      "tris": 19424,
+      "verts": 16216,
+      "size_kb": 1455.9,
+      "tex_res": "2048x2048"
+    },
+    "lod1": {
+      "path": "government/lod1/gov_kerala_tractor.glb",
+      "tris": 15548,
+      "verts": 7534,
+      "size_kb": 517.2,
+      "tex_res": "1024x1024"
+    },
+    "lod2": {
+      "path": "government/lod2/gov_kerala_tractor.glb",
+      "tris": 6576,
+      "verts": 2924,
+      "size_kb": 196.1,
+      "tex_res": "512x512"
+    }
+  },
   "dimensions": {
     "width": 1.92,
     "height": 2.38,
@@ -11,51 +34,55 @@
   },
   "mass_kg": 2400,
   "cargo_load_kg": 0,
-  "plate": "KL 07 83",
+  "plate": "KL 07 32",
   "wheels": [
     {
       "name": "Wheel_FL",
       "pos": [
-        -0.8544,
+        -0.75,
         0.52,
-        1.095
+        1.2753
       ],
       "radius": 0.52,
       "width": 0.3,
-      "steer": true
+      "steer": true,
+      "extracted_tris": 0
     },
     {
       "name": "Wheel_FR",
       "pos": [
-        0.8544,
+        0.75,
         0.52,
-        1.095
+        1.2753
       ],
       "radius": 0.52,
       "width": 0.3,
-      "steer": true
+      "steer": true,
+      "extracted_tris": 0
     },
     {
       "name": "Wheel_RL",
       "pos": [
-        -0.8544,
+        -0.75,
         0.52,
-        -1.1315
+        -0.8917
       ],
       "radius": 0.52,
       "width": 0.3,
-      "steer": false
+      "steer": false,
+      "extracted_tris": 0
     },
     {
       "name": "Wheel_RR",
       "pos": [
-        0.8544,
+        0.75,
         0.52,
-        -1.1315
+        -0.8917
       ],
       "radius": 0.52,
       "width": 0.3,
-      "steer": false
+      "steer": false,
+      "extracted_tris": 0
     }
   ],
   "wheel_radius": 0.52,
@@ -111,7 +138,9 @@
     "attribution_required": false
   },
   "stats": {
-    "vertices": 15725,
-    "size_kb": 979.6
+    "vertices": 16216,
+    "triangles": 19424,
+    "size_kb": 1455.9,
+    "tex_res": "2048x2048"
   }
 }

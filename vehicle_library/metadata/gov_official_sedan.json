@@ -4,6 +4,29 @@
   "category": "government",
   "profile": "modern_car",
   "model_path": "government/gov_official_sedan.glb",
+  "lods": {
+    "lod0": {
+      "path": "government/gov_official_sedan.glb",
+      "tris": 21268,
+      "verts": 19346,
+      "size_kb": 1584.0,
+      "tex_res": "2048x2048"
+    },
+    "lod1": {
+      "path": "government/lod1/gov_official_sedan.glb",
+      "tris": 17214,
+      "verts": 12440,
+      "size_kb": 739.9,
+      "tex_res": "1024x1024"
+    },
+    "lod2": {
+      "path": "government/lod2/gov_official_sedan.glb",
+      "tris": 4358,
+      "verts": 1843,
+      "size_kb": 166.4,
+      "tex_res": "512x512"
+    }
+  },
   "dimensions": {
     "width": 1.82,
     "height": 1.507,
@@ -11,51 +34,55 @@
   },
   "mass_kg": 1520,
   "cargo_load_kg": 0,
-  "plate": "KL 07 41",
+  "plate": "KL 07 26",
   "wheels": [
     {
       "name": "Wheel_FL",
       "pos": [
-        -0.8099,
-        0.3,
-        1.395
+        -0.6989,
+        0.3566,
+        1.4131
       ],
-      "radius": 0.3,
-      "width": 0.2,
-      "steer": true
+      "radius": 0.3555,
+      "width": 0.2224,
+      "steer": true,
+      "extracted_tris": 1998
     },
     {
       "name": "Wheel_FR",
       "pos": [
-        0.8099,
-        0.3,
-        1.395
+        0.6998,
+        0.3563,
+        1.4136
       ],
-      "radius": 0.3,
-      "width": 0.2,
-      "steer": true
+      "radius": 0.3555,
+      "width": 0.2327,
+      "steer": true,
+      "extracted_tris": 2056
     },
     {
       "name": "Wheel_RL",
       "pos": [
-        -0.8099,
-        0.3,
-        -1.4415
+        -0.699,
+        0.357,
+        -1.308
       ],
-      "radius": 0.3,
-      "width": 0.2,
-      "steer": false
+      "radius": 0.3561,
+      "width": 0.2218,
+      "steer": false,
+      "extracted_tris": 2028
     },
     {
       "name": "Wheel_RR",
       "pos": [
-        0.8099,
-        0.3,
-        -1.4415
+        0.6992,
+        0.3563,
+        -1.3076
       ],
-      "radius": 0.3,
-      "width": 0.2,
-      "steer": false
+      "radius": 0.3563,
+      "width": 0.233,
+      "steer": false,
+      "extracted_tris": 2000
     }
   ],
   "wheel_radius": 0.3,
@@ -111,7 +138,9 @@
     "attribution_required": false
   },
   "stats": {
-    "vertices": 17171,
-    "size_kb": 1072.6
+    "vertices": 19346,
+    "triangles": 21268,
+    "size_kb": 1584.0,
+    "tex_res": "2048x2048"
   }
 }

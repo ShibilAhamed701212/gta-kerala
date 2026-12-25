@@ -4,6 +4,29 @@
   "category": "retro_cars",
   "profile": "retro_car",
   "model_path": "retro_cars/retro_contessa_classic.glb",
+  "lods": {
+    "lod0": {
+      "path": "retro_cars/retro_contessa_classic.glb",
+      "tris": 21322,
+      "verts": 17982,
+      "size_kb": 1506.8,
+      "tex_res": "2048x2048"
+    },
+    "lod1": {
+      "path": "retro_cars/lod1/retro_contessa_classic.glb",
+      "tris": 16192,
+      "verts": 9620,
+      "size_kb": 615.9,
+      "tex_res": "1024x1024"
+    },
+    "lod2": {
+      "path": "retro_cars/lod2/retro_contessa_classic.glb",
+      "tris": 4052,
+      "verts": 1835,
+      "size_kb": 153.2,
+      "tex_res": "512x512"
+    }
+  },
   "dimensions": {
     "width": 1.72,
     "height": 1.426,
@@ -11,51 +34,55 @@
   },
   "mass_kg": 1140,
   "cargo_load_kg": 0,
-  "plate": "KL 07 59",
+  "plate": "KL 07 92",
   "wheels": [
     {
       "name": "Wheel_FL",
       "pos": [
-        -0.7654,
-        0.31,
-        1.329
+        -0.6548,
+        0.3322,
+        1.2459
       ],
-      "radius": 0.31,
-      "width": 0.19,
-      "steer": true
+      "radius": 0.3322,
+      "width": 0.2035,
+      "steer": true,
+      "extracted_tris": 1222
     },
     {
       "name": "Wheel_FR",
       "pos": [
-        0.7654,
-        0.31,
-        1.329
+        0.6561,
+        0.3343,
+        1.2464
       ],
-      "radius": 0.31,
-      "width": 0.19,
-      "steer": true
+      "radius": 0.3328,
+      "width": 0.2066,
+      "steer": true,
+      "extracted_tris": 1380
     },
     {
       "name": "Wheel_RL",
       "pos": [
-        -0.7654,
-        0.31,
-        -1.3733
+        -0.6546,
+        0.3293,
+        -1.2591
       ],
-      "radius": 0.31,
-      "width": 0.19,
-      "steer": false
+      "radius": 0.3286,
+      "width": 0.2033,
+      "steer": false,
+      "extracted_tris": 1236
     },
     {
       "name": "Wheel_RR",
       "pos": [
-        0.7654,
-        0.31,
-        -1.3733
+        0.6553,
+        0.3328,
+        -1.2574
       ],
-      "radius": 0.31,
-      "width": 0.19,
-      "steer": false
+      "radius": 0.3291,
+      "width": 0.2045,
+      "steer": false,
+      "extracted_tris": 1364
     }
   ],
   "wheel_radius": 0.31,
@@ -111,7 +138,9 @@
     "attribution_required": false
   },
   "stats": {
-    "vertices": 16359,
-    "size_kb": 1025.3
+    "vertices": 17982,
+    "triangles": 21322,
+    "size_kb": 1506.8,
+    "tex_res": "2048x2048"
   }
 }

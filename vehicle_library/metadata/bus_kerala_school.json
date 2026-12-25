@@ -4,6 +4,29 @@
   "category": "buses",
   "profile": "bus",
   "model_path": "buses/bus_kerala_school.glb",
+  "lods": {
+    "lod0": {
+      "path": "buses/bus_kerala_school.glb",
+      "tris": 20226,
+      "verts": 22347,
+      "size_kb": 2032.7,
+      "tex_res": "2048x2048"
+    },
+    "lod1": {
+      "path": "buses/lod1/bus_kerala_school.glb",
+      "tris": 12154,
+      "verts": 5713,
+      "size_kb": 580.9,
+      "tex_res": "1024x1024"
+    },
+    "lod2": {
+      "path": "buses/lod2/bus_kerala_school.glb",
+      "tris": 3460,
+      "verts": 1588,
+      "size_kb": 171.7,
+      "tex_res": "512x512"
+    }
+  },
   "dimensions": {
     "width": 2.4,
     "height": 3.0,
@@ -11,51 +34,55 @@
   },
   "mass_kg": 7200,
   "cargo_load_kg": 0,
-  "plate": "KL 07 28",
+  "plate": "KL 07 82",
   "wheels": [
     {
       "name": "Wheel_FL",
       "pos": [
-        -1.068,
+        -0.9942,
         0.5,
-        2.728
+        3.1132
       ],
       "radius": 0.5,
       "width": 0.29,
-      "steer": true
+      "steer": true,
+      "extracted_tris": 0
     },
     {
       "name": "Wheel_FR",
       "pos": [
-        1.068,
+        0.9942,
         0.5,
-        2.728
+        3.1132
       ],
       "radius": 0.5,
       "width": 0.29,
-      "steer": true
+      "steer": true,
+      "extracted_tris": 0
     },
     {
       "name": "Wheel_RL",
       "pos": [
-        -1.068,
+        -0.9942,
         0.5,
-        -2.64
+        -2.1376
       ],
       "radius": 0.5,
       "width": 0.29,
-      "steer": false
+      "steer": false,
+      "extracted_tris": 0
     },
     {
       "name": "Wheel_RR",
       "pos": [
-        1.068,
+        0.9942,
         0.5,
-        -2.64
+        -2.1376
       ],
       "radius": 0.5,
       "width": 0.29,
-      "steer": false
+      "steer": false,
+      "extracted_tris": 0
     }
   ],
   "wheel_radius": 0.5,
@@ -112,7 +139,9 @@
     "attribution_required": false
   },
   "stats": {
-    "vertices": 21293,
-    "size_kb": 1269.4
+    "vertices": 22347,
+    "triangles": 20226,
+    "size_kb": 2032.7,
+    "tex_res": "2048x2048"
   }
 }

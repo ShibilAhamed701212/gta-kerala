@@ -53,11 +53,31 @@ function locate(point,taluk){
  const [x,y]=point;
  return data.find(f=>!!f.p.t===taluk&&x>=f.w&&x<=f.e&&y>=f.s&&y<=f.n&&f.polys.some(poly=>inside(point,poly[0])&&!poly.slice(1).some(r=>inside(point,r))))?.p
 }
+let profilesData=null,taluksMetaByKey=new Map();
+function talukKey(d,t){return `${d}::${t}`}
+Promise.all([
+ fetch('assets/maps/kerala-profiles.json').then(r=>r.ok?r.json():null).catch(()=>null),
+ fetch('assets/maps/taluks/taluks-meta.json').then(r=>r.ok?r.json():null).catch(()=>null)
+]).then(([prof,tMeta])=>{
+ profilesData=prof;
+ if(tMeta?.taluks)for(const e of tMeta.taluks)taluksMetaByKey.set(talukKey(e.district,e.taluk),e);
+ if(!$('panel').hidden)list();
+ update();
+});
+function archLabelFor(d,t){
+ if(!profilesData)return '';
+ const tp=t?profilesData.taluks?.[talukKey(d,t)]:null;
+ const dp=profilesData.districts?.[d];
+ const ak=tp?.archetype||dp?.archetype;
+ return ak?(profilesData.archetypes?.[ak]?.label||''):'';
+}
 function update(){
  const point=map.getCenter().toArray(),z=map.getZoom(),height=map.queryTerrainElevation(point);
  const p=locate(point,true)||locate(point,false);
  const wide=z<8.4&&!selected;
- $('region').textContent=wide?'India   /   14 districts   /   78 taluks':p?p.d+' district'+(p.approx?' · Approx. boundary':''):'India';
+ const arch=p?archLabelFor(p.d,p.t):'';
+ const tagline=p&&profilesData?.districts?.[p.d]?.tagline?profilesData.districts[p.d].tagline:'';
+ $('region').textContent=wide?'India   /   14 districts   /   78 taluks':p?p.d+' district'+(tagline?' · '+tagline:arch?' · '+arch:'')+(p.approx?' · Approx. boundary':''):'India';
  $('place').textContent=wide?'Kerala':active||p?.t||p?.d||'Beyond Kerala';
  $('coords').textContent=point[1].toFixed(4)+'° N   '+point[0].toFixed(4)+'° E   /   '+(wide?'38,863 km²':(!ready&&!height)||height==null?'—':Math.round(height)+' m ASL');
  $('north').style.transform='rotate('+(-map.getBearing())+'deg)';
@@ -83,7 +103,13 @@ for(const [name,view] of Object.entries(scenes)){
 }
 function choose(f){
  const {d,t,x,y}=f.p;
- if(t){fly({center:[x,y],zoom:12.3,pitch:54,bearing:12});return}
+ if(t){
+  const tp=profilesData?.taluks?.[talukKey(d,t)];
+  const lon=tp?.spawnLon??x,lat=tp?.spawnLat??y;
+  const label=tp?.spawnName||t;
+  fly({center:[lon,lat],zoom:15.4,pitch:58,bearing:18},label);
+  return;
+ }
  selected=d;$('search').value='';list();
  active='';map.setFilter('highlight',['all',district,['==',['get','d'],d]]);
  map.fitBounds([[f.w,f.s],[f.e,f.n]],{padding:Math.min(85,innerWidth*.13),pitch:0,bearing:0,duration:1350});
@@ -105,14 +131,35 @@ function list(){
  function row(label,sub,fn){
   const b=document.createElement('button'),s=document.createElement('span');b.textContent=label;s.textContent=sub;b.append(s);b.onclick=fn;el.append(b)
  }
- if(selected&&!q)row('‹ All districts',selected,()=>{selected='';list()});
+ if(selected&&!q){
+  row('‹ All districts',selected,()=>{selected='';list()});
+  const dTag=profilesData?.districts?.[selected]?.tagline;
+  if(dTag){
+   const note=document.createElement('div');
+   note.style.cssText='font-size:11px;color:#ffd88c;padding:2px 6px 8px;opacity:.92';
+   note.textContent=dTag;
+   el.append(note);
+  }
+ }
  for(const [d,[name,x,y]] of Object.entries(hubs)){
   if(q?name.toLowerCase().includes(q):selected===d)row(name,'City view ↗',()=>fly(camera([x,y,16.7,63,32]),name))
  }
  for(const f of data){
   const {d,t,approx}=f.p;
   if(q?!(t||d).toLowerCase().includes(q):selected?(!t||d!==selected):!!t)continue;
-  row(t||d,t?(approx?'≈ ':'')+(q?d:'Fly ↗'):data.filter(o=>o.p.d===d&&o.p.t).length+' taluks ›',()=>choose(f))
+  if(t){
+   const tm=taluksMetaByKey.get(talukKey(d,t));
+   const tp=profilesData?.taluks?.[talukKey(d,t)];
+   const arch=archLabelFor(d,t);
+   const bldTxt=tm?.stats?.buildings!=null?` · ${tm.stats.buildings} blds`:'';
+   const sub=(approx?'≈ ':'')+(tp?.spawnName?tp.spawnName+' · ':'')+(arch||d)+bldTxt;
+   row(t,sub,()=>choose(f));
+  }else{
+   const arch=archLabelFor(d,'');
+   const tag=profilesData?.districts?.[d]?.tagline;
+   const cnt=data.filter(o=>o.p.d===d&&o.p.t).length;
+   row(d,(tag?tag.split('—')[0].split('&')[0].trim()+' · ':'')+(arch?arch+' · ':'')+cnt+' taluks ›',()=>choose(f));
+  }
  }
  if(q.length>=2){
  const hits=settlements.filter(([n])=>n.toLowerCase().includes(q)).sort((a,b)=>a[0].toLowerCase().indexOf(q)-b[0].toLowerCase().indexOf(q))

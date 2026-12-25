@@ -4,6 +4,29 @@
   "category": "emergency",
   "profile": "emergency",
   "model_path": "emergency/emerg_kerala_police_car.glb",
+  "lods": {
+    "lod0": {
+      "path": "emergency/emerg_kerala_police_car.glb",
+      "tris": 20318,
+      "verts": 19139,
+      "size_kb": 1559.4,
+      "tex_res": "2048x2048"
+    },
+    "lod1": {
+      "path": "emergency/lod1/emerg_kerala_police_car.glb",
+      "tris": 13304,
+      "verts": 6371,
+      "size_kb": 513.5,
+      "tex_res": "1024x1024"
+    },
+    "lod2": {
+      "path": "emergency/lod2/emerg_kerala_police_car.glb",
+      "tris": 4278,
+      "verts": 1949,
+      "size_kb": 167.7,
+      "tex_res": "512x512"
+    }
+  },
   "dimensions": {
     "width": 1.78,
     "height": 1.62,
@@ -11,51 +34,55 @@
   },
   "mass_kg": 1420,
   "cargo_load_kg": 0,
-  "plate": "KL 07 83",
+  "plate": "KL 07 75",
   "wheels": [
     {
       "name": "Wheel_FL",
       "pos": [
-        -0.7921,
+        -0.6725,
         0.36,
-        1.305
+        1.2759
       ],
       "radius": 0.36,
       "width": 0.23,
-      "steer": true
+      "steer": true,
+      "extracted_tris": 0
     },
     {
       "name": "Wheel_FR",
       "pos": [
-        0.7921,
+        0.6725,
         0.36,
-        1.305
+        1.2759
       ],
       "radius": 0.36,
       "width": 0.23,
-      "steer": true
+      "steer": true,
+      "extracted_tris": 0
     },
     {
       "name": "Wheel_RL",
       "pos": [
-        -0.7921,
+        -0.6725,
         0.36,
-        -1.3485
+        -1.3285
       ],
       "radius": 0.36,
       "width": 0.23,
-      "steer": false
+      "steer": false,
+      "extracted_tris": 0
     },
     {
       "name": "Wheel_RR",
       "pos": [
-        0.7921,
+        0.6725,
         0.36,
-        -1.3485
+        -1.3285
       ],
       "radius": 0.36,
       "width": 0.23,
-      "steer": false
+      "steer": false,
+      "extracted_tris": 0
     }
   ],
   "wheel_radius": 0.36,
@@ -112,7 +139,9 @@
     "attribution_required": false
   },
   "stats": {
-    "vertices": 18314,
-    "size_kb": 1118.3
+    "vertices": 19139,
+    "triangles": 20318,
+    "size_kb": 1559.4,
+    "tex_res": "2048x2048"
   }
 }

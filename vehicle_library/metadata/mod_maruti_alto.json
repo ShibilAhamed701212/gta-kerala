@@ -4,6 +4,29 @@
   "category": "modern_cars",
   "profile": "modern_car",
   "model_path": "modern_cars/mod_maruti_alto.glb",
+  "lods": {
+    "lod0": {
+      "path": "modern_cars/mod_maruti_alto.glb",
+      "tris": 20358,
+      "verts": 15164,
+      "size_kb": 1152.1,
+      "tex_res": "2048x2048"
+    },
+    "lod1": {
+      "path": "modern_cars/lod1/mod_maruti_alto.glb",
+      "tris": 15040,
+      "verts": 7348,
+      "size_kb": 484.9,
+      "tex_res": "1024x1024"
+    },
+    "lod2": {
+      "path": "modern_cars/lod2/mod_maruti_alto.glb",
+      "tris": 5072,
+      "verts": 2383,
+      "size_kb": 167.9,
+      "tex_res": "512x512"
+    }
+  },
   "dimensions": {
     "width": 1.5,
     "height": 1.48,
@@ -11,51 +34,55 @@
   },
   "mass_kg": 725,
   "cargo_load_kg": 0,
-  "plate": "KL 07 21",
+  "plate": "KL 07 42",
   "wheels": [
     {
       "name": "Wheel_FL",
       "pos": [
-        -0.6675,
+        -0.6648,
         0.3,
-        1.035
+        1.2006
       ],
       "radius": 0.3,
       "width": 0.2,
-      "steer": true
+      "steer": true,
+      "extracted_tris": 0
     },
     {
       "name": "Wheel_FR",
       "pos": [
-        0.6675,
+        0.6648,
         0.3,
-        1.035
+        1.2006
       ],
       "radius": 0.3,
       "width": 0.2,
-      "steer": true
+      "steer": true,
+      "extracted_tris": 0
     },
     {
       "name": "Wheel_RL",
       "pos": [
-        -0.6675,
+        -0.6648,
         0.3,
-        -1.0695
+        -1.1792
       ],
       "radius": 0.3,
       "width": 0.2,
-      "steer": false
+      "steer": false,
+      "extracted_tris": 0
     },
     {
       "name": "Wheel_RR",
       "pos": [
-        0.6675,
+        0.6648,
         0.3,
-        -1.0695
+        -1.1792
       ],
       "radius": 0.3,
       "width": 0.2,
-      "steer": false
+      "steer": false,
+      "extracted_tris": 0
     }
   ],
   "wheel_radius": 0.3,
@@ -111,7 +138,9 @@
     "attribution_required": false
   },
   "stats": {
-    "vertices": 14399,
-    "size_kb": 929.5
+    "vertices": 15164,
+    "triangles": 20358,
+    "size_kb": 1152.1,
+    "tex_res": "2048x2048"
   }
 }

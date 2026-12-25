@@ -4,6 +4,29 @@
   "category": "motorcycles",
   "profile": "scooter",
   "model_path": "motorcycles/moto_honda_activa.glb",
+  "lods": {
+    "lod0": {
+      "path": "motorcycles/moto_honda_activa.glb",
+      "tris": 18294,
+      "verts": 15829,
+      "size_kb": 1504.6,
+      "tex_res": "2048x2048"
+    },
+    "lod1": {
+      "path": "motorcycles/lod1/moto_honda_activa.glb",
+      "tris": 11710,
+      "verts": 5606,
+      "size_kb": 480.0,
+      "tex_res": "1024x1024"
+    },
+    "lod2": {
+      "path": "motorcycles/lod2/moto_honda_activa.glb",
+      "tris": 3326,
+      "verts": 1568,
+      "size_kb": 147.4,
+      "tex_res": "512x512"
+    }
+  },
   "dimensions": {
     "width": 0.72,
     "height": 1.14,
@@ -11,29 +34,31 @@
   },
   "mass_kg": 109,
   "cargo_load_kg": 0,
-  "plate": "KL 07 92",
+  "plate": "KL 07 39",
   "wheels": [
     {
       "name": "Wheel_F",
       "pos": [
         0.0,
         0.23,
-        0.6222
+        0.669
       ],
       "radius": 0.23,
       "width": 0.1,
-      "steer": true
+      "steer": true,
+      "extracted_tris": 0
     },
     {
       "name": "Wheel_R",
       "pos": [
         0.0,
         0.23,
-        -0.6039
+        -0.5945
       ],
       "radius": 0.23,
       "width": 0.1,
-      "steer": false
+      "steer": false,
+      "extracted_tris": 0
     }
   ],
   "wheel_radius": 0.23,
@@ -87,7 +112,9 @@
     "attribution_required": false
   },
   "stats": {
-    "vertices": 15801,
-    "size_kb": 991.2
+    "vertices": 15829,
+    "triangles": 18294,
+    "size_kb": 1504.6,
+    "tex_res": "2048x2048"
   }
 }

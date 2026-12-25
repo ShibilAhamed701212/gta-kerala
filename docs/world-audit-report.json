@@ -1,0 +1,530 @@
+{
+  "generatedAt": "2026-12-25T10:35:45.674Z",
+  "zonesAudited": [
+    "fort_kochi",
+    "mattancherry",
+    "ernakulam_market",
+    "panampilly_nagar"
+  ],
+  "summary": {
+    "totalChecks": 9,
+    "passed": 9,
+    "failed": 0
+  },
+  "checks": [
+    {
+      "module": "coordinates",
+      "passed": true,
+      "zonesChecked": 4,
+      "maxMercatorErrM": 1.606e-9,
+      "maxRoundTripM": 3.452e-9,
+      "maxTileSeamErrM": 2.274e-13,
+      "errors": []
+    },
+    {
+      "module": "terrain",
+      "passed": true,
+      "zones": [
+        {
+          "zoneId": "fort_kochi",
+          "tilesLoaded": 4,
+          "minM": 0.57,
+          "meanM": 9.67,
+          "maxM": 20.45,
+          "maxSlope": 0.724,
+          "badNormals": 0
+        },
+        {
+          "zoneId": "mattancherry",
+          "tilesLoaded": 1,
+          "minM": 0,
+          "meanM": 6.15,
+          "maxM": 16.01,
+          "maxSlope": 1.379,
+          "badNormals": 0
+        },
+        {
+          "zoneId": "ernakulam_market",
+          "tilesLoaded": 1,
+          "minM": 0,
+          "meanM": 7.93,
+          "maxM": 19.5,
+          "maxSlope": 0.31,
+          "badNormals": 0
+        },
+        {
+          "zoneId": "panampilly_nagar",
+          "tilesLoaded": 2,
+          "minM": 2.97,
+          "meanM": 6.85,
+          "maxM": 11.37,
+          "maxSlope": 0.174,
+          "badNormals": 0
+        }
+      ],
+      "errors": []
+    },
+    {
+      "module": "building-footprints",
+      "passed": true,
+      "totals": {
+        "totalVerified": 6457,
+        "totalNonRect": 1939,
+        "totalWithHoles": 3,
+        "totalInvalid": 0
+      },
+      "zones": [
+        {
+          "zoneId": "fort_kochi",
+          "buildings": 1851,
+          "nonRectangularFootprints": 584,
+          "courtyardMultipolygons": 1,
+          "verifiedHeightCount": 26,
+          "inferredAttrCount": 1850,
+          "invalidCount": 0,
+          "missingProvenance": 0
+        },
+        {
+          "zoneId": "mattancherry",
+          "buildings": 1170,
+          "nonRectangularFootprints": 390,
+          "courtyardMultipolygons": 1,
+          "verifiedHeightCount": 1,
+          "inferredAttrCount": 1170,
+          "invalidCount": 0,
+          "missingProvenance": 0
+        },
+        {
+          "zoneId": "ernakulam_market",
+          "buildings": 1139,
+          "nonRectangularFootprints": 375,
+          "courtyardMultipolygons": 1,
+          "verifiedHeightCount": 24,
+          "inferredAttrCount": 1137,
+          "invalidCount": 0,
+          "missingProvenance": 0
+        },
+        {
+          "zoneId": "panampilly_nagar",
+          "buildings": 2297,
+          "nonRectangularFootprints": 590,
+          "courtyardMultipolygons": 0,
+          "verifiedHeightCount": 308,
+          "inferredAttrCount": 2285,
+          "invalidCount": 0,
+          "missingProvenance": 0
+        }
+      ],
+      "errors": []
+    },
+    {
+      "module": "building-foundations",
+      "passed": true,
+      "totals": {
+        "totalFloating": 0,
+        "totalTerrainCuts": 0
+      },
+      "zones": [
+        {
+          "zoneId": "fort_kochi",
+          "checked": 1851,
+          "floating": 0,
+          "terrainCuts": 0,
+          "maxSlopeM": 7.03
+        },
+        {
+          "zoneId": "mattancherry",
+          "checked": 1170,
+          "floating": 0,
+          "terrainCuts": 0,
+          "maxSlopeM": 8.48
+        },
+        {
+          "zoneId": "ernakulam_market",
+          "checked": 1139,
+          "floating": 0,
+          "terrainCuts": 0,
+          "maxSlopeM": 15.81
+        },
+        {
+          "zoneId": "panampilly_nagar",
+          "checked": 2297,
+          "floating": 0,
+          "terrainCuts": 0,
+          "maxSlopeM": 12.94
+        }
+      ],
+      "errors": []
+    },
+    {
+      "module": "building-collisions",
+      "passed": true,
+      "totals": {
+        "totalOverlaps": 0
+      },
+      "zones": [
+        {
+          "zoneId": "fort_kochi",
+          "buildings": 1851,
+          "overlaps": 0
+        },
+        {
+          "zoneId": "mattancherry",
+          "buildings": 1170,
+          "overlaps": 0
+        },
+        {
+          "zoneId": "ernakulam_market",
+          "buildings": 1139,
+          "overlaps": 0
+        },
+        {
+          "zoneId": "panampilly_nagar",
+          "buildings": 2297,
+          "overlaps": 0
+        }
+      ],
+      "errors": []
+    },
+    {
+      "module": "road-clearance",
+      "passed": true,
+      "totals": {
+        "totalRoadIntersections": 0
+      },
+      "zones": [
+        {
+          "zoneId": "fort_kochi",
+          "roadsChecked": 1439,
+          "buildingsChecked": 1851,
+          "roadIntersections": 0
+        },
+        {
+          "zoneId": "mattancherry",
+          "roadsChecked": 715,
+          "buildingsChecked": 1170,
+          "roadIntersections": 0
+        },
+        {
+          "zoneId": "ernakulam_market",
+          "roadsChecked": 606,
+          "buildingsChecked": 1139,
+          "roadIntersections": 0
+        },
+        {
+          "zoneId": "panampilly_nagar",
+          "roadsChecked": 1727,
+          "buildingsChecked": 2297,
+          "roadIntersections": 0
+        }
+      ],
+      "errors": []
+    },
+    {
+      "module": "waterways",
+      "passed": true,
+      "totals": {
+        "totalSubmerged": 0
+      },
+      "zones": [
+        {
+          "zoneId": "fort_kochi",
+          "waterBodies": 9,
+          "submergedBuildings": 0,
+          "badLevels": 0
+        },
+        {
+          "zoneId": "mattancherry",
+          "waterBodies": 7,
+          "submergedBuildings": 0,
+          "badLevels": 0
+        },
+        {
+          "zoneId": "ernakulam_market",
+          "waterBodies": 6,
+          "submergedBuildings": 0,
+          "badLevels": 0
+        },
+        {
+          "zoneId": "panampilly_nagar",
+          "waterBodies": 3,
+          "submergedBuildings": 0,
+          "badLevels": 0
+        }
+      ],
+      "errors": []
+    },
+    {
+      "module": "architecture",
+      "passed": true,
+      "zones": [
+        {
+          "zoneId": "fort_kochi",
+          "buildings": 1851,
+          "pitchedRoofs": 1834,
+          "flatRoofs": 17,
+          "modernSharePct": 0.1,
+          "commercialSharePct": 4.1,
+          "heritageSharePct": 97.2,
+          "missingComponents": 0,
+          "nonFinite": 0,
+          "badUV": 0,
+          "badSlots": 0,
+          "byFamily": {
+            "terminal": 1,
+            "heritage_warehouse": 82,
+            "school": 32,
+            "church": 6,
+            "heritage_shophouse": 68,
+            "tea": 3,
+            "mosque": 2,
+            "traditional": 1100,
+            "heritage_colonial": 539,
+            "gov_office": 3,
+            "office": 3,
+            "clinic": 7,
+            "bakery": 2,
+            "temple": 1,
+            "nalukettu": 1,
+            "flats": 1
+          }
+        },
+        {
+          "zoneId": "mattancherry",
+          "buildings": 1170,
+          "pitchedRoofs": 1159,
+          "flatRoofs": 11,
+          "modernSharePct": 0,
+          "commercialSharePct": 52.2,
+          "heritageSharePct": 98.1,
+          "missingComponents": 0,
+          "nonFinite": 0,
+          "badUV": 0,
+          "badSlots": 0,
+          "byFamily": {
+            "heritage_warehouse": 131,
+            "school": 17,
+            "gov_office": 2,
+            "temple": 2,
+            "church": 1,
+            "mosque": 1,
+            "clinic": 2,
+            "heritage_shophouse": 610,
+            "nalukettu": 1,
+            "traditional": 220,
+            "heritage_colonial": 182,
+            "tea": 1
+          }
+        },
+        {
+          "zoneId": "ernakulam_market",
+          "buildings": 1139,
+          "pitchedRoofs": 517,
+          "flatRoofs": 622,
+          "modernSharePct": 16,
+          "commercialSharePct": 75.2,
+          "heritageSharePct": 0.5,
+          "missingComponents": 0,
+          "nonFinite": 0,
+          "badUV": 0,
+          "badSlots": 0,
+          "byFamily": {
+            "market_hall": 2,
+            "shop": 622,
+            "school": 42,
+            "office": 83,
+            "flats": 137,
+            "gov_office": 3,
+            "mall": 2,
+            "lodge": 19,
+            "warehouse": 2,
+            "clinic": 29,
+            "tea": 82,
+            "church": 2,
+            "mosque": 2,
+            "modern": 45,
+            "temple": 1,
+            "bakery": 60,
+            "heritage_colonial": 1,
+            "kiosk": 5
+          }
+        },
+        {
+          "zoneId": "panampilly_nagar",
+          "buildings": 2297,
+          "pitchedRoofs": 416,
+          "flatRoofs": 1881,
+          "modernSharePct": 68.3,
+          "commercialSharePct": 22.8,
+          "heritageSharePct": 6,
+          "missingComponents": 0,
+          "nonFinite": 0,
+          "badUV": 0,
+          "badSlots": 0,
+          "byFamily": {
+            "warehouse": 11,
+            "school": 15,
+            "office": 150,
+            "flats": 226,
+            "temple": 5,
+            "lodge": 13,
+            "clinic": 25,
+            "gov_office": 3,
+            "shop": 331,
+            "church": 3,
+            "market_hall": 5,
+            "mall": 4,
+            "modern_villa": 529,
+            "tea": 16,
+            "traditional": 130,
+            "modern": 813,
+            "bakery": 5,
+            "kiosk": 13
+          }
+        }
+      ],
+      "errors": []
+    },
+    {
+      "module": "locality",
+      "passed": true,
+      "kochiZonesChecked": 4,
+      "districtHubsChecked": 14,
+      "zoneResults": [
+        {
+          "zoneId": "fort_kochi",
+          "expected": "Fort Kochi",
+          "resolved": "Fort Kochi",
+          "district": "Ernakulam",
+          "taluk": "Kochi",
+          "ok": true
+        },
+        {
+          "zoneId": "mattancherry",
+          "expected": "Mattancherry & Jew Town",
+          "resolved": "Mattancherry & Jew Town",
+          "district": "Ernakulam",
+          "taluk": "Kochi",
+          "ok": true
+        },
+        {
+          "zoneId": "ernakulam_market",
+          "expected": "Ernakulam Market & Broadway",
+          "resolved": "Ernakulam Market & Broadway",
+          "district": "Ernakulam",
+          "taluk": "Kanayannur",
+          "ok": true
+        },
+        {
+          "zoneId": "panampilly_nagar",
+          "expected": "Panampilly Nagar",
+          "resolved": "Panampilly Nagar",
+          "district": "Ernakulam",
+          "taluk": "Kanayannur",
+          "ok": true
+        }
+      ],
+      "hubResults": [
+        {
+          "expectedDist": "Thiruvananthapuram",
+          "resolvedDist": "Thiruvananthapuram",
+          "taluk": "Thiruvananthapuram",
+          "locality": "Valiyashala",
+          "ok": true
+        },
+        {
+          "expectedDist": "Kollam",
+          "resolvedDist": "Kollam",
+          "taluk": "Kollam",
+          "locality": "Kangapuzhakadavu",
+          "ok": true
+        },
+        {
+          "expectedDist": "Pathanamthitta",
+          "resolvedDist": "Pathanamthitta",
+          "taluk": "Kozhenchery",
+          "locality": "Pattanamtitta",
+          "ok": true
+        },
+        {
+          "expectedDist": "Alappuzha",
+          "resolvedDist": "Alappuzha",
+          "taluk": "Ambalappuzha",
+          "locality": "Udayanagar",
+          "ok": true
+        },
+        {
+          "expectedDist": "Kottayam",
+          "resolvedDist": "Kottayam",
+          "taluk": "Kottayam",
+          "locality": "Tirunakkara",
+          "ok": true
+        },
+        {
+          "expectedDist": "Idukki",
+          "resolvedDist": "Idukki",
+          "taluk": "Thodupuzha",
+          "locality": "Todupuzha",
+          "ok": true
+        },
+        {
+          "expectedDist": "Ernakulam",
+          "resolvedDist": "Ernakulam",
+          "taluk": "Kanayannur",
+          "locality": "Pullepadi",
+          "ok": true
+        },
+        {
+          "expectedDist": "Thrissur",
+          "resolvedDist": "Thrissur",
+          "taluk": "Thrissur",
+          "locality": "Kokkala",
+          "ok": true
+        },
+        {
+          "expectedDist": "Palakkad",
+          "resolvedDist": "Palakkad",
+          "taluk": "Palakkad",
+          "locality": null,
+          "ok": true
+        },
+        {
+          "expectedDist": "Malappuram",
+          "resolvedDist": "Malappuram",
+          "taluk": "Ernad",
+          "locality": "Civil Station",
+          "ok": true
+        },
+        {
+          "expectedDist": "Kozhikode",
+          "resolvedDist": "Kozhikode",
+          "taluk": "Kozhikode",
+          "locality": null,
+          "ok": true
+        },
+        {
+          "expectedDist": "Wayanad",
+          "resolvedDist": "Wayanad",
+          "taluk": "Vythiri",
+          "locality": "Kalpatta",
+          "ok": true
+        },
+        {
+          "expectedDist": "Kannur",
+          "resolvedDist": "Kannur",
+          "taluk": "Kannur",
+          "locality": "Tavakkara",
+          "ok": true
+        },
+        {
+          "expectedDist": "Kasaragod",
+          "resolvedDist": "Kasaragod",
+          "taluk": "Kasaragod",
+          "locality": "Pwd",
+          "ok": true
+        }
+      ],
+      "errors": []
+    }
+  ]
+}

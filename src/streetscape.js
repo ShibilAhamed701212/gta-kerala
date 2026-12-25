@@ -39,7 +39,7 @@ export function orient(h,obs,segment){
  if(score<best){best=score;h.streetFace=i;h.market=/market|bazaar|bazar|shopping/i.test(hit.road.name||"")&&hit.dist-hit.w<10}
  }
 }
-export function fittings(points,b,obs,{segment,ground,clear,prop}){
+export function fittings(points,b,obs,{segment,ground,clear,prop,glbProp}){
  const steel=0x565e5c,ivory=0xe1d6bb,yellow=0xc99228
  for(const [x,z,k] of points){
  const hit=nearest(x,z,obs,segment)
@@ -85,12 +85,15 @@ export function fittings(points,b,obs,{segment,ground,clear,prop}){
  pipe(0,0,base-.1,base+.88,.264,0x36624b,12);pipe(0,0,base+.84,base+.94,.295,steel,12)
  }else if(k.includes('parking')){
  if(k==='parking'){
+ if(glbProp){glbProp('sign_noparking',[X,base,Y],angle);continue}
  pipe(0,0,base-.18,base+2.44,.047,steel)
  box('metal',-.31,.31,base+1.87,base+2.52,-.055,.05,0x184372)
  panel('trim',-.12,-.056,base+1.98,base+2.41,.055,ivory)
  for(const y of [2.17,2.35])panel('trim',-.06,.13,base+y,base+y+.06,.055,ivory)
  panel('trim',.08,.14,base+2.21,base+2.35,.055,ivory)
  }else cycle(b,v,box,base,k==='motorcycle_parking')
+ }else if(k==='stop'&&glbProp){
+ glbProp('sign_stop',[X,base,Y],angle)
  }else if(k==='auto_stand'){
  // Kerala Auto-Rickshaw stand signpost & shade pole
  pipe(0,0,base-.24,base+2.75,.052,0xf5af14)
@@ -108,6 +111,8 @@ export function fittings(points,b,obs,{segment,ground,clear,prop}){
  prop('fruit',v(.42,base+.80,-.08),angle+.8)
  }else{
  const lamp=k==='street_lamp',power=k==='transformer'
+ if(glbProp&&lamp){glbProp('lamp_single',[X,base,Y],angle);continue}
+ if(glbProp&&k==='traffic_signals'){glbProp('traffic_light',[X,base,Y],angle);continue}
  pipe(0,0,base-.31,base+(lamp?6.22:power?5.4:3.3),.069,steel)
  if(lamp){
  box('metal',-.045,.045,base+6.15,base+6.22,0,1.57,steel)

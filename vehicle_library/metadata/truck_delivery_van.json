@@ -4,6 +4,29 @@
   "category": "trucks",
   "profile": "truck",
   "model_path": "trucks/truck_delivery_van.glb",
+  "lods": {
+    "lod0": {
+      "path": "trucks/truck_delivery_van.glb",
+      "tris": 20442,
+      "verts": 18092,
+      "size_kb": 1363.8,
+      "tex_res": "2048x2048"
+    },
+    "lod1": {
+      "path": "trucks/lod1/truck_delivery_van.glb",
+      "tris": 16226,
+      "verts": 10708,
+      "size_kb": 610.5,
+      "tex_res": "1024x1024"
+    },
+    "lod2": {
+      "path": "trucks/lod2/truck_delivery_van.glb",
+      "tris": 4618,
+      "verts": 2134,
+      "size_kb": 157.0,
+      "tex_res": "512x512"
+    }
+  },
   "dimensions": {
     "width": 1.82,
     "height": 2.05,
@@ -11,51 +34,55 @@
   },
   "mass_kg": 1850,
   "cargo_load_kg": 900,
-  "plate": "KL 07 54",
+  "plate": "KL 07 17",
   "wheels": [
     {
       "name": "Wheel_FL",
       "pos": [
-        -0.8099,
-        0.46,
-        1.364
+        -0.6322,
+        0.3612,
+        1.3541
       ],
-      "radius": 0.46,
-      "width": 0.26,
-      "steer": true
+      "radius": 0.38,
+      "width": 0.2103,
+      "steer": true,
+      "extracted_tris": 1624
     },
     {
       "name": "Wheel_FR",
       "pos": [
-        0.8099,
-        0.46,
-        1.364
+        0.6343,
+        0.3614,
+        1.3545
       ],
-      "radius": 0.46,
-      "width": 0.26,
-      "steer": true
+      "radius": 0.378,
+      "width": 0.208,
+      "steer": true,
+      "extracted_tris": 1590
     },
     {
       "name": "Wheel_RL",
       "pos": [
-        -0.8099,
-        0.46,
-        -1.32
+        -0.6321,
+        0.3615,
+        -1.4799
       ],
-      "radius": 0.46,
-      "width": 0.26,
-      "steer": false
+      "radius": 0.3818,
+      "width": 0.2092,
+      "steer": false,
+      "extracted_tris": 1554
     },
     {
       "name": "Wheel_RR",
       "pos": [
-        0.8099,
-        0.46,
-        -1.32
+        0.6338,
+        0.3607,
+        -1.4793
       ],
-      "radius": 0.46,
-      "width": 0.26,
-      "steer": false
+      "radius": 0.3806,
+      "width": 0.2063,
+      "steer": false,
+      "extracted_tris": 1620
     }
   ],
   "wheel_radius": 0.46,
@@ -113,7 +140,9 @@
     "attribution_required": false
   },
   "stats": {
-    "vertices": 16495,
-    "size_kb": 1009.5
+    "vertices": 18092,
+    "triangles": 20442,
+    "size_kb": 1363.8,
+    "tex_res": "2048x2048"
   }
 }

@@ -4,6 +4,29 @@
   "category": "motorcycles",
   "profile": "motorcycle",
   "model_path": "motorcycles/moto_re_classic.glb",
+  "lods": {
+    "lod0": {
+      "path": "motorcycles/moto_re_classic.glb",
+      "tris": 19038,
+      "verts": 18235,
+      "size_kb": 2029.1,
+      "tex_res": "2048x2048"
+    },
+    "lod1": {
+      "path": "motorcycles/lod1/moto_re_classic.glb",
+      "tris": 11768,
+      "verts": 5512,
+      "size_kb": 585.4,
+      "tex_res": "1024x1024"
+    },
+    "lod2": {
+      "path": "motorcycles/lod2/moto_re_classic.glb",
+      "tris": 3154,
+      "verts": 1330,
+      "size_kb": 167.2,
+      "tex_res": "512x512"
+    }
+  },
   "dimensions": {
     "width": 0.82,
     "height": 1.12,
@@ -11,29 +34,31 @@
   },
   "mass_kg": 198,
   "cargo_load_kg": 0,
-  "plate": "KL 07 19",
+  "plate": "KL 07 42",
   "wheels": [
     {
       "name": "Wheel_F",
       "pos": [
         0.0,
         0.31,
-        0.7344
+        0.7432
       ],
       "radius": 0.31,
       "width": 0.11,
-      "steer": true
+      "steer": true,
+      "extracted_tris": 0
     },
     {
       "name": "Wheel_R",
       "pos": [
         0.0,
         0.31,
-        -0.7128
+        -0.7495
       ],
       "radius": 0.31,
       "width": 0.11,
-      "steer": false
+      "steer": false,
+      "extracted_tris": 0
     }
   ],
   "wheel_radius": 0.31,
@@ -88,7 +113,9 @@
     "attribution_required": false
   },
   "stats": {
-    "vertices": 18207,
-    "size_kb": 1137.4
+    "vertices": 18235,
+    "triangles": 19038,
+    "size_kb": 2029.1,
+    "tex_res": "2048x2048"
   }
 }

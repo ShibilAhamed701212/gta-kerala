@@ -4,6 +4,29 @@
   "category": "autos",
   "profile": "auto",
   "model_path": "autos/auto_bajaj_compact.glb",
+  "lods": {
+    "lod0": {
+      "path": "autos/auto_bajaj_compact.glb",
+      "tris": 19480,
+      "verts": 18324,
+      "size_kb": 1516.4,
+      "tex_res": "2048x2048"
+    },
+    "lod1": {
+      "path": "autos/lod1/auto_bajaj_compact.glb",
+      "tris": 16214,
+      "verts": 7855,
+      "size_kb": 576.2,
+      "tex_res": "1024x1024"
+    },
+    "lod2": {
+      "path": "autos/lod2/auto_bajaj_compact.glb",
+      "tris": 7980,
+      "verts": 3537,
+      "size_kb": 238.0,
+      "tex_res": "512x512"
+    }
+  },
   "dimensions": {
     "width": 1.286,
     "height": 1.76,
@@ -11,40 +34,43 @@
   },
   "mass_kg": 370,
   "cargo_load_kg": 0,
-  "plate": "KL 07 77",
+  "plate": "KL 07 10",
   "wheels": [
     {
       "name": "Wheel_F",
       "pos": [
         0.0,
         0.22,
-        0.8908
+        1.0537
       ],
       "radius": 0.22,
       "width": 0.14,
-      "steer": true
+      "steer": true,
+      "extracted_tris": 0
     },
     {
       "name": "Wheel_RL",
       "pos": [
-        -0.5658,
+        -0.553,
         0.22,
-        -0.8122
+        -0.8762
       ],
       "radius": 0.22,
       "width": 0.14,
-      "steer": false
+      "steer": false,
+      "extracted_tris": 0
     },
     {
       "name": "Wheel_RR",
       "pos": [
-        0.5658,
+        0.553,
         0.22,
-        -0.8122
+        -0.8762
       ],
       "radius": 0.22,
       "width": 0.14,
-      "steer": false
+      "steer": false,
+      "extracted_tris": 0
     }
   ],
   "wheel_radius": 0.22,
@@ -98,7 +124,9 @@
     "attribution_required": false
   },
   "stats": {
-    "vertices": 18220,
-    "size_kb": 1109.9
+    "vertices": 18324,
+    "triangles": 19480,
+    "size_kb": 1516.4,
+    "tex_res": "2048x2048"
   }
 }

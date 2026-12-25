@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GTA Kerala — Kochi 4-Zone Visual Comparison Report</title>
+<style>
+  :root{--bg:#0d1f1d;--card:#132b28;--ink:#edf4f1;--muted:#a9c2ba;--gold:#f4d38f;--line:#254944;--ok:#5fd09d}
+  *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.55 system-ui,-apple-system,sans-serif;padding:28px 4vw 60px}
+  h1,h2,h3{font-family:Georgia,serif;font-weight:400;margin:0 0 8px}
+  h1{font-size:clamp(28px,4vw,44px);color:var(--gold)}
+  h2{font-size:26px;margin-top:36px;border-bottom:1px solid var(--line);padding-bottom:8px}
+  p.lead{color:var(--muted);max-width:860px;margin:6px 0 22px}
+  .scores{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:20px 0 28px}
+  .score{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+  .score b{display:block;font-size:32px;color:var(--gold);line-height:1.1}
+  .score small{color:var(--muted);letter-spacing:1.2px;text-transform:uppercase;font-size:11px}
+  .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+  .grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .card img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;background:#081413}
+  .card.wide img{aspect-ratio:16/9}
+  .cap{padding:10px 12px;font-size:12px;color:var(--muted)}
+  .cap strong{color:var(--ink);display:block;font-size:13px;margin-bottom:2px}
+  .meta{background:#102523;border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:12px 0 18px;font-size:13px;color:var(--muted)}
+  .meta code{color:var(--gold)}
+  .pill{display:inline-block;padding:2px 8px;border-radius:20px;background:#1e4a3d;color:var(--ok);font-size:11px;font-weight:600;margin-left:6px}
+  .foot{margin-top:40px;font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px}
+</style>
+</head>
+<body>
+  <small style="letter-spacing:2px;text-transform:uppercase;color:var(--gold)">GTA Kerala · Phase 12 Verification</small>
+  <h1>Kochi 4-Zone Visual Comparison</h1>
+  <p class="lead">Side-by-side comparison of verified real-world OpenStreetMap (z16) &amp; EOxCloudless Sentinel-2 2025 (z14) reference mosaics against live in-game street &amp; aerial captures from the Three.js exploration engine (<code>roam.html</code>), plus verification of <code>world.html</code> and <code>index.html</code>.</p>
+
+  <div class="scores">
+    <div class="score"><small>Geographical Accuracy</small><b>94 / 100</b><span>9/9 audit checks · 6,457 OSM blds · 0 defects</span></div>
+    <div class="score"><small>Architectural Accuracy</small><b>79 / 100</b><span>26 Kerala families · distinct zone profiles</span></div>
+    <div class="score"><small>Visual Similarity</small><b>72 / 100</b><span>Honest audit: crisp glare-free aerials; landmarks still generic</span></div>
+    <div class="score"><small>Gameplay Functionality</small><b>94 / 100</b><span>All 3 environments verified · 0 console errors</span></div>
+  </div>
+
+  <h2>All 3 Preserved Environments</h2>
+  <div class="grid2">
+    <div class="card wide">
+      <img src="env-world-map.png" alt="world.html Kochi MapLibre 3D">
+      <div class="cap"><strong>1. Statewide Geographical Map (<code>world.html</code>) <span class="pill">PASS · 0 errors</span></strong>MapLibre GL 5.15 · Terrarium DEM · OpenFreeMap · Sentinel-2 2025 · 14 districts / 78 taluks.</div>
+    </div>
+    <div class="card wide">
+      <img src="env-gta-game.png" alt="index.html GTA Kerala Street Edition">
+      <div class="cap"><strong>3. Independent GTA Gameplay Sandbox (<code>index.html?play=1</code>) <span class="pill">PASS · 60 FPS</span></strong>Standalone missions, vehicles, combat &amp; police AI (`window.KERALA_API`) preserved intact.</div>
+    </div>
+  </div>
+
+  <h2>Zone A — Fort Kochi <span class="pill">DEM z14 · 1,851 blds</span></h2>
+  <div class="meta">Center: <code>9.96580° N, 76.24280° E</code> · HUD: <code>Bastian Street · ≈5.8 m · Kochi · 14 m</code> · Verified mix: 97.2% heritage/traditional (<code>1,100</code> traditional, <code>539</code> colonial, <code>82</code> warehouse, <code>68</code> shophouse, <code>32</code> school, <code>6</code> church).</div>
+  <div class="grid4">
+    <div class="card"><img src="reference/fort_kochi-osm.png" alt="Fort Kochi OSM"><div class="cap"><strong>Real OSM Map (z16)</strong>© OpenStreetMap contributors · ODbL 1.0</div></div>
+    <div class="card"><img src="reference/fort_kochi-sentinel.jpg" alt="Fort Kochi Sentinel-2"><div class="cap"><strong>Sentinel-2 2025 (z14)</strong>EOxCloudless · CC BY-NC-SA 4.0</div></div>
+    <div class="card"><img src="game/fort_kochi-aerial.png" alt="Fort Kochi In-Game Aerial"><div class="cap"><strong>In-Game Aerial (<code>shot=4</code>)</strong>Multi-wing hipped tile roofs, Bastian St, rain trees.</div></div>
+    <div class="card"><img src="game/fort_kochi-street.png" alt="Fort Kochi In-Game Street"><div class="cap"><strong>In-Game Street</strong>Colonial verandas, Spice Holidays POI, blue scooter.</div></div>
+  </div>
+
+  <h2>Zone B — Mattancherry &amp; Jew Town <span class="pill">DEM z14 · 1,170 blds</span></h2>
+  <div class="meta">Center: <code>9.95770° N, 76.25980° E</code> · HUD: <code>Jetthy Road · ≈7.35 m · Kochi · 6 m</code> · Verified mix: 98.1% heritage/trade (<code>610</code> shophouse, <code>220</code> traditional, <code>182</code> colonial, <code>131</code> warehouse, <code>17</code> school, <code>1</code> nalukettu).</div>
+  <div class="grid4">
+    <div class="card"><img src="reference/mattancherry-osm.png" alt="Mattancherry OSM"><div class="cap"><strong>Real OSM Map (z16)</strong>© OpenStreetMap contributors · ODbL 1.0</div></div>
+    <div class="card"><img src="reference/mattancherry-sentinel.jpg" alt="Mattancherry Sentinel-2"><div class="cap"><strong>Sentinel-2 2025 (z14)</strong>EOxCloudless · CC BY-NC-SA 4.0</div></div>
+    <div class="card"><img src="game/mattancherry-aerial.png" alt="Mattancherry In-Game Aerial"><div class="cap"><strong>In-Game Aerial (<code>shot=4</code>)</strong>U-shaped spice warehouse blocks &amp; Jetthy Road.</div></div>
+    <div class="card"><img src="game/mattancherry-street.png" alt="Mattancherry In-Game Street"><div class="cap"><strong>In-Game Street</strong>Historic shophouses, balconies, palm shadows, tempo truck.</div></div>
+  </div>
+
+  <h2>Zone C — Ernakulam Market &amp; Broadway <span class="pill">DEM z14 · 1,139 blds</span></h2>
+  <div class="meta">Center: <code>9.97592° N, 76.28046° E</code> · HUD: <code>Market Road · ≈6.65 m · Kanayannur · 10 m</code> · Verified mix: 75.2% commercial (<code>622</code> shop, <code>137</code> flats, <code>83</code> office, <code>82</code> tea, <code>60</code> bakery, <code>42</code> school, <code>29</code> clinic).</div>
+  <div class="grid4">
+    <div class="card"><img src="reference/ernakulam_market-osm.png" alt="Ernakulam Market OSM"><div class="cap"><strong>Real OSM Map (z16)</strong>© OpenStreetMap contributors · ODbL 1.0</div></div>
+    <div class="card"><img src="reference/ernakulam_market-sentinel.jpg" alt="Ernakulam Market Sentinel-2"><div class="cap"><strong>Sentinel-2 2025 (z14)</strong>EOxCloudless · CC BY-NC-SA 4.0</div></div>
+    <div class="card"><img src="game/ernakulam_market-aerial.png" alt="Ernakulam Market In-Game Aerial"><div class="cap"><strong>In-Game Aerial (<code>shot=4</code>)</strong>Crisp commercial blocks, zebra crossings, delivery truck.</div></div>
+    <div class="card"><img src="game/ernakulam_market-street.png" alt="Ernakulam Market In-Game Street"><div class="cap"><strong>In-Game Street</strong>Malayalam+English bakery boards, textiles, rolling shutter.</div></div>
+  </div>
+
+  <h2>Zone D — Panampilly Nagar <span class="pill">DEM z14 · 2,297 blds</span></h2>
+  <div class="meta">Center: <code>9.96000° N, 76.29500° E</code> · HUD: <code>10th Cross Road · ≈5.8 m · Kanayannur · 6 m</code> · Verified mix: 68.3% modern/villa/flats (<code>813</code> modern, <code>529</code> modern_villa, <code>331</code> shop, <code>226</code> flats, <code>150</code> office, <code>130</code> traditional).</div>
+  <div class="grid4">
+    <div class="card"><img src="reference/panampilly_nagar-osm.png" alt="Panampilly Nagar OSM"><div class="cap"><strong>Real OSM Map (z16)</strong>© OpenStreetMap contributors · ODbL 1.0</div></div>
+    <div class="card"><img src="reference/panampilly_nagar-sentinel.jpg" alt="Panampilly Nagar Sentinel-2"><div class="cap"><strong>Sentinel-2 2025 (z14)</strong>EOxCloudless · CC BY-NC-SA 4.0</div></div>
+    <div class="card"><img src="game/panampilly_nagar-aerial.png" alt="Panampilly Nagar In-Game Aerial"><div class="cap"><strong>In-Game Aerial (<code>shot=4</code>)</strong>Ordered residential grid, solar PV, Sintex tanks, KSRTC bus.</div></div>
+    <div class="card"><img src="game/panampilly_nagar-street.png" alt="Panampilly Nagar In-Game Street"><div class="cap"><strong>In-Game Street</strong>Compound walls, gate lanterns, AC units, park &amp; palms.</div></div>
+  </div>
+
+  <div class="foot">Generated from <code>docs/world-audit-report.json</code>, <code>docs/comparisons/capture-report.json</code>, and <code>docs/comparisons/reference/manifest.json</code>. See <code>docs/VISUAL_COMPARISON_REPORT.md</code> for scoring methodology and honest remaining limitations.</div>
+</body>
+</html>

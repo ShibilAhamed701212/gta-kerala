@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-25T06:45:47.672Z",
+  "generatedAt": "2026-12-25T06:53:29.401Z",
   "sites": [
     {
       "id": "fort_kochi",
@@ -62,7 +62,7 @@
       "floatingFoundations": 0,
       "pitchedRoofs": 1180,
       "flatRoofs": 980,
-      "missingComponents": 1,
+      "missingComponents": 0,
       "byFamily": {
         "flats": 323,
         "market_hall": 203,
@@ -107,6 +107,6 @@
     "floatingFoundations": 0,
     "pitchedRoofs": 10256,
     "flatRoofs": 4520,
-    "missingComponents": 1
+    "missingComponents": 0
   }
 }

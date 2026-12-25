@@ -4,6 +4,29 @@
   "category": "motorcycles",
   "profile": "motorcycle",
   "model_path": "motorcycles/moto_yamaha_rx100.glb",
+  "lods": {
+    "lod0": {
+      "path": "motorcycles/moto_yamaha_rx100.glb",
+      "tris": 19946,
+      "verts": 22031,
+      "size_kb": 2199.8,
+      "tex_res": "2048x2048"
+    },
+    "lod1": {
+      "path": "motorcycles/lod1/moto_yamaha_rx100.glb",
+      "tris": 12186,
+      "verts": 5705,
+      "size_kb": 622.4,
+      "tex_res": "1024x1024"
+    },
+    "lod2": {
+      "path": "motorcycles/lod2/moto_yamaha_rx100.glb",
+      "tris": 3654,
+      "verts": 1511,
+      "size_kb": 183.5,
+      "tex_res": "512x512"
+    }
+  },
   "dimensions": {
     "width": 0.76,
     "height": 1.06,
@@ -11,29 +34,31 @@
   },
   "mass_kg": 103,
   "cargo_load_kg": 0,
-  "plate": "KL 07 69",
+  "plate": "KL 07 90",
   "wheels": [
     {
       "name": "Wheel_F",
       "pos": [
         0.0,
         0.31,
-        0.6698
+        0.6652
       ],
       "radius": 0.31,
       "width": 0.11,
-      "steer": true
+      "steer": true,
+      "extracted_tris": 0
     },
     {
       "name": "Wheel_R",
       "pos": [
         0.0,
         0.31,
-        -0.6501
+        -0.4728
       ],
       "radius": 0.31,
       "width": 0.11,
-      "steer": false
+      "steer": false,
+      "extracted_tris": 0
     }
   ],
   "wheel_radius": 0.31,
@@ -88,7 +113,9 @@
     "attribution_required": false
   },
   "stats": {
-    "vertices": 22003,
-    "size_kb": 1320.3
+    "vertices": 22031,
+    "triangles": 19946,
+    "size_kb": 2199.8,
+    "tex_res": "2048x2048"
   }
 }

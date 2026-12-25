@@ -4,6 +4,29 @@
   "category": "buses",
   "profile": "bus",
   "model_path": "buses/bus_tata_lowfloor.glb",
+  "lods": {
+    "lod0": {
+      "path": "buses/bus_tata_lowfloor.glb",
+      "tris": 20040,
+      "verts": 17736,
+      "size_kb": 1462.6,
+      "tex_res": "2048x2048"
+    },
+    "lod1": {
+      "path": "buses/lod1/bus_tata_lowfloor.glb",
+      "tris": 12100,
+      "verts": 5786,
+      "size_kb": 480.1,
+      "tex_res": "1024x1024"
+    },
+    "lod2": {
+      "path": "buses/lod2/bus_tata_lowfloor.glb",
+      "tris": 3058,
+      "verts": 1417,
+      "size_kb": 142.1,
+      "tex_res": "512x512"
+    }
+  },
   "dimensions": {
     "width": 2.55,
     "height": 3.1,
@@ -11,51 +34,55 @@
   },
   "mass_kg": 10200,
   "cargo_load_kg": 0,
-  "plate": "KL 07 80",
+  "plate": "KL 07 17",
   "wheels": [
     {
       "name": "Wheel_FL",
       "pos": [
-        -1.1347,
+        -1.1154,
         0.5,
-        3.348
+        2.8066
       ],
       "radius": 0.5,
       "width": 0.29,
-      "steer": true
+      "steer": true,
+      "extracted_tris": 0
     },
     {
       "name": "Wheel_FR",
       "pos": [
-        1.1347,
+        1.1154,
         0.5,
-        3.348
+        2.8066
       ],
       "radius": 0.5,
       "width": 0.29,
-      "steer": true
+      "steer": true,
+      "extracted_tris": 0
     },
     {
       "name": "Wheel_RL",
       "pos": [
-        -1.1347,
+        -1.1154,
         0.5,
-        -3.24
+        -2.5009
       ],
       "radius": 0.5,
       "width": 0.29,
-      "steer": false
+      "steer": false,
+      "extracted_tris": 0
     },
     {
       "name": "Wheel_RR",
       "pos": [
-        1.1347,
+        1.1154,
         0.5,
-        -3.24
+        -2.5009
       ],
       "radius": 0.5,
       "width": 0.29,
-      "steer": false
+      "steer": false,
+      "extracted_tris": 0
     }
   ],
   "wheel_radius": 0.5,
@@ -113,7 +140,9 @@
     "attribution_required": false
   },
   "stats": {
-    "vertices": 16710,
-    "size_kb": 1042.8
+    "vertices": 17736,
+    "triangles": 20040,
+    "size_kb": 1462.6,
+    "tex_res": "2048x2048"
   }
 }

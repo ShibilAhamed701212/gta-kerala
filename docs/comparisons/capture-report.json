@@ -1,0 +1,85 @@
+{
+  "capturedAt": "2026-12-25T07:29:00Z",
+  "method": "Headless Chrome (world.html, index.html) + Built-in WebView Browser (roam.html 4-zone street & aerial)",
+  "environments": {
+    "worldMap": {
+      "url": "world.html#15.5/9.9658/76.2428/15/58",
+      "placeHud": "Kochi",
+      "screenshot": "env-world-map.png",
+      "consoleErrors": 0
+    },
+    "gtaGame": {
+      "url": "index.html?play=1",
+      "hasKeralaApi": true,
+      "fps": 60,
+      "screenshot": "env-gta-game.png",
+      "consoleErrors": 0
+    }
+  },
+  "zones": [
+    {
+      "id": "fort_kochi",
+      "name": "Fort Kochi",
+      "center": [9.96580, 76.24280],
+      "placeHud": "Fort Kochi",
+      "roadHud": "Bastian Street · ≈5.8 m · Kochi",
+      "coordsHud": "9.96558° N 76.24273° E / 14 m (DEM z14)",
+      "demZoom": 14,
+      "streetScreenshot": "game/fort_kochi-street.png",
+      "aerialScreenshot": "game/fort_kochi-aerial.png",
+      "osmReference": "reference/fort_kochi-osm.png",
+      "satelliteReference": "reference/fort_kochi-sentinel.jpg",
+      "consoleErrors": 0,
+      "failedRequests": 0,
+      "observed": "Colonial colonnaded buildings on left, terracotta building with verified OSM signboard 'Spice Holidays (Homestay)' on right, KSEB poles/cables, blue scooter with rider, Kerala 100 saree pedestrian; aerial shows multi-wing hipped Mangalore-tile roofs with ridge caps."
+    },
+    {
+      "id": "mattancherry",
+      "name": "Mattancherry & Jew Town",
+      "center": [9.95770, 76.25980],
+      "placeHud": "Mattancherry & Jew Town",
+      "roadHud": "Jetthy Road · ≈7.35 m · Kochi",
+      "coordsHud": "9.95770° N 76.26008° E / 6 m (DEM z14)",
+      "demZoom": 14,
+      "streetScreenshot": "game/mattancherry-street.png",
+      "aerialScreenshot": "game/mattancherry-aerial.png",
+      "osmReference": "reference/mattancherry-osm.png",
+      "satelliteReference": "reference/mattancherry-sentinel.jpg",
+      "consoleErrors": 0,
+      "failedRequests": 0,
+      "observed": "Dense historic coral/ochre/cream shophouses with upper balconies, palm-frond shadows, commercial delivery tempo truck, 3 Kerala 100 pedestrians, east waterfront on minimap; aerial shows U-shaped historic warehouse blocks with inner courtyards."
+    },
+    {
+      "id": "ernakulam_market",
+      "name": "Ernakulam Market & Broadway",
+      "center": [9.97592, 76.28046],
+      "placeHud": "Ernakulam Market & Broadway",
+      "roadHud": "Market Road · ≈6.65 m · Kanayannur",
+      "coordsHud": "9.97592° N 76.28046° E / 10 m (DEM z14)",
+      "demZoom": 14,
+      "streetScreenshot": "game/ernakulam_market-street.png",
+      "aerialScreenshot": "game/ernakulam_market-aerial.png",
+      "osmReference": "reference/ernakulam_market-osm.png",
+      "satelliteReference": "reference/ernakulam_market-sentinel.jpg",
+      "consoleErrors": 0,
+      "failedRequests": 0,
+      "observed": "Continuous commercial frontage with Malayalam+English 'ബേക്കറി / BAKERY & CAFE' signboards, colorful hanging textile displays, corrugated shutters, 4 pedestrians, delivery truck, 3-storey school; crisp aerial shows zebra crossings and dense mixed flat/pitched commercial blocks."
+    },
+    {
+      "id": "panampilly_nagar",
+      "name": "Panampilly Nagar",
+      "center": [9.96000, 76.29500],
+      "placeHud": "Panampilly Nagar",
+      "roadHud": "10th Cross Road · ≈5.8 m · Kanayannur",
+      "coordsHud": "9.95999° N 76.29500° E / 6 m (DEM z14)",
+      "demZoom": 14,
+      "streetScreenshot": "game/panampilly_nagar-street.png",
+      "aerialScreenshot": "game/panampilly_nagar-aerial.png",
+      "osmReference": "reference/panampilly_nagar-osm.png",
+      "satelliteReference": "reference/panampilly_nagar-sentinel.jpg",
+      "consoleErrors": 0,
+      "failedRequests": 0,
+      "observed": "Modern white/charcoal Kerala residences with concrete compound walls, ornate iron gates, glowing gate-pillar lanterns, AC condenser units, balconies, lush park strip, coconut palms, red scooter; crisp aerial shows ordered grid with rooftop Sintex tanks, solar PV panels, and red/cream KSRTC bus on Main Avenue."
+    }
+  ]
+}

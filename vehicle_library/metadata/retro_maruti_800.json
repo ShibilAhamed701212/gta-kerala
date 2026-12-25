@@ -4,6 +4,29 @@
   "category": "retro_cars",
   "profile": "retro_car",
   "model_path": "retro_cars/retro_maruti_800.glb",
+  "lods": {
+    "lod0": {
+      "path": "retro_cars/retro_maruti_800.glb",
+      "tris": 21008,
+      "verts": 17173,
+      "size_kb": 1484.6,
+      "tex_res": "2048x2048"
+    },
+    "lod1": {
+      "path": "retro_cars/lod1/retro_maruti_800.glb",
+      "tris": 16046,
+      "verts": 9060,
+      "size_kb": 610.0,
+      "tex_res": "1024x1024"
+    },
+    "lod2": {
+      "path": "retro_cars/lod2/retro_maruti_800.glb",
+      "tris": 4380,
+      "verts": 2053,
+      "size_kb": 169.3,
+      "tex_res": "512x512"
+    }
+  },
   "dimensions": {
     "width": 1.44,
     "height": 1.266,
@@ -11,51 +34,55 @@
   },
   "mass_kg": 650,
   "cargo_load_kg": 0,
-  "plate": "KL 07 29",
+  "plate": "KL 07 86",
   "wheels": [
     {
       "name": "Wheel_FL",
       "pos": [
-        -0.6408,
-        0.31,
-        1.002
+        -0.5725,
+        0.2716,
+        0.9868
       ],
-      "radius": 0.31,
-      "width": 0.19,
-      "steer": true
+      "radius": 0.2716,
+      "width": 0.1734,
+      "steer": true,
+      "extracted_tris": 1186
     },
     {
       "name": "Wheel_FR",
       "pos": [
-        0.6408,
-        0.31,
-        1.002
+        0.5678,
+        0.2719,
+        0.9869
       ],
-      "radius": 0.31,
-      "width": 0.19,
-      "steer": true
+      "radius": 0.2715,
+      "width": 0.1671,
+      "steer": true,
+      "extracted_tris": 1236
     },
     {
       "name": "Wheel_RL",
       "pos": [
-        -0.6408,
-        0.31,
-        -1.0354
+        -0.5732,
+        0.2718,
+        -1.035
       ],
-      "radius": 0.31,
-      "width": 0.19,
-      "steer": false
+      "radius": 0.2716,
+      "width": 0.169,
+      "steer": false,
+      "extracted_tris": 1122
     },
     {
       "name": "Wheel_RR",
       "pos": [
-        0.6408,
-        0.31,
-        -1.0354
+        0.5701,
+        0.2723,
+        -1.0352
       ],
-      "radius": 0.31,
-      "width": 0.19,
-      "steer": false
+      "radius": 0.2723,
+      "width": 0.1678,
+      "steer": false,
+      "extracted_tris": 1118
     }
   ],
   "wheel_radius": 0.31,
@@ -111,7 +138,9 @@
     "attribution_required": false
   },
   "stats": {
-    "vertices": 15556,
-    "size_kb": 995.7
+    "vertices": 17173,
+    "triangles": 21008,
+    "size_kb": 1484.6,
+    "tex_res": "2048x2048"
   }
 }

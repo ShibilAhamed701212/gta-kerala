@@ -6,8 +6,9 @@ import {
 } from './terrain-hydro.js'
 import {
   loadKochiZonesMeta, findOverlappingZones, loadZoneBundle,
+  loadTaluksMeta, findOverlappingTaluks, loadTalukBundle,
   projectZoneBundle, deduplicateVectorBuildings,
-} from './kochi-data.js'
+} from './kochi-data.js?v=kerala78b'
 import { emitVerifiedBarrier } from './parcels.js'
 import { createLeafTexture, createKeralaVegetationAssets, vegetationProfile } from './vegetation.js'
 import { validateFootprint, resolveBuildingOverlaps, classifyZoneAndTypology } from './world-geometry.js'
@@ -15,12 +16,15 @@ import { survey, current } from './survey.js'
 import { streetNodes, orient, fittings } from './streetscape.js'
 import { construct, architecturalMaterials } from './architecture.js'
 import { decorate } from './furniture.js'
+import { placeGlbDetails } from './glb-details.js?v=kerala78'
 import { cameraPass, finishes } from './cinema.js'
 import { climate } from './climate.js'
-import { streetLife } from './street-life.js'
+import { streetLife } from './street-life.js?v=kerala78'
+import { createRoamDrivingSystem } from './roam-driving.js?v=veh31'
 import { localRoads, bounds, corridor } from './roads.js'
 import { populate, directory } from './places.js'
 import * as T from '../vendor/three/three.module.min.js'
+import { RGBELoader } from '../vendor/three/loaders/RGBELoader.js'
 import {
   GLBAssetManager,
   KERALA_GLB_PRESETS,
@@ -45,12 +49,23 @@ const geo = (x, z) => frame.localToLatLon(x, z)
 const dem = new MultiZoomDEM(frame, { maxTiles: 72, zooms: [14, 12, 11] })
 
 let yaw = Number(args.get('bearing') || 0) * rad, pitch = 0.135, distance = 4.1
-let resolver = null, kochiZonesMeta = null, activeZone = null
+let resolver = null, kochiZonesMeta = null, taluksMeta = null, activeZone = null
 let activeLocality = { displayTitle: args.get('name') || 'Kerala', displaySubtitle: '', zoneId: null }
 $('place').textContent = args.get('name') || 'Resolving location…'
 
 const scene = new T.Scene(), cam = new T.PerspectiveCamera(61, 1, 0.055, 5600)
-const renderer = new T.WebGLRenderer({ canvas: $('view'), antialias: true, powerPreference: 'high-performance' })
+const renderer = new T.WebGLRenderer({ canvas: $('view'), antialias: true, powerPreference: 'high-performance', preserveDrawingBuffer: args.has('capture') })
+if (!scene.environment) {
+  new RGBELoader().load('./vehicle_library/textures/hdri/kloofendal_48d_partly_cloudy_puresky_1k.hdr', hdr => {
+    try {
+      const pmrem = new T.PMREMGenerator(renderer)
+      pmrem.compileEquirectangularShader()
+      scene.environment = pmrem.fromEquirectangular(hdr).texture
+      hdr.dispose()
+      pmrem.dispose()
+    } catch (e) { console.warn('HDRI environment skipped:', e) }
+  }, undefined, e => console.warn('HDRI load skipped:', e))
+}
 renderer.shadowMap.enabled = true; renderer.shadowMap.type = T.PCFSoftShadowMap
 renderer.toneMapping = T.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.12
 
@@ -78,12 +93,12 @@ const sky = new T.Mesh(new T.SphereGeometry(4600, 44, 32), new T.ShaderMaterial(
   fragmentShader: `varying vec3 p;
   float hash(vec2 v){return fract(sin(dot(v,vec2(127.1,311.7)))*43758.54);}
   float noise(vec2 v){vec2 a=floor(v),b=fract(v);b=b*b*(3.-2.*b);return mix(mix(hash(a),hash(a+vec2(1,0)),b.x),mix(hash(a+vec2(0,1)),hash(a+1.),b.x),b.y);}
-  void main(){vec3 d=normalize(p);float h=max(d.y,0.);vec2 q=d.xz/(h+.07)*1.9;
+  void main(){vec3 d=normalize(p);float h=max(d.y,0.0001);vec2 q=d.xz/(h+.07)*1.9;
   float n=0.;float w=.56;for(int i=0;i<5;i++){n+=noise(q)*w;q=q*2.15+5.3;w*=.48;}
-  float l=max(0.,dot(d,normalize(vec3(-48.,43.,-33.))));
+  float l=max(0.0001,dot(d,normalize(vec3(-48.,43.,-33.))));
   vec3 c=mix(vec3(1.38,1.08,.81),vec3(.048,.22,.47),pow(h,.27));
   c=mix(c,vec3(1.22,1.13,1.01),smoothstep(.48,.73,n)*smoothstep(.015,.17,h)*.8);
-  c+=vec3(1.,.65,.28)*(.65*pow(l,12.)+2.*pow(l,320.)+10.*pow(l,4400.));gl_FragColor=vec4(c,1.);}`,
+  c+=vec3(1.,.65,.28)*(.65*pow(l,12.)+2.*pow(l,320.)+10.*pow(l,4400.));gl_FragColor=vec4(clamp(c,vec3(0.),vec3(6.)),1.);}`,
 }))
 scene.add(sky)
 
@@ -121,29 +136,88 @@ async function setHeroAvatar(presetId) {
   }
 }
 
-// Kochi Reference Zones switcher button
+// Statewide Kerala Explorer: 4 Kochi Reference Zones + 14 Districts / 78 Taluks
 if ($('zones')) {
   $('zones').onclick = () => {
     let menu = $('zonesMenu')
     if (menu) { menu.hidden = !menu.hidden; return }
     menu = document.createElement('section'); menu.id = 'zonesMenu'
-    menu.style.cssText = 'position:fixed;top:76px;right:3vw;width:min(320px,92vw);background:#0a211ff2;color:#fff;border:1px solid #ffffff38;border-radius:16px;padding:14px;z-index:11;box-shadow:0 12px 44px #0008;backdrop-filter:blur(14px)'
-    menu.innerHTML = '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><small style="color:#ffd88c">KOCHI REFERENCE ZONES</small><button id="zClose" style="padding:2px 8px">×</button></div>'
-    const zones = kochiZonesMeta?.zones || [
+    menu.style.cssText = 'position:fixed;top:76px;right:3vw;width:min(360px,94vw);max-height:78vh;display:flex;flex-direction:column;gap:8px;background:#0a211ff2;color:#fff;border:1px solid #ffffff38;border-radius:16px;padding:14px;z-index:11;box-shadow:0 12px 44px #0008;backdrop-filter:blur(14px)'
+    menu.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center"><div><small style="color:#ffd88c">KERALA · 14 DISTRICTS · 78 TALUKS</small></div><button id="zClose" style="padding:2px 8px">×</button></div>
+    <input id="zSearch" placeholder="Search district, taluk, town or biome…" style="padding:8px 10px;border-radius:8px;border:1px solid #fff3;background:#ffffff12;color:#fff;font:inherit">
+    <div id="zBody" style="overflow-y:auto;display:flex;flex-direction:column;gap:6px;padding-right:2px"></div>`
+    document.body.appendChild(menu)
+    $('zClose').onclick = () => menu.hidden = true
+
+    const kZones = kochiZonesMeta?.zones || [
       { id: 'fort_kochi', name: 'Fort Kochi', center: [9.96580, 76.24280], bearing: 15 },
       { id: 'mattancherry', name: 'Mattancherry & Jew Town', center: [9.95770, 76.25980], bearing: 180 },
       { id: 'ernakulam_market', name: 'Ernakulam Market & Broadway', center: [9.97592, 76.28046], bearing: 166 },
       { id: 'panampilly_nagar', name: 'Panampilly Nagar', center: [9.96000, 76.29500], bearing: 102 },
     ]
-    for (const z of zones) {
-      const a = document.createElement('a')
-      a.href = `roam.html?lat=${z.center[0]}&lon=${z.center[1]}&bearing=${z.bearing || 0}&name=${encodeURIComponent(z.name)}`
-      a.style.cssText = 'display:block;padding:9px 10px;border-radius:10px;border:1px solid #ffffff1c;margin:5px 0;background:' + (activeZone?.id === z.id ? '#2e594d' : '#12302c')
-      a.innerHTML = `<b>${z.name}</b><br><span style="font-size:11px;color:#c3d4cd">${(z.character || '').replaceAll('_', ' ')}${z.stats ? ` · ${z.stats.buildings} mapped blds` : ''}</span>`
-      menu.appendChild(a)
+    const profiles = resolver?.profiles || null
+
+    const paint = () => {
+      const q = ($('zSearch').value || '').trim().toLowerCase()
+      const body = $('zBody'); body.innerHTML = ''
+
+      const matchedKZones = kZones.filter(z => !q || `${z.name} ${z.character || ''} kochi`.toLowerCase().includes(q))
+      if (matchedKZones.length) {
+        const hdr = document.createElement('small')
+        hdr.style.cssText = 'color:#9fd8c9;margin:2px 0 0;font-size:10px'
+        hdr.textContent = 'KOCHI HIGH-DETAIL REFERENCE ZONES'
+        body.appendChild(hdr)
+        for (const z of matchedKZones) {
+          const a = document.createElement('a')
+          a.href = `roam.html?lat=${z.center[0]}&lon=${z.center[1]}&bearing=${z.bearing || 0}&name=${encodeURIComponent(z.name)}`
+          a.style.cssText = 'display:block;padding:8px 10px;border-radius:10px;border:1px solid #ffffff1c;background:' + (activeZone?.id === z.id ? '#2e594d' : '#12302c')
+          a.innerHTML = `<b>${z.name}</b><br><span style="font-size:11px;color:#c3d4cd">${(z.character || '').replaceAll('_', ' ')}${z.stats ? ` · ${z.stats.buildings} mapped blds` : ''}</span>`
+          body.appendChild(a)
+        }
+      }
+
+      if (profiles?.districts && profiles?.taluks) {
+        const hdr = document.createElement('small')
+        hdr.style.cssText = 'color:#9fd8c9;margin:8px 0 0;font-size:10px'
+        hdr.textContent = 'STATEWIDE DISTRICTS & SUBDISTRICTS (TALUKS)'
+        body.appendChild(hdr)
+        for (const dName of Object.keys(profiles.districts)) {
+          const dInfo = profiles.districts[dName]
+          const dArch = profiles.archetypes?.[dInfo.archetype]
+          const tEntries = (dInfo.taluks || []).map(tid => profiles.taluks[tid]).filter(Boolean).filter(t => {
+            if (!q) return true
+            const tArch = profiles.archetypes?.[t.archetype]
+            return `${dName} ${t.taluk} ${t.spawnName} ${t.archetype} ${tArch?.label || ''} ${tArch?.lookSummary || ''}`.toLowerCase().includes(q)
+          })
+          if (!tEntries.length) continue
+          const det = document.createElement('details')
+          det.open = Boolean(q) || activeLocality?.district === dName
+          det.style.cssText = 'border:1px solid #ffffff1c;border-radius:10px;background:#0f2b28;padding:4px 8px'
+          const sum = document.createElement('summary')
+          sum.style.cssText = 'cursor:pointer;padding:5px 2px;font-weight:600;list-style:none;display:flex;justify-content:space-between;align-items:center'
+          sum.innerHTML = `<span>${dName} <span style="font-weight:400;font-size:11px;color:#9fc0b7">(${tEntries.length})</span></span><span style="font-size:10px;color:#ffd88c">${dArch?.label || ''}</span>`
+          det.appendChild(sum)
+          if (dInfo.tagline) {
+            const tagEl = document.createElement('div')
+            tagEl.style.cssText = 'font-size:10px;color:#c7dcd5;padding:1px 2px 5px;line-height:1.35;border-left:2px solid ' + (dInfo.accentHex || '#ffd88c') + ';padding-left:6px;margin-bottom:3px'
+            tagEl.textContent = dInfo.tagline
+            det.appendChild(tagEl)
+          }
+          for (const t of tEntries) {
+            const tArch = profiles.archetypes?.[t.archetype]
+            const isHere = activeLocality?.district === t.district && activeLocality?.taluk === t.taluk
+            const a = document.createElement('a')
+            a.href = `roam.html?lat=${t.spawnLat}&lon=${t.spawnLon}&name=${encodeURIComponent(t.spawnName)}`
+            a.style.cssText = 'display:block;padding:6px 8px;border-radius:8px;margin:4px 0;border:1px solid #ffffff12;background:' + (isHere ? '#2e594d' : '#153834')
+            a.innerHTML = `<b>${t.taluk}</b> <span style="font-size:11px;color:#d6e3dd">· ${t.spawnName}</span><br><span style="font-size:10px;color:#b4cac1">${tArch?.label || t.archetype}</span>`
+            det.appendChild(a)
+          }
+          body.appendChild(det)
+        }
+      }
     }
-    document.body.appendChild(menu)
-    $('zClose').onclick = () => menu.hidden = true
+    $('zSearch').oninput = paint
+    paint()
   }
 }
 
@@ -231,7 +305,11 @@ function loadTile(i, j) {
 
     const localData = localRoads(i, j, tx0, tz0, tSize)
     const ovZones = kochiZonesMeta ? findOverlappingZones(kochiZonesMeta, tileS, tileW, tileN, tileE) : []
-    const kochiPromise = Promise.all(ovZones.map(z => loadZoneBundle(z.id)))
+    const ovTaluks = (!ovZones.length && taluksMeta) ? findOverlappingTaluks(taluksMeta, tileS, tileW, tileN, tileE) : []
+    const kochiPromise = Promise.all([
+      ...ovZones.map(z => loadZoneBundle(z.id)),
+      ...ovTaluks.map(t => loadTalukBundle(t.id)),
+    ])
     const res = await fetchData(template.replace('{z}', 14).replace('{x}', i).replace('{y}', j))
     const layers = new VectorTile(new Pbf(new Uint8Array(await res.arrayBuffer()))).layers
     const bins = new Map()
@@ -375,8 +453,13 @@ function loadTile(i, j) {
     }
 
     await streetNodes(bins, key, tx0, tz0, tSize)
+    const [tileMidLat, tileMidLon] = frame.localToLatLon(tx0 + tSize * 0.5, tz0 + tSize * 0.5)
+    const tileLoc = resolver ? resolver.resolve(tileMidLat, tileMidLon) : null
     bins.zoneId = ovZones[0]?.id || null
-    bins.zoneCharacter = ovZones[0]?.character || null
+    bins.zoneCharacter = ovZones[0]?.character || ovTaluks[0]?.character || tileLoc?.archetype || null
+    bins.archetype = tileLoc?.archetype || ovTaluks[0]?.character || null
+    bins.districtSignSlots = tileLoc?.districtIdentity?.signSlots || null
+    bins.districtAccent = tileLoc?.districtIdentity?.accentHex || null
     maps.set(key, bins)
   })().finally(() => pending.delete(key))
   pending.set(key, promise); return promise
@@ -451,27 +534,31 @@ function findSpawn() {
 }
 
 const tex = new T.TextureLoader()
-function surface(path, color = 0xffffff, rough = 1.0) {
+function surface(path, color = 0xffffff, rough = 1.0, useRoughMap = true) {
   const map = tex.load('assets/textures/' + path + '_Color.jpg')
   map.wrapS = map.wrapT = T.RepeatWrapping; map.colorSpace = T.SRGBColorSpace; map.anisotropy = 4
   const normalMap = tex.load('assets/textures/' + path + '_NormalGL.jpg')
   normalMap.wrapS = normalMap.wrapT = T.RepeatWrapping
-  const roughnessMap = tex.load('assets/textures/' + path + '_Roughness.jpg')
-  roughnessMap.wrapS = roughnessMap.wrapT = T.RepeatWrapping
-  return new T.MeshStandardMaterial({ map, color, normalMap, normalScale: new T.Vector2(0.68, 0.68), roughnessMap, roughness: rough, side: T.DoubleSide, vertexColors: true })
+  const opts = { map, color, normalMap, normalScale: new T.Vector2(0.68, 0.68), roughness: rough, metalness: 0, side: T.DoubleSide, vertexColors: true }
+  if (useRoughMap) {
+    const roughnessMap = tex.load('assets/textures/' + path + '_Roughness.jpg')
+    roughnessMap.wrapS = roughnessMap.wrapT = T.RepeatWrapping
+    opts.roughnessMap = roughnessMap
+  }
+  return new T.MeshStandardMaterial(opts)
 }
 
 const mats = {
-  grass: surface('grass/Grass004', 0xb0b87f, 0.96),
+  grass: surface('grass/Grass004', 0xb0b87f, 0.98, false),
   street: surface('asphalt/Asphalt012_1K-JPG', 0xffffff, 0.94),
-  walls: surface('plaster/Plaster001_1K-JPG', 0xfcfaf4, 0.92),
-  roof: surface('roof/RoofingTiles013A', 0xe6926a, 0.80),
+  walls: surface('plaster/Plaster001_1K-JPG', 0xfcfaf4, 0.94),
+  roof: surface('roof/RoofingTiles013A', 0xe6926a, 0.84),
   trim: new T.MeshLambertMaterial({ side: T.DoubleSide, vertexColors: true }),
   lake: new T.MeshPhongMaterial({ color: 0x1d6870, side: T.DoubleSide, shininess: 92, specular: 0xffe4aa, vertexColors: true, transparent: true, opacity: 0.93 }),
-  sand: surface('sand/Ground054', 0xf3d6ab, 0.96),
-  rock: surface('rock/Ground111', 0xb9a087, 0.95),
-  pavers: surface('pavers/PavingStones092_1K-JPG', 0xd8967c, 0.92),
-  wood: surface('wood/Wood099', 0x956339, 0.86),
+  sand: surface('sand/Ground054', 0xf3d6ab, 0.98, false),
+  rock: surface('rock/Ground111', 0xb9a087, 0.98, false),
+  pavers: surface('pavers/PavingStones092_1K-JPG', 0xd8967c, 0.98, false),
+  wood: surface('wood/Wood099', 0x956339, 0.88),
   glass: new T.MeshStandardMaterial({ roughness: 0.16, metalness: 0.25, vertexColors: true, side: T.DoubleSide }),
 }
 Object.assign(mats, architecturalMaterials(tex))
@@ -490,7 +577,8 @@ mats.lake.onBeforeCompile = shader => {
       normal=normalize(normal+vec3(w1+w2,.034*cos(wp.y*6.2+waveTime*1.5),.016));
     `)
     .replace('#include <dithering_fragment>', `
-      float fres=pow(1.-max(0.,dot(normal,normalize(vViewPosition))),3.2);
+      float fresBase=clamp(1.-max(0.,dot(normal,normalize(vViewPosition))),0.0001,1.);
+      float fres=pow(fresBase,3.2);
       gl_FragColor.rgb=mix(gl_FragColor.rgb,vec3(.56,.72,.80),fres*.46);
       #include <dithering_fragment>
     `)
@@ -542,6 +630,11 @@ function recenter() {
 
 function build(o, batches, prop) {
   const { walls, roof, trim, street, lake, pavers, glass, wood, masonry } = batches
+  if (o.type === 'barrier') {
+    emitVerifiedBarrier(o, { masonry, walls, metal: batches.metal }, ground)
+    return
+  }
+  if (!o.loops || !o.loops[0]) return
   const ring = o.loops[0]
   if (o.type === 'transportation') {
     o.poles = []
@@ -649,10 +742,6 @@ function build(o, batches, prop) {
     }
     return
   }
-  if (o.type === 'barrier') {
-    emitVerifiedBarrier(o, { masonry, walls, metal }, ground)
-    return
-  }
   if (o.type === 'water') {
     const loops = o.loops.map(loop => loop.slice())
     const faces = T.ShapeUtils.triangulateShape(loops[0], loops.slice(1))
@@ -679,7 +768,7 @@ function clear(x, z, r, except) {
 }
 function release(group) {
   group.removeFromParent()
-  group.traverse(m => { if (m.isInstancedMesh) m.dispose(); else m.geometry?.dispose() })
+  group.traverse(m => { if (m.isInstancedMesh) m.dispose(); else if (!m.userData?.sharedAsset) m.geometry?.dispose() })
 }
 function facades(block, near) {
   const group = new T.Group(), items = {}
@@ -735,18 +824,22 @@ function addCell(b, c) {
   const group = new T.Group(), obs = objects(b, c), trees = [], tufts = [], highTrees = [], rainTrees = [], palms = [], arecas = [], shrubs = [], bananas = [], rand = rng(b * 397 + c)
   const batches = Object.fromEntries(['metal', 'pavers', 'glass', 'wood', 'walls', 'roof', 'trim', 'street', 'lake', 'masonry'].map(k => [k, new Batch()]))
   const items = {}, prop = (type, p, a) => (items[type] ??= []).push([p, a])
+  const glbItems = {}, glbProp = (type, p, a = 0, s = 1) => (glbItems[type] ??= []).push([p, a, s])
   const points = tileData.features?.get((b & 15) * 16 + (c & 15)) || []
-  fittings(points, batches, obs, { segment, ground, clear, prop })
+  fittings(points, batches, obs, { segment, ground, clear, prop, glbProp })
   const cellZones = tileData.zones?.get((b & 15) * 16 + (c & 15)) || []
   const cellRoads = obs.filter(q => q.w >= 2.8)
   const hasWater = obs.some(q => q.type === 'water')
   for (const o of obs) if (o.type === 'building' && !owned.has(o)) {
     orient(o, obs, segment)
     const x = (o.x0 + o.x1) / 2, z = (o.z0 + o.z1) / 2
+    o.zoneCharacter = o.zoneCharacter || tileData.zoneCharacter || tileData.archetype || null
+    o.districtSignSlots = tileData.districtSignSlots || null
+    o.districtAccent = tileData.districtAccent || null
     o.area = cellZones.find(t => ['commercial', 'retail', 'industrial'].includes(t.kind) && touches(t, x, z, 0))?.kind
     o.typology = classifyZoneAndTypology(o, {
       zoneId: o.zoneId || tileData.zoneId,
-      zoneCharacter: o.zoneCharacter || tileData.zoneCharacter,
+      zoneCharacter: o.zoneCharacter,
       zones: cellZones,
       roads: cellRoads,
       nearWater: hasWater,
@@ -821,7 +914,107 @@ function addCell(b, c) {
   instance(group, rainTrunkGeo, rainTrees); instance(group, rainCanopyGeo, rainTrees)
   instance(group, teaGeo, shrubs)
   instance(group, grassGeo, tufts)
-  scene.add(group); decorate(group, items); chunks.set(id, { group, b, c, trees, obs, blocks })
+  // Statewide regional GLB detail placement (boats, moss rocks, crops/shrubs, roadside signs, rural fauna)
+  const archKey = tileData.zoneCharacter || tileData.archetype || null
+  const archSpec = resolver?.profiles?.archetypes?.[archKey] || null
+  const isHighland = archKey === 'western_ghats_highland' || archKey === 'foothill_plantation' || cellElev > 180
+  const isWaterRegion = ['backwater_lowland', 'coastal_heritage', 'malabar_laterite_coast', 'travancore_heritage_capital', 'kochi_metro_urban'].includes(archKey)
+  const isAgriRegion = ['palakkad_plains', 'backwater_lowland', 'western_ghats_highland', 'foothill_plantation', 'thrissur_cultural', 'malabar_midland_town'].includes(archKey)
+  const isFaunaRegion = ['palakkad_plains', 'western_ghats_highland', 'foothill_plantation', 'malabar_midland_town', 'thrissur_cultural'].includes(archKey)
+
+  // 1. Real watercraft GLBs on wide water bodies
+  if (hasWater) {
+    const boatPool = archSpec?.glbSets?.boats?.length ? archSpec.glbSets.boats : (isWaterRegion ? ['boat', 'sailboat', 'lifeboat'] : ['boat'])
+    let boatCount = 0
+    const waterList = obs.filter(q => q.type === 'water' && q.loops?.[0])
+    for (const wObj of waterList) {
+      if (boatCount >= 3) break
+      const bw = wObj.x1 - wObj.x0, bd = wObj.z1 - wObj.z0
+      if (bw * bd < 400) continue
+      const wx0 = max(x0 + 4, wObj.x0 + 3), wx1 = min(x0 + cell - 4, wObj.x1 - 3)
+      const wz0 = max(z0 + 4, wObj.z0 + 3), wz1 = min(z0 + cell - 4, wObj.z1 - 3)
+      if (wx1 <= wx0 || wz1 <= wz0) continue
+      const wLevel = wObj.waterLevel ?? computeWaterLevel(wObj, ground)
+      for (let t = 0; t < 12 && boatCount < 3; t++) {
+        const bxPos = wx0 + rand() * (wx1 - wx0), bzPos = wz0 + rand() * (wz1 - wz0)
+        if (!touches(wObj, bxPos, bzPos, 0)) continue
+        if (cellRoads.some(r => touches(r, bxPos, bzPos, r.w * 0.5 + 4))) continue
+        const bKey = boatPool[floor(rand() * boatPool.length)]
+        glbProp(bKey, [bxPos, wLevel + 0.02, bzPos], rand() * PI * 2, 0.92 + rand() * 0.28)
+        boatCount++
+      }
+    }
+  }
+
+  // 2. Highland & slope moss rocks / boulders
+  const rockPool = archSpec?.glbSets?.rocks?.length ? archSpec.glbSets.rocks : (isHighland ? ['moss_rock_1', 'moss_rock_2', 'rock_1'] : [])
+  if (rockPool.length && (isHighland || rand() < 0.45)) {
+    const rockTarget = isHighland ? 6 : 2
+    let rockCount = 0
+    for (let t = 0; t < 40 && rockCount < rockTarget; t++) {
+      const rx = x0 + 2 + rand() * (cell - 4), rz = z0 + 2 + rand() * (cell - 4)
+      const slope = hypot(ground(rx + 2, rz) - ground(rx - 2, rz), ground(rx, rz + 2) - ground(rx, rz - 2)) * 0.25
+      if (!isHighland && slope < 0.16) continue
+      if (hypot(rx - spawn.x, rz - spawn.z) < 5) continue
+      if (obs.some(o => o.loops && touches(o, rx, rz, o.w ? o.w * 0.5 + 2.5 : 2.8))) continue
+      const rKey = rockPool[floor(rand() * rockPool.length)]
+      glbProp(rKey, [rx, ground(rx, rz) - 0.18, rz], rand() * PI * 2, 0.72 + rand() * 0.75)
+      rockCount++
+    }
+  }
+
+  // 3. Regional crop patches & shrubs on clear rural/farmland landuse
+  const cropPool = archSpec?.glbSets?.crops?.length ? archSpec.glbSets.crops : (isAgriRegion ? ['bush_1', 'crop_paddy'] : ['bush_1'])
+  let cropCount = 0
+  for (let t = 0; t < 44 && cropCount < (isAgriRegion ? 10 : 4); t++) {
+    const cx = x0 + 2 + rand() * (cell - 4), cz = z0 + 2 + rand() * (cell - 4)
+    const kind = use(cx, cz)
+    const ruralPatch = kind === 'farmland' || kind === 'meadow' || kind === 'orchard' || kind === 'wood' || kind === 'forest'
+    if (!ruralPatch && (!isAgriRegion || (kind && kind !== 'residential' && kind !== 'park'))) continue
+    if (hypot(cx - spawn.x, cz - spawn.z) < 4) continue
+    if (obs.some(o => o.loops && touches(o, cx, cz, o.w ? o.w * 0.5 + 2.2 : 2.6))) continue
+    const cKey = ruralPatch && cropPool.includes('crop_paddy') && kind === 'farmland'
+      ? 'crop_paddy'
+      : cropPool[floor(rand() * cropPool.length)]
+    glbProp(cKey, [cx, ground(cx, cz) - 0.04, cz], rand() * PI * 2, 0.8 + rand() * 0.5)
+    cropCount++
+  }
+
+  // 4. Roadside warning/stop GLB sign on major road edge if no OSM node already placed one
+  if (cellRoads.length && points.length < 2 && rand() < 0.55) {
+    const road = cellRoads.find(r => r.drive && r.w >= 5 && r.loops?.[0]?.length >= 2)
+    if (road) {
+      const pts = road.loops[0], mid = floor(pts.length / 2)
+      const pa = pts[max(0, mid - 1)], pb = pts[min(pts.length - 1, mid)]
+      const dx = pb.x - pa.x, dz = pb.y - pa.y, l = hypot(dx, dz) || 1
+      const sx = (pa.x + pb.x) * 0.5 - (dz / l) * (road.w * 0.5 + 1.1)
+      const sz = (pa.y + pb.y) * 0.5 + (dx / l) * (road.w * 0.5 + 1.1)
+      if (sx > x0 + 2 && sx < x0 + cell - 2 && sz > z0 + 2 && sz < z0 + cell - 2 && clear(sx, sz, 0.6)) {
+        const sKey = rand() < 0.5 ? 'sign_warning' : 'sign_stop'
+        glbProp(sKey, [sx, ground(sx, sz), sz], Math.atan2(dz, -dx), 1)
+      }
+    }
+  }
+
+  // 5. Sparse rural & forest GLB fauna away from roads
+  const faunaPool = archSpec?.glbSets?.fauna?.length ? archSpec.glbSets.fauna : (isFaunaRegion ? ['cow'] : [])
+  if (faunaPool.length && rand() < 0.42) {
+    let fCount = 0
+    for (let t = 0; t < 24 && fCount < 2; t++) {
+      const fx = x0 + 4 + rand() * (cell - 8), fz = z0 + 4 + rand() * (cell - 8)
+      const kind = use(fx, fz)
+      if (kind && !['farmland', 'meadow', 'park', 'wood', 'forest', 'grass'].includes(kind)) continue
+      if (hypot(fx - spawn.x, fz - spawn.z) < 7) continue
+      if (obs.some(o => o.loops && touches(o, fx, fz, o.w ? o.w * 0.5 + 4.5 : 4.2))) continue
+      const fKey = (kind === 'wood' || kind === 'forest') && faunaPool.includes('deer')
+        ? 'deer'
+        : faunaPool[floor(rand() * faunaPool.length)]
+      glbProp(fKey, [fx, ground(fx, fz), fz], rand() * PI * 2, 0.92 + rand() * 0.16)
+      fCount++
+    }
+  }
+
+  scene.add(group); decorate(group, items); placeGlbDetails(group, glbItems); chunks.set(id, { group, b, c, trees, obs, blocks })
 }
 
 function updateCells(all = false) {
@@ -852,6 +1045,7 @@ $('reset').onclick = () => {
 }
 $('help').onclick = () => $('tips').hidden = !$('tips').hidden
 onkeydown = e => {
+  if (driving.handleKeyDown(e)) return
   if (e.code === 'Escape') { $('nearby').hidden = true; if ($('zonesMenu')) $('zonesMenu').hidden = true }
   if (e.target.tagName === 'INPUT') return
   if (e.metaKey || e.ctrlKey || e.altKey) return
@@ -866,11 +1060,12 @@ onblur = () => { keys.clear(); taps.clear(); drag = null; sx = sz = 0 }
 view.onpointerdown = e => { view.setPointerCapture(e.pointerId); drag = [e.clientX, e.clientY] }
 view.onpointermove = e => {
   if (!drag) return
+  if (driving.onPointerMove(e.clientX - drag[0], e.clientY - drag[1])) { drag = [e.clientX, e.clientY]; return }
   yaw += (e.clientX - drag[0]) * 0.005; pitch = max(-0.24, min(1.12, pitch + (e.clientY - drag[1]) * 0.004))
   drag = [e.clientX, e.clientY]
 }
 view.onlostpointercapture = () => drag = null
-view.onwheel = e => distance = max(1.7, min(120, distance + e.deltaY * 0.012))
+view.onwheel = e => { if (driving.onWheel(e.deltaY)) return; distance = max(1.7, min(120, distance + e.deltaY * 0.012)) }
 view.oncontextmenu = e => e.preventDefault()
 $('jump').onpointerdown = () => jump = true
 const stick = $('stick')
@@ -893,7 +1088,11 @@ scene.add(contact)
 
 const life = streetLife({
   scene, ground, player, objects, bx, bz, blocked, climate: weather, k100Cache, cam,
-  getZoneId: () => activeLocality?.zoneId || activeZone?.id || null,
+  getZoneId: () => activeLocality?.zoneId || activeZone?.id || activeLocality?.archetype || null,
+})
+const driving = createRoamDrivingSystem({
+  T, scene, cam, hero, contact, player, ground, footing, blocked, objects, bx, bz,
+  getWet: () => weather.wet, getYaw: () => yaw, setYaw: v => { yaw = v }, keys,
 })
 const local = directory({ maps, player, ground, scene, geo, cam, mini })
 
@@ -913,10 +1112,17 @@ function hud() {
     }
   }
   const demZ = dem.sourceZoomAt(player.x, player.z)
-  const adminNote = activeLocality.district ? ` · ${activeLocality.taluk || activeLocality.district}` : ''
+  const adminNote = activeLocality.district
+    ? ` · ${activeLocality.taluk || activeLocality.district}${activeLocality.archetypeLabel && !activeLocality.zoneId ? ' · ' + activeLocality.archetypeLabel : ''}`
+    : ''
   $('road').textContent = (street ? (street.name || street.kind.replaceAll('_', ' ')) + '  ·  ' + (street.source === 'OSM width' ? '' : '≈') + Number(street.w.toFixed(2)) + ' m' : 'Off road') + adminNote
   $('pos').textContent = `${pLat.toFixed(5)}° N  ${pLon.toFixed(5)}° E   /   ${Math.round(player.y)} m (DEM z${demZ || 11})`
-  $('mode').textContent = (activeLocality.zoneId ? activeLocality.zoneName.toUpperCase() + '  /  ' : 'ON FOOT  /  ') + (ctrl ? ctrl.state : 'idle').replaceAll('_', ' ')
+  $('mode').textContent = driving.isDriving()
+    ? 'DRIVING  /  ' + driving.getActiveVehicleName().toUpperCase()
+    : (activeLocality.zoneId
+        ? activeLocality.zoneName.toUpperCase() + '  /  '
+        : (activeLocality.district ? activeLocality.district.toUpperCase() + '  /  ' : 'ON FOOT  /  '))
+      + (ctrl ? ctrl.state : 'idle').replaceAll('_', ' ')
   $('atlas').href = 'world.html?v=settlements3#16.5/' + pLat.toFixed(7) + '/' + pLon.toFixed(7) + '/' + ((yaw / rad % 360 + 540) % 360 - 180).toFixed(1) + '/60'
 
   const m = mini; m.fillStyle = '#345640'; m.fillRect(0, 0, 300, 300)
@@ -959,9 +1165,9 @@ function withinFogRange(b, c, x, z) {
 }
 
 let refresh = 0, last = 0, next = 0, streamAt = 0, arm = 4, frameCount = 0, dtAcc = 0
-function frame(now) {
+function renderFrame(now) {
   waveTime.value = now * 0.001
-  let dt = min(0.08, (now - last) / 1000); last = now
+  let dt = max(0.0001, min(0.08, (now - last) / 1000)); last = now
   frameCount++; dtAcc += dt
   if (frameCount % 60 === 0 && dtAcc > 0) {
     const avgFps = 60 / dtAcc
@@ -969,24 +1175,29 @@ function frame(now) {
     else if (avgFps > 52 && dprCap < (args.has('lite') ? 0.9 : 1.35)) { dprCap = min(args.has('lite') ? 0.9 : 1.35, dprCap * 1.06); resize() }
     dtAcc = 0
   }
-  const steps = Math.ceil(dt / 0.017)
-  for (let i = 0; i < steps; i++) tick(dt / steps)
-  contact.position.set(player.x, footing(player.x, player.z) + 0.053, player.z)
-  contact.material.opacity = max(0, 1 - abs(player.y - contact.position.y) * 0.65)
-  if (customCam) {
-    cam.position.set(...customCam.pos)
-    cam.lookAt(...customCam.target)
-    hero.root.visible = Boolean(customCam.showHero)
+  if (driving.isDriving()) {
+    driving.update(min(0.05, dt))
   } else {
-    const { x, y, z } = player, dx = -sin(yaw) * cos(pitch), dz = cos(yaw) * cos(pitch)
-    let maxArm = distance
-    for (let t = 0.42; t < distance; t += 0.22) {
-      const u = x + dx * t, v = z + dz * t
-      if (ground(u, v) > y + 1.12 + t * sin(pitch) || objects(bx(u), bz(v)).some(o => o.type === 'building' && y + 1.12 + t * sin(pitch) < ground((o.x0 + o.x1) / 2, (o.z0 + o.z1) / 2) + o.h + 2.7 && touches(o, u, v, 0.2))) { maxArm = t - 0.2; break }
+    const steps = Math.ceil(dt / 0.017)
+    for (let i = 0; i < steps; i++) tick(dt / steps)
+    contact.position.set(player.x, footing(player.x, player.z) + 0.053, player.z)
+    contact.material.opacity = max(0, 1 - abs(player.y - contact.position.y) * 0.65)
+    if (customCam) {
+      cam.position.set(...customCam.pos)
+      cam.lookAt(...customCam.target)
+      hero.root.visible = Boolean(customCam.showHero)
+    } else {
+      const { x, y, z } = player, dx = -sin(yaw) * cos(pitch), dz = cos(yaw) * cos(pitch)
+      let maxArm = distance
+      for (let t = 0.42; t < distance; t += 0.22) {
+        const u = x + dx * t, v = z + dz * t
+        if (ground(u, v) > y + 1.12 + t * sin(pitch) || objects(bx(u), bz(v)).some(o => o.type === 'building' && y + 1.12 + t * sin(pitch) < ground((o.x0 + o.x1) / 2, (o.z0 + o.z1) / 2) + o.h + 2.7 && touches(o, u, v, 0.2))) { maxArm = t - 0.2; break }
+      }
+      arm = min(maxArm, arm + dt * max(6, distance * 1.2))
+      cam.position.set(x + arm * dx, y + 1.24 + arm * sin(pitch), z + arm * dz)
+      cam.lookAt(x, y + 1.24, z); hero.root.visible = arm > 0.72
     }
-    arm = min(maxArm, arm + dt * max(6, distance * 1.2))
-    cam.position.set(x + arm * dx, y + 1.24 + arm * sin(pitch), z + arm * dz)
-    cam.lookAt(x, y + 1.24, z); hero.root.visible = arm > 0.72
+    driving.updateIdle(min(0.05, dt))
   }
   survey(cam, hero, ground)
   sky.position.copy(cam.position); weather.update(dt); life.update(min(0.05, dt))
@@ -1016,7 +1227,7 @@ function frame(now) {
       m.castShadow = d < 180 && m.geometry !== grassGeo
     }
   }
-  wetSurface.value = weather.wet; draw(); requestAnimationFrame(frame)
+  wetSurface.value = weather.wet; draw(); requestAnimationFrame(renderFrame)
 }
 
 // Debug & automated validation/screenshot API
@@ -1047,27 +1258,54 @@ window.__ROAM_DEBUG__ = {
     if (btnH && btnH.textContent === 'Cycle') { btnH.click() }
   },
   getCurrentShot: () => current,
+  forceRender: () => { updateCells(); wetSurface.value = weather.wet; draw() },
+  warmCells: (steps = 12) => { for (let i = 0; i < steps; i++) updateCells() },
+  diag: () => ({
+    player: player.toArray(),
+    cam: cam.position.toArray(),
+    camQuat: cam.quaternion.toArray(),
+    spawn,
+    groundAt0: ground(0, 0),
+    groundAtPlayer: ground(player.x, player.z),
+    sunColor: sun.color.toArray(),
+    sunInt: sun.intensity,
+    sunPos: sun.position.toArray(),
+    fogColor: scene.fog.color.toArray(),
+    fogDensity: scene.fog.density,
+    wet: weather.wet,
+    skyPos: sky.position.toArray(),
+    rendererInfo: renderer.info.render,
+    hemi: scene.children.find(x => x.isHemisphereLight)?.color.toArray(),
+    hemiInt: scene.children.find(x => x.isHemisphereLight)?.intensity,
+    waterLevels: [...maps.values()].flatMap(m => [...m.values()].flat()).filter(o => o.type === 'water').slice(0, 5).map(o => o.waterLevel),
+    webglRenderer: renderer.getContext().getParameter(renderer.getContext().RENDERER),
+  }),
 }
 
 async function start() {
-  $('status').textContent = 'Loading Kerala geography & Kochi spatial DB…'
-  const [info, locRes, kMeta] = await Promise.all([
+  $('status').textContent = 'Loading Kerala geography & 78-taluk spatial DB…'
+  const [info, locRes, kMeta, tMeta] = await Promise.all([
     fetchData('https://tiles.openfreemap.org/planet').then(r => r.json()),
     loadLocalityResolver('./assets/maps/'),
     loadKochiZonesMeta('./assets/maps/kochi/'),
+    loadTaluksMeta('./assets/maps/taluks/'),
   ])
   template = info.tiles[0]
   resolver = locRes
   kochiZonesMeta = kMeta
+  taluksMeta = tMeta
   activeLocality = resolver.resolve(lat, lon)
   activeZone = kMeta?.zones?.find(z => z.id === activeLocality.zoneId) || null
   $('place').textContent = activeLocality.displayTitle
 
   $('status').textContent = 'Streaming Terrarium z14 DEM, roads & footprints…'
   await Promise.all([around(0, 0, 920, loadTile), setHeroAvatar(activeAvatar)])
-  findSpawn(); reset(); recenter(); updateCells(true); local.refresh(); hud()
+  findSpawn(); reset(); recenter(); updateCells();
+  driving.onWorldReady()
+  if (args.has('shot')) { for (let i = 0; i < 20; i++) updateCells() }
+  local.refresh(); hud()
   window.__ROAM_DEBUG__.ready = true
-  $('loading').hidden = true; last = performance.now(); requestAnimationFrame(frame)
+  $('loading').hidden = true; last = performance.now(); requestAnimationFrame(renderFrame)
 }
 
 start().catch(err => {

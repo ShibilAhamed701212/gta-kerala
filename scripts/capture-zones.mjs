@@ -159,7 +159,7 @@ async function main() {
     for (const z of meta.zones) {
       console.log(`[zone] Loading ${z.name} (${z.center[0]}, ${z.center[1]})...`)
       cdp.consoleErrors = []
-      const url = `http://127.0.0.1:${PORT}/roam.html?lat=${z.center[0]}&lon=${z.center[1]}&bearing=${z.bearing || 0}`
+      const url = `http://127.0.0.1:${PORT}/roam.html?lat=${z.center[0]}&lon=${z.center[1]}&bearing=${z.bearing || 0}&capture=1`
       await cdp.send('Page.navigate', { url })
       let ready = false
       for (let i = 0; i < 45; i++) {
@@ -172,9 +172,14 @@ async function main() {
         results.zones.push({ id: z.id, ready: false, errors: cdp.consoleErrors.slice(0, 10) })
         continue
       }
-      // Switch to crisp clear daylight and let textures/NPCs/traffic settle
+      // Switch to crisp clear daylight and stream surrounding blocks smoothly
       await cdp.eval(`window.__ROAM_DEBUG__.setDayClear()`)
-      await sleep(3500)
+      for (let w = 0; w < 6; w++) {
+        await cdp.eval(`window.__ROAM_DEBUG__.warmCells(4)`)
+        await sleep(250)
+      }
+      await sleep(1200)
+      await cdp.eval(`window.__ROAM_DEBUG__.forceRender()`)
       const state = await cdp.eval(`window.__ROAM_DEBUG__.getState()`)
       const streetPng = path.join(OUT_DIR, `${z.id}-street.png`)
       await cdp.screenshot(streetPng)
@@ -182,7 +187,8 @@ async function main() {
       // Aerial oblique overview shot showing real block geometry & roof diversity
       const [ax, ay, az] = z.aerialOffset || [80, 105, 85]
       await cdp.eval(`window.__ROAM_DEBUG__.setCameraShot([${ax},${ay},${az}],[0,2,0],false)`)
-      await sleep(1500)
+      await sleep(800)
+      await cdp.eval(`window.__ROAM_DEBUG__.forceRender()`)
       const aerialPng = path.join(OUT_DIR, `${z.id}-aerial.png`)
       await cdp.screenshot(aerialPng)
 
@@ -202,6 +208,7 @@ async function main() {
         errors: cdp.consoleErrors.slice(0, 10),
       })
       console.log(`  [ok] ${z.id}: HUD="${state.placeHud}" DEM=z${state.demZoom} blds_v=${state.stats.verifiedBuildings} tris=${state.info.triangles} errs=${cdp.consoleErrors.length}`)
+      if (cdp.consoleErrors.length) console.log('  [errs]', cdp.consoleErrors.slice(0, 5))
     }
 
     cdp.close()

@@ -1,0 +1,2123 @@
+{
+  "version": 1,
+  "source": "OpenStreetMap via Overpass API",
+  "halfDegBbox": 0.0028,
+  "totals": {
+    "bundles": 78,
+    "buildings": 9197,
+    "water": 81,
+    "waterways": 144,
+    "barriers": 39,
+    "landuse": 230,
+    "pois": 2672,
+    "sizeBytes": 885311
+  },
+  "taluks": [
+    {
+      "id": "alappuzha__ambalappuzha",
+      "district": "Alappuzha",
+      "taluk": "Ambalappuzha",
+      "name": "Alappuzha",
+      "character": "backwater_lowland",
+      "bbox": [
+        9.4953,
+        76.336,
+        9.5009,
+        76.3416
+      ],
+      "center": [
+        9.4981,
+        76.3388
+      ],
+      "stats": {
+        "buildings": 506,
+        "water": 1,
+        "waterways": 3,
+        "barriers": 1,
+        "landuse": 2,
+        "pois": 66
+      },
+      "sizeBytes": 37930,
+      "sourceDate": "2026-12-25T10:29:32Z"
+    },
+    {
+      "id": "alappuzha__chengannur",
+      "district": "Alappuzha",
+      "taluk": "Chengannur",
+      "name": "Chengannur",
+      "character": "central_travancore_villa",
+      "bbox": [
+        9.31424,
+        76.61455,
+        9.31984,
+        76.62015
+      ],
+      "center": [
+        9.31704,
+        76.61735
+      ],
+      "stats": {
+        "buildings": 334,
+        "water": 0,
+        "waterways": 0,
+        "barriers": 1,
+        "landuse": 13,
+        "pois": 58
+      },
+      "sizeBytes": 29348,
+      "sourceDate": "2026-12-25T10:29:32Z"
+    },
+    {
+      "id": "alappuzha__cherthala",
+      "district": "Alappuzha",
+      "taluk": "Cherthala",
+      "name": "Thaikattusseri",
+      "character": "backwater_lowland",
+      "bbox": [
+        9.74604,
+        76.34571,
+        9.75164,
+        76.35131
+      ],
+      "center": [
+        9.74884,
+        76.34851
+      ],
+      "stats": {
+        "buildings": 110,
+        "water": 3,
+        "waterways": 0,
+        "barriers": 0,
+        "landuse": 1,
+        "pois": 0
+      },
+      "sizeBytes": 7314,
+      "sourceDate": "2026-12-25T10:29:32Z"
+    },
+    {
+      "id": "alappuzha__karthikappally",
+      "district": "Alappuzha",
+      "taluk": "Karthikappally",
+      "name": "Haripad",
+      "character": "backwater_lowland",
+      "bbox": [
+        9.28041,
+        76.45548,
+        9.28601,
+        76.46108
+      ],
+      "center": [
+        9.28321,
+        76.45828
+      ],
+      "stats": {
+        "buildings": 286,
+        "water": 3,
+        "waterways": 0,
+        "barriers": 0,
+        "landuse": 4,
+        "pois": 20
+      },
+      "sizeBytes": 22151,
+      "sourceDate": "2026-12-25T10:29:32Z"
+    },
+    {
+      "id": "alappuzha__kuttanad",
+      "district": "Alappuzha",
+      "taluk": "Kuttanad",
+      "name": "Champakulam",
+      "character": "backwater_lowland",
+      "bbox": [
+        9.4164,
+        76.43,
+        9.422,
+        76.4356
+      ],
+      "center": [
+        9.4192,
+        76.4328
+      ],
+      "stats": {
+        "buildings": 10,
+        "water": 0,
+        "waterways": 4,
+        "barriers": 0,
+        "landuse": 2,
+        "pois": 0
+      },
+      "sizeBytes": 9564,
+      "sourceDate": "2026-12-25T10:29:32Z"
+    },
+    {
+      "id": "alappuzha__mavelikkara",
+      "district": "Alappuzha",
+      "taluk": "Mavelikkara",
+      "name": "Pallikkal Kizhakkekara",
+      "character": "central_travancore_villa",
+      "bbox": [
+        9.19916,
+        76.5775,
+        9.20476,
+        76.5831
+      ],
+      "center": [
+        9.20196,
+        76.5803
+      ],
+      "stats": {
+        "buildings": 1,
+        "water": 0,
+        "waterways": 0,
+        "barriers": 0,
+        "landuse": 0,
+        "pois": 0
+      },
+      "sizeBytes": 568,
+      "sourceDate": "2026-12-25T10:29:32Z"
+    },
+    {
+      "id": "ernakulam__aluva",
+      "district": "Ernakulam",
+      "taluk": "Aluva",
+      "name": "Aluva",
+      "character": "kochi_metro_urban",
+      "bbox": [
+        10.10227,
+        76.36379,
+        10.10787,
+        76.36939
+      ],
+      "center": [
+        10.10507,
+        76.36659
+      ],
+      "stats": {
+        "buildings": 6,
+        "water": 3,
+        "waterways": 1,
+        "barriers": 0,
+        "landuse": 0,
+        "pois": 3
+      },
+      "sizeBytes": 1878,
+      "sourceDate": "2026-12-25T10:29:32Z"
+    },
+    {
+      "id": "ernakulam__kanayannur",
+      "district": "Ernakulam",
+      "taluk": "Kanayannur",
+      "name": "Ernakulam",
+      "character": "kochi_metro_urban",
+      "bbox": [
+        9.9788,
+        76.2971,
+        9.9844,
+        76.3027
+      ],
+      "center": [
+        9.9816,
+        76.2999
+      ],
+      "stats": {
+        "buildings": 79,
+        "water": 0,
+        "waterways": 2,
+        "barriers": 4,
+        "landuse": 5,
+        "pois": 7
+      },
+      "sizeBytes": 8395,
+      "sourceDate": "2026-12-25T10:29:32Z"
+    },
+    {
+      "id": "ernakulam__kochi",
+      "district": "Ernakulam",
+      "taluk": "Kochi",
+      "name": "Fort Kochi",
+      "character": "kochi_metro_urban",
+      "bbox": [
+        9.963,
+        76.2393,
+        9.9686,
+        76.2449
+      ],
+      "center": [
+        9.9658,
+        76.2421
+      ],
+      "stats": {
+        "buildings": 386,
+        "water": 0,
+        "waterways": 1,
+        "barriers": 3,
+        "landuse": 27,
+        "pois": 258
+      },
+      "sizeBytes": 41074,
+      "sourceDate": "2026-12-25T10:29:32Z"
+    },
+    {
+      "id": "ernakulam__kothamangalam",
+      "district": "Ernakulam",
+      "taluk": "Kothamangalam",
+      "name": "Vellarankuttu",
+      "character": "foothill_plantation",
+      "bbox": [
+        10.15247,
+        76.80656,
+        10.15807,
+        76.81216
+      ],
+      "center": [
+        10.15527,
+        76.80936
+      ],
+      "stats": {
+        "buildings": 3,
+        "water": 0,
+        "waterways": 3,
+        "barriers": 0,
+        "landuse": 2,
+        "pois": 1
+      },
+      "sizeBytes": 1644,
+      "sourceDate": "2026-12-25T10:29:32Z"
+    },
+    {
+      "id": "ernakulam__kunnathunad",
+      "district": "Ernakulam",
+      "taluk": "Kunnathunad",
+      "name": "Ayirapuram",
+      "character": "central_travancore_villa",
+      "bbox": [
+        10.02749,
+        76.49795,
+        10.03309,
+        76.50355
+      ],
+      "center": [
+        10.03029,
+        76.50075
+      ],
+      "stats": {
+        "buildings": 5,
+        "water": 0,
+        "waterways": 0,
+        "barriers": 0,
+        "landuse": 0,
+        "pois": 0
+      },
+      "sizeBytes": 1001,
+      "sourceDate": "2026-12-25T10:29:32Z"
+    },
+    {
+      "id": "ernakulam__muvattupuzha",
+      "district": "Ernakulam",
+      "taluk": "Muvattupuzha",
+      "name": "Muvattupuzha",
+      "character": "central_travancore_villa",
+      "bbox": [
+        9.97576,
+        76.57757,
+        9.98136,
+        76.58317
+      ],
+      "center": [
+        9.97856,
+        76.58037
+      ],
+      "stats": {
+        "buildings": 66,
+        "water": 1,
+        "waterways": 1,
+        "barriers": 0,
+        "landuse": 25,
+        "pois": 166
+      },
+      "sizeBytes": 18130,
+      "sourceDate": "2026-12-25T10:29:32Z"
+    },
+    {
+      "id": "ernakulam__paravur",
+      "district": "Ernakulam",
+      "taluk": "Paravur",
+      "name": "Paravur",
+      "character": "backwater_lowland",
+      "bbox": [
+        10.149,
+        76.22323,
+        10.1546,
+        76.22883
+      ],
+      "center": [
+        10.1518,
+        76.22603
+      ],
+      "stats": {
+        "buildings": 263,
+        "water": 2,
+        "waterways": 2,
+        "barriers": 0,
+        "landuse": 5,
+        "pois": 15
+      },
+      "sizeBytes": 20223,
+      "sourceDate": "2026-12-25T10:29:32Z"
+    },
+    {
+      "id": "idukki__devikulam",
+      "district": "Idukki",
+      "taluk": "Devikulam",
+      "name": "Munnar",
+      "character": "western_ghats_highland",
+      "bbox": [
+        10.0861,
+        77.0567,
+        10.0917,
+        77.0623
+      ],
+      "center": [
+        10.0889,
+        77.0595
+      ],
+      "stats": {
+        "buildings": 121,
+        "water": 8,
+        "waterways": 7,
+        "barriers": 0,
+        "landuse": 3,
+        "pois": 53
+      },
+      "sizeBytes": 17099,
+      "sourceDate": "2026-12-25T10:29:32Z"
+    },
+    {
+      "id": "idukki__idukki",
+      "district": "Idukki",
+      "taluk": "Idukki",
+      "name": "Painavu",
+      "character": "western_ghats_highland",
+      "bbox": [
+        9.8536,
+        76.94482,
+        9.8592,
+        76.95042
+      ],
+      "center": [
+        9.8564,
+        76.94762
+      ],
+      "stats": {
+        "buildings": 29,
+        "water": 0,
+        "waterways": 0,
+        "barriers": 0,
+        "landuse": 0,
+        "pois": 1
+      },
+      "sizeBytes": 3476,
+      "sourceDate": "2026-12-25T10:29:32Z"
+    },
+    {
+      "id": "idukki__peerumade",
+      "district": "Idukki",
+      "taluk": "Peerumade",
+      "name": "Vandiperiyar",
+      "character": "western_ghats_highland",
+      "bbox": [
+        9.56861,
+        77.08984,
+        9.57421,
+        77.09544
+      ],
+      "center": [
+        9.57141,
+        77.09264
+      ],
+      "stats": {
+        "buildings": 23,
+        "water": 1,
+        "waterways": 6,
+        "barriers": 0,
+        "landuse": 2,
+        "pois": 35
+      },
+      "sizeBytes": 19138,
+      "sourceDate": "2026-12-25T10:29:32Z"
+    },
+    {
+      "id": "idukki__thodupuzha",
+      "district": "Idukki",
+      "taluk": "Thodupuzha",
+      "name": "Chilavu",
+      "character": "foothill_plantation",
+      "bbox": [
+        9.88718,
+        76.78238,
+        9.89278,
+        76.78798
+      ],
+      "center": [
+        9.88998,
+        76.78518
+      ],
+      "stats": {
+        "buildings": 2,
+        "water": 0,
+        "waterways": 0,
+        "barriers": 0,
+        "landuse": 2,
+        "pois": 8
+      },
+      "sizeBytes": 1197,
+      "sourceDate": "2026-12-25T10:29:32Z"
+    },
+    {
+      "id": "idukki__udumbanchola",
+      "district": "Idukki",
+      "taluk": "Udumbanchola",
+      "name": "Nedumkandam",
+      "character": "western_ghats_highland",
+      "bbox": [
+        9.83458,
+        77.15924,
+        9.84018,
+        77.16484
+      ],
+      "center": [
+        9.83738,
+        77.16204
+      ],
+      "stats": {
+        "buildings": 15,
+        "water": 0,
+        "waterways": 3,
+        "barriers": 0,
+        "landuse": 2,
+        "pois": 17
+      },
+      "sizeBytes": 3715,
+      "sourceDate": "2026-12-25T10:29:32Z"
+    },
+    {
+      "id": "kannur__iritty",
+      "district": "Kannur",
+      "taluk": "Iritty",
+      "name": "Iritty",
+      "character": "malabar_midland_town",
+      "bbox": [
+        11.98802,
+        75.67688,
+        11.99362,
+        75.68248
+      ],
+      "center": [
+        11.99082,
+        75.67968
+      ],
+      "stats": {
+        "buildings": 84,
+        "water": 2,
+        "waterways": 3,
+        "barriers": 0,
+        "landuse": 0,
+        "pois": 11
+      },
+      "sizeBytes": 13410,
+      "sourceDate": "2026-12-25T10:29:32Z"
+    },
+    {
+      "id": "kannur__kannur",
+      "district": "Kannur",
+      "taluk": "Kannur",
+      "name": "Kannur",
+      "character": "malabar_laterite_coast",
+      "bbox": [
+        11.8717,
+        75.3676,
+        11.8773,
+        75.3732
+      ],
+      "center": [
+        11.8745,
+        75.3704
+      ],
+      "stats": {
+        "buildings": 254,
+        "water": 0,
+        "waterways": 0,
+        "barriers": 1,
+        "landuse": 5,
+        "pois": 33
+      },
+      "sizeBytes": 21474,
+      "sourceDate": "2026-12-25T10:29:32Z"
+    },
+    {
+      "id": "kannur__payyannur",
+      "district": "Kannur",
+      "taluk": "Payyannur",
+      "name": "Payyannur",
+      "character": "malabar_laterite_coast",
+      "bbox": [
+        12.09891,
+        75.20886,
+        12.10451,
+        75.21446
+      ],
+      "center": [
+        12.10171,
+        75.21166
+      ],
+      "stats": {
+        "buildings": 330,
+        "water": 1,
+        "waterways": 0,
+        "barriers": 0,
+        "landuse": 1,
+        "pois": 18
+      },
+      "sizeBytes": 19444,
+      "sourceDate": "2026-12-25T10:29:32Z"
+    },
+    {
+      "id": "kannur__taliparamba",
+      "district": "Kannur",
+      "taluk": "Taliparamba",
+      "name": "Viyyal",
+      "character": "malabar_midland_town",
+      "bbox": [
+        12.08958,
+        75.46163,
+        12.09518,
+        75.46723
+      ],
+      "center": [
+        12.09238,
+        75.46443
+      ],
+      "stats": {
+        "buildings": 51,
+        "water": 0,
+        "waterways": 0,
+        "barriers": 0,
+        "landuse": 0,
+        "pois": 0
+      },
+      "sizeBytes": 3360,
+      "sourceDate": "2026-12-25T10:29:32Z"
+    },
+    {
+      "id": "kannur__thalassery",
+      "district": "Kannur",
+      "taluk": "Thalassery",
+      "name": "Thalassery",
+      "character": "malabar_laterite_coast",
+      "bbox": [
+        11.7452,
+        75.4901,
+        11.7508,
+        75.4957
+      ],
+      "center": [
+        11.748,
+        75.4929
+      ],
+      "stats": {
+        "buildings": 529,
+        "water": 0,
+        "waterways": 0,
+        "barriers": 0,
+        "landuse": 3,
+        "pois": 180
+      },
+      "sizeBytes": 40050,
+      "sourceDate": "2026-12-25T10:29:32Z"
+    },
+    {
+      "id": "kasaragod__hosdurg",
+      "district": "Kasaragod",
+      "taluk": "Hosdurg",
+      "name": "Kanhangad",
+      "character": "malabar_laterite_coast",
+      "bbox": [
+        12.29338,
+        75.10233,
+        12.29898,
+        75.10793
+      ],
+      "center": [
+        12.29618,
+        75.10513
+      ],
+      "stats": {
+        "buildings": 4,
+        "water": 1,
+        "waterways": 0,
+        "barriers": 0,
+        "landuse": 1,
+        "pois": 2
+      },
+      "sizeBytes": 4534,
+      "sourceDate": "2026-12-25T10:29:32Z"
+    },
+    {
+      "id": "kasaragod__kasaragod",
+      "district": "Kasaragod",
+      "taluk": "Kasaragod",
+      "name": "Kasaragod",
+      "character": "malabar_laterite_coast",
+      "bbox": [
+        12.4968,
+        74.9841,
+        12.5024,
+        74.9897
+      ],
+      "center": [
+        12.4996,
+        74.9869
+      ],
+      "stats": {
+        "buildings": 31,
+        "water": 0,
+        "waterways": 0,
+        "barriers": 1,
+        "landuse": 3,
+        "pois": 343
+      },
+      "sizeBytes": 13608,
+      "sourceDate": "2026-12-25T10:29:32Z"
+    },
+    {
+      "id": "kasaragod__manjeswaram",
+      "district": "Kasaragod",
+      "taluk": "Manjeswaram",
+      "name": "Uppala",
+      "character": "malabar_laterite_coast",
+      "bbox": [
+        12.66589,
+        74.90695,
+        12.67149,
+        74.91255
+      ],
+      "center": [
+        12.66869,
+        74.90975
+      ],
+      "stats": {
+        "buildings": 4,
+        "water": 0,
+        "waterways": 0,
+        "barriers": 0,
+        "landuse": 0,
+        "pois": 8
+      },
+      "sizeBytes": 1305,
+      "sourceDate": "2026-12-25T10:29:32Z"
+    },
+    {
+      "id": "kasaragod__vellarikkundu",
+      "district": "Kasaragod",
+      "taluk": "Vellarikkundu",
+      "name": "Mankayam",
+      "character": "malabar_midland_town",
+      "bbox": [
+        12.3695,
+        75.27759,
+        12.3751,
+        75.28319
+      ],
+      "center": [
+        12.3723,
+        75.28039
+      ],
+      "stats": {
+        "buildings": 0,
+        "water": 0,
+        "waterways": 1,
+        "barriers": 0,
+        "landuse": 0,
+        "pois": 0
+      },
+      "sizeBytes": 759,
+      "sourceDate": "2026-12-25T10:29:32Z"
+    },
+    {
+      "id": "kollam__karunagappally",
+      "district": "Kollam",
+      "taluk": "Karunagappally",
+      "name": "Ayanivelikkulangara Vadakku",
+      "character": "travancore_heritage_capital",
+      "bbox": [
+        9.04406,
+        76.5369,
+        9.04966,
+        76.5425
+      ],
+      "center": [
+        9.04686,
+        76.5397
+      ],
+      "stats": {
+        "buildings": 1,
+        "water": 3,
+        "waterways": 1,
+        "barriers": 0,
+        "landuse": 1,
+        "pois": 2
+      },
+      "sizeBytes": 3400,
+      "sourceDate": "2026-12-25T10:29:32Z"
+    },
+    {
+      "id": "kollam__kollam",
+      "district": "Kollam",
+      "taluk": "Kollam",
+      "name": "Kollam",
+      "character": "travancore_heritage_capital",
+      "bbox": [
+        8.8904,
+        76.6113,
+        8.896,
+        76.6169
+      ],
+      "center": [
+        8.8932,
+        76.6141
+      ],
+      "stats": {
+        "buildings": 726,
+        "water": 0,
+        "waterways": 0,
+        "barriers": 0,
+        "landuse": 0,
+        "pois": 1
+      },
+      "sizeBytes": 42124,
+      "sourceDate": "2026-12-25T10:29:32Z"
+    },
+    {
+      "id": "kollam__kottarakkara",
+      "district": "Kollam",
+      "taluk": "Kottarakkara",
+      "name": "Tevannur",
+      "character": "travancore_heritage_capital",
+      "bbox": [
+        8.90938,
+        76.82857,
+        8.91498,
+        76.83417
+      ],
+      "center": [
+        8.91218,
+        76.83137
+      ],
+      "stats": {
+        "buildings": 2,
+        "water": 0,
+        "waterways": 19,
+        "barriers": 0,
+        "landuse": 0,
+        "pois": 1
+      },
+      "sizeBytes": 2365,
+      "sourceDate": "2026-12-25T10:29:32Z"
+    },
+    {
+      "id": "kollam__kunnathur",
+      "district": "Kollam",
+      "taluk": "Kunnathur",
+      "name": "Inchakkad",
+      "character": "travancore_heritage_capital",
+      "bbox": [
+        9.06538,
+        76.62763,
+        9.07098,
+        76.63323
+      ],
+      "center": [
+        9.06818,
+        76.63043
+      ],
+      "stats": {
+        "buildings": 0,
+        "water": 0,
+        "waterways": 6,
+        "barriers": 0,
+        "landuse": 0,
+        "pois": 0
+      },
+      "sizeBytes": 845,
+      "sourceDate": "2026-12-25T10:29:32Z"
+    },
+    {
+      "id": "kollam__pathanapuram",
+      "district": "Kollam",
+      "taluk": "Pathanapuram",
+      "name": "Kariyampalur",
+      "character": "foothill_plantation",
+      "bbox": [
+        9.08761,
+        76.89067,
+        9.09321,
+        76.89627
+      ],
+      "center": [
+        9.09041,
+        76.89347
+      ],
+      "stats": {
+        "buildings": 0,
+        "water": 2,
+        "waterways": 3,
+        "barriers": 0,
+        "landuse": 0,
+        "pois": 1
+      },
+      "sizeBytes": 2342,
+      "sourceDate": "2026-12-25T10:29:32Z"
+    },
+    {
+      "id": "kollam__punalur",
+      "district": "Kollam",
+      "taluk": "Punalur",
+      "name": "Punalur",
+      "character": "foothill_plantation",
+      "bbox": [
+        9.01628,
+        76.92046,
+        9.02188,
+        76.92606
+      ],
+      "center": [
+        9.01908,
+        76.92326
+      ],
+      "stats": {
+        "buildings": 51,
+        "water": 0,
+        "waterways": 3,
+        "barriers": 0,
+        "landuse": 2,
+        "pois": 45
+      },
+      "sizeBytes": 7549,
+      "sourceDate": "2026-12-25T10:29:32Z"
+    },
+    {
+      "id": "kottayam__changanassery",
+      "district": "Kottayam",
+      "taluk": "Changanassery",
+      "name": "Kutrappalli",
+      "character": "central_travancore_villa",
+      "bbox": [
+        9.49782,
+        76.63072,
+        9.50342,
+        76.63632
+      ],
+      "center": [
+        9.50062,
+        76.63352
+      ],
+      "stats": {
+        "buildings": 25,
+        "water": 0,
+        "waterways": 1,
+        "barriers": 0,
+        "landuse": 5,
+        "pois": 16
+      },
+      "sizeBytes": 4676,
+      "sourceDate": "2026-12-25T10:30:34Z"
+    },
+    {
+      "id": "kottayam__kanjirappally",
+      "district": "Kottayam",
+      "taluk": "Kanjirappally",
+      "name": "Palampra",
+      "character": "foothill_plantation",
+      "bbox": [
+        9.54546,
+        76.82118,
+        9.55106,
+        76.82678
+      ],
+      "center": [
+        9.54826,
+        76.82398
+      ],
+      "stats": {
+        "buildings": 0,
+        "water": 1,
+        "waterways": 1,
+        "barriers": 0,
+        "landuse": 2,
+        "pois": 0
+      },
+      "sizeBytes": 978,
+      "sourceDate": "2026-12-25T10:30:34Z"
+    },
+    {
+      "id": "kottayam__kottayam",
+      "district": "Kottayam",
+      "taluk": "Kottayam",
+      "name": "Kottayam",
+      "character": "central_travancore_villa",
+      "bbox": [
+        9.5888,
+        76.5194,
+        9.5944,
+        76.525
+      ],
+      "center": [
+        9.5916,
+        76.5222
+      ],
+      "stats": {
+        "buildings": 542,
+        "water": 1,
+        "waterways": 0,
+        "barriers": 11,
+        "landuse": 13,
+        "pois": 222
+      },
+      "sizeBytes": 50153,
+      "sourceDate": "2026-12-25T10:30:34Z"
+    },
+    {
+      "id": "kottayam__meenachil",
+      "district": "Kottayam",
+      "taluk": "Meenachil",
+      "name": "Palakad",
+      "character": "foothill_plantation",
+      "bbox": [
+        9.68961,
+        76.68828,
+        9.69521,
+        76.69388
+      ],
+      "center": [
+        9.69241,
+        76.69108
+      ],
+      "stats": {
+        "buildings": 4,
+        "water": 0,
+        "waterways": 1,
+        "barriers": 0,
+        "landuse": 0,
+        "pois": 4
+      },
+      "sizeBytes": 1424,
+      "sourceDate": "2026-12-25T10:30:34Z"
+    },
+    {
+      "id": "kottayam__vaikom",
+      "district": "Kottayam",
+      "taluk": "Vaikom",
+      "name": "Karipadam",
+      "character": "backwater_lowland",
+      "bbox": [
+        9.74783,
+        76.44839,
+        9.75343,
+        76.45399
+      ],
+      "center": [
+        9.75063,
+        76.45119
+      ],
+      "stats": {
+        "buildings": 0,
+        "water": 1,
+        "waterways": 5,
+        "barriers": 0,
+        "landuse": 1,
+        "pois": 0
+      },
+      "sizeBytes": 4942,
+      "sourceDate": "2026-12-25T10:30:34Z"
+    },
+    {
+      "id": "kozhikode__koyilandi",
+      "district": "Kozhikode",
+      "taluk": "Koyilandi",
+      "name": "Koyilandi",
+      "character": "malabar_laterite_coast",
+      "bbox": [
+        11.43781,
+        75.68633,
+        11.44341,
+        75.69193
+      ],
+      "center": [
+        11.44061,
+        75.68913
+      ],
+      "stats": {
+        "buildings": 355,
+        "water": 0,
+        "waterways": 3,
+        "barriers": 0,
+        "landuse": 0,
+        "pois": 4
+      },
+      "sizeBytes": 22647,
+      "sourceDate": "2026-12-25T10:30:34Z"
+    },
+    {
+      "id": "kozhikode__kozhikode",
+      "district": "Kozhikode",
+      "taluk": "Kozhikode",
+      "name": "Kozhikode",
+      "character": "malabar_laterite_coast",
+      "bbox": [
+        11.256,
+        75.7776,
+        11.2616,
+        75.7832
+      ],
+      "center": [
+        11.2588,
+        75.7804
+      ],
+      "stats": {
+        "buildings": 90,
+        "water": 0,
+        "waterways": 0,
+        "barriers": 3,
+        "landuse": 3,
+        "pois": 78
+      },
+      "sizeBytes": 11355,
+      "sourceDate": "2026-12-25T10:30:34Z"
+    },
+    {
+      "id": "kozhikode__thamarassery",
+      "district": "Kozhikode",
+      "taluk": "Thamarassery",
+      "name": "Perumpalli",
+      "character": "malabar_midland_town",
+      "bbox": [
+        11.43997,
+        75.95584,
+        11.44557,
+        75.96144
+      ],
+      "center": [
+        11.44277,
+        75.95864
+      ],
+      "stats": {
+        "buildings": 6,
+        "water": 0,
+        "waterways": 0,
+        "barriers": 0,
+        "landuse": 1,
+        "pois": 5
+      },
+      "sizeBytes": 1405,
+      "sourceDate": "2026-12-25T10:30:34Z"
+    },
+    {
+      "id": "kozhikode__vatakara",
+      "district": "Kozhikode",
+      "taluk": "Vatakara",
+      "name": "Patirippara",
+      "character": "malabar_laterite_coast",
+      "bbox": [
+        11.6821,
+        75.70811,
+        11.6877,
+        75.71371
+      ],
+      "center": [
+        11.6849,
+        75.71091
+      ],
+      "stats": {
+        "buildings": 4,
+        "water": 0,
+        "waterways": 0,
+        "barriers": 0,
+        "landuse": 0,
+        "pois": 1
+      },
+      "sizeBytes": 999,
+      "sourceDate": "2026-12-25T10:30:34Z"
+    },
+    {
+      "id": "malappuram__ernad",
+      "district": "Malappuram",
+      "taluk": "Ernad",
+      "name": "Manjeri",
+      "character": "malabar_midland_town",
+      "bbox": [
+        11.1172,
+        76.1172,
+        11.1228,
+        76.1228
+      ],
+      "center": [
+        11.12,
+        76.12
+      ],
+      "stats": {
+        "buildings": 97,
+        "water": 0,
+        "waterways": 0,
+        "barriers": 0,
+        "landuse": 4,
+        "pois": 234
+      },
+      "sizeBytes": 15222,
+      "sourceDate": "2026-12-25T10:30:34Z"
+    },
+    {
+      "id": "malappuram__kondotty",
+      "district": "Malappuram",
+      "taluk": "Kondotty",
+      "name": "Kolattur",
+      "character": "malabar_midland_town",
+      "bbox": [
+        11.15857,
+        75.94422,
+        11.16417,
+        75.94982
+      ],
+      "center": [
+        11.16137,
+        75.94702
+      ],
+      "stats": {
+        "buildings": 24,
+        "water": 3,
+        "waterways": 0,
+        "barriers": 0,
+        "landuse": 1,
+        "pois": 2
+      },
+      "sizeBytes": 4517,
+      "sourceDate": "2026-12-25T10:30:34Z"
+    },
+    {
+      "id": "malappuram__nilambur",
+      "district": "Malappuram",
+      "taluk": "Nilambur",
+      "name": "Nilambur",
+      "character": "malabar_midland_town",
+      "bbox": [
+        11.26964,
+        76.22712,
+        11.27524,
+        76.23272
+      ],
+      "center": [
+        11.27244,
+        76.22992
+      ],
+      "stats": {
+        "buildings": 11,
+        "water": 0,
+        "waterways": 0,
+        "barriers": 2,
+        "landuse": 2,
+        "pois": 1
+      },
+      "sizeBytes": 2507,
+      "sourceDate": "2026-12-25T10:30:34Z"
+    },
+    {
+      "id": "malappuram__perinthalmanna",
+      "district": "Malappuram",
+      "taluk": "Perinthalmanna",
+      "name": "Valambur",
+      "character": "malabar_midland_town",
+      "bbox": [
+        11.00574,
+        76.19891,
+        11.01134,
+        76.20451
+      ],
+      "center": [
+        11.00854,
+        76.20171
+      ],
+      "stats": {
+        "buildings": 11,
+        "water": 1,
+        "waterways": 0,
+        "barriers": 0,
+        "landuse": 3,
+        "pois": 0
+      },
+      "sizeBytes": 2071,
+      "sourceDate": "2026-12-25T10:30:34Z"
+    },
+    {
+      "id": "malappuram__ponnani",
+      "district": "Malappuram",
+      "taluk": "Ponnani",
+      "name": "Ponnani",
+      "character": "malabar_midland_town",
+      "bbox": [
+        10.77623,
+        75.92233,
+        10.78183,
+        75.92793
+      ],
+      "center": [
+        10.77903,
+        75.92513
+      ],
+      "stats": {
+        "buildings": 623,
+        "water": 7,
+        "waterways": 2,
+        "barriers": 0,
+        "landuse": 1,
+        "pois": 16
+      },
+      "sizeBytes": 41323,
+      "sourceDate": "2026-12-25T10:30:34Z"
+    },
+    {
+      "id": "malappuram__tirur",
+      "district": "Malappuram",
+      "taluk": "Tirur",
+      "name": "Tirur",
+      "character": "malabar_midland_town",
+      "bbox": [
+        10.91172,
+        75.93091,
+        10.91732,
+        75.93651
+      ],
+      "center": [
+        10.91452,
+        75.93371
+      ],
+      "stats": {
+        "buildings": 373,
+        "water": 0,
+        "waterways": 0,
+        "barriers": 0,
+        "landuse": 1,
+        "pois": 4
+      },
+      "sizeBytes": 23339,
+      "sourceDate": "2026-12-25T10:30:34Z"
+    },
+    {
+      "id": "malappuram__tirurangadi",
+      "district": "Malappuram",
+      "taluk": "Tirurangadi",
+      "name": "Tirurangadi",
+      "character": "malabar_midland_town",
+      "bbox": [
+        11.03665,
+        75.92215,
+        11.04225,
+        75.92775
+      ],
+      "center": [
+        11.03945,
+        75.92495
+      ],
+      "stats": {
+        "buildings": 88,
+        "water": 0,
+        "waterways": 0,
+        "barriers": 1,
+        "landuse": 1,
+        "pois": 3
+      },
+      "sizeBytes": 6298,
+      "sourceDate": "2026-12-25T10:30:34Z"
+    },
+    {
+      "id": "palakkad__alathur",
+      "district": "Palakkad",
+      "taluk": "Alathur",
+      "name": "Kazhani",
+      "character": "palakkad_plains",
+      "bbox": [
+        10.65226,
+        76.486,
+        10.65786,
+        76.4916
+      ],
+      "center": [
+        10.65506,
+        76.4888
+      ],
+      "stats": {
+        "buildings": 0,
+        "water": 4,
+        "waterways": 1,
+        "barriers": 0,
+        "landuse": 0,
+        "pois": 0
+      },
+      "sizeBytes": 1619,
+      "sourceDate": "2026-12-24T13:32:45Z"
+    },
+    {
+      "id": "palakkad__attappadi",
+      "district": "Palakkad",
+      "taluk": "Attappadi",
+      "name": "Agali",
+      "character": "western_ghats_highland",
+      "bbox": [
+        11.10231,
+        76.64462,
+        11.10791,
+        76.65022
+      ],
+      "center": [
+        11.10511,
+        76.64742
+      ],
+      "stats": {
+        "buildings": 0,
+        "water": 0,
+        "waterways": 0,
+        "barriers": 0,
+        "landuse": 0,
+        "pois": 1
+      },
+      "sizeBytes": 404,
+      "sourceDate": "2026-12-24T13:32:45Z"
+    },
+    {
+      "id": "palakkad__chittur",
+      "district": "Palakkad",
+      "taluk": "Chittur",
+      "name": "Chilakkad",
+      "character": "palakkad_plains",
+      "bbox": [
+        10.57543,
+        76.72117,
+        10.58103,
+        76.72677
+      ],
+      "center": [
+        10.57823,
+        76.72397
+      ],
+      "stats": {
+        "buildings": 0,
+        "water": 2,
+        "waterways": 2,
+        "barriers": 0,
+        "landuse": 0,
+        "pois": 0
+      },
+      "sizeBytes": 1530,
+      "sourceDate": "2026-12-24T13:32:45Z"
+    },
+    {
+      "id": "palakkad__mannarkad",
+      "district": "Palakkad",
+      "taluk": "Mannarkad",
+      "name": "Arakurussi",
+      "character": "foothill_plantation",
+      "bbox": [
+        11.00962,
+        76.44646,
+        11.01522,
+        76.45206
+      ],
+      "center": [
+        11.01242,
+        76.44926
+      ],
+      "stats": {
+        "buildings": 0,
+        "water": 1,
+        "waterways": 5,
+        "barriers": 0,
+        "landuse": 0,
+        "pois": 1
+      },
+      "sizeBytes": 3093,
+      "sourceDate": "2026-12-24T13:32:45Z"
+    },
+    {
+      "id": "palakkad__ottappalam",
+      "district": "Palakkad",
+      "taluk": "Ottappalam",
+      "name": "Melur",
+      "character": "palakkad_plains",
+      "bbox": [
+        10.83483,
+        76.36706,
+        10.84043,
+        76.37266
+      ],
+      "center": [
+        10.83763,
+        76.36986
+      ],
+      "stats": {
+        "buildings": 5,
+        "water": 0,
+        "waterways": 0,
+        "barriers": 0,
+        "landuse": 0,
+        "pois": 0
+      },
+      "sizeBytes": 1256,
+      "sourceDate": "2026-12-24T13:32:45Z"
+    },
+    {
+      "id": "palakkad__palakkad",
+      "district": "Palakkad",
+      "taluk": "Palakkad",
+      "name": "Palakkad",
+      "character": "palakkad_plains",
+      "bbox": [
+        10.7839,
+        76.652,
+        10.7895,
+        76.6576
+      ],
+      "center": [
+        10.7867,
+        76.6548
+      ],
+      "stats": {
+        "buildings": 313,
+        "water": 2,
+        "waterways": 7,
+        "barriers": 0,
+        "landuse": 6,
+        "pois": 21
+      },
+      "sizeBytes": 24150,
+      "sourceDate": "2026-12-24T13:32:45Z"
+    },
+    {
+      "id": "palakkad__pattambi",
+      "district": "Palakkad",
+      "taluk": "Pattambi",
+      "name": "Pattambi",
+      "character": "palakkad_plains",
+      "bbox": [
+        10.80116,
+        76.18471,
+        10.80676,
+        76.19031
+      ],
+      "center": [
+        10.80396,
+        76.18751
+      ],
+      "stats": {
+        "buildings": 69,
+        "water": 0,
+        "waterways": 0,
+        "barriers": 0,
+        "landuse": 2,
+        "pois": 34
+      },
+      "sizeBytes": 8491,
+      "sourceDate": "2026-12-24T13:32:45Z"
+    },
+    {
+      "id": "pathanamthitta__adoor",
+      "district": "Pathanamthitta",
+      "taluk": "Adoor",
+      "name": "Kannankodu",
+      "character": "central_travancore_villa",
+      "bbox": [
+        9.14725,
+        76.73251,
+        9.15285,
+        76.73811
+      ],
+      "center": [
+        9.15005,
+        76.73531
+      ],
+      "stats": {
+        "buildings": 37,
+        "water": 0,
+        "waterways": 2,
+        "barriers": 0,
+        "landuse": 7,
+        "pois": 81
+      },
+      "sizeBytes": 10177,
+      "sourceDate": "2026-12-25T10:30:34Z"
+    },
+    {
+      "id": "pathanamthitta__konni",
+      "district": "Pathanamthitta",
+      "taluk": "Konni",
+      "name": "Konni",
+      "character": "foothill_plantation",
+      "bbox": [
+        9.22214,
+        76.84709,
+        9.22774,
+        76.85269
+      ],
+      "center": [
+        9.22494,
+        76.84989
+      ],
+      "stats": {
+        "buildings": 79,
+        "water": 0,
+        "waterways": 7,
+        "barriers": 0,
+        "landuse": 3,
+        "pois": 41
+      },
+      "sizeBytes": 10989,
+      "sourceDate": "2026-12-25T10:30:34Z"
+    },
+    {
+      "id": "pathanamthitta__kozhenchery",
+      "district": "Pathanamthitta",
+      "taluk": "Kozhenchery",
+      "name": "Pathanamthitta",
+      "character": "central_travancore_villa",
+      "bbox": [
+        9.262,
+        76.7842,
+        9.2676,
+        76.7898
+      ],
+      "center": [
+        9.2648,
+        76.787
+      ],
+      "stats": {
+        "buildings": 114,
+        "water": 0,
+        "waterways": 1,
+        "barriers": 0,
+        "landuse": 5,
+        "pois": 118
+      },
+      "sizeBytes": 15660,
+      "sourceDate": "2026-12-25T10:30:34Z"
+    },
+    {
+      "id": "pathanamthitta__mallappally",
+      "district": "Pathanamthitta",
+      "taluk": "Mallappally",
+      "name": "Chengaramala",
+      "character": "central_travancore_villa",
+      "bbox": [
+        9.43324,
+        76.69554,
+        9.43884,
+        76.70114
+      ],
+      "center": [
+        9.43604,
+        76.69834
+      ],
+      "stats": {
+        "buildings": 0,
+        "water": 13,
+        "waterways": 0,
+        "barriers": 0,
+        "landuse": 1,
+        "pois": 0
+      },
+      "sizeBytes": 1817,
+      "sourceDate": "2026-12-25T10:30:34Z"
+    },
+    {
+      "id": "pathanamthitta__ranni",
+      "district": "Pathanamthitta",
+      "taluk": "Ranni",
+      "name": "Ranni",
+      "character": "foothill_plantation",
+      "bbox": [
+        9.3732,
+        76.77583,
+        9.3788,
+        76.78143
+      ],
+      "center": [
+        9.376,
+        76.77863
+      ],
+      "stats": {
+        "buildings": 24,
+        "water": 3,
+        "waterways": 1,
+        "barriers": 0,
+        "landuse": 2,
+        "pois": 21
+      },
+      "sizeBytes": 7317,
+      "sourceDate": "2026-12-25T10:30:34Z"
+    },
+    {
+      "id": "pathanamthitta__thiruvalla",
+      "district": "Pathanamthitta",
+      "taluk": "Thiruvalla",
+      "name": "Iruvallipra",
+      "character": "central_travancore_villa",
+      "bbox": [
+        9.37031,
+        76.5851,
+        9.37591,
+        76.5907
+      ],
+      "center": [
+        9.37311,
+        76.5879
+      ],
+      "stats": {
+        "buildings": 262,
+        "water": 0,
+        "waterways": 3,
+        "barriers": 0,
+        "landuse": 6,
+        "pois": 1
+      },
+      "sizeBytes": 17974,
+      "sourceDate": "2026-12-25T10:30:34Z"
+    },
+    {
+      "id": "thiruvananthapuram__chirayinkeezhu",
+      "district": "Thiruvananthapuram",
+      "taluk": "Chirayinkeezhu",
+      "name": "Attingal",
+      "character": "travancore_heritage_capital",
+      "bbox": [
+        8.69354,
+        76.81165,
+        8.69914,
+        76.81725
+      ],
+      "center": [
+        8.69634,
+        76.81445
+      ],
+      "stats": {
+        "buildings": 338,
+        "water": 0,
+        "waterways": 0,
+        "barriers": 0,
+        "landuse": 0,
+        "pois": 86
+      },
+      "sizeBytes": 27834,
+      "sourceDate": "2026-12-25T10:30:34Z"
+    },
+    {
+      "id": "thiruvananthapuram__kattakkada",
+      "district": "Thiruvananthapuram",
+      "taluk": "Kattakkada",
+      "name": "Kattakkada",
+      "character": "foothill_plantation",
+      "bbox": [
+        8.50291,
+        77.07856,
+        8.50851,
+        77.08416
+      ],
+      "center": [
+        8.50571,
+        77.08136
+      ],
+      "stats": {
+        "buildings": 47,
+        "water": 0,
+        "waterways": 7,
+        "barriers": 0,
+        "landuse": 2,
+        "pois": 64
+      },
+      "sizeBytes": 8261,
+      "sourceDate": "2026-12-25T10:30:34Z"
+    },
+    {
+      "id": "thiruvananthapuram__nedumangad",
+      "district": "Thiruvananthapuram",
+      "taluk": "Nedumangad",
+      "name": "Nedumangad",
+      "character": "foothill_plantation",
+      "bbox": [
+        8.60246,
+        77.00314,
+        8.60806,
+        77.00874
+      ],
+      "center": [
+        8.60526,
+        77.00594
+      ],
+      "stats": {
+        "buildings": 135,
+        "water": 1,
+        "waterways": 7,
+        "barriers": 1,
+        "landuse": 4,
+        "pois": 10
+      },
+      "sizeBytes": 13146,
+      "sourceDate": "2026-12-25T10:30:34Z"
+    },
+    {
+      "id": "thiruvananthapuram__neyyattinkara",
+      "district": "Thiruvananthapuram",
+      "taluk": "Neyyattinkara",
+      "name": "Neyyattinkara",
+      "character": "travancore_heritage_capital",
+      "bbox": [
+        8.3981,
+        77.07301,
+        8.4037,
+        77.07861
+      ],
+      "center": [
+        8.4009,
+        77.07581
+      ],
+      "stats": {
+        "buildings": 104,
+        "water": 1,
+        "waterways": 0,
+        "barriers": 0,
+        "landuse": 5,
+        "pois": 15
+      },
+      "sizeBytes": 10151,
+      "sourceDate": "2026-12-25T10:30:34Z"
+    },
+    {
+      "id": "thiruvananthapuram__thiruvananthapuram",
+      "district": "Thiruvananthapuram",
+      "taluk": "Thiruvananthapuram",
+      "name": "Thiruvananthapuram",
+      "character": "travancore_heritage_capital",
+      "bbox": [
+        8.4847,
+        76.9497,
+        8.4903,
+        76.9553
+      ],
+      "center": [
+        8.4875,
+        76.9525
+      ],
+      "stats": {
+        "buildings": 408,
+        "water": 0,
+        "waterways": 9,
+        "barriers": 8,
+        "landuse": 10,
+        "pois": 88
+      },
+      "sizeBytes": 36866,
+      "sourceDate": "2026-12-25T10:30:34Z"
+    },
+    {
+      "id": "thiruvananthapuram__varkala",
+      "district": "Thiruvananthapuram",
+      "taluk": "Varkala",
+      "name": "Varkala",
+      "character": "travancore_heritage_capital",
+      "bbox": [
+        8.73085,
+        76.72274,
+        8.73645,
+        76.72834
+      ],
+      "center": [
+        8.73365,
+        76.72554
+      ],
+      "stats": {
+        "buildings": 85,
+        "water": 0,
+        "waterways": 2,
+        "barriers": 0,
+        "landuse": 8,
+        "pois": 52
+      },
+      "sizeBytes": 13158,
+      "sourceDate": "2026-12-25T10:30:34Z"
+    },
+    {
+      "id": "thrissur__chalakudy",
+      "district": "Thrissur",
+      "taluk": "Chalakudy",
+      "name": "Pillapara",
+      "character": "thrissur_cultural",
+      "bbox": [
+        10.28953,
+        76.53095,
+        10.29513,
+        76.53655
+      ],
+      "center": [
+        10.29233,
+        76.53375
+      ],
+      "stats": {
+        "buildings": 22,
+        "water": 3,
+        "waterways": 1,
+        "barriers": 0,
+        "landuse": 1,
+        "pois": 0
+      },
+      "sizeBytes": 2329,
+      "sourceDate": "2026-12-25T10:32:35Z"
+    },
+    {
+      "id": "thrissur__chavakkad",
+      "district": "Thrissur",
+      "taluk": "Chavakkad",
+      "name": "Payinkanniyur",
+      "character": "thrissur_cultural",
+      "bbox": [
+        10.54682,
+        76.05816,
+        10.55242,
+        76.06376
+      ],
+      "center": [
+        10.54962,
+        76.06096
+      ],
+      "stats": {
+        "buildings": 31,
+        "water": 1,
+        "waterways": 0,
+        "barriers": 0,
+        "landuse": 1,
+        "pois": 1
+      },
+      "sizeBytes": 2873,
+      "sourceDate": "2026-12-25T10:32:35Z"
+    },
+    {
+      "id": "thrissur__kodungallur",
+      "district": "Thrissur",
+      "taluk": "Kodungallur",
+      "name": "Panangad",
+      "character": "thrissur_cultural",
+      "bbox": [
+        10.27002,
+        76.16511,
+        10.27562,
+        76.17071
+      ],
+      "center": [
+        10.27282,
+        76.16791
+      ],
+      "stats": {
+        "buildings": 108,
+        "water": 1,
+        "waterways": 0,
+        "barriers": 0,
+        "landuse": 2,
+        "pois": 1
+      },
+      "sizeBytes": 7449,
+      "sourceDate": "2026-12-25T10:32:35Z"
+    },
+    {
+      "id": "thrissur__kunnamkulam",
+      "district": "Thrissur",
+      "taluk": "Kunnamkulam",
+      "name": "Putiyamattur",
+      "character": "thrissur_cultural",
+      "bbox": [
+        10.65887,
+        76.10277,
+        10.66447,
+        76.10837
+      ],
+      "center": [
+        10.66167,
+        76.10557
+      ],
+      "stats": {
+        "buildings": 35,
+        "water": 0,
+        "waterways": 0,
+        "barriers": 0,
+        "landuse": 0,
+        "pois": 1
+      },
+      "sizeBytes": 2727,
+      "sourceDate": "2026-12-25T10:32:35Z"
+    },
+    {
+      "id": "thrissur__mukundapuram",
+      "district": "Thrissur",
+      "taluk": "Mukundapuram",
+      "name": "Kaduppisheri",
+      "character": "thrissur_cultural",
+      "bbox": [
+        10.32535,
+        76.23588,
+        10.33095,
+        76.24148
+      ],
+      "center": [
+        10.32815,
+        76.23868
+      ],
+      "stats": {
+        "buildings": 10,
+        "water": 0,
+        "waterways": 0,
+        "barriers": 0,
+        "landuse": 1,
+        "pois": 1
+      },
+      "sizeBytes": 1691,
+      "sourceDate": "2026-12-25T10:32:35Z"
+    },
+    {
+      "id": "thrissur__talappilly",
+      "district": "Thrissur",
+      "taluk": "Talappilly",
+      "name": "Udadi",
+      "character": "thrissur_cultural",
+      "bbox": [
+        10.7022,
+        76.31777,
+        10.7078,
+        76.32337
+      ],
+      "center": [
+        10.705,
+        76.32057
+      ],
+      "stats": {
+        "buildings": 183,
+        "water": 2,
+        "waterways": 0,
+        "barriers": 0,
+        "landuse": 2,
+        "pois": 1
+      },
+      "sizeBytes": 12470,
+      "sourceDate": "2026-12-25T10:32:35Z"
+    },
+    {
+      "id": "thrissur__thrissur",
+      "district": "Thrissur",
+      "taluk": "Thrissur",
+      "name": "Thrissur",
+      "character": "thrissur_cultural",
+      "bbox": [
+        10.5248,
+        76.2116,
+        10.5304,
+        76.2172
+      ],
+      "center": [
+        10.5276,
+        76.2144
+      ],
+      "stats": {
+        "buildings": 158,
+        "water": 2,
+        "waterways": 0,
+        "barriers": 2,
+        "landuse": 6,
+        "pois": 57
+      },
+      "sizeBytes": 15221,
+      "sourceDate": "2026-12-25T10:32:35Z"
+    },
+    {
+      "id": "wayanad__mananthavady",
+      "district": "Wayanad",
+      "taluk": "Mananthavady",
+      "name": "Mandakamula",
+      "character": "western_ghats_highland",
+      "bbox": [
+        11.81375,
+        75.96621,
+        11.81935,
+        75.97181
+      ],
+      "center": [
+        11.81655,
+        75.96901
+      ],
+      "stats": {
+        "buildings": 0,
+        "water": 0,
+        "waterways": 2,
+        "barriers": 0,
+        "landuse": 1,
+        "pois": 0
+      },
+      "sizeBytes": 901,
+      "sourceDate": "2026-12-25T10:32:35Z"
+    },
+    {
+      "id": "wayanad__sulthanbathery",
+      "district": "Wayanad",
+      "taluk": "Sulthanbathery",
+      "name": "Kettumula",
+      "character": "western_ghats_highland",
+      "bbox": [
+        11.70112,
+        76.26277,
+        11.70672,
+        76.26837
+      ],
+      "center": [
+        11.70392,
+        76.26557
+      ],
+      "stats": {
+        "buildings": 1,
+        "water": 0,
+        "waterways": 1,
+        "barriers": 0,
+        "landuse": 5,
+        "pois": 1
+      },
+      "sizeBytes": 4377,
+      "sourceDate": "2026-12-25T10:32:35Z"
+    },
+    {
+      "id": "wayanad__vythiri",
+      "district": "Wayanad",
+      "taluk": "Vythiri",
+      "name": "Kalpetta",
+      "character": "western_ghats_highland",
+      "bbox": [
+        11.6075,
+        76.0799,
+        11.6131,
+        76.0855
+      ],
+      "center": [
+        11.6103,
+        76.0827
+      ],
+      "stats": {
+        "buildings": 64,
+        "water": 0,
+        "waterways": 4,
+        "barriers": 0,
+        "landuse": 1,
+        "pois": 32
+      },
+      "sizeBytes": 7110,
+      "sourceDate": "2026-12-25T10:32:35Z"
+    }
+  ]
+}

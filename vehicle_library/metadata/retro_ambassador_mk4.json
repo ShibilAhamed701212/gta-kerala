@@ -4,6 +4,29 @@
   "category": "retro_cars",
   "profile": "retro_car",
   "model_path": "retro_cars/retro_ambassador_mk4.glb",
+  "lods": {
+    "lod0": {
+      "path": "retro_cars/retro_ambassador_mk4.glb",
+      "tris": 21158,
+      "verts": 17692,
+      "size_kb": 1505.2,
+      "tex_res": "2048x2048"
+    },
+    "lod1": {
+      "path": "retro_cars/lod1/retro_ambassador_mk4.glb",
+      "tris": 15638,
+      "verts": 8698,
+      "size_kb": 593.9,
+      "tex_res": "1024x1024"
+    },
+    "lod2": {
+      "path": "retro_cars/lod2/retro_ambassador_mk4.glb",
+      "tris": 4212,
+      "verts": 1951,
+      "size_kb": 167.1,
+      "tex_res": "512x512"
+    }
+  },
   "dimensions": {
     "width": 1.7,
     "height": 1.62,
@@ -11,51 +34,55 @@
   },
   "mass_kg": 1180,
   "cargo_load_kg": 0,
-  "plate": "KL 07 78",
+  "plate": "KL 07 52",
   "wheels": [
     {
       "name": "Wheel_FL",
       "pos": [
-        -0.7565,
-        0.31,
-        1.299
+        -0.6821,
+        0.3229,
+        1.4222
       ],
-      "radius": 0.31,
-      "width": 0.19,
-      "steer": true
+      "radius": 0.3851,
+      "width": 0.223,
+      "steer": true,
+      "extracted_tris": 1180
     },
     {
       "name": "Wheel_FR",
       "pos": [
-        0.7565,
-        0.31,
-        1.299
+        0.6829,
+        0.3229,
+        1.4219
       ],
-      "radius": 0.31,
-      "width": 0.19,
-      "steer": true
+      "radius": 0.3855,
+      "width": 0.2217,
+      "steer": true,
+      "extracted_tris": 1194
     },
     {
       "name": "Wheel_RL",
       "pos": [
-        -0.7565,
-        0.31,
-        -1.3423
+        -0.6796,
+        0.3223,
+        -1.1486
       ],
-      "radius": 0.31,
-      "width": 0.19,
-      "steer": false
+      "radius": 0.3795,
+      "width": 0.2212,
+      "steer": false,
+      "extracted_tris": 1118
     },
     {
       "name": "Wheel_RR",
       "pos": [
-        0.7565,
-        0.31,
-        -1.3423
+        0.6823,
+        0.3228,
+        -1.1482
       ],
-      "radius": 0.31,
-      "width": 0.19,
-      "steer": false
+      "radius": 0.3786,
+      "width": 0.2206,
+      "steer": false,
+      "extracted_tris": 1110
     }
   ],
   "wheel_radius": 0.31,
@@ -111,7 +138,9 @@
     "attribution_required": false
   },
   "stats": {
-    "vertices": 16133,
-    "size_kb": 1024.0
+    "vertices": 17692,
+    "triangles": 21158,
+    "size_kb": 1505.2,
+    "tex_res": "2048x2048"
   }
 }

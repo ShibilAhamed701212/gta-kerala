@@ -4,7 +4,16 @@ import * as T from '../vendor/three/three.module.min.js'
 export function cameraPass(renderer,camera,scene){
  if(!renderer.capabilities.isWebGL2 || !renderer.extensions.has('EXT_color_buffer_float') || new URLSearchParams(location.search).has('lite'))return ()=>renderer.render(scene,camera)
  const size=new T.Vector2(),target=new T.WebGLRenderTarget(1,1,{
- type:T.HalfFloatType,depthTexture:new T.DepthTexture(1,1,T.UnsignedIntType),samples:2})
+ type:T.HalfFloatType,depthTexture:new T.DepthTexture(1,1,T.UnsignedIntType)})
+ // Guard against incomplete FBO on ANGLE/Metal/integrated WebGL2 drivers
+ const gl=renderer.getContext()
+ const checkOk=()=>{
+  renderer.setRenderTarget(target)
+  const status=gl.checkFramebufferStatus(gl.FRAMEBUFFER)
+  renderer.setRenderTarget(null)
+  return status===gl.FRAMEBUFFER_COMPLETE
+ }
+ let usePost=true
  const screen=new T.Scene(),ortho=new T.OrthographicCamera(-1,1,1,-1,0,2)
  const post=new T.ShaderMaterial({
  uniforms:{frame:{value:target.texture},depthTex:{value:target.depthTexture},size:{value:size},clipRange:{value:new T.Vector2(camera.near,camera.far)}},
@@ -25,6 +34,8 @@ export function cameraPass(renderer,camera,scene){
  void main(){
  float z=depthAt(v);
  vec3 c=texture2D(frame,v).rgb;
+ if(any(notEqual(c,c)))c=vec3(.5);
+ c=clamp(c,vec3(0.),vec3(6.));
  float ao=0.;
  if(z<100.){
  vec2 dir=vec2(.93,.368);
@@ -40,21 +51,27 @@ export function cameraPass(renderer,camera,scene){
  for(int i=0;i<8;i++){
  float a=float(i)*2.4;
  vec2 d=vec2(cos(a),sin(a))*(2.+float(i)*1.65)/size;
- glow+=clamp(texture2D(frame,v+d).rgb-1.05,0.,3.);
+ vec3 s=texture2D(frame,v+d).rgb;
+ if(!any(notEqual(s,s)))glow+=clamp(s-1.05,0.,3.);
  }
  c+=glow*.018;
  float l=dot(c,vec3(.2126,.7152,.0722));
  c=mix(vec3(l),c,.96);
  c*=mix(vec3(.95,1.,1.04),vec3(1.04,1.,.94),smoothstep(.05,.9,l));
  c*=1.-.22*dot(v-.5,v-.5);
+ c=clamp(c,vec3(0.),vec3(8.));
  gl_FragColor=vec4(c,1.);
  #include <tonemapping_fragment>
  #include <colorspace_fragment>
  }`})
  screen.add(new T.Mesh(new T.PlaneGeometry(2,2),post))
  return ()=>{
+ if(!usePost){renderer.render(scene,camera);return}
  renderer.getDrawingBufferSize(size)
- if(size.x!==target.width||size.y!==target.height)target.setSize(size.x,size.y)
+ if(size.x!==target.width||size.y!==target.height){
+  target.setSize(size.x,size.y)
+  if(!checkOk()){usePost=false;renderer.render(scene,camera);return}
+ }
  renderer.setRenderTarget(target);renderer.render(scene,camera)
  renderer.setRenderTarget(null);renderer.render(screen,ortho)
  }
@@ -98,7 +115,7 @@ export function finishes(mats){
  float grit=stain(p*2.4);
  outgoingLight*=.7+.73*s+.24*grit;
  float pool=smoothstep(.46,.68,s+.14*grit)*wetLevel;
- float grazing=pow(1.-abs(dot(normal,normalize(vViewPosition))),4.);
+ float grazing=pow(clamp(1.-abs(dot(normal,normalize(vViewPosition))),0.0001,1.),4.);
  outgoingLight+=vec3(.41,.5,.57)*(.035+pool*.6)*grazing;
  `)
  layer(mats.glass,`
@@ -114,7 +131,7 @@ export function finishes(mats){
  vec3 inside=mix(vec3(.016,.022,.023),vec3(.21,.148,.076),id*blind*(.55+.45*slat));
  float skyline=.03+.29*grain(floor(rd.xz*14.))+.06*stain(rd.xz*75.);
  vec3 tint=mix(vec3(.038,.061,.05)*(.5+grain(rd.xy*28.)),vec3(.49,.62,.72),smoothstep(skyline-.01,skyline+.01,rd.y));
- outgoingLight=mix(inside,tint,.22+.68*pow(1.-incidence,3.))+.2*outgoingLight;
+ outgoingLight=mix(inside,tint,.22+.68*pow(clamp(1.-incidence,0.0001,1.),3.))+.2*outgoingLight;
  outgoingLight*=.66+.57*stain(localUV*vec2(19.,4.));
  `)
  return wet

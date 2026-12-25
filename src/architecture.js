@@ -89,6 +89,55 @@ const MODERN_VILLA_WALLS = [0xf4f2ed, 0xe6e1d7, 0xdcd6cb, 0xebe6de, 0xf1ece3, 0x
 const MODERN_ACCENTS = [0x4b5156, 0x8c563a, 0x2e4c49, 0x625a52, 0x3b4856]
 const RESIDENTIAL_WALLS = [0xf2ead9, 0xe6d6bc, 0xead8c8, 0xd7ded4, 0xf0e5d1, 0xdcb9a1, 0xe4dcc6]
 const ROOF_TERRACOTTA = [0xd46a44, 0xc65b36, 0xb84e2e, 0xd9734a, 0xc05633]
+
+// District-authentic statewide architectural palettes keyed by regional archetype
+const REGIONAL_PALETTES = {
+  malabar_laterite_coast: {
+    walls: [0xefe5d6, 0xe6d2be, 0xd9b39d, 0xf4ece0, 0xdfb9a0, 0xe8d9c4],
+    roofs: [0xb94c2c, 0xa84326, 0xc45332, 0x9f3f24],
+    plinths: [0x9e4b36, 0x8c3f2e, 0xb35d42],
+  },
+  malabar_midland_town: {
+    walls: [0xf1e9dc, 0xe8d9c5, 0xeddcc8, 0xdfd3c2, 0xe4ccb4, 0xf5efe6],
+    roofs: [0xb94c2c, 0xaa472a, 0xc25736, 0x9c4128],
+    plinths: [0x9e4b36, 0x8c3f2e, 0xb35d42],
+  },
+  western_ghats_highland: {
+    walls: [0xe6e0d2, 0xd5cfc2, 0xc7c2b6, 0xede8dc, 0xdad3c4],
+    roofs: [0x2f5241, 0x4a555e, 0x8c4a32, 0x3b4e43],
+    plinths: [0x706c64, 0x625f58, 0x7d766b],
+  },
+  foothill_plantation: {
+    walls: [0xe9e2d4, 0xdcd4c4, 0xcfc8b9, 0xf0eadf, 0xe1d5c1],
+    roofs: [0x8c4a32, 0x4a555e, 0x2f5241, 0xa64e32],
+    plinths: [0x7a6a5e, 0x8b5742, 0x6d6962],
+  },
+  palakkad_plains: {
+    walls: [0xebd5a7, 0xe8c488, 0xf2e6cc, 0xdcb58a, 0xead4ad],
+    roofs: [0xc65b36, 0xb84e2e, 0xd0683e, 0xaa4929],
+    plinths: [0x9c6e4b, 0x8e6447, 0xa87752],
+  },
+  thrissur_cultural: {
+    walls: [0xebd5a7, 0xf2e6cc, 0xe8c488, 0xe6d4b3, 0xf0e1c4],
+    roofs: [0xc65b36, 0xb84e2e, 0xd46a44, 0xa9482a],
+    plinths: [0x9f5d42, 0x8f6b53, 0xa65b41],
+  },
+  backwater_lowland: {
+    walls: [0xf3f5f2, 0xddeae6, 0xd8e6ee, 0xf4ebd9, 0xe8f0ec],
+    roofs: [0x9e3f28, 0xb24a2e, 0x8f3a24, 0xba5334],
+    plinths: [0x7e7a72, 0x8a6d5c, 0x737069],
+  },
+  central_travancore_villa: {
+    walls: [0xf5f3ee, 0xe3dfd6, 0xd6d2c9, 0xefece6, 0xdbd6cd],
+    roofs: [0x4c5358, 0x9b4d35, 0x5c534c, 0xb35235],
+    plinths: [0x7c766e, 0x6f6a63, 0x888178],
+  },
+  travancore_heritage_capital: {
+    walls: [0xf5ecd6, 0xe8c98a, 0xd99679, 0xf0e4c8, 0xebd0a3],
+    roofs: [0xb94c2c, 0xc95a35, 0xa84326, 0xd1653c],
+    plinths: [0x9a5c44, 0x8d6c58, 0xa6644a],
+  },
+}
 const SHOP_BAY_KINDS = ['tea', 'pharmacy', 'grocery', 'spices', 'textiles', 'bakery', 'restaurant', 'electronics']
 const HERITAGE_SHOP_SLOTS = [16, 17, 18, 19, 3, 22, 0, 11]
 
@@ -331,7 +380,8 @@ export function construct(o, b, context, detail) {
   const top = base + height
   o._baseElev = base
 
-  // Zone-authentic Kerala wall palettes
+  // Zone-authentic Kerala wall palettes (regional statewide palettes override generic fallbacks outside Kochi 4 zones)
+  const regPal = REGIONAL_PALETTES[o.zoneCharacter] || null
   const tint = church
     ? 0xf5f1e8
     : mosque
@@ -343,29 +393,33 @@ export function construct(o, b, context, detail) {
           : clinic
             ? 0xe8efea
             : colonial
-              ? COLONIAL_WALLS[seed % COLONIAL_WALLS.length]
+              ? (regPal && (o.zoneCharacter === 'travancore_heritage_capital' || o.zoneCharacter === 'western_ghats_highland') ? regPal.walls[seed % regPal.walls.length] : COLONIAL_WALLS[seed % COLONIAL_WALLS.length])
               : heritageWare
                 ? (seed % 2 ? 0xbd7353 : 0xdccab0)
                 : heritageShop
-                  ? MATTANCHERRY_WALLS[seed % MATTANCHERRY_WALLS.length]
+                  ? (regPal ? regPal.walls[seed % regPal.walls.length] : MATTANCHERRY_WALLS[seed % MATTANCHERRY_WALLS.length])
                   : modernVilla || kind === 'modern' || kind === 'flats'
-                    ? MODERN_VILLA_WALLS[seed % MODERN_VILLA_WALLS.length]
+                    ? (regPal && ['central_travancore_villa', 'western_ghats_highland', 'malabar_laterite_coast', 'travancore_heritage_capital'].includes(o.zoneCharacter) ? regPal.walls[seed % regPal.walls.length] : MODERN_VILLA_WALLS[seed % MODERN_VILLA_WALLS.length])
                     : shop
-                      ? HERITAGE_WALLS[seed % HERITAGE_WALLS.length]
-                      : RESIDENTIAL_WALLS[seed % RESIDENTIAL_WALLS.length]
+                      ? (regPal ? regPal.walls[seed % regPal.walls.length] : HERITAGE_WALLS[seed % HERITAGE_WALLS.length])
+                      : (regPal ? regPal.walls[seed % regPal.walls.length] : RESIDENTIAL_WALLS[seed % RESIDENTIAL_WALLS.length])
 
   const roofCol = (kind === 'warehouse' && !heritageWare)
     ? 0x8f9496
     : marketHall
       ? 0x5c727a
-      : ROOF_TERRACOTTA[seed % ROOF_TERRACOTTA.length]
+      : (regPal ? regPal.roofs[seed % regPal.roofs.length] : ROOF_TERRACOTTA[seed % ROOF_TERRACOTTA.length])
+  const plinthBaseCol = regPal ? regPal.plinths[seed % regPal.plinths.length] : ((trad || heritageWare) ? 0xa65b41 : 0x8d8578)
 
+  const districtAccentNum = o.districtAccent && /^#[0-9a-f]{6}$/i.test(o.districtAccent)
+    ? parseInt(o.districtAccent.slice(1), 16)
+    : null
   const accent = ({
     school: 0x1d4d63, clinic: 0x19705f, gov_office: 0x6e2a24, tea: 0x732d18, bakery: 0x8a4218,
     terminal: 0x355041, fuel: 0xb23824, office: 0x2a4554, lodge: 0x6f4033,
     community: 0x7b331d, temple: 0xa63922, church: 0x334d66, mosque: 0x146b4c,
     heritage_colonial: 0x3d4f43, heritage_warehouse: 0x5c3621, heritage_shophouse: 0x6e3522,
-  })[kind] || (modern ? MODERN_ACCENTS[seed % MODERN_ACCENTS.length] : [0x5c3e2e, 0x2d474a, 0x7d3421, 0x4b4238][seed % 4])
+  })[kind] || (districtAccentNum && seed % 2 === 0 ? districtAccentNum : (modern ? MODERN_ACCENTS[seed % MODERN_ACCENTS.length] : [0x5c3e2e, 0x2d474a, 0x7d3421, 0x4b4238][seed % 4]))
 
   const loops = o.loops.map(q => q.slice())
   const faces = T.ShapeUtils.triangulateShape(loops[0], loops.slice(1))
@@ -531,7 +585,7 @@ export function construct(o, b, context, detail) {
 
       // Foundation / plinth extending below lowest terrain corner
       const plinthSlot = trad || heritageWare || (kind === 'tea' && seed % 2 === 0) ? 1 : (seed % 2 ? 3 : 2)
-      box('masonry', 0, L, low, base, -0.02, 0.075, (trad || heritageWare) ? 0xa65b41 : 0x8d8578, plinthSlot)
+      box('masonry', 0, L, low, base, -0.02, 0.075, plinthBaseCol, plinthSlot)
       emittedMasonry = true
       if (elev.slope > 0.35) {
         box('masonry', 0, L, base - 0.12, base + 0.02, 0.04, min(0.18, ledge + 0.04), 0xc7bba6, 3)
@@ -752,7 +806,8 @@ export function construct(o, b, context, detail) {
           // Open colonnaded veranda/corridor (Fort Kochi colonial bungalows, schools, hospitals, govt offices)
           if (corridor) {
             const cr = min(ledge, 1.28)
-            box('masonry', bl + 0.05, br - 0.05, y - 0.16, y, 0, cr, 0xd8cbb4, 5)
+            const slabBot = j === 0 ? min(grade(bl + 0.05, cr * 0.5), grade(br - 0.05, cr * 0.5), y) - 0.32 : y - 0.16
+            box('masonry', bl + 0.05, br - 0.05, slabBot, y, 0, cr, 0xd8cbb4, 5)
             if (j > 0) {
               box('walls', bl + 0.05, br - 0.05, y, y + 0.88, cr - 0.14, cr, tint)
               box('masonry', bl + 0.05, br - 0.05, y + 0.88, y + 0.95, cr - 0.17, cr + 0.03, bayAccent, 3)
@@ -784,13 +839,16 @@ export function construct(o, b, context, detail) {
           }
         }
 
-        // Bilingual Kerala signboards (heritage shops pick spice/antique/art slots!)
+        // Bilingual Kerala signboards (heritage & district-identity slots!)
         if (front && shop && !o.places?.length && bw > 2.6 && story > 2.95) {
           const sw = min(bw - 0.35, 5.1)
           const mid = bl + bw * 0.5
+          const dSlots = Array.isArray(o.districtSignSlots) && o.districtSignSlots.length ? o.districtSignSlots : null
           const slot = heritageShop
             ? HERITAGE_SHOP_SLOTS[(seed + bi) % HERITAGE_SHOP_SLOTS.length]
-            : (seed + bi * 3) % SIGN_DEFS.length
+            : (dSlots && (seed + bi) % 3 !== 2)
+              ? dSlots[(seed + bi) % dSlots.length]
+              : (seed + bi * 3) % SIGN_DEFS.length
           signBoard(mid - sw * 0.5, mid + sw * 0.5, base + 2.68, base + 3.22, 0.22, slot)
         }
 
@@ -843,7 +901,7 @@ export function construct(o, b, context, detail) {
     const a = ring[0], c = ring[1]
     if (a && c) {
       const f = facade(a, c, b)
-      f.box('masonry', 0, max(0.2, f.L), low, base, -0.02, 0.06, 0x8d8578, 2)
+      f.box('masonry', 0, max(0.2, f.L), low, base, -0.02, 0.06, plinthBaseCol, 2)
     }
   }
 }

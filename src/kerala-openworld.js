@@ -13,7 +13,8 @@ import {
 import {
   KeralaVehicleAssetCache,
   VEHICLE_CATEGORIES,
-} from '../vehicle_library/runtime/kerala-vehicle-loader.js?v=veh2';
+} from '../vehicle_library/runtime/kerala-vehicle-loader.js?v=veh3';
+import { RGBELoader } from '../vendor/three/loaders/RGBELoader.js';
 
 const AVATARS = [
   { id: 'sera_hero', name: 'Sera · Kochi Street Legend (Sculpted GLB)', glbPreset: 'sera_hero' },
@@ -180,7 +181,7 @@ class KeralaOpenWorld {
     this.customHero = null;
     this.glbAssetMgr = new GLBAssetManager(this.T, './kerala-characters/');
     this.k100Mgr = new Kerala100WorldManager(this.T, this.api, './kerala_npc_library/');
-    this.vehCache = new KeralaVehicleAssetCache(this.T, './vehicle_library/', 16);
+    this.vehCache = new KeralaVehicleAssetCache(this.T, './vehicle_library/', 4, 14);
     this.glbHeroCtrl = null;
     this.glbHeroData = null;
     this.weapon = 'fists'; // 'fists' | 'lathi'
@@ -227,6 +228,7 @@ class KeralaOpenWorld {
     this.buildSafeHouseMarker();
     this.buildBeacon();
     this.applyAmbientCGPBR();
+    this.applyHDRIEnvironment();
     this.bindDrivableFerrari();
     this.upgradeStreetVehiclesToGLB();
     this.loadDistrictAssets(this.api.getIdx());
@@ -263,6 +265,23 @@ class KeralaOpenWorld {
     }
   }
 
+  // Bind offline Poly Haven CC0 Kerala daylight HDRI for realistic clearcoat vehicle reflections!
+  async applyHDRIEnvironment() {
+    try {
+      const renderer = this.api.renderer;
+      if (!renderer || !this.api.scene) return;
+      const pmrem = new this.T.PMREMGenerator(renderer);
+      pmrem.compileEquirectangularShader();
+      const hdr = await new RGBELoader().loadAsync('./vehicle_library/textures/hdri/kloofendal_48d_partly_cloudy_puresky_1k.hdr');
+      hdr.mapping = this.T.EquirectangularReflectionMapping;
+      const rt = pmrem.fromEquirectangular(hdr);
+      hdr.dispose();
+      this.api.scene.environment = rt.texture;
+    } catch (e) {
+      console.warn('HDRI environment skipped:', e);
+    }
+  }
+
   // Bind real scanned ambientCG 1K-JPG PBR maps directly into active streetMat shader uniforms!
   async applyAmbientCGPBR() {
     try {
@@ -291,25 +310,43 @@ class KeralaOpenWorld {
     } catch {}
   }
 
-  // Replace primitive box parkedAuto, compact, and patrol vehicles with real CC0 Indian GLBs!
+  // Replace ALL primitive box parkedAuto, compact, patrol, patrol2, and moving traffic vehicles with real veh3.1 CC0 Indian GLBs!
   async upgradeStreetVehiclesToGLB() {
-    const swaps = [
-      [this.api.parkedAuto, 'auto_bajaj_re'],
-      [this.api.compact, 'retro_ambassador_mk4'],
-      [this.api.patrol, 'emerg_kerala_police_car'],
+    const heroSwaps = [
+      [this.api.parkedAuto, 'auto_bajaj_re', 'lod0'],
+      [this.api.compact, 'retro_ambassador_mk4', 'lod0'],
+      [this.api.patrol, 'emerg_kerala_police_car', 'lod0'],
+      [this.api.patrol2, 'emerg_kerala_police_suv', 'lod0'],
     ];
-    for (const [car, vid] of swaps) {
+    for (const [car, vid, lod] of heroSwaps) {
       if (!car) continue;
       try {
-        await this.applyCC0VehicleToSlot(car, vid);
+        await this.applyCC0VehicleToSlot(car, vid, { lod });
       } catch (e) {
         console.warn('CC0 vehicle swap skipped:', vid, e);
       }
     }
+    const trafficList = this.api.traffic || [];
+    const autoIds = ['auto_bajaj_re', 'auto_bajaj_compact'];
+    const sedanIds = ['mod_mahindra_scorpio', 'retro_maruti_omni', 'truck_delivery_van', 'mod_maruti_swift'];
+    let autoIdx = 0, sedanIdx = 0;
+    for (const car of trafficList) {
+      if (!car) continue;
+      const v = car.variant;
+      const vid = v === 'bus' ? 'bus_ksrtc_fast'
+        : v === 'auto' ? autoIds[autoIdx++ % autoIds.length]
+        : v === 'sport' ? 'mod_tata_nexon'
+        : sedanIds[sedanIdx++ % sedanIds.length];
+      try {
+        await this.applyCC0VehicleToSlot(car, vid, { lod: 'lod1' });
+      } catch (e) {
+        console.warn('CC0 traffic swap skipped:', vid, e);
+      }
+    }
   }
 
-  async applyCC0VehicleToSlot(car, vid) {
-    const inst = await this.vehCache.instantiate(vid);
+  async applyCC0VehicleToSlot(car, vid, { lod = 'lod0' } = {}) {
+    const inst = await this.vehCache.instantiate(vid, { lod });
     // Remove previous custom GLB skin if switching repeatedly
     if (car._keralaGLB) {
       car.chassis.remove(car._keralaGLB);
@@ -327,8 +364,8 @@ class KeralaOpenWorld {
     inst.root.position.set(0, -0.04, 0);
     car.chassis.add(inst.root);
     car._keralaGLB = inst.root;
-    car.glbWheels = inst.wheels.map(w => w.spinPivot);
-    car.glbFrontSteers = inst.wheels.filter(w => w.meta.steer).map(w => w.steerPivot);
+    car.wheels = inst.wheels.map(w => w.spinPivot);
+    car.frontSteers = inst.wheels.filter(w => w.meta.steer).map(w => w.steerPivot);
     inst.setLights({ headlightsOn: true, siren: !!inst.meta.has_siren, time: 0.2 });
     return inst;
   }

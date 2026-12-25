@@ -4,6 +4,29 @@
   "category": "motorcycles",
   "profile": "motorcycle",
   "model_path": "motorcycles/moto_bajaj_pulsar.glb",
+  "lods": {
+    "lod0": {
+      "path": "motorcycles/moto_bajaj_pulsar.glb",
+      "tris": 18820,
+      "verts": 20801,
+      "size_kb": 1627.9,
+      "tex_res": "2048x2048"
+    },
+    "lod1": {
+      "path": "motorcycles/lod1/moto_bajaj_pulsar.glb",
+      "tris": 12778,
+      "verts": 6028,
+      "size_kb": 485.2,
+      "tex_res": "1024x1024"
+    },
+    "lod2": {
+      "path": "motorcycles/lod2/moto_bajaj_pulsar.glb",
+      "tris": 4394,
+      "verts": 1810,
+      "size_kb": 151.9,
+      "tex_res": "512x512"
+    }
+  },
   "dimensions": {
     "width": 0.78,
     "height": 1.08,
@@ -11,29 +34,31 @@
   },
   "mass_kg": 148,
   "cargo_load_kg": 0,
-  "plate": "KL 07 38",
+  "plate": "KL 07 22",
   "wheels": [
     {
       "name": "Wheel_F",
       "pos": [
         0.0,
         0.31,
-        0.7004
+        0.6893
       ],
       "radius": 0.31,
       "width": 0.11,
-      "steer": true
+      "steer": true,
+      "extracted_tris": 0
     },
     {
       "name": "Wheel_R",
       "pos": [
         0.0,
         0.31,
-        -0.6798
+        -0.7258
       ],
       "radius": 0.31,
       "width": 0.11,
-      "steer": false
+      "steer": false,
+      "extracted_tris": 0
     }
   ],
   "wheel_radius": 0.31,
@@ -88,7 +113,9 @@
     "attribution_required": false
   },
   "stats": {
-    "vertices": 20773,
-    "size_kb": 1200.1
+    "vertices": 20801,
+    "triangles": 18820,
+    "size_kb": 1627.9,
+    "tex_res": "2048x2048"
   }
 }

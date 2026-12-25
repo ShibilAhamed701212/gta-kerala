@@ -4,6 +4,29 @@
   "category": "modern_cars",
   "profile": "modern_car",
   "model_path": "modern_cars/mod_tata_tiago.glb",
+  "lods": {
+    "lod0": {
+      "path": "modern_cars/mod_tata_tiago.glb",
+      "tris": 19734,
+      "verts": 17616,
+      "size_kb": 1369.4,
+      "tex_res": "2048x2048"
+    },
+    "lod1": {
+      "path": "modern_cars/lod1/mod_tata_tiago.glb",
+      "tris": 13118,
+      "verts": 6310,
+      "size_kb": 472.0,
+      "tex_res": "1024x1024"
+    },
+    "lod2": {
+      "path": "modern_cars/lod2/mod_tata_tiago.glb",
+      "tris": 4472,
+      "verts": 2053,
+      "size_kb": 156.6,
+      "tex_res": "512x512"
+    }
+  },
   "dimensions": {
     "width": 1.68,
     "height": 1.476,
@@ -11,51 +34,55 @@
   },
   "mass_kg": 985,
   "cargo_load_kg": 0,
-  "plate": "KL 07 90",
+  "plate": "KL 07 89",
   "wheels": [
     {
       "name": "Wheel_FL",
       "pos": [
-        -0.7476,
+        -0.6833,
         0.3,
-        1.131
+        1.0963
       ],
       "radius": 0.3,
       "width": 0.2,
-      "steer": true
+      "steer": true,
+      "extracted_tris": 0
     },
     {
       "name": "Wheel_FR",
       "pos": [
-        0.7476,
+        0.6833,
         0.3,
-        1.131
+        1.0963
       ],
       "radius": 0.3,
       "width": 0.2,
-      "steer": true
+      "steer": true,
+      "extracted_tris": 0
     },
     {
       "name": "Wheel_RL",
       "pos": [
-        -0.7476,
+        -0.6833,
         0.3,
-        -1.1687
+        -1.2646
       ],
       "radius": 0.3,
       "width": 0.2,
-      "steer": false
+      "steer": false,
+      "extracted_tris": 0
     },
     {
       "name": "Wheel_RR",
       "pos": [
-        0.7476,
+        0.6833,
         0.3,
-        -1.1687
+        -1.2646
       ],
       "radius": 0.3,
       "width": 0.2,
-      "steer": false
+      "steer": false,
+      "extracted_tris": 0
     }
   ],
   "wheel_radius": 0.3,
@@ -111,7 +138,9 @@
     "attribution_required": false
   },
   "stats": {
-    "vertices": 16879,
-    "size_kb": 1032.4
+    "vertices": 17616,
+    "triangles": 19734,
+    "size_kb": 1369.4,
+    "tex_res": "2048x2048"
   }
 }

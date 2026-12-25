@@ -1,3 +1,4 @@
+import {survey,current,sites} from './survey.js'
 import {streetNodes,orient,fittings} from './streetscape.js?v=4'
 import {construct,architecturalMaterials} from './architecture.js?v=4'
 import {decorate} from './furniture.js'
@@ -687,7 +688,7 @@ function frame(now){
  arm=min(maxArm,arm+dt*max(6,distance*1.2))
  cam.position.set(x+arm*dx,y+1.24+arm*sin(pitch),z+arm*dz)
  cam.lookAt(x,y+1.24,z);hero.root.visible=arm>.72
- sky.position.copy(cam.position);weather.update(dt);life.update(min(.05,dt))
+ survey(cam,hero,ground);sky.position.copy(cam.position);weather.update(dt);life.update(min(.05,dt))
  if(now>=refresh){local.refresh();refresh=now+850}
  if(now>=next){hud();next=now+135}
  if(now>=streamAt){

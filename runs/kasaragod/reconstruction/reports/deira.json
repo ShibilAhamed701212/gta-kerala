@@ -1,0 +1,172 @@
+{
+ "building": "Deira City Residency entrance block",
+ "limits": {
+  "landmark_px": 8.0,
+  "element_iou_mean": 0.8,
+  "element_iou_min": 0.6,
+  "edge_gain": 1.25,
+  "colour_de": 15.0,
+  "skyline_px": 8.0,
+  "colour_de_worst": 30.0,
+  "detail_min": 0.25
+ },
+ "photos": {
+  "deira-1": {
+   "measures": {
+    "landmark_px": 4.46,
+    "element_iou_mean": 0.93,
+    "element_iou_min": 0.886,
+    "edge_match": 0.394,
+    "edge_match_when_slid": 0.307,
+    "edge_gain": 1.28,
+    "colour_de": 10.8,
+    "skyline_px": null,
+    "colour_de_worst": 24.0,
+    "detail_min": 0.63,
+    "edge_gain_original_check": 1.12
+   },
+   "passed": {
+    "landmark_px": true,
+    "element_iou_mean": true,
+    "element_iou_min": true,
+    "edge_gain": true,
+    "colour_de": true,
+    "skyline_px": true,
+    "colour_de_worst": true,
+    "detail_min": true
+   },
+   "elements": {
+    "Deira": {
+     "photo": [
+      347,
+      627,
+      899,
+      785
+     ],
+     "model": [
+      347,
+      626,
+      896,
+      791
+     ],
+     "iou": 0.95,
+     "width_ratio": 0.995,
+     "height_ratio": 1.046
+    },
+    "Nice": {
+     "photo": [
+      312,
+      307,
+      895,
+      408
+     ],
+     "model": [
+      304,
+      307,
+      892,
+      409
+     ],
+     "iou": 0.969,
+     "width_ratio": 1.009,
+     "height_ratio": 1.002
+    },
+    "Model": {
+     "photo": [
+      475,
+      552,
+      648,
+      639
+     ],
+     "model": [
+      474,
+      553,
+      649,
+      636
+     ],
+     "iou": 0.946,
+     "width_ratio": 1.012,
+     "height_ratio": 0.957
+    },
+    "Insta": {
+     "photo": [
+      677,
+      568,
+      865,
+      632
+     ],
+     "model": [
+      679,
+      568,
+      859,
+      637
+     ],
+     "iou": 0.886,
+     "width_ratio": 0.958,
+     "height_ratio": 1.084
+    },
+    "Wonderla": {
+     "photo": [
+      964,
+      408,
+      1211,
+      783
+     ],
+     "model": [
+      965,
+      432,
+      1211,
+      778
+     ],
+     "iou": 0.921,
+     "width_ratio": 0.998,
+     "height_ratio": 0.923
+    },
+    "Marketing": {
+     "photo": [
+      632,
+      247,
+      869,
+      312
+     ],
+     "model": [
+      634,
+      249,
+      864,
+      313
+     ],
+     "iou": 0.921,
+     "width_ratio": 0.971,
+     "height_ratio": 0.985
+    },
+    "Reception": {
+     "photo": [
+      596,
+      815,
+      999,
+      879
+     ],
+     "model": [
+      596,
+      813,
+      996,
+      882
+     ],
+     "iou": 0.914,
+     "width_ratio": 0.994,
+     "height_ratio": 1.085
+    }
+   },
+   "held_out_px": null,
+   "colour_by_element": {
+    "Deira": 1.7,
+    "Nice": 13.5,
+    "Model": 21.0,
+    "Insta": 5.7,
+    "Wonderla": 2.8,
+    "Marketing": 10.8,
+    "Reception": 24.0
+   }
+  }
+ },
+ "measured_pass": true
+}

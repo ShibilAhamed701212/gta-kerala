@@ -1,0 +1,63 @@
+{
+ "deira-1": {
+  "mask": [],
+  "elements": {
+   "Deira": [
+    "Deira",
+    null,
+    347,
+    627,
+    899,
+    785
+   ],
+   "Nice": [
+    "Nice",
+    null,
+    312,
+    307,
+    895,
+    408
+   ],
+   "Model": [
+    "Model",
+    null,
+    475,
+    552,
+    648,
+    639
+   ],
+   "Insta": [
+    "Insta",
+    null,
+    677,
+    568,
+    865,
+    632
+   ],
+   "Wonderla": [
+    "Wonderla",
+    null,
+    964,
+    408,
+    1211,
+    783
+   ],
+   "Marketing": [
+    "Marketing",
+    null,
+    632,
+    247,
+    869,
+    312
+   ],
+   "Reception": [
+    "Reception",
+    null,
+    596,
+    815,
+    999,
+    879
+   ]
+  }
+ }
+}

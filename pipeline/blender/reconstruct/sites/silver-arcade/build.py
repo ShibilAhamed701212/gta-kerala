@@ -70,13 +70,19 @@ def finish():
 
 # Ground origin is the SW arcade's MG Road corner. Opposite shop u runs towards MG Road.
 b.mat("peach", 0xE5CAB6)
-b.mat("graphite", 0x82838B, emit=0.27)
+b.mat("graphite", 0x95979F, emit=0.43)
+b.mat("opal", 0xE3ECFF, emit=0.42)
+b.mat("indigo", 0x353563)
+b.mat("zinc", 0x939D9E, emit=0.14)
+b.mat("weather", 0x87958D, scan="monsoon_concrete", uv=3.71, tint=0xC9D3CC)
+b.mat("turquoise", 0x318697, emit=0.23)
+b.mat("reed", 0x7F8C7E, emit=0.134)
 b.mat("mint", 0xB6CBBD)
 b.mat("lilac", 0x8188BB)
 b.mat("teal", 0x008AC9, emit=0.114)
 b.mat("navy", 0x202642)
 b.mat("sage", 0x6C7856, emit=0.128)
-b.mat("mirror", 0x36464D, 0.12, 0.23)
+b.mat("mirror", 0x37464E, 0.12, 0.23, emit=0.25)
 b.mat("paving", 0xAE7365, scan="forecourt", uv=2.2, tint=0xBF8982)
 
 
@@ -84,7 +90,16 @@ def shutter(k, a, c, y, l, h, m):
     box(m, a, c, y, y + 0.08, l, h, k)
     for i in range(int((h - l) / 0.067)):
         z = l + i * 0.067
-        box("iron", a, c, y - 0.012, y, z, z + 0.012, "Detail")
+        box(
+            "iron" if k not in ("Sage", "Aqua") else "steel",
+            a,
+            c,
+            y - 0.012,
+            y,
+            z,
+            z + 0.012,
+            "Detail",
+        )
 
 
 def balustrade(a, c, y, z):
@@ -148,37 +163,128 @@ def cartons(a, c, y, z, rows, n, colors):
             )
 
 
-def dress(x, y, z, m):
-    p = [
-        (x - 0.174, z),
-        (x + 0.174, z),
-        (x + 0.113, z + 0.94),
-        (x + 0.18, z + 0.82),
-        (x + 0.223, z + 0.88),
-        (x + 0.15, z + 1.25),
-        (x + 0.065, z + 1.31),
-        (x, z + 1.24),
-        (x - 0.07, z + 1.31),
-        (x - 0.154, z + 1.25),
-        (x - 0.223, z + 0.88),
-        (x - 0.18, z + 0.82),
-        (x - 0.11, z + 0.94),
-    ]
-    b.prism("Gowns", m, p, y, y + 0.08, True)
-    for j in range(34):
-        u = x + random.uniform(-0.11, 0.11)
-        l = z + random.uniform(0.06, 1.2)
-        face(
-            "Detail",
-            random.choice(["cream", "gold", "pink"]),
-            [
-                (u - 0.014, y - 0.005, l),
-                (u, y - 0.005, l - 0.02),
-                (u + 0.014, y - 0.005, l),
-                (u, y - 0.005, l + 0.02),
-            ],
+# Profiles in metres. Fluting is strongest near a free hem.
+def turned(k, m, x, y, profile, ratio=1, n=12, pleat=0):
+    def p(i, z, r):
+        a = i * math.tau / n
+        r *= 1 + pleat * math.cos(a * 7)
+        return x + r * math.cos(a), y + ratio * r * math.sin(a), z
+
+    for (l, r), (h, t) in zip(profile, profile[1:]):
+        for i in range(n):
+            P = [p(i, l, r), p(i + 1, l, r), p(i + 1, h, t), p(i, h, t)]
+            face(k, m, P if min(r, t) > 0 else (P[1:] if r == 0 else P[:3]))
+
+
+def frock(x, y, z, h, m, trim, stand=False, flare=0.19):
+    def fabric(col, P, scale=0.56):
+        turned(
+            "Garments", col, x, y, [(z + l * h, r * h) for l, r in P], scale, 18, 0.066
         )
-    line("iron", [(x, y, z + 1.27), (x, y, 3.17)])
+
+    fabric(
+        m,
+        [
+            (0, flare),
+            (0.066, flare * 0.96),
+            (0.39, 0.122),
+            (0.626, 0.092),
+            (0.817, 0.127),
+            (0.925, 0.122),
+            (0.97, 0.046),
+        ],
+    )
+    fabric(trim, [(0.021, flare * 1.014), (0.046, flare)])
+    fabric(trim, [(0.602, 0.098), (0.63, 0.096)])
+    fabric(trim, [(0.961, 0.073), (0.979, 0.052)])
+    for side in (-1, 1):
+        b.tube(
+            "Garments",
+            m,
+            [
+                M(x + side * u * h, y + v * h, z + t * h)
+                for u, v, t in [
+                    (0.086, 0, 0.902),
+                    (0.131, 0, 0.861),
+                    (0.158, -0.022, 0.73),
+                ]
+            ],
+            0.042 * h,
+            8,
+        )
+        b.tube(
+            "Garments",
+            trim,
+            [M(x + side * 0.158 * h, y - 0.022 * h, z + t * h) for t in (0.722, 0.742)],
+            0.043 * h,
+            8,
+        )
+        if stand:
+            b.tube(
+                "Garments",
+                "cream",
+                [
+                    M(x + side * u * h, y + v * h, z + t * h)
+                    for u, v, t in [
+                        (0.158, -0.022, 0.725),
+                        (0.165, -0.052, 0.648),
+                        (0.129, -0.092, 0.536),
+                    ]
+                ],
+                0.023 * h,
+                7,
+            )
+    if stand:
+        fabric(
+            "cream",
+            [(0.97, 0.039), (1.032, 0.039), (1.077, 0.065), (1.169, 0.061), (1.196, 0)],
+            0.91,
+        )
+    for j in range(5):
+        t = j * 0.048 + 0.67
+        line(
+            trim,
+            [
+                (x - 0.007, y - 0.073 * h, z + t * h),
+                (x + 0.007, y - 0.073 * h, z + t * h),
+            ],
+            0.007,
+        )
+
+
+def dress(x, y, z, m):
+    # Five prints on wire hangers. Apply flowers to the folds themselves.
+    h = 1.39
+    frock(x, y, z, h, m, "steel", flare=0.129)
+    line("iron", [(x - 0.15, y, z + 1.29), (x, y, z + 1.414), (x + 0.15, y, z + 1.29)])
+    line("iron", [(x, y, z + 1.414), (x, y, 3.121)])
+    for row in range(14):
+        for i in range(7):
+            a = i * math.pi / 7 + math.pi + 0.14
+            t = 0.074 + 0.062 * row
+            r = h * (
+                0.129 - 0.037 * t / 0.626
+                if t < 0.626
+                else min(0.122, 0.092 + 0.18 * (t - 0.626))
+            )
+            u = x + r * math.cos(a)
+            v = y - 0.009 + r * 0.56 * math.sin(a)
+            l = z + t * h
+            size = 0.022 if m in ("black", "wood") else 0.009
+            face(
+                "Detail",
+                random.choice(
+                    ["cream", "mint", "gold", "pink"]
+                    if m != "blue"
+                    else ["navy", "steel"]
+                ),
+                [
+                    (u - size, v, l),
+                    (u, v, l - size),
+                    (u + size, v, l),
+                    (u, v, l + size),
+                ],
+            )
 
 
 # Paved court, southwest showroom and shop galleries
@@ -280,23 +386,64 @@ for i in range(24):
             line("black", [(u, 0.046, z - 0.14), (u, 0.046, z - 0.197)], 0.009)
     else:
         box(m, x - 0.084, x + 0.084, 0.02, 0.125, z - 0.51, z, "Stock")
-for i in range(11):
-    x = 0.7 + i * 0.56
-    m = random.choice(["red", "blue", "wood", "iron"])
-    for dx in (0, 0.36):
-        for y in (-0.22, 0.1):
-            box(m, x + dx, x + dx + 0.06, y, y + 0.055, 0.12, 0.47, "Stock")
-    for j in range(4 + i % 4):
+# Nested stools, table frames and pots outside Kamaliya
+for i, x in enumerate([1.16, 1.61, 2.13, 2.64, 3.37, 3.96, 4.53, 5.11, 5.77]):
+    m = ["blue", "steel", "wood", "indigo", "black", "wood", "black", "red", "red"][i]
+    for dx in (-1, 1):
+        for dy in (-1, 1):
+            line(
+                m,
+                [
+                    (x + dx * 0.205, 0.05 + dy * 0.19, 0.158),
+                    (x + dx * 0.133, 0.05 + dy * 0.13, 0.536),
+                ],
+                0.036,
+            )
+        line(m, [(x + dx * 0.17, -0.11, 0.34), (x + dx * 0.17, 0.22, 0.34)], 0.018)
+    for j in range(1 + i % 4):
         box(
             m,
-            x - 0.02,
-            x + 0.44,
-            -0.23,
-            0.18,
-            0.46 + j * 0.046,
-            0.495 + j * 0.046,
+            x - 0.19,
+            x + 0.193,
+            -0.149,
+            0.257,
+            0.491 + j * 0.052,
+            0.54 + j * 0.052,
             "Stock",
         )
+for i in range(4):
+    x = 4.55 + i * 0.46
+    turned(
+        "Stock",
+        "steel" if i % 2 else "red",
+        x,
+        0.069,
+        [
+            (0.724, 0.109),
+            (0.739, 0.142),
+            (0.883, 0.173),
+            (0.91, 0.19),
+            (0.92, 0.129),
+            (0.946, 0),
+        ],
+    )
+    box("iron", x - 0.219, x + 0.219, -0.16, 0.282, 0.663, 0.726, "Stock")
+for x in (2.06, 2.404):
+    turned(
+        "Stock",
+        "steel",
+        x,
+        -0.117,
+        [
+            (0.711, 0.112),
+            (0.801, 0.156),
+            (0.984, 0.165),
+            (1.005, 0.148),
+            (0.995, 0.12),
+            (0.83, 0),
+        ],
+    )
+
 for x in (1.2, 7.45, 8.31, 9.17):
     for j in range(13):
         line("steel", [(x + j * 0.06, -0.22, 0.15), (x + j * 0.06, -0.22, 1.1)], 0.012)
@@ -315,7 +462,7 @@ window("Door", 10.076, 12.589, 0.479, 0.18, 2.173, 2, "mirror", "blue")
 shutter("Dress Roll", 10.07, 12.6, 0.48, 2.18, 3.08, "wood")
 box("steel", 11.36, 12.5, 0.397, 0.446, 0.25, 1.02)
 for i, m in enumerate(["black", "navy", "wood", "blue", "red"]):
-    dress(10.68 + i * 0.427, 0.015, 1.59 + 0.034 * (i % 2), m)
+    dress(10.65 + i * 0.442, 0.015, 1.59 + 0.034 * (i % 2), m)
 window("Transom", 12.8, 15.105, 0.479, 2.084, 2.708, 3, "pane", "steel")
 window("Shoe door", 12.8, 15.105, 0.479, 0.171, 2.084, 3, "pane", "steel")
 for a in (12.83, 14.41):
@@ -332,8 +479,8 @@ board("Bank", -4.861, 1.052, 0.12, 3.691, 4.784)
 window("Bank end", -4.87, -0.16, 0.167, 4.8, 6.23, 7, "mirror", "wood")
 board("Lottery", -4.861, -2.401, 0, 2.48, 3.31)
 board("Malabar", -2.302, -0.186, 0, 2.426, 3.296)
-shutter("LeftSlats", -4.321, -2.401, 1.259, 1.775, 2.48, "steel")
-shutter("RightSlats", -2.302, -0.576, 1.259, 1.775, 2.48, "teal")
+shutter("LeftSlats", -4.321, -2.401, 1.259, 1.775, 2.48, "zinc")
+shutter("RightSlats", -2.302, -0.576, 1.259, 1.775, 2.48, "turquoise")
 for a in (-4.58, -2.4, -0.57):
     box("mint", a, a + 0.12, 1.16, 1.374, 0, 2.5)
 window("Ticket booth", -4.32, -0.58, 1.33, 0, 1.76, 4, "pane", "iron")
@@ -367,11 +514,11 @@ for a in (-2.3, 0.17, 3.19, 6.52, 9.78, 12.38, 15.36, 16.91):
 for a, c in [(-2.13, 0.16), (0.32, 3.17), (3.37, 6.5), (6.69, 9.76), (15.56, 16.86)]:
     window("Offices", a, c, 1.25, 3.77, 5.87, 3, "mirror", "iron", (5.45,))
     box("teal" if a > 3 else "wood", a, c, 1, 1.4, 5.87, 6.14)
-shutter("Sage", 9.912, 12.353, 0.75, 3.884, 6.08, "sage")
-shutter("Aqua", 12.613, 15.316, 0.75, 3.884, 6.08, "teal")
+shutter("Sage", 9.912, 12.353, 0.75, 3.884, 6.08, "reed")
+shutter("Aqua", 12.613, 15.316, 0.75, 3.884, 6.08, "turquoise")
 for z in (3.75, 6.71):
     balustrade(-2.21, 16.98, 0.014, z)
-box("plaster", -2.3, 17.05, -0.23, 6.05, 9.27, 9.85)
+box("weather", -2.3, 17.05, -0.23, 6.05, 9.27, 9.85)
 canopy(-2.4, 17.21, 10.31)
 for i in range(36):
     x = random.uniform(-2, 16.7)
@@ -388,16 +535,30 @@ for i in range(36):
             "Wear",
         )
 board("Design", 3.506, 6.597, 0, 6.015, 6.869)
-box("white", 6.61, 9.9, 0.01, 1.3, 5.99, 6.8)
+box("white", 6.61, 9.9, -0.066, 1.3, 5.97, 6.8)
 board("Cards", 6.597, 9.91, -0.074, 6.015, 6.869)
 board("YouMe", 9.91, 13.267, 0, 5.486, 6.82)
 board("Banner", 2.52, 6.54, -0.017, 3.8, 4.5)
-box("teal", 0, 3.376, 0, 0.87, 2.802, 3.648, "Total")
+b.mat("ocean", 0x009BD8, emit=0.29)
+box("ocean", 0, 3.376, 0, 0.87, 2.802, 3.648, "Total")
 for x in (1.06, 2.29):
     box("navy", x, x + 0.012, -0.014, 0, 2.81, 3.64)
-lettering("TOTAL", 1.04, 2.61, -0.018, 3.19, 3.517, "white", "Arial Black")
-lettering("One-Stop Tools Station", 1.314, 2.61, -0.012, 3.056, 3.151)
-lettering("MALABAR INFO-COM", 1.518, 2.61, -0.012, 2.948, 3.015)
+b.text(
+    "Letters",
+    "opal",
+    "TOTAL",
+    1.014,
+    2.612,
+    3.183,
+    3.529,
+    -0.02,
+    0.05,
+    "Helvetica",
+    M=lambda x, y, z: M(x + 0.264 * (z - 3.3), y, z),
+    bold=0.018,
+)
+lettering("One-Stop Tools Station", 1.314, 2.61, -0.012, 3.056, 3.151, "opal")
+lettering("MALABAR INFO-COM", 1.518, 2.61, -0.012, 2.948, 3.015, "opal")
 board("Mr", -0.02, 0.78, -0.064, 3.14, 3.47)
 window("Tools", 0.524, 3.063, 0.533, 0.15, 2.675, 2, "pane", "steel")
 window("Interior", 0.37, 3.18, 1.22, 0.15, 2.77, 3, "mirror", "black")
@@ -437,8 +598,8 @@ for j in range(4):
                 line(
                     "steel",
                     [
-                        (x + 0.092 * math.cos(a), 0.49, z + 0.092 * math.sin(a)),
-                        (x + 0.092 * math.cos(u), 0.49, z + 0.092 * math.sin(u)),
+                        (x + 0.092 * math.cos(a), 0.51, z + 0.092 * math.sin(a)),
+                        (x + 0.092 * math.cos(u), 0.51, z + 0.092 * math.sin(u)),
                     ],
                     0.009,
                 )
@@ -448,7 +609,7 @@ for i, t in enumerate(["IDEAS", "FOR", "INSPIRED", "LIVING"]):
     lettering(
         t,
         4.165,
-        4.17 + 0.113 * len(t),
+        4.17 + 0.104 * len(t),
         -0.025,
         z,
         z + 0.135,
@@ -457,8 +618,8 @@ for i, t in enumerate(["IDEAS", "FOR", "INSPIRED", "LIVING"]):
 box("stone", 5.02, 17.02, 0.011, 0.23, 2.91, 3.744)
 board("Goldmedal", 5.737, 8.32, 0, 2.909, 3.742)
 box("graphite", 8.32, 16.808, 0, 0.108, 2.909, 3.742, "Associates")
-lettering("Malabar Associates", 9.05, 13.11, -0.011, 3.11, 3.522)
-lettering("ELECTRICAL  &  PLUMBING", 13.28, 16.42, -0.018, 3.11, 3.36)
+lettering("Malabar Associates", 9.73, 13.13, -0.018, 3.127, 3.535, "opal")
+lettering("ELECTRICAL  &  PLUMBING", 13.42, 16.38, -0.018, 3.11, 3.36, "opal")
 box("red", 16.815, 17.11, 0, 0.11, 2.911, 3.733)
 for a, c in [(3.41, 6.4), (6.74, 9.76), (9.912, 12.443)]:
     window(
@@ -501,25 +662,59 @@ for i in range(36):
         return (
             x,
             -0.11 - 1.12 * u,
-            2.866 + 0.47 * u * u * max(0, (6.5 - x) / 1.5) - 0.33 * u,
+            2.866 + 0.69 * u * u * max(0, (6.5 - x) / 1.5) - 0.265 * u,
         )
 
     p = [hem(t, 5.06), hem(t, 16.97), hem(v, 16.97), hem(v, 5.06)]
-    face("Awning", ["navy", "cream"][i % 2], p)
-    face("Awning", ["navy", "cream"][i % 2], p[::-1])
+    face("Awning", ["navy", "zinc"][i % 2], p)
+    face("Awning", ["navy", "zinc"][i % 2], p[::-1])
 line("iron", [hem(0, 5.05), hem(1, 5.05)], 0.028)
+
+
 # Power tools behind the glazed doors, repeated labels on the appliance shelves.
-cartons(0.54, 2.99, 0.83, 0.22, 5, 6, ["navy", "blue", "steel", "iron"])
+# Display tools on the stepped plinth and behind the paired doors
+def drill(x, y, z):
+    box("teal", x - 0.116, x + 0.105, y, y + 0.115, z + 0.125, z + 0.214, "Stock")
+    line(
+        "navy",
+        [(x - 0.054, y + 0.046, z + 0.174), (x - 0.098, y + 0.041, z + 0.039)],
+        0.032,
+    )
+    box("iron", x - 0.151, x - 0.047, y, y + 0.111, z, z + 0.055, "Stock")
+    line(
+        "steel",
+        [(x + 0.095, y + 0.055, z + 0.17), (x + 0.194, y + 0.055, z + 0.17)],
+        0.021,
+    )
+    box("white", x - 0.085, x - 0.015, y - 0.007, y, z + 0.148, z + 0.174, "Stock")
+
+
+drill(0.389, -0.049, 0.9)
+drill(0.78, -0.055, 0.47)
 for j in range(3):
-    x = 0.4 + 0.257 * j
-    b.ring("Stock", "blue", 18 - x, 0.82, 0, 0.096, -10.82, -10.66, 15)
-    box("navy", x - 0.054, x + 0.055, -0.224, -0.18, 0.51, 0.83, "Stock")
+    z = 0.207 + j * 0.428
+    box("iron", 0.62, 2.97, 0.777, 1.08, z, z + 0.025)
+    for i in range(4):
+        drill(0.859 + i * 0.517, 0.815, z + 0.025)
+for x in (0.836, 2.65):
+    b.ring("Transfers", "navy", 18 - x, 1.85, 0, 0.111, -11.496, -11.45, 18)
+    b.ring("Transfers", "white", 18 - x, 1.85, 0.103, 0.008, -11.445, -11.422, 18)
+for x in (1.78, 1.88):
+    line(
+        "steel",
+        [(x, 0.556, 0.83), (x, 0.45, 0.85), (x, 0.45, 1.396), (x, 0.556, 1.412)],
+        0.014,
+    )
+box("steel", 0.512, 3.061, 0.577, 0.766, 0.18, 0.21)
+
 box("white", -0.03, 3.38, -0.46, 0.58, 0.145, 0.166)
 for x in (2.9, 3.1, 3.31):
     line("navy", [(x, 0.12, 0.21), (x, 0.12, 1.37), (x + 0.08, 0.12, 1.37)], 0.02)
 for j in range(7):
     x = 12.88 + 0.492 * j
-    box("blue", x, x + 0.112, 0.139, 0.281, 0.157, 0.98, "Stock")
+    box("white", x, x + 0.339, 0.128, 0.295, 0.15, 0.979, "Stock")
+    for z in (0.23, 0.5, 0.79):
+        box("navy", x + 0.078, x + 0.191, 0.123, 0.128, z, z + 0.12, "Stock")
 for i in range(9):
     box("white", 10.12 + 0.23 * i, 10.27 + 0.23 * i, 0.679, 0.78, 0.22, 0.49, "Stock")
 M = lambda x, y, z: (x, y, z)
@@ -536,7 +731,7 @@ for i in range(4):
         "Stock",
     )
     for j in range(3):
-        z = 0.28 + 0.115 * j
+        z = 0.167 + 0.095 * j
         box(
             "cream",
             15.43 + i * 0.147,
@@ -554,6 +749,9 @@ lettering("GLOBAL SHOES", 14.51, 14.97, 0.43, 0.876, 0.933, "red")
 box("iron", 13.01, 14.98, 1.44, 1.79, 2.08, 2.75)
 cartons(13.07, 14.91, 1.39, 2.13, 1, 5, ["cream", "blue", "wood"])
 # Wrapped merchandise and cardboard boxes under the brooms
+box("wood", 2.56, 4.16, -0.24, 0.25, 0.696, 0.761)
+for x, h in [(2.64, 0.69), (3.37, 0.54), (3.96, 0.592)]:
+    box("indigo", x - 0.18, x + 0.18, -0.17, 0.241, h, 0.698, "Stock")
 for i in range(6):
     x = 2.58 + i * 0.253
     for j in range(6):
@@ -568,20 +766,24 @@ for i in range(6):
             z + 0.032,
             "Stock",
         )
-cartons(5.25, 5.79, -0.13, 0.17, 3, 1, ["cream"])
-for i in range(8):
-    x = 6.19 + i * 0.227
-    for j in range(4):
-        z = 0.18 + j * 0.174
-        box(
-            random.choice(["red", "blue", "cream", "green"]),
-            x,
-            x + 0.21,
-            0.096,
-            0.47,
-            z,
-            z + 0.16,
+cartons(6.21, 6.49, -0.14, 0.166, 3, 1, ["cream"])
+for i in range(4):
+    x = 6.69 + i * 0.36
+    for j in range(6):
+        z = 0.167 + j * 0.127
+        turned(
             "Stock",
+            ["green", "pink", "blue", "iron"][i],
+            x,
+            0.16,
+            [
+                (z, 0.11),
+                (z + 0.16, 0.16),
+                (z + 0.174, 0.17),
+                (z + 0.18, 0.14),
+                (z + 0.05, 0),
+            ],
+            n=9,
         )
 # Skim coat and glazing between the shutters on the road elevation
 M = lambda x, y, z: (y, -x, z)
@@ -609,5 +811,255 @@ for key in (
         shader.inputs["Base Color"].links[0].from_socket,
         shader.inputs["Emission Color"],
     )
-    shader.inputs["Emission Strength"].default_value = 0.3
+    shader.inputs["Emission Strength"].default_value = (
+        0.61 if key in ("Cards", "Design", "YouMe", "Goldmedal") else 0.126
+    )
+
+# Bank end: metered pier, light shelf, pinned ticket runs and the stack of laundry tubs
+box("mint", -4.47, -4.306, 0.92, 1.26, 0, 2.52)
+line("iron", [(-4.403, 0.862, 0.08), (-4.403, 0.87, 2.31), (-4.49, 0.89, 2.434)])
+for z in (1.29, 1.56):
+    box("steel", -4.488, -4.321, 0.818, 0.97, z, z + 0.178, "Detail")
+    box("iron", -4.45, -4.355, 0.811, 0.818, z + 0.058, z + 0.128, "Detail")
+for x in (-4.282, -2.587, -0.656):
+    line("white", [(x, 0.184, 3.646), (x, -0.058, 3.338)], 0.019)
+box("light", -2.202, -0.95, 1.55, 1.634, 1.614, 1.648, "Detail")
+for x in (-3.897, -3.27, -2.603, -1.486):
+    line("steel", [(x, 1.45, 0.18), (x, 1.46, 1.746)])
+for i in range(3):
+    x = 0.053 + i * 0.407
+    for j in range(3):
+        z = 0.177 + 0.369 * j
+        turned(
+            "Stock",
+            ["blue", "iron", "pink", "gold"][(j + i % 2) % 4],
+            x,
+            0.448,
+            [
+                (z, 0.147),
+                (z + 0.331, 0.185),
+                (z + 0.358, 0.191),
+                (z + 0.37, 0.16),
+                (z + 0.056, 0),
+            ],
+        )
+for i in range(13):
+    x = -4.57 + i * 0.139
+    for j in range(7):
+        y = -0.235 + j * 0.103
+        z = 0.82 + j * 0.029
+        face(
+            "Detail",
+            ["cream", "pink", "blue", "white", "gold"][i % 5],
+            [
+                (x, y, z),
+                (x + 0.129, y, z),
+                (x + 0.129, y + 0.096, z + 0.027),
+                (x, y + 0.096, z + 0.027),
+            ],
+        )
+M = lambda x, y, z: (18 - x, -11 - y, z)
+# Upper office door vinyl, eave drains and flaked render
+for x in (3.582, 5.45, 6.928, 11.295):
+    box("white", x, x + 0.556, 1.19, 1.232, 4.68, 5.039, "Detail")
+    for i in range(3):
+        box(
+            "rust",
+            x + 0.08,
+            x + 0.489,
+            1.17,
+            1.195,
+            4.759 + i * 0.086,
+            4.785 + i * 0.086,
+            "Detail",
+        )
+for x in (3.132, 9.63, 15.414):
+    line(
+        "steel",
+        [
+            (x, 0.43, 3.745),
+            (x, 0.453, 5.69),
+            (x, 0.29, 5.983),
+            (x, 0.29, 8.983),
+            (x, -0.125, 9.284),
+        ],
+        0.032,
+    )
+    for z in (4.671, 5.865, 7.652):
+        box("iron", x - 0.068, x + 0.061, 0.25, 0.634, z, z + 0.048, "Detail")
+for i in range(68):
+    x = random.uniform(0.13, 16.41)
+    r = random.uniform(0.026, 0.21)
+    z = random.uniform(9.39, 9.795)
+    face(
+        "Wear",
+        "weather",
+        [
+            (
+                x + r * math.cos(j * 0.628),
+                -0.253,
+                z + r * random.uniform(0.23, 0.83) * math.sin(j * 0.628),
+            )
+            for j in range(10)
+        ],
+    )
+for i in range(10):
+    x = 9.952 + i * 0.673
+    box("light", x, x + 0.087, 0.433, 0.533, 2.776, 2.827, "Detail")
+for j in range(3):
+    z = 0.15 + j * 0.31
+    box("white", 13.47, 13.939, 0.093, 0.55, z, z + 0.289, "Stock")
+    box("rust", 13.508, 13.908, 0.082, 0.095, z + 0.047, z + 0.25, "Stock")
+for i in range(7):
+    x = 15.081 + i * 0.222
+    box("white", x, x + 0.207, 0.086, 0.41, 0.172, 0.927, "Stock")
+    box("blue", x, x + 0.205, 0.076, 0.093, 0.186, 0.582, "Stock")
+box("iron", 10.37, 12.44, 0.677, 0.757, 0.176, 0.222)
+# Shelf brackets and product stands
+box("iron", 10, 12.38, 0.6, 0.807, 0.153, 0.22)
+for x in (12.07, 12.332):
+    box("blue", x, x + 0.218, 0.301, 0.621, 0.16, 0.904, "Stock")
+    box("white", x, x + 0.208, 0.292, 0.312, 0.646, 0.896, "Stock")
+for x in (0.625, 2.857):
+    box("black", x, x + 0.04, 0.834, 1.04, 0.15, 1.1)
+for x in (0.836, 2.65):
+    lettering("TOTAL", x - 0.076, x + 0.076, 0.42, 1.819, 1.875, "white")
+for i in range(5):
+    x = 0.702 + i * 0.426
+    box("teal", x, x + 0.33, 0.924, 1.216, 1.16, 1.44, "Stock")
+    box("white", x, x + 0.33, 0.918, 0.929, 1.35, 1.43, "Stock")
+box("zinc", 0.59, 2.97, 0.832, 1.214, 1.122, 1.164)
+box("steel", 0.43, 3.29, 0.36, 1.57, 2.677, 2.872)
+for x in (2.9, 3.1, 3.31):
+    box("iron", x - 0.059, x + 0.06, 0.068, 0.21, 0.15, 0.217)
+for x in (13.39, 14.32, 16.29):
+    box("iron", x, x + 0.036, 0.047, 0.527, 0.151, 2.778)
+for x in (3.575, 5.79):
+    box("white", x, x + 0.422, 1.149, 1.226, 5.19, 5.39, "Detail")
+    for j in range(3):
+        box(
+            "teal",
+            x + 0.055,
+            x + 0.348,
+            1.142,
+            1.15,
+            5.22 + j * 0.046,
+            5.246 + j * 0.046,
+            "Detail",
+        )
+# The concrete soffit has a much lighter washed underside than the fascia.
+box("plaster", -2.28, 17.03, -0.22, 1.99, 9.232, 9.27)
+for i in range(12):
+    x = -1.92 + 1.61 * i
+    line("iron", [(x, -1.08, 10.21), (x, -0.16, 9.84), (x, 1.47, 9.82)], 0.026)
+for x in (6.73, 8.92):
+    line("steel", [(x, 0.01, 6.199), (x, -0.12, 5.194), (x, 0.02, 4.12)], 0.008)
+M = lambda x, y, z: (x, y, z)
+# Glazed corner return, panel backing and lottery labels
+box("mint", 0.12, 0.48, -0.06, 1.4, 3.51, 4.63)
+box("cream", 1.21, 1.41, 0.39, 0.47, 0.15, 2.58)
+box("wood", 0.1, 1.41, -1.108, 0.09, 0.002, 0.177)
+box("shadow", 1.4, 4.21, 1.02, 1.53, 0.159, 0.626)
+box("wood", 1.93, 2.572, -0.24, 0.26, 0.65, 0.711)
+box("iron", 4.31, 6.19, -0.16, 0.258, 0.642, 0.667)
+for x, h in ((2.13, 0.644), (4.53, 0.644), (5.11, 0.642), (5.77, 0.54)):
+    box("wood", x - 0.158, x + 0.158, -0.126, 0.247, h, 0.663)
+for x in (1.16, 1.43, 1.7, 1.97):
+    line(
+        "steel",
+        [(x, -0.21, 0.17), (x, -0.21, 1.429), (x, 0.41, 1.43), (x, 0.41, 0.19)],
+        0.012,
+    )
+for x in (15.78, 16.576, 17.33):
+    line("iron", [(x, 2.59, 0.72), (x, 2.041, 1.041), (x, 2.69, 1.041)], 0.015)
+box("white", 15.4, 17.489, 2.36, 2.49, 0.63, 2.133)
+for i in range(4):
+    x = 16.01 + 0.345 * i
+    for j in range(3):
+        z = 0.25 + 0.096 * j
+        box("stone", x, x + 0.306, 0.864, 0.871, z, z + 0.009, "Stock")
+        box("rust", x + 0.02, x + 0.095, 0.859, 0.87, z + 0.026, z + 0.06, "Stock")
+for i in range(9):
+    x = 6.36 + 0.341 * i
+    for j in range(5):
+        z = 1.37 + 0.272 * j
+        box("cream", x, x + 0.327, 2, 2.39, z, z + 0.27, "Stock")
+        box("red", x + 0.06, x + 0.27, 1.981, 2, z + 0.07, z + 0.158, "Stock")
+box("wood", 6.35, 9.578, 1.993, 2.422, 1.32, 1.37)
+for x in (6.35, 9.49):
+    box("wood", x, x + 0.08, 2, 2.38, 0.16, 1.33)
+M = lambda x, y, z: (y, -x, z)
+box("stone", -4.4, -0.546, 3.1, 3.34, 0.11, 2.53)
+box("mint", -0.68, -0.47, 1.4, 1.51, 0.163, 2.479)
+box("white", -2.187, -0.82, 1.9, 2.5, 0.16, 0.89)
+box("green", -4.32, -2.41, 2.55, 2.65, 0.18, 1.489)
+line("iron", [(-4.31, 1.245, 1.55), (-2.43, 1.245, 1.55)], 0.011)
+for i in range(10):
+    x = -4.156 + i * 0.151
+    box("white", x, x + 0.071, 1.239, 1.256, 1.361, 1.419, "Detail")
+    line("iron", [(x, 1.249, 1.48), (x, 1.249, 1.55)], 0.008)
+for x in (-2.03, -1.654, -1.237):
+    line("steel", [(x, 1.2, 1.65), (x, 1.21, 1.82)], 0.008)
+for key, amount in [
+    ("plaster", 0.24),
+    ("mint", 0.11),
+    ("steel", 0.095),
+    ("paving", 0.17),
+]:
+    shader = b.mats[key].node_tree.nodes["Principled BSDF"]
+    shader.inputs["Emission Color"].default_value = shader.inputs[
+        "Base Color"
+    ].default_value
+    shader.inputs["Emission Strength"].default_value = amount
+# A row of six cookware packages printed with kettles, pots and stock numbers.
+M = lambda x, y, z: (x, y, z)
+b.sign("Cookware", "sign_silver-arcade_Cookware.png")
+for i in range(7):
+    z = 0.62 + i * 0.319
+    face(
+        "Stock",
+        "Cookware",
+        [
+            (1.404, 1.048, z),
+            (3.989, 1.048, z),
+            (3.989, 1.048, z + 0.309),
+            (1.404, 1.048, z + 0.309),
+        ],
+        [(0, 0), (1, 0), (1, 1), (0, 1)],
+    )
+box("iron", 0.31, 9.93, 0.029, 0.137, 3.05, 3.114)
+box("steel", 1.27, 4.27, 0.53, 0.574, 2.604, 2.644)
+for x in (1.27, 4.27):
+    box("steel", x, x + 0.038, 0.53, 0.61, 0.165, 3.135)
+box("light", 1.94, 2.94, 0.399, 0.466, 3.021, 3.104)
+for x in (6.18, 7.78, 9.11):
+    line("steel", [(x, 0.13, 3.06), (x, 0.36, 2.65), (x, 0.58, 3.11)])
+M = lambda x, y, z: (18 - x, -11 - y, z)
+for j in range(4):
+    for i in range(10):
+        x = -2.09 + i * 0.212
+        for k in range(2):
+            z = 0.32 + j * 0.584 + k * 0.186
+            turned_pts = [
+                (
+                    x + 0.088 * math.cos(t * math.tau / 9),
+                    0.534,
+                    z + 0.088 * math.sin(t * math.tau / 9),
+                )
+                for t in range(9)
+            ]
+            face("Stock", "black", turned_pts)
+for x in (0.836, 2.65):
+    line("steel", [(x, 0.463, 1.85), (x, 0.6, 1.85)], 0.018)
+for x in (2.5, 2.73, 2.96):
+    box("blue", x - 0.078, x + 0.079, 0.144, 0.37, 0.15, 0.47, "Stock")
+    line(
+        "steel",
+        [
+            (x - 0.049, 0.244, 0.463),
+            (x - 0.049, 0.244, 0.73),
+            (x + 0.053, 0.244, 0.73),
+            (x + 0.053, 0.244, 0.463),
+        ],
+    )
 finish()

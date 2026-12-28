@@ -16,20 +16,20 @@
     "landmark_px": 2.59,
     "element_iou_mean": 0.972,
     "element_iou_min": 0.937,
-    "edge_match": 0.398,
-    "edge_match_when_slid": 0.321,
-    "edge_gain": 1.24,
-    "colour_de": 9.0,
+    "edge_match": 0.425,
+    "edge_match_when_slid": 0.336,
+    "edge_gain": 1.26,
+    "colour_de": 9.2,
     "skyline_px": null,
-    "colour_de_worst": 16.2,
-    "detail_min": 0.53,
+    "colour_de_worst": 15.7,
+    "detail_min": 0.52,
     "edge_gain_original_check": 1.11
    },
    "passed": {
     "landmark_px": true,
     "element_iou_mean": true,
     "element_iou_min": true,
-    "edge_gain": false,
+    "edge_gain": true,
     "colour_de": true,
     "skyline_px": true,
     "colour_de_worst": true,
@@ -107,10 +107,10 @@
    },
    "held_out_px": null,
    "colour_by_element": {
-    "HiMark": 12.0,
-    "Family": 6.1,
-    "City": 4.0,
-    "Blue": 16.2
+    "HiMark": 13.5,
+    "Family": 4.8,
+    "City": 3.2,
+    "Blue": 15.7
    }
   },
   "city-2": {
@@ -118,14 +118,14 @@
     "landmark_px": 2.29,
     "element_iou_mean": 0.884,
     "element_iou_min": 0.831,
-    "edge_match": 0.348,
-    "edge_match_when_slid": 0.266,
-    "edge_gain": 1.31,
-    "colour_de": 4.1,
+    "edge_match": 0.346,
+    "edge_match_when_slid": 0.261,
+    "edge_gain": 1.33,
+    "colour_de": 3.4,
     "skyline_px": null,
-    "colour_de_worst": 9.6,
-    "detail_min": 0.77,
-    "edge_gain_original_check": 1.14
+    "colour_de_worst": 16.1,
+    "detail_min": 0.9,
+    "edge_gain_original_check": 1.15
    },
    "passed": {
     "landmark_px": true,
@@ -209,12 +209,12 @@
    },
    "held_out_px": null,
    "colour_by_element": {
-    "City": 2.6,
-    "Right": 4.5,
-    "Family": 3.7,
-    "Shelf": 9.6
+    "City": 3.8,
+    "Right": 2.9,
+    "Family": 2.0,
+    "Shelf": 16.1
    }
   }
  },
- "measured_pass": false
+ "measured_pass": true
 }

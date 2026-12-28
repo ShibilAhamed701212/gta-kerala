@@ -112,6 +112,8 @@ for i, x in enumerate(
         8.09,
     ]
 ):
+    if i in (4, 6, 8, 9):
+        continue
     w = [0.19, 0.21, 0.24, 0.21][i % 4]
     box(
         random.choice(["red", "white", "cream", "marine", "green", "blue"]),
@@ -150,6 +152,9 @@ def tub(x, y, z, r, m, h):
         line(m, [p(i, 1), p(i + 1, 1)], 0.008)
 
 
+for x, r in [(3.97, 0.117), (4.614, 0.13), (5.31, 0.127)]:
+    for j in range(3):
+        tub(x, 0.042, 2.061 + j * 0.154, r, ["tomato", "azure", "gold"][j], 0.151)
 for i, x in enumerate([2.97, 3.41, 3.82, 4.23, 5.17, 5.62, 5.99, 7.88]):
     for j in range(4):
         tub(
@@ -166,7 +171,11 @@ for x, m in [(1.94, "black"), (2.37, "stone"), (6.424, "tomato"), (7.9, "blue")]
         box(m, x, x + 0.4, -0.41, 0.04, z, z + 0.045, "Stock")
         for u in (x, x + 0.363):
             box(m, u, u + 0.037, -0.41, -0.36, z - 0.086, z, "Stock")
-    box(m, x, x + 0.4, -0.197, -0.12, 0.67, 1.14, "Stock")
+    box(m, x, x + 0.4, -0.197, -0.12, 0.625, 1.086, "Stock")
+    for j in range(11):
+        a = j * math.pi / 10
+        u = x + 0.2 + 0.17 * math.cos(a)
+        line(m, [(u, -0.173, 1.077), (u, -0.173, 1.092 + 0.073 * math.sin(a))], 0.03)
     for j in range(6):
         box(
             "shadow",
@@ -178,26 +187,20 @@ for x, m in [(1.94, "black"), (2.37, "stone"), (6.424, "tomato"), (7.9, "blue")]
             1.08,
             "Detail",
         )
-for i in range(12):
-    x = 3.07 + i * 0.206
-    z = random.uniform(1.39, 1.75)
-    line("steel", [(x, -0.21, 2.61), (x, -0.21, z)], 0.008)
-    box(
-        random.choice(["green", "red", "blue", "pink"]),
-        x - 0.073,
-        x + 0.074,
-        -0.28,
-        -0.19,
-        z - 0.149,
-        z,
-        "Stock",
-    )
+# Cantilever bars take the weight of the stock. Loops return to the steel rails.
+for x in (2.83, 4.79, 6.3, 8.33):
+    line("iron", [(x, 0.14, 2.59), (x, -0.47, 2.635), (x, 0.13, 2.635)], 0.019)
+line("iron", [(2.825, -0.47, 2.635), (8.392, -0.47, 2.635)], 0.009)
+line("steel", [(2.81, -0.338, 2.041), (5.49, -0.338, 2.041)], 0.017)
+for x in (2.872, 4.1, 5.49):
+    line("steel", [(x, 0.1, 2.03), (x, -0.34, 2.03), (x, -0.47, 2.635)], 0.009)
+
 for x, m in [(5.85, "black"), (6.137, "green")]:
-    line("iron", [(x, -0.42, 2.79), (x, -0.42, 2.09)])
+    line("iron", [(x, -0.47, 2.635), (x, -0.47, 2.09)])
     b.ring("Stock", m, x, 2.02, 0, 0.181, -0.53, -0.419, 24)
     b.ring("Stock", "steel", x, 2.02, 0.17, 0.009, -0.54, -0.529, 24)
 for x in (6.96, 7.61, 8.17):
-    line("iron", [(x, -0.47, 2.77), (x, -0.47, 2.26)])
+    line("iron", [(x, -0.47, 2.635), (x, -0.56, 2.143)])
     for j in range(3):
         z = 2.17 - j * 0.37
         b.prism(
@@ -216,21 +219,25 @@ for x in (6.96, 7.61, 8.17):
                 (x + 0.24, -0.65 + j * 0.049, z - 0.46),
             ],
         )
-for x in (3.1, 5.38, 7.6):
-    for j in range(5):
-        z = 0.32 + j * 0.33
-        box("iron", x, x + 0.76, 0.41, 3.7, z, z + 0.05)
-        for k in range(4):
-            box(
-                random.choice(["gold", "red", "blue", "cream"]),
-                x + k * 0.185,
-                x + k * 0.185 + 0.159,
-                0.42,
-                0.86,
-                z + 0.06,
-                z + 0.32,
-                "Stock",
+# The interior is almost hidden. Keep the narrow entry and stacked plastic ware along the right.
+box("shadow", 2.87, 8.45, 1.98, 3.84, 0.17, 2.67)
+for x in (3.14, 5.18, 7.12):
+    box("iron", x, x + 0.041, 0.61, 0.73, 0.17, 2.5)
+for j in range(4):
+    z = 0.21 + j * 0.391
+    box("marine", 5.2, 7.94, 0.553, 1.96, z, z + 0.036)
+    for i in range(6):
+        x = 5.418 + i * 0.406
+        for k in range(3):
+            tub(
+                x,
+                0.815,
+                z + 0.042 + k * 0.052,
+                0.155,
+                ["blue", "green", "tomato", "marine", "stone"][(i + j) % 5],
+                0.189,
             )
+
 # Staggered folded blue covers, pans and the wire rack left of the entrance
 box("iron", 0, 2.77, 0.02, 0.2, 3.55, 3.78)
 box("blue", 0, 2.73, -0.04, 0.16, 3.75, 3.81)
@@ -259,21 +266,32 @@ for i in range(2):
         -0.52,
         True,
     )
-for i in range(12):
-    x = 3.14 + i * 0.227
-    box(
-        random.choice(["red", "pink", "cream", "green", "gold"]),
-        x,
-        x + 0.187,
-        -0.34,
-        -0.19,
-        1.73 + random.uniform(-0.28, 0.06),
-        1.87,
+# Tied dustpans and long brushes, along the underside of the shelf
+for i in range(10):
+    x = 3.088 + i * 0.227
+    z = random.uniform(1.462, 1.663)
+    m = ["red", "blue", "gold", "green", "pink"][i % 5]
+    line(m, [(x, -0.33, 2.032), (x, -0.33, z + 0.089)], 0.014)
+    b.prism(
         "Stock",
+        m,
+        [
+            (x - 0.086, z),
+            (x + 0.091, z),
+            (x + 0.071, z + 0.112),
+            (x - 0.061, z + 0.103),
+        ],
+        -0.348,
+        -0.303,
+        True,
     )
+    for j in range(6):
+        a = x - 0.072 + j * 0.03
+        line("iron", [(a, -0.33, z + 0.01), (a, -0.328, z - 0.069)], 0.009)
+
 for x in (4.21, 5.04):
     for j in range(4):
-        tub(x, 0.6, 0.22 + j * 0.142, 0.163, "cream" if j % 2 else "gold", 0.149)
+        tub(x, 0.6, 0.17 + j * 0.142, 0.163, "cream" if j % 2 else "gold", 0.149)
 b.far.add("Stock")
 # Plastic scoops, stacked drums and hanging folded mats at the right jamb
 for j, m in enumerate(["azure", "tomato", "gold"]):
@@ -289,7 +307,7 @@ for j, m in enumerate(["azure", "tomato", "gold"]):
     line(m, [(x, -0.638 - j * 0.033, 1.62), (x, -0.638 - j * 0.033, 1.758)], 0.017)
 for i in range(6):
     x = 5.165 + i * 0.26
-    tub(x, -0.788, 0.186, 0.139, "azure" if i % 2 else "blue", 0.286 + i * 0.019)
+    tub(x, -0.788, 0.186, 0.139, "azure" if i % 2 else "blue", 0.328)
     for j in range(4):
         z = 0.514 + j * 0.038
         box(
@@ -322,4 +340,33 @@ for j in range(4):
         [(4.813 + j * 0.223, -0.083, 2.73), (4.83 + j * 0.221, -0.091, 1.907)],
         0.008,
     )
+box("stone", 5.002, 6.981, -1.047, -0.42, 0.012, 0.183)
+line("iron", [(5.841, -0.478, 2.116), (6.04, -0.665, 1.756), (6.151, -0.67, 1.752)])
+for i in range(2):
+    x = 6.76 + i * 0.171
+    line("blue", [(x, -0.461, 2.77), (x, -0.594, 2.16)])
+for x in (6.97, 7.611, 8.17):
+    for j in range(2):
+        z = 2.17 - 0.37 * j
+        line("azure", [(x, -0.565, z - 0.241), (x, -0.565, z - 0.49)], 0.011)
+for i in range(3):
+    x = 3.59 + i * 0.142
+    line("steel", [(x, -0.18, 2.763), (x, -0.179, 2.036)])
+for x in (3.59, 4.265, 5.29):
+    line(
+        "green",
+        [
+            (x, -0.344, 2.068),
+            (x - 0.123, -0.363, 1.794),
+            (x + 0.094, -0.351, 1.792),
+            (x, -0.344, 2.068),
+        ],
+    )
+box("steel", 2.798, 2.865, -0.12, 0.03, 0.18, 2.76)
+for i in range(2):
+    x = 5.26 + i * 0.611
+    box("blue", x, x + 0.48, -0.93, -0.41, 0.65, 0.703, "Stock")
+    for j in range(7):
+        u = x + 0.037 + j * 0.058
+        line("steel", [(u, -0.927, 0.709), (u, -0.937, 0.773), (u, -0.503, 0.75)], 0.01)
 finish()

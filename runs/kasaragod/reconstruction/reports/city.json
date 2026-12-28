@@ -1,0 +1,220 @@
+{
+ "building": "City Stores and Hi-Mark Flowers, Mark Trade Centre",
+ "limits": {
+  "landmark_px": 8.0,
+  "element_iou_mean": 0.8,
+  "element_iou_min": 0.6,
+  "edge_gain": 1.25,
+  "colour_de": 15.0,
+  "skyline_px": 8.0,
+  "colour_de_worst": 30.0,
+  "detail_min": 0.25
+ },
+ "photos": {
+  "city-1": {
+   "measures": {
+    "landmark_px": 2.59,
+    "element_iou_mean": 0.972,
+    "element_iou_min": 0.937,
+    "edge_match": 0.398,
+    "edge_match_when_slid": 0.321,
+    "edge_gain": 1.24,
+    "colour_de": 9.0,
+    "skyline_px": null,
+    "colour_de_worst": 16.2,
+    "detail_min": 0.53,
+    "edge_gain_original_check": 1.11
+   },
+   "passed": {
+    "landmark_px": true,
+    "element_iou_mean": true,
+    "element_iou_min": true,
+    "edge_gain": false,
+    "colour_de": true,
+    "skyline_px": true,
+    "colour_de_worst": true,
+    "detail_min": true
+   },
+   "elements": {
+    "HiMark": {
+     "photo": [
+      0,
+      68,
+      445,
+      205
+     ],
+     "model": [
+      0,
+      76,
+      447,
+      205
+     ],
+     "iou": 0.937,
+     "width_ratio": 1.005,
+     "height_ratio": 0.942
+    },
+    "Family": {
+     "photo": [
+      447,
+      0,
+      837,
+      209
+     ],
+     "model": [
+      445,
+      2,
+      835,
+      208
+     ],
+     "iou": 0.978,
+     "width_ratio": 1.0,
+     "height_ratio": 0.986
+    },
+    "City": {
+     "photo": [
+      833,
+      0,
+      1087,
+      209
+     ],
+     "model": [
+      833,
+      1,
+      1089,
+      209
+     ],
+     "iou": 0.982,
+     "width_ratio": 1.008,
+     "height_ratio": 0.994
+    },
+    "Blue": {
+     "photo": [
+      0,
+      207,
+      432,
+      669
+     ],
+     "model": [
+      0,
+      208,
+      434,
+      667
+     ],
+     "iou": 0.989,
+     "width_ratio": 1.005,
+     "height_ratio": 0.994
+    }
+   },
+   "held_out_px": null,
+   "colour_by_element": {
+    "HiMark": 12.0,
+    "Family": 6.1,
+    "City": 4.0,
+    "Blue": 16.2
+   }
+  },
+  "city-2": {
+   "measures": {
+    "landmark_px": 2.29,
+    "element_iou_mean": 0.884,
+    "element_iou_min": 0.831,
+    "edge_match": 0.348,
+    "edge_match_when_slid": 0.266,
+    "edge_gain": 1.31,
+    "colour_de": 4.1,
+    "skyline_px": null,
+    "colour_de_worst": 9.6,
+    "detail_min": 0.77,
+    "edge_gain_original_check": 1.14
+   },
+   "passed": {
+    "landmark_px": true,
+    "element_iou_mean": true,
+    "element_iou_min": true,
+    "edge_gain": true,
+    "colour_de": true,
+    "skyline_px": true,
+    "colour_de_worst": true,
+    "detail_min": true
+   },
+   "elements": {
+    "City": {
+     "photo": [
+      177,
+      0,
+      548,
+      291
+     ],
+     "model": [
+      178,
+      26,
+      544,
+      289
+     ],
+     "iou": 0.892,
+     "width_ratio": 0.987,
+     "height_ratio": 0.903
+    },
+    "Right": {
+     "photo": [
+      540,
+      0,
+      1101,
+      296
+     ],
+     "model": [
+      539,
+      32,
+      1101,
+      296
+     ],
+     "iou": 0.888,
+     "width_ratio": 1.002,
+     "height_ratio": 0.89
+    },
+    "Family": {
+     "photo": [
+      0,
+      0,
+      211,
+      285
+     ],
+     "model": [
+      0,
+      17,
+      208,
+      285
+     ],
+     "iou": 0.927,
+     "width_ratio": 0.984,
+     "height_ratio": 0.942
+    },
+    "Shelf": {
+     "photo": [
+      620,
+      317,
+      1072,
+      476
+     ],
+     "model": [
+      617,
+      317,
+      1070,
+      506
+     ],
+     "iou": 0.831,
+     "width_ratio": 1.003,
+     "height_ratio": 1.185
+    }
+   },
+   "held_out_px": null,
+   "colour_by_element": {
+    "City": 2.6,
+    "Right": 4.5,
+    "Family": 3.7,
+    "Shelf": 9.6
+   }
+  }
+ },
+ "measured_pass": false
+}

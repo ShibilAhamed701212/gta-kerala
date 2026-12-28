@@ -16,14 +16,14 @@
     "landmark_px": 2.55,
     "element_iou_mean": 0.925,
     "element_iou_min": 0.864,
-    "edge_match": 0.406,
-    "edge_match_when_slid": 0.295,
-    "edge_gain": 1.38,
-    "colour_de": 2.7,
+    "edge_match": 0.403,
+    "edge_match_when_slid": 0.302,
+    "edge_gain": 1.34,
+    "colour_de": 2.9,
     "skyline_px": null,
-    "colour_de_worst": 5.4,
-    "detail_min": 0.97,
-    "edge_gain_original_check": 1.13
+    "colour_de_worst": 5.3,
+    "detail_min": 0.96,
+    "edge_gain_original_check": 1.11
    },
    "passed": {
     "landmark_px": true,
@@ -90,8 +90,8 @@
    },
    "held_out_px": null,
    "colour_by_element": {
-    "Peoples": 2.7,
-    "Medica": 5.4,
+    "Peoples": 2.9,
+    "Medica": 5.3,
     "Mubarak": 0.0
    }
   },
@@ -100,13 +100,13 @@
     "landmark_px": 2.6,
     "element_iou_mean": 0.95,
     "element_iou_min": 0.927,
-    "edge_match": 0.386,
-    "edge_match_when_slid": 0.27,
+    "edge_match": 0.394,
+    "edge_match_when_slid": 0.276,
     "edge_gain": 1.43,
-    "colour_de": 2.5,
+    "colour_de": 2.8,
     "skyline_px": null,
-    "colour_de_worst": 5.8,
-    "detail_min": 0.93,
+    "colour_de_worst": 5.3,
+    "detail_min": 0.92,
     "edge_gain_original_check": 1.17
    },
    "passed": {
@@ -174,8 +174,8 @@
    },
    "held_out_px": null,
    "colour_by_element": {
-    "Peoples": 2.5,
-    "Medica": 5.8,
+    "Peoples": 2.8,
+    "Medica": 5.3,
     "Mubarak": 1.0
    }
   },
@@ -184,20 +184,20 @@
     "landmark_px": 3.76,
     "element_iou_mean": 0.866,
     "element_iou_min": 0.681,
-    "edge_match": 0.382,
-    "edge_match_when_slid": 0.313,
-    "edge_gain": 1.22,
-    "colour_de": 3.4,
+    "edge_match": 0.393,
+    "edge_match_when_slid": 0.31,
+    "edge_gain": 1.27,
+    "colour_de": 5.0,
     "skyline_px": null,
-    "colour_de_worst": 18.3,
-    "detail_min": 0.41,
-    "edge_gain_original_check": 1.13
+    "colour_de_worst": 20.3,
+    "detail_min": 0.37,
+    "edge_gain_original_check": 1.15
    },
    "passed": {
     "landmark_px": true,
     "element_iou_mean": true,
     "element_iou_min": true,
-    "edge_gain": false,
+    "edge_gain": true,
     "colour_de": true,
     "skyline_px": true,
     "colour_de_worst": true,
@@ -258,9 +258,9 @@
    },
    "held_out_px": null,
    "colour_by_element": {
-    "CKH": 3.0,
-    "Brothers": 3.4,
-    "Loft": 18.3
+    "CKH": 0.0,
+    "Brothers": 5.0,
+    "Loft": 20.3
    }
   },
   "mubarak-4": {
@@ -268,13 +268,13 @@
     "landmark_px": 3.56,
     "element_iou_mean": 0.9,
     "element_iou_min": 0.832,
-    "edge_match": 0.375,
-    "edge_match_when_slid": 0.319,
-    "edge_gain": 1.18,
-    "colour_de": 2.7,
+    "edge_match": 0.348,
+    "edge_match_when_slid": 0.3,
+    "edge_gain": 1.16,
+    "colour_de": 3.0,
     "skyline_px": null,
-    "colour_de_worst": 8.4,
-    "detail_min": 0.86,
+    "colour_de_worst": 6.9,
+    "detail_min": 1.05,
     "edge_gain_original_check": 1.06
    },
    "passed": {
@@ -343,8 +343,8 @@
    "held_out_px": null,
    "colour_by_element": {
     "Mubarak": 0.0,
-    "Return": 8.4,
-    "Peoples": 2.7
+    "Return": 6.9,
+    "Peoples": 3.0
    }
   },
   "rukya-1": {
@@ -352,14 +352,14 @@
     "landmark_px": 3.56,
     "element_iou_mean": 0.946,
     "element_iou_min": 0.936,
-    "edge_match": 0.409,
-    "edge_match_when_slid": 0.291,
-    "edge_gain": 1.41,
-    "colour_de": 9.4,
+    "edge_match": 0.399,
+    "edge_match_when_slid": 0.289,
+    "edge_gain": 1.38,
+    "colour_de": 7.6,
     "skyline_px": null,
-    "colour_de_worst": 19.7,
+    "colour_de_worst": 19.6,
     "detail_min": 0.66,
-    "edge_gain_original_check": 1.17
+    "edge_gain_original_check": 1.16
    },
    "passed": {
     "landmark_px": true,
@@ -443,10 +443,10 @@
    },
    "held_out_px": null,
    "colour_by_element": {
-    "Wood": 4.1,
-    "Upper": 19.7,
-    "Road": 11.4,
-    "Cap": 7.3
+    "Wood": 4.0,
+    "Upper": 19.6,
+    "Road": 7.4,
+    "Cap": 7.7
    }
   }
  },

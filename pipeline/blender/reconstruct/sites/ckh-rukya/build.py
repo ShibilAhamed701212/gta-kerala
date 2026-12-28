@@ -142,22 +142,6 @@ box("shadow", 0, 7.94, 4, 9, 2.74, 6.08)
 window("Showroom", 0, 7.86, 0.46, 4, 6.07, 6, "pane", "iron")
 M = lambda x, y, z: (y, -x, z)
 window("Corner", -4, -0.48, 0, 4, 6.07, 3, "pane", "iron")
-for i in range(2):
-    a = -8.7 + i * 2.3
-    box("steel", a, a + 2.1, -0.03, 0.1, 2.65, 5.64)
-    ribs(a, a + 2.1, -0.03, 2.65, 5.64, "iron")
-    for j in range(7):
-        x = a + j * 0.3
-        line(
-            "iron",
-            [
-                (x, -0.41, 5.7),
-                (x + 0.3, -0.41, 6.43),
-                (x, -0.41, 6.86),
-                (x, -0.41, 5.7),
-            ],
-        )
-box("plaster", -9, -4, -0.27, 0.16, 5.59, 5.77)
 M = lambda x, y, z: (x, y, z)
 for i, m in enumerate(
     ["gold", "red", "blue", "gold", "black", "white", "pink", "red", "green", "gold"]
@@ -243,7 +227,7 @@ def tiles(a, c, y, d, z, h):
     box("wood", a, c, y, y + 0.75, z - 0.16, z)
 
 
-tiles(7.91, 23.21, 0.65, 5, 5.76, 1.63)
+tiles(7.91, 23.21, 0.65, 5, 5.62, 2.63)
 box("iron", 7.94, 22.91, 0.23, 3.12, 3.07, 3.14)
 for j in range(120):
     x = 8 + j * 0.123
@@ -373,10 +357,6 @@ for i in range(4):
         ["red", "blue", "gold", "white"][i], x, x + 0.47, 0.31, 0.52, 4.1, 5.49, "Stock"
     )
 window("Lane", -4, -1.76, 0.35, 0.21, 2.74, 3, "glass", "iron")
-box("plaster", -9, -4, -0.22, 0.21, 6.62, 7)
-for i in range(4):
-    x = -8.91 + i * 1.22
-    window("Lane windows", x, x + 0.93, -0.09, 5.81, 6.95, 2, "black", "cream")
 M = lambda x, y, z: (x, y, z)
 for z in [5.72, 5.81, 5.96, 6.01]:
     line(
@@ -388,7 +368,7 @@ for x in (1, 2, 3, 4, 5, 6, 7):
     box("light", x, x + 0.12, 1.68, 1.85, 5.68, 5.72, "Detail")
     for y in (1, 1.6, 2.2, 2.8):
         box("light", x, x + 0.1, y, y + 0.12, 2.7, 2.75, "Detail")
-box("plaster", 17.48, 22.89, 1.41, 3.05, 5.57, 6.1)
+box("plaster", 17.48, 22.89, 1.41, 3.05, 5.49, 5.94)
 box("plaster", 22.59, 22.89, 1.41, 3.05, 3.14, 5.58)
 box("iron", 19.26, 22.88, -1.07, -0.83, 2.33, 2.6)
 box("plaster", 22.51, 22.69, -0.87, -0.68, 0.13, 2.6)
@@ -441,4 +421,88 @@ for i in range(4):
     x = -28.48 + i * 1.73
     box("iron", x, x + 0.08, 0.4, 0.5, 0.16, 2.5)
 window("Produce recess", -28.47, -21.68, 1.87, 0.19, 2.56, 6, "glass", "black", (1.97,))
+# Lane-side upper walk. The far rail is still visible at approximately y=17.
+# The slope is a fit to the projected line of the verandah, not a surveyed grade.
+box("plaster", 0, 7.94, 9, 17.46, 0, 7.77)
+box("plaster", 0, 7.93, 4.12, 9, 6.89, 7.78)
+M = lambda x, y, z: (y, -x, z + 0.16 * (-x - 4.1))
+box("plaster", -17.46, -4.1, -0.35, 0.015, 5.69, 7.72)
+box("plaster", -17.46, -4.1, -0.93, 0.19, 5.31, 5.64)
+box("iron", -17.46, -4.1, -0.94, 0.17, 5.24, 5.31)
+box("iron", -17.46, -4.1, -1.1, 0.35, 7.71, 7.82)
+for j in range(11):
+    x = -17.38 + j * 1.203
+    window("Verandah", x + 0.12, x + 0.86, -0.47, 5.7, 7.32, 2, "iron", "wood")
+    for i in range(2):
+        a = x + 0.601 * i
+        line(
+            "iron",
+            [
+                (a, -0.924, 5.63),
+                (a, -0.924, 6.56),
+                (a + 0.598, -0.924, 6.56),
+                (a, -0.924, 5.63),
+                (a + 0.598, -0.924, 5.63),
+                (a, -0.924, 6.56),
+            ],
+            0.019,
+        )
+for i in range(5):
+    x = -17.39 + 2.66 * i
+    box("steel", x, x + 2.44, -0.05, 0.15, 2.66, 5.17)
+    ribs(x, x + 2.44, -0.05, 2.66, 5.17, "iron")
+    box("plaster", x - 0.16, x, -0.17, 0.26, 1.89, 5.29)
+box("plaster", -17.47, -4, -0.68, 0.21, 2.41, 2.65)
+M = lambda x, y, z: (y, -x, z)
+for i in range(4):
+    a = -16.93 + i * 3
+    window("Lane retail", a, a + 2.83, -0.11, 0.18, 2.58, 3, "glass", "iron")
+box("white", -3.99, -0.03, -0.06, 0.05, 3.97, 4.05)
+M = lambda x, y, z: (x, y, z)
+# Pitched return and ridge of the old row
+face(
+    "Tiles",
+    "rust",
+    [(7.91, 5.65, 8.25), (23.21, 5.65, 8.25), (23.21, 9.12, 5.72), (7.91, 9.12, 5.72)],
+)
+for x in (7.94, 22.89):
+    p = [(x, 0.68, 5.605), (x, 9.1, 5.605), (x, 9.1, 5.72), (x, 5.65, 8.25)]
+    face("Gable", "plaster", p if x > 8 else p[::-1])
+box("plaster", 7.95, 22.89, 8.83, 9.05, 5.21, 5.78)
+for i in range(44):
+    x = 18.98 + random.random() * 3.66
+    box(
+        "stone",
+        x,
+        x + random.uniform(0.01, 0.082),
+        2.976,
+        3,
+        5.03 + random.random() * 0.25,
+        5.38,
+        "Wear",
+    )
+box("iron", 19.42, 19.52, -1.17, -1.06, 2.61, 4.08)
+box("iron", 22.73, 22.89, -1.19, -1.015, 2.58, 4.055)
+line(
+    "iron",
+    [
+        (17.43, 1.62, 5.38),
+        (18.78, 1.61, 4.86),
+        (19.59, 1.1, 4.82),
+        (20.11, -0.18, 4.02),
+    ],
+)
+for i in range(9):
+    x = 20.4 + i * 0.21
+    box(
+        "cream" if i % 2 else "rust",
+        x,
+        x + 0.178,
+        0.31,
+        0.339,
+        1.41 + 0.07 * (i % 3),
+        1.59 + 0.07 * (i % 3),
+        "Stock",
+    )
+box("iron", 0, 4.3, 0.21, 0.23, 4.004, 4.086)
 finish()

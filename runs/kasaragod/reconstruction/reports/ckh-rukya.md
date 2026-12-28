@@ -11,12 +11,12 @@ Measured result: **REJECT**. The limits were fixed before the first run. The sky
 | landmark_px | 2.55 | 8.0 | pass |
 | element_iou_mean | 0.925 | 0.8 | pass |
 | element_iou_min | 0.864 | 0.6 | pass |
-| edge_gain | 1.38 | 1.25 | pass |
-| colour_de | 2.7 | 15.0 | pass |
+| edge_gain | 1.34 | 1.25 | pass |
+| colour_de | 2.9 | 15.0 | pass |
 | skyline_px | roofline not in the photograph | 8.0 | not checked |
-| colour_de_worst | 5.4 | 30.0 | pass |
-| detail_min | 0.97 | 0.25 | pass |
-| edge_gain, original version | 1.13 | 1.25 | would FAIL |
+| colour_de_worst | 5.3 | 30.0 | pass |
+| detail_min | 0.96 | 0.25 | pass |
+| edge_gain, original version | 1.11 | 1.25 | would FAIL |
 
 | Element | Overlap | Width against photo | Height against photo |
 |---|---|---|---|
@@ -34,10 +34,10 @@ Measured result: **REJECT**. The limits were fixed before the first run. The sky
 | element_iou_mean | 0.95 | 0.8 | pass |
 | element_iou_min | 0.927 | 0.6 | pass |
 | edge_gain | 1.43 | 1.25 | pass |
-| colour_de | 2.5 | 15.0 | pass |
+| colour_de | 2.8 | 15.0 | pass |
 | skyline_px | roofline not in the photograph | 8.0 | not checked |
-| colour_de_worst | 5.8 | 30.0 | pass |
-| detail_min | 0.93 | 0.25 | pass |
+| colour_de_worst | 5.3 | 30.0 | pass |
+| detail_min | 0.92 | 0.25 | pass |
 | edge_gain, original version | 1.17 | 1.25 | would FAIL |
 
 | Element | Overlap | Width against photo | Height against photo |
@@ -55,12 +55,12 @@ Measured result: **REJECT**. The limits were fixed before the first run. The sky
 | landmark_px | 3.76 | 8.0 | pass |
 | element_iou_mean | 0.866 | 0.8 | pass |
 | element_iou_min | 0.681 | 0.6 | pass |
-| edge_gain | 1.22 | 1.25 | FAIL |
-| colour_de | 3.4 | 15.0 | pass |
+| edge_gain | 1.27 | 1.25 | pass |
+| colour_de | 5.0 | 15.0 | pass |
 | skyline_px | roofline not in the photograph | 8.0 | not checked |
-| colour_de_worst | 18.3 | 30.0 | pass |
-| detail_min | 0.41 | 0.25 | pass |
-| edge_gain, original version | 1.13 | 1.25 | would FAIL |
+| colour_de_worst | 20.3 | 30.0 | pass |
+| detail_min | 0.37 | 0.25 | pass |
+| edge_gain, original version | 1.15 | 1.25 | would FAIL |
 
 | Element | Overlap | Width against photo | Height against photo |
 |---|---|---|---|
@@ -77,11 +77,11 @@ Measured result: **REJECT**. The limits were fixed before the first run. The sky
 | landmark_px | 3.56 | 8.0 | pass |
 | element_iou_mean | 0.9 | 0.8 | pass |
 | element_iou_min | 0.832 | 0.6 | pass |
-| edge_gain | 1.18 | 1.25 | FAIL |
-| colour_de | 2.7 | 15.0 | pass |
+| edge_gain | 1.16 | 1.25 | FAIL |
+| colour_de | 3.0 | 15.0 | pass |
 | skyline_px | roofline not in the photograph | 8.0 | not checked |
-| colour_de_worst | 8.4 | 30.0 | pass |
-| detail_min | 0.86 | 0.25 | pass |
+| colour_de_worst | 6.9 | 30.0 | pass |
+| detail_min | 1.05 | 0.25 | pass |
 | edge_gain, original version | 1.06 | 1.25 | would FAIL |
 
 | Element | Overlap | Width against photo | Height against photo |
@@ -99,12 +99,12 @@ Measured result: **REJECT**. The limits were fixed before the first run. The sky
 | landmark_px | 3.56 | 8.0 | pass |
 | element_iou_mean | 0.946 | 0.8 | pass |
 | element_iou_min | 0.936 | 0.6 | pass |
-| edge_gain | 1.41 | 1.25 | pass |
-| colour_de | 9.4 | 15.0 | pass |
+| edge_gain | 1.38 | 1.25 | pass |
+| colour_de | 7.6 | 15.0 | pass |
 | skyline_px | roofline not in the photograph | 8.0 | not checked |
-| colour_de_worst | 19.7 | 30.0 | pass |
+| colour_de_worst | 19.6 | 30.0 | pass |
 | detail_min | 0.66 | 0.25 | pass |
-| edge_gain, original version | 1.17 | 1.25 | would FAIL |
+| edge_gain, original version | 1.16 | 1.25 | would FAIL |
 
 | Element | Overlap | Width against photo | Height against photo |
 |---|---|---|---|

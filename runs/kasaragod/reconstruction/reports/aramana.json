@@ -1,0 +1,520 @@
+{
+ "building": "Aramana Jewellers, Akshaya e Centre and Dress Code",
+ "limits": {
+  "landmark_px": 8.0,
+  "element_iou_mean": 0.8,
+  "element_iou_min": 0.6,
+  "edge_gain": 1.25,
+  "colour_de": 15.0,
+  "skyline_px": 8.0,
+  "colour_de_worst": 30.0,
+  "detail_min": 0.25
+ },
+ "photos": {
+  "aramana-1": {
+   "measures": {
+    "landmark_px": 5.7,
+    "element_iou_mean": 0.872,
+    "element_iou_min": 0.747,
+    "edge_match": 0.561,
+    "edge_match_when_slid": 0.382,
+    "edge_gain": 1.47,
+    "colour_de": 9.8,
+    "skyline_px": null,
+    "colour_de_worst": 20.6,
+    "detail_min": 0.63,
+    "edge_gain_original_check": 1.23
+   },
+   "passed": {
+    "landmark_px": true,
+    "element_iou_mean": true,
+    "element_iou_min": true,
+    "edge_gain": true,
+    "colour_de": true,
+    "skyline_px": true,
+    "colour_de_worst": true,
+    "detail_min": true
+   },
+   "elements": {
+    "Seal": {
+     "photo": [
+      460,
+      255,
+      533,
+      324
+     ],
+     "model": [
+      462,
+      251,
+      533,
+      323
+     ],
+     "iou": 0.91,
+     "width_ratio": 0.968,
+     "height_ratio": 1.046
+    },
+    "Script": {
+     "photo": [
+      577,
+      256,
+      869,
+      317
+     ],
+     "model": [
+      576,
+      256,
+      872,
+      318
+     ],
+     "iou": 0.958,
+     "width_ratio": 1.014,
+     "height_ratio": 1.029
+    },
+    "Jewellers": {
+     "photo": [
+      578,
+      306,
+      872,
+      353
+     ],
+     "model": [
+      575,
+      310,
+      873,
+      358
+     ],
+     "iou": 0.816,
+     "width_ratio": 1.013,
+     "height_ratio": 1.038
+    },
+    "Date": {
+     "photo": [
+      998,
+      286,
+      1076,
+      306
+     ],
+     "model": [
+      1000,
+      285,
+      1077,
+      307
+     ],
+     "iou": 0.878,
+     "width_ratio": 0.994,
+     "height_ratio": 1.099
+    },
+    "Entry": {
+     "photo": [
+      468,
+      427,
+      573,
+      642
+     ],
+     "model": [
+      469,
+      427,
+      573,
+      641
+     ],
+     "iou": 0.978,
+     "width_ratio": 0.986,
+     "height_ratio": 0.996
+    },
+    "Inset": {
+     "photo": [
+      749,
+      479,
+      797,
+      528
+     ],
+     "model": [
+      756,
+      481,
+      802,
+      528
+     ],
+     "iou": 0.747,
+     "width_ratio": 0.959,
+     "height_ratio": 0.95
+    },
+    "Copy": {
+     "photo": [
+      712,
+      539,
+      832,
+      577
+     ],
+     "model": [
+      715,
+      536,
+      839,
+      575
+     ],
+     "iou": 0.823,
+     "width_ratio": 1.035,
+     "height_ratio": 1.014
+    },
+    "Stairs": {
+     "photo": [
+      231,
+      644,
+      620,
+      813
+     ],
+     "model": [
+      230,
+      637,
+      641,
+      805
+     ],
+     "iou": 0.867,
+     "width_ratio": 1.056,
+     "height_ratio": 0.992
+    }
+   },
+   "held_out_px": 5.7,
+   "colour_by_element": {
+    "Seal": 7.0,
+    "Script": 5.4,
+    "Jewellers": 9.4,
+    "Date": 2.3,
+    "Entry": 13.6,
+    "Inset": 13.0,
+    "Copy": 10.2,
+    "Stairs": 20.6
+   }
+  },
+  "aramana-2": {
+   "measures": {
+    "landmark_px": 6.5,
+    "element_iou_mean": 0.887,
+    "element_iou_min": 0.797,
+    "edge_match": 0.578,
+    "edge_match_when_slid": 0.345,
+    "edge_gain": 1.68,
+    "colour_de": 9.3,
+    "skyline_px": 2.9,
+    "colour_de_worst": 20.9,
+    "detail_min": 0.67,
+    "edge_gain_original_check": 1.32
+   },
+   "passed": {
+    "landmark_px": true,
+    "element_iou_mean": true,
+    "element_iou_min": true,
+    "edge_gain": true,
+    "colour_de": true,
+    "skyline_px": true,
+    "colour_de_worst": true,
+    "detail_min": true
+   },
+   "elements": {
+    "Seal": {
+     "photo": [
+      291,
+      475,
+      367,
+      544
+     ],
+     "model": [
+      296,
+      470,
+      369,
+      539
+     ],
+     "iou": 0.804,
+     "width_ratio": 0.96,
+     "height_ratio": 0.995
+    },
+    "Script": {
+     "photo": [
+      408,
+      469,
+      683,
+      512
+     ],
+     "model": [
+      410,
+      469,
+      685,
+      510
+     ],
+     "iou": 0.927,
+     "width_ratio": 1.002,
+     "height_ratio": 0.958
+    },
+    "Jewellers": {
+     "photo": [
+      412,
+      517,
+      689,
+      555
+     ],
+     "model": [
+      412,
+      519,
+      689,
+      551
+     ],
+     "iou": 0.824,
+     "width_ratio": 1.002,
+     "height_ratio": 0.825
+    },
+    "Date": {
+     "photo": [
+      788,
+      473,
+      852,
+      489
+     ],
+     "model": [
+      789,
+      472,
+      854,
+      487
+     ],
+     "iou": 0.797,
+     "width_ratio": 1.018,
+     "height_ratio": 0.913
+    },
+    "Tailor": {
+     "photo": [
+      555,
+      273,
+      973,
+      382
+     ],
+     "model": [
+      556,
+      271,
+      969,
+      382
+     ],
+     "iou": 0.971,
+     "width_ratio": 0.987,
+     "height_ratio": 1.017
+    },
+    "Entry": {
+     "photo": [
+      301,
+      641,
+      412,
+      881
+     ],
+     "model": [
+      303,
+      638,
+      411,
+      878
+     ],
+     "iou": 0.957,
+     "width_ratio": 0.978,
+     "height_ratio": 0.999
+    },
+    "Inset": {
+     "photo": [
+      588,
+      666,
+      634,
+      716
+     ],
+     "model": [
+      589,
+      668,
+      636,
+      714
+     ],
+     "iou": 0.872,
+     "width_ratio": 1.003,
+     "height_ratio": 0.929
+    },
+    "Copy": {
+     "photo": [
+      558,
+      722,
+      677,
+      772
+     ],
+     "model": [
+      554,
+      720,
+      675,
+      768
+     ],
+     "iou": 0.835,
+     "width_ratio": 1.017,
+     "height_ratio": 0.958
+    },
+    "Advertisement": {
+     "photo": [
+      893,
+      399,
+      991,
+      499
+     ],
+     "model": [
+      893,
+      399,
+      991,
+      499
+     ],
+     "iou": 0.996,
+     "width_ratio": 0.998,
+     "height_ratio": 0.998
+    }
+   },
+   "held_out_px": 6.5,
+   "colour_by_element": {
+    "Seal": 11.0,
+    "Script": 3.7,
+    "Jewellers": 9.2,
+    "Date": 8.8,
+    "Tailor": 13.2,
+    "Entry": 9.3,
+    "Inset": 20.9,
+    "Copy": 16.0,
+    "Advertisement": 4.5
+   }
+  },
+  "aramana-3": {
+   "measures": {
+    "landmark_px": 4.6,
+    "element_iou_mean": 0.854,
+    "element_iou_min": 0.659,
+    "edge_match": 0.586,
+    "edge_match_when_slid": 0.36,
+    "edge_gain": 1.63,
+    "colour_de": 10.0,
+    "skyline_px": 6.0,
+    "colour_de_worst": 17.4,
+    "detail_min": 0.58,
+    "edge_gain_original_check": 1.31
+   },
+   "passed": {
+    "landmark_px": true,
+    "element_iou_mean": true,
+    "element_iou_min": true,
+    "edge_gain": true,
+    "colour_de": true,
+    "skyline_px": true,
+    "colour_de_worst": true,
+    "detail_min": true
+   },
+   "elements": {
+    "Seal": {
+     "photo": [
+      738,
+      570,
+      806,
+      639
+     ],
+     "model": [
+      740,
+      567,
+      814,
+      635
+     ],
+     "iou": 0.794,
+     "width_ratio": 1.079,
+     "height_ratio": 0.992
+    },
+    "Script": {
+     "photo": [
+      847,
+      557,
+      1167,
+      604
+     ],
+     "model": [
+      849,
+      553,
+      1168,
+      603
+     ],
+     "iou": 0.905,
+     "width_ratio": 0.997,
+     "height_ratio": 1.069
+    },
+    "Jewellers": {
+     "photo": [
+      856,
+      607,
+      1182,
+      644
+     ],
+     "model": [
+      857,
+      607,
+      1179,
+      646
+     ],
+     "iou": 0.927,
+     "width_ratio": 0.987,
+     "height_ratio": 1.067
+    },
+    "Services": {
+     "photo": [
+      373,
+      324,
+      966,
+      463
+     ],
+     "model": [
+      372,
+      321,
+      972,
+      465
+     ],
+     "iou": 0.956,
+     "width_ratio": 1.011,
+     "height_ratio": 1.035
+    },
+    "Inset": {
+     "photo": [
+      1057,
+      782,
+      1112,
+      837
+     ],
+     "model": [
+      1056,
+      782,
+      1118,
+      837
+     ],
+     "iou": 0.884,
+     "width_ratio": 1.12,
+     "height_ratio": 1.0
+    },
+    "Fascia": {
+     "photo": [
+      450,
+      532,
+      1211,
+      681
+     ],
+     "model": [
+      447,
+      520,
+      1211,
+      745
+     ],
+     "iou": 0.659,
+     "width_ratio": 1.004,
+     "height_ratio": 1.513
+    }
+   },
+   "held_out_px": 4.6,
+   "colour_by_element": {
+    "Seal": 6.3,
+    "Script": 5.9,
+    "Jewellers": 10.2,
+    "Services": 17.4,
+    "Inset": 16.9,
+    "Fascia": 9.9
+   }
+  }
+ },
+ "measured_pass": true
+}

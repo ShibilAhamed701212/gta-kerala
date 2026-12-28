@@ -1,0 +1,784 @@
+{
+ "building": "A.K. Brothers to K. Kannan & Sons",
+ "limits": {
+  "landmark_px": 8.0,
+  "element_iou_mean": 0.8,
+  "element_iou_min": 0.6,
+  "edge_gain": 1.25,
+  "colour_de": 15.0,
+  "skyline_px": 8.0,
+  "colour_de_worst": 30.0,
+  "detail_min": 0.25
+ },
+ "photos": {
+  "kannan-1": {
+   "measures": {
+    "landmark_px": 2.28,
+    "element_iou_mean": 0.969,
+    "element_iou_min": 0.944,
+    "edge_match": 0.61,
+    "edge_match_when_slid": 0.503,
+    "edge_gain": 1.21,
+    "colour_de": 4.5,
+    "skyline_px": null,
+    "colour_de_worst": 6.5,
+    "detail_min": 0.6,
+    "edge_gain_original_check": 1.07
+   },
+   "passed": {
+    "landmark_px": true,
+    "element_iou_mean": true,
+    "element_iou_min": true,
+    "edge_gain": false,
+    "colour_de": true,
+    "skyline_px": true,
+    "colour_de_worst": true,
+    "detail_min": true
+   },
+   "elements": {
+    "AK Malayalam": {
+     "photo": [
+      427,
+      159,
+      656,
+      221
+     ],
+     "model": [
+      427,
+      158,
+      656,
+      221
+     ],
+     "iou": 0.976,
+     "width_ratio": 1.0,
+     "height_ratio": 1.01
+    },
+    "AK English": {
+     "photo": [
+      665,
+      151,
+      894,
+      216
+     ],
+     "model": [
+      666,
+      151,
+      893,
+      215
+     ],
+     "iou": 0.976,
+     "width_ratio": 0.99,
+     "height_ratio": 0.986
+    },
+    "Cloth merchant": {
+     "photo": [
+      405,
+      46,
+      670,
+      125
+     ],
+     "model": [
+      405,
+      46,
+      669,
+      125
+     ],
+     "iou": 0.992,
+     "width_ratio": 0.996,
+     "height_ratio": 1.001
+    },
+    "Blue tarp": {
+     "photo": [
+      406,
+      277,
+      897,
+      320
+     ],
+     "model": [
+      407,
+      276,
+      897,
+      318
+     ],
+     "iou": 0.944,
+     "width_ratio": 0.999,
+     "height_ratio": 0.982
+    },
+    "Tool strip": {
+     "photo": [
+      433,
+      302,
+      889,
+      355
+     ],
+     "model": [
+      433,
+      302,
+      889,
+      356
+     ],
+     "iou": 0.98,
+     "width_ratio": 0.998,
+     "height_ratio": 1.008
+    },
+    "Mumbai": {
+     "photo": [
+      909,
+      218,
+      1211,
+      302
+     ],
+     "model": [
+      910,
+      214,
+      1211,
+      301
+     ],
+     "iou": 0.947,
+     "width_ratio": 0.998,
+     "height_ratio": 1.04
+    }
+   },
+   "held_out_px": 0.8,
+   "colour_by_element": {
+    "AK Malayalam": 6.5,
+    "AK English": 2.7,
+    "Cloth merchant": 3.8,
+    "Blue tarp": 5.1,
+    "Tool strip": 2.6,
+    "Mumbai": 5.1
+   }
+  },
+  "kannan-2": {
+   "measures": {
+    "landmark_px": 3.19,
+    "element_iou_mean": 0.914,
+    "element_iou_min": 0.875,
+    "edge_match": 0.564,
+    "edge_match_when_slid": 0.425,
+    "edge_gain": 1.33,
+    "colour_de": 8.7,
+    "skyline_px": null,
+    "colour_de_worst": 15.5,
+    "detail_min": 0.58,
+    "edge_gain_original_check": 1.12
+   },
+   "passed": {
+    "landmark_px": true,
+    "element_iou_mean": true,
+    "element_iou_min": true,
+    "edge_gain": true,
+    "colour_de": true,
+    "skyline_px": true,
+    "colour_de_worst": true,
+    "detail_min": true
+   },
+   "elements": {
+    "AK English": {
+     "photo": [
+      31,
+      98,
+      279,
+      157
+     ],
+     "model": [
+      28,
+      97,
+      264,
+      158
+     ],
+     "iou": 0.902,
+     "width_ratio": 0.952,
+     "height_ratio": 1.033
+    },
+    "Mumbai": {
+     "photo": [
+      215,
+      173,
+      587,
+      252
+     ],
+     "model": [
+      212,
+      175,
+      587,
+      255
+     ],
+     "iou": 0.934,
+     "width_ratio": 1.01,
+     "height_ratio": 1.016
+    },
+    "Kajal": {
+     "photo": [
+      595,
+      142,
+      862,
+      249
+     ],
+     "model": [
+      594,
+      143,
+      864,
+      250
+     ],
+     "iou": 0.97,
+     "width_ratio": 1.013,
+     "height_ratio": 0.996
+    },
+    "City": {
+     "photo": [
+      891,
+      134,
+      1152,
+      220
+     ],
+     "model": [
+      884,
+      138,
+      1153,
+      222
+     ],
+     "iou": 0.91,
+     "width_ratio": 1.03,
+     "height_ratio": 0.983
+    },
+    "Mumbai parapet": {
+     "photo": [
+      286,
+      95,
+      571,
+      173
+     ],
+     "model": [
+      286,
+      97,
+      574,
+      181
+     ],
+     "iou": 0.875,
+     "width_ratio": 1.011,
+     "height_ratio": 1.082
+    },
+    "Upper blue": {
+     "photo": [
+      848,
+      0,
+      1119,
+      32
+     ],
+     "model": [
+      852,
+      0,
+      1126,
+      30
+     ],
+     "iou": 0.891,
+     "width_ratio": 1.012,
+     "height_ratio": 0.927
+    }
+   },
+   "held_out_px": 0.5,
+   "colour_by_element": {
+    "AK English": 5.8,
+    "Mumbai": 10.5,
+    "Kajal": 6.8,
+    "City": 15.5,
+    "Mumbai parapet": 4.8,
+    "Upper blue": 10.9
+   }
+  },
+  "kannan-3": {
+   "measures": {
+    "landmark_px": 2.26,
+    "element_iou_mean": 0.893,
+    "element_iou_min": 0.675,
+    "edge_match": 0.538,
+    "edge_match_when_slid": 0.419,
+    "edge_gain": 1.28,
+    "colour_de": 10.6,
+    "skyline_px": null,
+    "colour_de_worst": 17.3,
+    "detail_min": 0.3,
+    "edge_gain_original_check": 1.11
+   },
+   "passed": {
+    "landmark_px": true,
+    "element_iou_mean": true,
+    "element_iou_min": true,
+    "edge_gain": true,
+    "colour_de": true,
+    "skyline_px": true,
+    "colour_de_worst": true,
+    "detail_min": true
+   },
+   "elements": {
+    "Mumbai": {
+     "photo": [
+      0,
+      357,
+      220,
+      440
+     ],
+     "model": [
+      0,
+      359,
+      218,
+      439
+     ],
+     "iou": 0.946,
+     "width_ratio": 0.991,
+     "height_ratio": 0.955
+    },
+    "Kajal": {
+     "photo": [
+      226,
+      332,
+      482,
+      442
+     ],
+     "model": [
+      225,
+      334,
+      484,
+      437
+     ],
+     "iou": 0.923,
+     "width_ratio": 1.01,
+     "height_ratio": 0.932
+    },
+    "City": {
+     "photo": [
+      502,
+      334,
+      754,
+      416
+     ],
+     "model": [
+      502,
+      333,
+      758,
+      414
+     ],
+     "iou": 0.949,
+     "width_ratio": 1.013,
+     "height_ratio": 0.997
+    },
+    "Amano": {
+     "photo": [
+      271,
+      167,
+      494,
+      215
+     ],
+     "model": [
+      270,
+      168,
+      494,
+      214
+     ],
+     "iou": 0.947,
+     "width_ratio": 1.006,
+     "height_ratio": 0.953
+    },
+    "Upper blue": {
+     "photo": [
+      506,
+      155,
+      757,
+      233
+     ],
+     "model": [
+      505,
+      156,
+      758,
+      232
+     ],
+     "iou": 0.972,
+     "width_ratio": 1.01,
+     "height_ratio": 0.982
+    },
+    "Ironing": {
+     "photo": [
+      589,
+      85,
+      680,
+      131
+     ],
+     "model": [
+      588,
+      86,
+      680,
+      131
+     ],
+     "iou": 0.968,
+     "width_ratio": 1.009,
+     "height_ratio": 0.977
+    },
+    "Sewing": {
+     "photo": [
+      1020,
+      141,
+      1211,
+      235
+     ],
+     "model": [
+      1021,
+      142,
+      1211,
+      235
+     ],
+     "iou": 0.986,
+     "width_ratio": 0.996,
+     "height_ratio": 0.99
+    },
+    "Kannan trays": {
+     "photo": [
+      776,
+      300,
+      1211,
+      425
+     ],
+     "model": [
+      773,
+      296,
+      1211,
+      424
+     ],
+     "iou": 0.955,
+     "width_ratio": 1.007,
+     "height_ratio": 1.022
+    },
+    "Trim": {
+     "photo": [
+      762,
+      288,
+      1211,
+      303
+     ],
+     "model": [
+      768,
+      286,
+      1211,
+      305
+     ],
+     "iou": 0.789,
+     "width_ratio": 0.987,
+     "height_ratio": 1.255
+    },
+    "Name": {
+     "photo": [
+      801,
+      351,
+      1211,
+      398
+     ],
+     "model": [
+      815,
+      348,
+      1211,
+      398
+     ],
+     "iou": 0.909,
+     "width_ratio": 0.965,
+     "height_ratio": 1.064
+    },
+    "Relief 3": {
+     "photo": [
+      343,
+      85,
+      428,
+      109
+     ],
+     "model": [
+      343,
+      89,
+      421,
+      111
+     ],
+     "iou": 0.694,
+     "width_ratio": 0.922,
+     "height_ratio": 0.933
+    },
+    "Relief 5": {
+     "photo": [
+      845,
+      90,
+      924,
+      113
+     ],
+     "model": [
+      848,
+      94,
+      928,
+      116
+     ],
+     "iou": 0.675,
+     "width_ratio": 1.01,
+     "height_ratio": 0.981
+    }
+   },
+   "held_out_px": 0.5,
+   "colour_by_element": {
+    "Mumbai": 11.5,
+    "Kajal": 11.5,
+    "City": 17.3,
+    "Amano": 1.6,
+    "Upper blue": 1.5,
+    "Ironing": 12.6,
+    "Sewing": 7.8,
+    "Kannan trays": 4.8,
+    "Trim": 9.7,
+    "Name": 11.7,
+    "Relief 3": 13.1,
+    "Relief 5": 6.7
+   }
+  },
+  "kannan-4": {
+   "measures": {
+    "landmark_px": 2.16,
+    "element_iou_mean": 0.888,
+    "element_iou_min": 0.69,
+    "edge_match": 0.656,
+    "edge_match_when_slid": 0.435,
+    "edge_gain": 1.51,
+    "colour_de": 8.6,
+    "skyline_px": null,
+    "colour_de_worst": 17.4,
+    "detail_min": 0.31,
+    "edge_gain_original_check": 1.21
+   },
+   "passed": {
+    "landmark_px": true,
+    "element_iou_mean": true,
+    "element_iou_min": true,
+    "edge_gain": true,
+    "colour_de": true,
+    "skyline_px": true,
+    "colour_de_worst": true,
+    "detail_min": true
+   },
+   "elements": {
+    "City": {
+     "photo": [
+      35,
+      310,
+      280,
+      392
+     ],
+     "model": [
+      40,
+      310,
+      281,
+      388
+     ],
+     "iou": 0.921,
+     "width_ratio": 0.985,
+     "height_ratio": 0.944
+    },
+    "Upper blue": {
+     "photo": [
+      79,
+      135,
+      327,
+      213
+     ],
+     "model": [
+      80,
+      137,
+      323,
+      212
+     ],
+     "iou": 0.942,
+     "width_ratio": 0.98,
+     "height_ratio": 0.961
+    },
+    "Ironing": {
+     "photo": [
+      164,
+      66,
+      253,
+      114
+     ],
+     "model": [
+      158,
+      68,
+      247,
+      113
+     ],
+     "iou": 0.813,
+     "width_ratio": 0.991,
+     "height_ratio": 0.925
+    },
+    "Sewing": {
+     "photo": [
+      576,
+      125,
+      812,
+      214
+     ],
+     "model": [
+      573,
+      124,
+      813,
+      215
+     ],
+     "iou": 0.97,
+     "width_ratio": 1.017,
+     "height_ratio": 1.014
+    },
+    "Kannan trays": {
+     "photo": [
+      279,
+      276,
+      843,
+      398
+     ],
+     "model": [
+      281,
+      276,
+      841,
+      396
+     ],
+     "iou": 0.975,
+     "width_ratio": 0.993,
+     "height_ratio": 0.981
+    },
+    "Name": {
+     "photo": [
+      318,
+      326,
+      798,
+      375
+     ],
+     "model": [
+      315,
+      326,
+      798,
+      372
+     ],
+     "iou": 0.935,
+     "width_ratio": 1.006,
+     "height_ratio": 0.944
+    },
+    "Trim": {
+     "photo": [
+      274,
+      266,
+      856,
+      282
+     ],
+     "model": [
+      272,
+      266,
+      858,
+      284
+     ],
+     "iou": 0.885,
+     "width_ratio": 1.006,
+     "height_ratio": 1.093
+    },
+    "Blue tin": {
+     "photo": [
+      842,
+      328,
+      1117,
+      372
+     ],
+     "model": [
+      811,
+      329,
+      1119,
+      375
+     ],
+     "iou": 0.827,
+     "width_ratio": 1.122,
+     "height_ratio": 1.055
+    },
+    "Tailors": {
+     "photo": [
+      1072,
+      57,
+      1211,
+      147
+     ],
+     "model": [
+      1069,
+      57,
+      1211,
+      148
+     ],
+     "iou": 0.967,
+     "width_ratio": 1.02,
+     "height_ratio": 1.014
+    },
+    "Footwear": {
+     "photo": [
+      1116,
+      304,
+      1211,
+      414
+     ],
+     "model": [
+      1115,
+      310,
+      1211,
+      415
+     ],
+     "iou": 0.928,
+     "width_ratio": 1.006,
+     "height_ratio": 0.959
+    },
+    "Relief 5": {
+     "photo": [
+      414,
+      74,
+      490,
+      98
+     ],
+     "model": [
+      412,
+      77,
+      488,
+      99
+     ],
+     "iou": 0.802,
+     "width_ratio": 0.998,
+     "height_ratio": 0.913
+    },
+    "Relief 6": {
+     "photo": [
+      649,
+      80,
+      730,
+      105
+     ],
+     "model": [
+      656,
+      85,
+      732,
+      107
+     ],
+     "iou": 0.69,
+     "width_ratio": 0.932,
+     "height_ratio": 0.874
+    }
+   },
+   "held_out_px": 1.5,
+   "colour_by_element": {
+    "City": 17.4,
+    "Upper blue": 6.1,
+    "Ironing": 11.0,
+    "Sewing": 7.3,
+    "Kannan trays": 1.7,
+    "Name": 10.5,
+    "Trim": 3.8,
+    "Blue tin": 12.9,
+    "Tailors": 5.2,
+    "Footwear": 6.2,
+    "Relief 5": 12.0,
+    "Relief 6": 10.0
+   }
+  }
+ },
+ "measured_pass": false
+}

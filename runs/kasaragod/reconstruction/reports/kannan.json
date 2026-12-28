@@ -1,5 +1,5 @@
 {
- "building": "A.K. Brothers to K. Kannan & Sons",
+ "building": "A.K. Brothers to Walkwell and New Badriya",
  "limits": {
   "landmark_px": 8.0,
   "element_iou_mean": 0.8,
@@ -13,23 +13,23 @@
  "photos": {
   "kannan-1": {
    "measures": {
-    "landmark_px": 2.28,
-    "element_iou_mean": 0.969,
-    "element_iou_min": 0.944,
-    "edge_match": 0.61,
-    "edge_match_when_slid": 0.503,
-    "edge_gain": 1.21,
-    "colour_de": 4.5,
+    "landmark_px": 2.26,
+    "element_iou_mean": 0.918,
+    "element_iou_min": 0.885,
+    "edge_match": 0.659,
+    "edge_match_when_slid": 0.501,
+    "edge_gain": 1.31,
+    "colour_de": 2.6,
     "skyline_px": null,
-    "colour_de_worst": 6.5,
-    "detail_min": 0.6,
-    "edge_gain_original_check": 1.07
+    "colour_de_worst": 7.4,
+    "detail_min": 0.64,
+    "edge_gain_original_check": 1.14
    },
    "passed": {
     "landmark_px": true,
     "element_iou_mean": true,
     "element_iou_min": true,
-    "edge_gain": false,
+    "edge_gain": true,
     "colour_de": true,
     "skyline_px": true,
     "colour_de_worst": true,
@@ -44,14 +44,14 @@
       221
      ],
      "model": [
-      427,
-      158,
-      656,
-      221
+      425,
+      155,
+      655,
+      219
      ],
-     "iou": 0.976,
-     "width_ratio": 1.0,
-     "height_ratio": 1.01
+     "iou": 0.885,
+     "width_ratio": 1.006,
+     "height_ratio": 1.031
     },
     "AK English": {
      "photo": [
@@ -62,13 +62,13 @@
      ],
      "model": [
       666,
-      151,
-      893,
-      215
+      149,
+      891,
+      213
      ],
-     "iou": 0.976,
-     "width_ratio": 0.99,
-     "height_ratio": 0.986
+     "iou": 0.903,
+     "width_ratio": 0.981,
+     "height_ratio": 0.976
     },
     "Cloth merchant": {
      "photo": [
@@ -79,13 +79,13 @@
      ],
      "model": [
       405,
-      46,
+      43,
       669,
-      125
+      123
      ],
-     "iou": 0.992,
-     "width_ratio": 0.996,
-     "height_ratio": 1.001
+     "iou": 0.934,
+     "width_ratio": 0.997,
+     "height_ratio": 1.002
     },
     "Blue tarp": {
      "photo": [
@@ -96,13 +96,13 @@
      ],
      "model": [
       407,
-      276,
+      278,
       897,
-      318
+      316
      ],
-     "iou": 0.944,
+     "iou": 0.889,
      "width_ratio": 0.999,
-     "height_ratio": 0.982
+     "height_ratio": 0.891
     },
     "Tool strip": {
      "photo": [
@@ -112,14 +112,14 @@
       355
      ],
      "model": [
-      433,
-      302,
+      434,
+      300,
       889,
-      356
+      353
      ],
-     "iou": 0.98,
+     "iou": 0.929,
      "width_ratio": 0.998,
-     "height_ratio": 1.008
+     "height_ratio": 1.011
     },
     "Mumbai": {
      "photo": [
@@ -130,38 +130,38 @@
      ],
      "model": [
       910,
-      214,
+      216,
       1211,
-      301
+      302
      ],
-     "iou": 0.947,
+     "iou": 0.971,
      "width_ratio": 0.998,
-     "height_ratio": 1.04
+     "height_ratio": 1.024
     }
    },
-   "held_out_px": 0.8,
+   "held_out_px": 0.7,
    "colour_by_element": {
-    "AK Malayalam": 6.5,
-    "AK English": 2.7,
-    "Cloth merchant": 3.8,
-    "Blue tarp": 5.1,
+    "AK Malayalam": 2.6,
+    "AK English": 2.6,
+    "Cloth merchant": 7.4,
+    "Blue tarp": 4.0,
     "Tool strip": 2.6,
-    "Mumbai": 5.1
+    "Mumbai": 2.1
    }
   },
   "kannan-2": {
    "measures": {
-    "landmark_px": 3.19,
-    "element_iou_mean": 0.914,
-    "element_iou_min": 0.875,
+    "landmark_px": 3.23,
+    "element_iou_mean": 0.892,
+    "element_iou_min": 0.81,
     "edge_match": 0.564,
-    "edge_match_when_slid": 0.425,
-    "edge_gain": 1.33,
-    "colour_de": 8.7,
+    "edge_match_when_slid": 0.421,
+    "edge_gain": 1.34,
+    "colour_de": 7.6,
     "skyline_px": null,
-    "colour_de_worst": 15.5,
-    "detail_min": 0.58,
-    "edge_gain_original_check": 1.12
+    "colour_de_worst": 16.7,
+    "detail_min": 0.62,
+    "edge_gain_original_check": 1.13
    },
    "passed": {
     "landmark_px": true,
@@ -183,13 +183,13 @@
      ],
      "model": [
       28,
-      97,
-      264,
-      158
+      94,
+      262,
+      155
      ],
-     "iou": 0.902,
-     "width_ratio": 0.952,
-     "height_ratio": 1.033
+     "iou": 0.841,
+     "width_ratio": 0.944,
+     "height_ratio": 1.022
     },
     "Mumbai": {
      "photo": [
@@ -199,14 +199,14 @@
       252
      ],
      "model": [
-      212,
-      175,
-      587,
-      255
+      213,
+      177,
+      588,
+      256
      ],
-     "iou": 0.934,
-     "width_ratio": 1.01,
-     "height_ratio": 1.016
+     "iou": 0.902,
+     "width_ratio": 1.008,
+     "height_ratio": 0.997
     },
     "Kajal": {
      "photo": [
@@ -217,13 +217,13 @@
      ],
      "model": [
       594,
-      143,
+      141,
       864,
-      250
+      247
      ],
-     "iou": 0.97,
-     "width_ratio": 1.013,
-     "height_ratio": 0.996
+     "iou": 0.966,
+     "width_ratio": 1.011,
+     "height_ratio": 0.995
     },
     "City": {
      "photo": [
@@ -234,13 +234,13 @@
      ],
      "model": [
       884,
-      138,
+      135,
       1153,
-      222
+      220
      ],
-     "iou": 0.91,
-     "width_ratio": 1.03,
-     "height_ratio": 0.983
+     "iou": 0.955,
+     "width_ratio": 1.029,
+     "height_ratio": 0.982
     },
     "Mumbai parapet": {
      "photo": [
@@ -252,12 +252,12 @@
      "model": [
       286,
       97,
-      574,
+      575,
       181
      ],
-     "iou": 0.875,
+     "iou": 0.877,
      "width_ratio": 1.011,
-     "height_ratio": 1.082
+     "height_ratio": 1.081
     },
     "Upper blue": {
      "photo": [
@@ -270,36 +270,36 @@
       852,
       0,
       1126,
-      30
+      27
      ],
-     "iou": 0.891,
-     "width_ratio": 1.012,
-     "height_ratio": 0.927
+     "iou": 0.81,
+     "width_ratio": 1.013,
+     "height_ratio": 0.841
     }
    },
    "held_out_px": 0.5,
    "colour_by_element": {
-    "AK English": 5.8,
-    "Mumbai": 10.5,
-    "Kajal": 6.8,
-    "City": 15.5,
-    "Mumbai parapet": 4.8,
-    "Upper blue": 10.9
+    "AK English": 7.0,
+    "Mumbai": 4.1,
+    "Kajal": 8.3,
+    "City": 16.7,
+    "Mumbai parapet": 3.3,
+    "Upper blue": 10.5
    }
   },
   "kannan-3": {
    "measures": {
-    "landmark_px": 2.26,
-    "element_iou_mean": 0.893,
-    "element_iou_min": 0.675,
-    "edge_match": 0.538,
-    "edge_match_when_slid": 0.419,
-    "edge_gain": 1.28,
-    "colour_de": 10.6,
+    "landmark_px": 2.4,
+    "element_iou_mean": 0.873,
+    "element_iou_min": 0.734,
+    "edge_match": 0.552,
+    "edge_match_when_slid": 0.439,
+    "edge_gain": 1.26,
+    "colour_de": 10.2,
     "skyline_px": null,
-    "colour_de_worst": 17.3,
+    "colour_de_worst": 18.4,
     "detail_min": 0.3,
-    "edge_gain_original_check": 1.11
+    "edge_gain_original_check": 1.1
    },
    "passed": {
     "landmark_px": true,
@@ -321,13 +321,13 @@
      ],
      "model": [
       0,
-      359,
-      218,
+      361,
+      219,
       439
      ],
-     "iou": 0.946,
-     "width_ratio": 0.991,
-     "height_ratio": 0.955
+     "iou": 0.933,
+     "width_ratio": 0.995,
+     "height_ratio": 0.938
     },
     "Kajal": {
      "photo": [
@@ -337,14 +337,14 @@
       442
      ],
      "model": [
-      225,
-      334,
+      226,
+      332,
       484,
-      437
+      434
      ],
-     "iou": 0.923,
-     "width_ratio": 1.01,
-     "height_ratio": 0.932
+     "iou": 0.924,
+     "width_ratio": 1.006,
+     "height_ratio": 0.93
     },
     "City": {
      "photo": [
@@ -355,13 +355,13 @@
      ],
      "model": [
       502,
-      333,
-      758,
-      414
+      331,
+      757,
+      412
      ],
-     "iou": 0.949,
-     "width_ratio": 1.013,
-     "height_ratio": 0.997
+     "iou": 0.907,
+     "width_ratio": 1.011,
+     "height_ratio": 0.996
     },
     "Amano": {
      "photo": [
@@ -372,13 +372,13 @@
      ],
      "model": [
       270,
-      168,
+      166,
       494,
-      214
+      211
      ],
-     "iou": 0.947,
-     "width_ratio": 1.006,
-     "height_ratio": 0.953
+     "iou": 0.897,
+     "width_ratio": 1.005,
+     "height_ratio": 0.954
     },
     "Upper blue": {
      "photo": [
@@ -389,13 +389,13 @@
      ],
      "model": [
       505,
-      156,
+      153,
       758,
-      232
+      230
      ],
-     "iou": 0.972,
+     "iou": 0.927,
      "width_ratio": 1.01,
-     "height_ratio": 0.982
+     "height_ratio": 0.983
     },
     "Ironing": {
      "photo": [
@@ -406,13 +406,13 @@
      ],
      "model": [
       588,
-      86,
+      83,
       680,
-      131
+      128
      ],
-     "iou": 0.968,
-     "width_ratio": 1.009,
-     "height_ratio": 0.977
+     "iou": 0.884,
+     "width_ratio": 1.01,
+     "height_ratio": 0.979
     },
     "Sewing": {
      "photo": [
@@ -423,13 +423,13 @@
      ],
      "model": [
       1021,
-      142,
+      139,
       1211,
-      235
+      232
      ],
-     "iou": 0.986,
-     "width_ratio": 0.996,
-     "height_ratio": 0.99
+     "iou": 0.949,
+     "width_ratio": 0.997,
+     "height_ratio": 0.993
     },
     "Kannan trays": {
      "photo": [
@@ -439,13 +439,13 @@
       425
      ],
      "model": [
-      773,
-      296,
+      772,
+      295,
       1211,
-      424
+      422
      ],
-     "iou": 0.955,
-     "width_ratio": 1.007,
+     "iou": 0.928,
+     "width_ratio": 1.01,
      "height_ratio": 1.022
     },
     "Trim": {
@@ -456,13 +456,13 @@
       303
      ],
      "model": [
-      768,
-      286,
+      767,
+      284,
       1211,
-      305
+      303
      ],
-     "iou": 0.789,
-     "width_ratio": 0.987,
+     "iou": 0.786,
+     "width_ratio": 0.989,
      "height_ratio": 1.255
     },
     "Name": {
@@ -473,14 +473,14 @@
       398
      ],
      "model": [
-      815,
-      348,
+      814,
+      347,
       1211,
-      398
+      397
      ],
-     "iou": 0.909,
-     "width_ratio": 0.965,
-     "height_ratio": 1.064
+     "iou": 0.869,
+     "width_ratio": 0.969,
+     "height_ratio": 1.065
     },
     "Relief 3": {
      "photo": [
@@ -490,14 +490,14 @@
       109
      ],
      "model": [
-      343,
-      89,
+      342,
+      88,
       421,
       111
      ],
-     "iou": 0.694,
+     "iou": 0.744,
      "width_ratio": 0.922,
-     "height_ratio": 0.933
+     "height_ratio": 0.934
     },
     "Relief 5": {
      "photo": [
@@ -508,44 +508,44 @@
      ],
      "model": [
       848,
-      94,
+      93,
       928,
-      116
+      115
      ],
-     "iou": 0.675,
-     "width_ratio": 1.01,
-     "height_ratio": 0.981
+     "iou": 0.734,
+     "width_ratio": 1.011,
+     "height_ratio": 0.982
     }
    },
-   "held_out_px": 0.5,
+   "held_out_px": 0.7,
    "colour_by_element": {
-    "Mumbai": 11.5,
-    "Kajal": 11.5,
-    "City": 17.3,
-    "Amano": 1.6,
-    "Upper blue": 1.5,
-    "Ironing": 12.6,
-    "Sewing": 7.8,
-    "Kannan trays": 4.8,
-    "Trim": 9.7,
-    "Name": 11.7,
-    "Relief 3": 13.1,
-    "Relief 5": 6.7
+    "Mumbai": 10.5,
+    "Kajal": 12.9,
+    "City": 18.4,
+    "Amano": 6.9,
+    "Upper blue": 6.7,
+    "Ironing": 8.4,
+    "Sewing": 7.0,
+    "Kannan trays": 3.2,
+    "Trim": 12.7,
+    "Name": 12.1,
+    "Relief 3": 15.7,
+    "Relief 5": 9.9
    }
   },
   "kannan-4": {
    "measures": {
-    "landmark_px": 2.16,
-    "element_iou_mean": 0.888,
-    "element_iou_min": 0.69,
-    "edge_match": 0.656,
-    "edge_match_when_slid": 0.435,
-    "edge_gain": 1.51,
-    "colour_de": 8.6,
+    "landmark_px": 2.03,
+    "element_iou_mean": 0.875,
+    "element_iou_min": 0.733,
+    "edge_match": 0.612,
+    "edge_match_when_slid": 0.434,
+    "edge_gain": 1.41,
+    "colour_de": 10.7,
     "skyline_px": null,
-    "colour_de_worst": 17.4,
-    "detail_min": 0.31,
-    "edge_gain_original_check": 1.21
+    "colour_de_worst": 18.3,
+    "detail_min": 0.3,
+    "edge_gain_original_check": 1.16
    },
    "passed": {
     "landmark_px": true,
@@ -566,14 +566,14 @@
       392
      ],
      "model": [
-      40,
-      310,
-      281,
-      388
+      41,
+      308,
+      282,
+      386
      ],
-     "iou": 0.921,
+     "iou": 0.876,
      "width_ratio": 0.985,
-     "height_ratio": 0.944
+     "height_ratio": 0.943
     },
     "Upper blue": {
      "photo": [
@@ -583,14 +583,14 @@
       213
      ],
      "model": [
-      80,
-      137,
+      79,
+      134,
       323,
-      212
+      209
      ],
-     "iou": 0.942,
-     "width_ratio": 0.98,
-     "height_ratio": 0.961
+     "iou": 0.923,
+     "width_ratio": 0.981,
+     "height_ratio": 0.963
     },
     "Ironing": {
      "photo": [
@@ -601,13 +601,13 @@
      ],
      "model": [
       158,
-      68,
+      65,
       247,
-      113
+      110
      ],
-     "iou": 0.813,
-     "width_ratio": 0.991,
-     "height_ratio": 0.925
+     "iou": 0.794,
+     "width_ratio": 0.993,
+     "height_ratio": 0.928
     },
     "Sewing": {
      "photo": [
@@ -618,13 +618,13 @@
      ],
      "model": [
       573,
-      124,
+      122,
       813,
-      215
+      212
      ],
-     "iou": 0.97,
+     "iou": 0.93,
      "width_ratio": 1.017,
-     "height_ratio": 1.014
+     "height_ratio": 1.016
     },
     "Kannan trays": {
      "photo": [
@@ -635,13 +635,13 @@
      ],
      "model": [
       281,
-      276,
+      274,
       841,
-      396
+      394
      ],
-     "iou": 0.975,
-     "width_ratio": 0.993,
-     "height_ratio": 0.981
+     "iou": 0.945,
+     "width_ratio": 0.992,
+     "height_ratio": 0.98
     },
     "Name": {
      "photo": [
@@ -651,14 +651,14 @@
       375
      ],
      "model": [
-      315,
-      326,
+      316,
+      324,
       798,
-      372
+      370
      ],
-     "iou": 0.935,
-     "width_ratio": 1.006,
-     "height_ratio": 0.944
+     "iou": 0.872,
+     "width_ratio": 1.004,
+     "height_ratio": 0.942
     },
     "Trim": {
      "photo": [
@@ -668,14 +668,14 @@
       282
      ],
      "model": [
-      272,
-      266,
-      858,
-      284
+      273,
+      265,
+      857,
+      282
      ],
-     "iou": 0.885,
-     "width_ratio": 1.006,
-     "height_ratio": 1.093
+     "iou": 0.915,
+     "width_ratio": 1.004,
+     "height_ratio": 1.089
     },
     "Blue tin": {
      "photo": [
@@ -685,14 +685,14 @@
       372
      ],
      "model": [
-      811,
-      329,
-      1119,
-      375
+      803,
+      327,
+      1101,
+      376
      ],
-     "iou": 0.827,
-     "width_ratio": 1.122,
-     "height_ratio": 1.055
+     "iou": 0.75,
+     "width_ratio": 1.083,
+     "height_ratio": 1.101
     },
     "Tailors": {
      "photo": [
@@ -702,14 +702,14 @@
       147
      ],
      "model": [
-      1069,
+      1073,
       57,
       1211,
-      148
+      150
      ],
-     "iou": 0.967,
-     "width_ratio": 1.02,
-     "height_ratio": 1.014
+     "iou": 0.965,
+     "width_ratio": 0.994,
+     "height_ratio": 1.03
     },
     "Footwear": {
      "photo": [
@@ -719,14 +719,14 @@
       414
      ],
      "model": [
-      1115,
-      310,
+      1114,
+      304,
       1211,
-      415
+      418
      ],
-     "iou": 0.928,
-     "width_ratio": 1.006,
-     "height_ratio": 0.959
+     "iou": 0.936,
+     "width_ratio": 1.025,
+     "height_ratio": 1.034
     },
     "Relief 5": {
      "photo": [
@@ -737,13 +737,13 @@
      ],
      "model": [
       412,
-      77,
+      76,
       488,
-      99
+      98
      ],
-     "iou": 0.802,
-     "width_ratio": 0.998,
-     "height_ratio": 0.913
+     "iou": 0.862,
+     "width_ratio": 0.999,
+     "height_ratio": 0.914
     },
     "Relief 6": {
      "photo": [
@@ -754,31 +754,295 @@
      ],
      "model": [
       656,
-      85,
+      84,
       732,
-      107
+      106
      ],
-     "iou": 0.69,
+     "iou": 0.733,
      "width_ratio": 0.932,
-     "height_ratio": 0.874
+     "height_ratio": 0.875
     }
    },
-   "held_out_px": 1.5,
+   "held_out_px": 1.1,
    "colour_by_element": {
-    "City": 17.4,
-    "Upper blue": 6.1,
-    "Ironing": 11.0,
-    "Sewing": 7.3,
-    "Kannan trays": 1.7,
-    "Name": 10.5,
-    "Trim": 3.8,
-    "Blue tin": 12.9,
+    "City": 18.3,
+    "Upper blue": 10.4,
+    "Ironing": 8.5,
+    "Sewing": 10.9,
+    "Kannan trays": 3.5,
+    "Name": 11.4,
+    "Trim": 9.6,
+    "Blue tin": 15.1,
     "Tailors": 5.2,
-    "Footwear": 6.2,
-    "Relief 5": 12.0,
-    "Relief 6": 10.0
+    "Footwear": 10.5,
+    "Relief 5": 14.9,
+    "Relief 6": 13.2
+   }
+  },
+  "walkwell-1": {
+   "measures": {
+    "landmark_px": 4.3,
+    "element_iou_mean": 0.846,
+    "element_iou_min": 0.625,
+    "edge_match": 0.569,
+    "edge_match_when_slid": 0.388,
+    "edge_gain": 1.47,
+    "colour_de": 7.4,
+    "skyline_px": null,
+    "colour_de_worst": 21.7,
+    "detail_min": 0.57,
+    "edge_gain_original_check": 1.19
+   },
+   "passed": {
+    "landmark_px": true,
+    "element_iou_mean": true,
+    "element_iou_min": true,
+    "edge_gain": true,
+    "colour_de": true,
+    "skyline_px": true,
+    "colour_de_worst": true,
+    "detail_min": true
+   },
+   "elements": {
+    "Kannan trays": {
+     "photo": [
+      0,
+      269,
+      361,
+      371
+     ],
+     "model": [
+      0,
+      267,
+      364,
+      371
+     ],
+     "iou": 0.968,
+     "width_ratio": 1.009,
+     "height_ratio": 1.024
+    },
+    "Name": {
+     "photo": [
+      0,
+      312,
+      326,
+      350
+     ],
+     "model": [
+      0,
+      312,
+      324,
+      351
+     ],
+     "iou": 0.963,
+     "width_ratio": 0.993,
+     "height_ratio": 1.023
+    },
+    "Trim": {
+     "photo": [
+      0,
+      256,
+      371,
+      275
+     ],
+     "model": [
+      0,
+      258,
+      376,
+      276
+     ],
+     "iou": 0.85,
+     "width_ratio": 1.015,
+     "height_ratio": 0.988
+    },
+    "Sewing": {
+     "photo": [
+      196,
+      120,
+      405,
+      210
+     ],
+     "model": [
+      198,
+      120,
+      403,
+      208
+     ],
+     "iou": 0.96,
+     "width_ratio": 0.982,
+     "height_ratio": 0.98
+    },
+    "Blue tin": {
+     "photo": [
+      335,
+      308,
+      555,
+      348
+     ],
+     "model": [
+      335,
+      306,
+      625,
+      350
+     ],
+     "iou": 0.684,
+     "width_ratio": 1.317,
+     "height_ratio": 1.11
+    },
+    "Tailors": {
+     "photo": [
+      644,
+      28,
+      868,
+      128
+     ],
+     "model": [
+      643,
+      25,
+      870,
+      126
+     ],
+     "iou": 0.941,
+     "width_ratio": 1.012,
+     "height_ratio": 1.014
+    },
+    "Tailor windows": {
+     "photo": [
+      643,
+      151,
+      879,
+      256
+     ],
+     "model": [
+      641,
+      145,
+      873,
+      256
+     ],
+     "iou": 0.912,
+     "width_ratio": 0.981,
+     "height_ratio": 1.058
+    },
+    "Footwear": {
+     "photo": [
+      549,
+      282,
+      871,
+      391
+     ],
+     "model": [
+      549,
+      275,
+      873,
+      385
+     ],
+     "iou": 0.885,
+     "width_ratio": 1.004,
+     "height_ratio": 1.007
+    },
+    "Badriya": {
+     "photo": [
+      948,
+      0,
+      1195,
+      104
+     ],
+     "model": [
+      944,
+      0,
+      1211,
+      102
+     ],
+     "iou": 0.908,
+     "width_ratio": 1.081,
+     "height_ratio": 0.98
+    },
+    "Gutter": {
+     "photo": [
+      873,
+      329,
+      1211,
+      345
+     ],
+     "model": [
+      870,
+      328,
+      1211,
+      341
+     ],
+     "iou": 0.703,
+     "width_ratio": 1.008,
+     "height_ratio": 0.806
+    },
+    "Relief 5": {
+     "photo": [
+      67,
+      89,
+      133,
+      112
+     ],
+     "model": [
+      70,
+      95,
+      132,
+      114
+     ],
+     "iou": 0.625,
+     "width_ratio": 0.941,
+     "height_ratio": 0.837
+    },
+    "Relief 7": {
+     "photo": [
+      482,
+      68,
+      553,
+      96
+     ],
+     "model": [
+      484,
+      72,
+      554,
+      93
+     ],
+     "iou": 0.719,
+     "width_ratio": 0.992,
+     "height_ratio": 0.746
+    },
+    "Blue parapet": {
+     "photo": [
+      415,
+      256,
+      633,
+      323
+     ],
+     "model": [
+      416,
+      257,
+      630,
+      329
+     ],
+     "iou": 0.886,
+     "width_ratio": 0.98,
+     "height_ratio": 1.083
+    }
+   },
+   "held_out_px": 4.3,
+   "colour_by_element": {
+    "Kannan trays": 7.4,
+    "Name": 21.7,
+    "Trim": 7.1,
+    "Sewing": 5.2,
+    "Blue tin": 10.6,
+    "Tailors": 1.8,
+    "Tailor windows": 3.2,
+    "Footwear": 0.8,
+    "Badriya": 19.6,
+    "Gutter": 7.8,
+    "Relief 5": 13.3,
+    "Relief 7": 15.7,
+    "Blue parapet": 7.2
    }
   }
  },
- "measured_pass": false
+ "measured_pass": true
 }

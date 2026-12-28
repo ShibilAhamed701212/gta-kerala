@@ -1,4 +1,4 @@
-// Print, redrawn with type, gradients and vector shapes from the four street views.
+// Print, redrawn with type, gradients and vector shapes from the five street views.
 const at=(x,y,font,s)=>`<div style="position:absolute;left:${x}px;top:${y}px;font:${font};white-space:nowrap">${s}</div>`
 const center=(font,s)=>`<div style="text-align:center;font:${font}">${s}</div>`
 const red='background:#481e22;color:#958782'
@@ -6,11 +6,17 @@ const pump=`<svg width="245" height="220" style="position:absolute;top:8px"><pat
 const tools=Array.from({length:7},(_,i)=>`<div style="position:absolute;left:${20+i*180}px;top:30px;transform:rotate(${i%2?16:-15}deg);width:117px;height:28px;background:#473c32;border:7px solid #46464c;border-radius:32px"><div style="width:55px;height:55px;border:10px solid #5e5239;border-radius:50%"></div></div>`).join('')
 const repair=(name,bg)=>[1200,380,'background:'+bg+';color:#427b9a',at(50,44,'italic bold 88px sans-serif','⚙　'+name)+center('bold 42px/380px sans-serif','SEWING MACHINES REPAIR')+at(30,230,'bold 39px system-ui','<div style="background:#498cb1;color:white;padding:15px 40px;text-align:center">ALL KINDS OF SEWING MACHINE REPAIR<br>REPAIRING &amp; SERVICING</div>')]
 export default {
- mal:[1024,248,'background:#cec293;color:#213562',pump+at(249,50,'bold 86px Noto Sans Malayalam;transform-origin:left;transform:scaleX(.83)','എ. കെ. ബ്രദേഴ്സ്')+at(363,158,'bold 37px Noto Sans Malayalam','എം. ജി. റോഡ് കാസറഗോഡ്')],
- ak:[1024,248,'background:#c0b37d;color:#711519',pump+at(259,48,'bold 108px Liberation Sans;letter-spacing:-4px;transform-origin:left;transform:scaleX(.87);-webkit-text-stroke:3px','A.K. BROTHERS')+at(309,155,'bold 47px sans-serif','<span style="color:#231d20">M.G. ROAD KASARAGOD</span>')],
- cloth:[1100,300,'color:#b3c4ca;background:#ece7e3',at(55,44,'bold 77px serif','ENTERPRISES')+at(80,164,'bold 44px serif','WHOLESALE CLOTH MERCHANT')],
+ mal:[1024,248,'background:#cec293;color:#213562',pump+at(310,54,'bold 108px Noto Sans Malayalam;transform-origin:left;transform:scaleX(.637);-webkit-text-stroke:2px','എ. കെ. ബ്രദേഴ്സ്')+at(362,168,'bold 41px Noto Sans Malayalam','എം. ജി. റോഡ് കാസറഗോഡ്')],
+ ak:[1024,248,'background:#c0b37d;color:#711519',pump+at(328,55,'bold 119px Liberation Sans;letter-spacing:-4px;transform-origin:left;transform:scaleX(.685);-webkit-text-stroke:3px','A.K. BROTHERS')+at(352,161,'bold 47px sans-serif','<span style="color:#231d20">M.G. ROAD KASARAGOD</span>')],
+ cloth:[1100,300,'color:#90a8b2;background:#ece7e3',at(300,38,'bold 79px serif','ENTERPRISES')+at(80,164,'bold 44px serif','WHOLESALE CLOTH MERCHANT')],
  tools:[1280,128,'background:linear-gradient(#11182c 75%,#675e5b 76%)',tools],
- food:[1600,340,'background:#af432e;color:#231f2b',at(22,24,'bold 44px serif','<div style="background:linear-gradient(#da956d,#9e2624);text-align:center;padding:71px 9px 0;color:white;border:10px solid #eee">QUALITY<br><small style="background:#25202e">FOOD PRODUCT</small></div>')+at(366,18,'900 112px/.91 Liberation Sans;letter-spacing:3px;-webkit-text-stroke:3px','<div style="text-align:center;background:#eee;padding:0 62px;transform:skew(-7deg)">MUMBAI<br>VADA PAV</div>')+at(452,260,'bold 44px Noto Sans Malayalam','<span style="color:#fff">മുംബൈ വടാപാവ്</span>')+at(1184,42,'69px sans-serif','<div style="padding:25px;background:#e8c995">🥪 🍔 🥪</div>')],
+ food:[1600,340,'background:#b4402c;color:#1c1823',
+ '<svg width="1600" height="340"><path fill="#f9f6ed" d="M6 3H463L439 317H6ZM441 13H1218L1159 245H442ZM1217 27H1581V252H1169Z"/><rect x="39" y="27" width="379" height="238" fill="#ad4135"/><rect fill="#24232a" x="31" y="236" width="390" height="53"/><path fill="#dd994a" d="M91 130L122 55H326L353 130Z"/><rect x="1240" y="78" width="90" height="101" fill="#bb7847"/><ellipse cx="1451" cy="139" rx="86" ry="55" fill="#d69d6a"/></svg>'+
+ at(64,115,'bold 94px Liberation Serif;transform:scaleX(.805);transform-origin:left;color:white','QUALITY')+
+ at(49,238,'bold 40px Liberation Sans;letter-spacing:4px;color:white','FOOD PRODUCT')+
+ at(580,14,'900 99px Liberation Sans;letter-spacing:2px;-webkit-text-stroke:5px;transform:scaleX(1.29);transform-origin:left','MUMBAI')+
+ at(540,116,'900 103px Liberation Sans;-webkit-text-stroke:5px;transform:scaleX(1.126);transform-origin:left','VADA PAV')+
+ at(543,264,'bold 51px Noto Sans Malayalam;color:white','മുംബൈ വടാപാവ്')],
  kajal:[1100,430,'color:#231c26;background:linear-gradient(#493725 10%,#867665 74%,#ddd1b7 89%)',`<svg width="1100" height="332" viewBox="0 0 1100 332">
  <path fill="#623023" d="M458 56Q580 27 674 68L630 204 585 217 610 197 633 91Z M517 93Q563 63 586 106L541 107Z M535 139l33-6-13 12Z M540 166q20 13 43-3l-18 16Z"/>
  <g fill="none" stroke="#1f1920" stroke-linecap="round" stroke-width="44"><path d="M174 302Q228 276 255 140M263 204Q312 106 348 149Q367 180 254 215Q272 337 349 269Q420 116 460 183Q479 227 424 273L468 160M626 147Q562 319 495 286M622 246Q724 88 761 183L706 272L783 151M884 146Q773 360 932 255"/></g></svg>`+at(149,305,'bold 64px Liberation Sans','<div style="background:#822539;color:white;padding:0 116px">FANCY &amp; GIFTS</div>')+at(371,381,'bold 31px sans-serif','M.G. ROAD KASARAGOD')],
@@ -18,6 +24,9 @@ export default {
  amano:[1060,217,'background:#dedddd;color:#2e5b84',at(96,24,'bold 98px sans-serif','AMANO')+at(20,143,'bold 24px sans-serif','━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━')],
  service:repair('SERVICE POINT','#dad9d6'), sew:repair('SERVICE POINT','#e8e4e1'),
  press:[760,364,'background:#363483;color:#eed890',center('bold 84px sans-serif','♨')+center('bold 43px sans-serif','A.R PRABHA IRONING CENTRE')+center('bold 35px/100px sans-serif','M.G. ROAD')],
- super:[1024,385,'background:#372d43;color:white',center('900 134px/1 sans-serif','SUPER')+center('bold 88px/1.1 sans-serif','<span style="color:#eedb70">MEN’S WEAR</span>')+center('bold 95px/1 sans-serif','TAILORS')+center('bold 30px sans-serif','<div style="background:#682b33">M.G. Road Kasaragod</div>')],
- shoes:[1024,420,'background:linear-gradient(#292936,#494a58 76%,#b1aba4 77%);color:#eee',at(8,160,'132px sans-serif','👞 👞')+at(450,114,'bold 93px serif','Walkwell')]
+ super:[1024,385,'background:linear-gradient(#403449 87%,#823946 87%);color:white',center('900 156px/1 sans-serif','SUPER')+center('bold 94px/1 sans-serif','<span style="color:#eedb70">MEN’S WEAR</span>')+center('bold 97px/1 sans-serif','TAILORS')+center('bold 30px sans-serif','<div style="background:#682b33">M.G. Road Kasaragod</div>')],
+ shoes:[1480,484,'background:linear-gradient(120deg,#3c404e,#292635);color:#fff',at(571,20,'italic bold 224px Liberation Serif;letter-spacing:-13px;transform-origin:left;transform:skewX(-8deg) scaleX(1.09)','Walkwell')+at(822,291,'bold 72px Liberation Sans','FOOTWEAR')+at(569,394,'italic bold 31px Liberation Sans','Near Badriya Hotel, MG Road, Kasaragod')+
+ '<svg width="560" height="484"><defs><g id="shoe"><path fill="#171923" stroke="#8894a5" stroke-width="7" d="M13 138Q30 116 95 110L233 12Q274 65 330 31L340 137Q218 174 13 150Z"/><path stroke="#e6e8ed" stroke-width="14" d="M14 148Q144 172 340 138M138 89l43 12m-14-32 40 13m-16-34 37 13"/></g></defs><path fill="#c9cacf" d="M29 344H402V484H29Z"/><use href="#shoe" x="17" y="179"/><use href="#shoe" transform="translate(299 111) rotate(21) scale(.85)"/><use href="#shoe" transform="translate(473 267) rotate(63) scale(.63)"/></svg>'],
+ badriya:[1380,229,'background:#885726;color:#8c4050',at(23,30,'bold 149px Liberation Sans;letter-spacing:5px;transform-origin:left;transform:scaleX(.93)','<span style="background:#efdfd2;padding:0 19px">NEW BADRIYA</span>')],
+ paneprint:[660,269,'background:#847a78;color:#eee',at(29,18,'bold 109px sans-serif','SUPER')+at(419,66,'italic 48px serif','<span style="color:#b47173">Men’s</span>')+at(101,139,'bold 89px sans-serif','TAILORS')]
 }

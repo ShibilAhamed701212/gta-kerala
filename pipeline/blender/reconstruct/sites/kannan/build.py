@@ -7,7 +7,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from arch import Building, math, random
 
 name = Path(__file__).parent.name
-b = Building(name, "A.K. Brothers to K. Kannan & Sons", name)
+b = Building(name, "A.K. Brothers to Walkwell and New Badriya", name)
 box = b.box
 
 
@@ -28,8 +28,9 @@ b.mat("iron", 0x363339, 0.55, 0.3)
 b.mat("dark", 0x141319, 0.95)
 b.mat("milk", 0xE4E0D8)
 # roof:6256. x increases towards Walkwell. Irregular west bays from the joint solve.
-W = 33.29
-posts = [0, 3.443, 6.927, 11.1, 14.8, 18.5, 22.2, 25.9, 29.6, W]
+# Last visible wall point in walkwell-1 is x=37.98. Rear limit inferred.
+W = 38.05
+posts = [0, 3.443, 6.927, 11.1, 14.8, 18.5, 22.2, 25.9, 29.6, 33.29, W]
 for m, h in dict(
     aged=0x746B67,
     beige=0xCCB385,
@@ -45,7 +46,7 @@ for m, h in dict(
     green=0x55652D,
     yellow=0xC69641,
     clothblue=0x466084,
-    smoke=0x32323E,
+    smoke=0x22202A,
     stain=0x4C4847,
 ).items():
     b.mat(m, h)
@@ -75,15 +76,32 @@ for x in posts:
         0,
         2.88,
     )
-for z in (3.554, 6.895):
+for z in (3.519, 6.866):
     box("Slab", "cement", 0, W, 0, 2.46, z - 0.18, z)
     box("Band", "plaster", 0, W, 0.06, 0.42, z - 0.625, z - 0.175)
     for j, (x, r) in enumerate(zip(posts, posts[1:])):
         c = "Mumbai parapet" if j == 2 and z < 4 else "Balconies"
-        box(c, "cement", x + 0.085, r - 0.085, 0.018, 0.23, z, z + 1.1)
+        if j == 7 and z < 4:
+            c = "Blue parapet"
+        if j == 8 and z < 4:
+            c = "Tailor sill"
+        box(
+            c,
+            (
+                "beige"
+                if c == "Tailor sill"
+                else "plaster" if j == 9 and z < 4 else "cement"
+            ),
+            x + 0.085,
+            r - 0.085,
+            0.018,
+            0.23,
+            z,
+            z + 1.1,
+        )
         box("Rim", "aged", x + 0.085, r - 0.085, -0.013, 0.25, z + 1.066, z + 1.114)
         # Uneven rain wash and chips at exposed slab edges
-        for i in range(58):
+        for i in range(58 if j not in [8, 9] else 6):
             a = random.uniform(x + 0.09, r - 0.15)
             w = random.uniform(0.013, 0.079)
             v = z + random.choice([0, 1.065])
@@ -114,19 +132,48 @@ for z in (3.554, 6.895):
                     h + dz - 0.013,
                     h + dz + 0.013,
                 )
-        box("Gallery wall", "peach", x, r, 2.08, 2.36, z, z + 2.72)
+        box("Gallery wall", "peach", x, r, 2.08, 2.36, z, z + 3.17)
         for i in range(2):
-            u = x + 0.37 + i * (r - x) * 0.49
-            box("Frames", "iron", u, u + 1.08, 1.93, 2.09, z + 0.04, z + 2.34, "b")
-            rect("Inset doors", "dark", u + 0.065, u + 1.015, z + 0.1, z + 2.26, 1.92)
-            box("Transoms", "aged", u, u + 1.08, 1.89, 1.93, z + 1.96, z + 2)
-            if i == 0:
+            if z < 4 and j >= 8:
+                continue
+            u = x + (0.53 if j in (1, 2) else 0.37) + i * (r - x) * 0.49
+            box(
+                "Frames",
+                "iron",
+                u,
+                u + 1.08,
+                1.93,
+                2.09,
+                z + 0.04,
+                z + (2.84 if j < 3 else 2.34),
+                "b",
+            )
+            rect(
+                "Inset doors",
+                "dark",
+                u + 0.065,
+                u + 1.015,
+                z + 0.1,
+                z + (2.71 if j < 3 else 2.26),
+                1.92,
+            )
+            box(
+                "Transoms",
+                "dark" if j < 3 else "aged",
+                u,
+                u + 1.08,
+                1.89,
+                1.93,
+                z + 1.96,
+                z + 2,
+            )
+            if i == 0 and j >= 3:
                 for k in range(6):
                     a = u + 0.14 + 0.15 * k
                     box(
                         "Hardware", "aged", a, a + 0.018, 1.88, 1.92, z + 0.94, z + 1.96
                     )
-for j in [0, 1, 2, 7]:
+for j in [7]:
     x, r = posts[j : j + 2]
     b.tube(
         "Gallery rail",
@@ -135,7 +182,7 @@ for j in [0, 1, 2, 7]:
         0.018,
         6,
     )
-for x in [6.94, 18.49, 29.63]:
+for x in [6.94, 18.49, 29.63, 33.42]:
     b.tube(
         "Downpipes",
         "iron",
@@ -144,24 +191,23 @@ for x in [6.94, 18.49, 29.63]:
     )
 # Offices above the arcades
 for row in [
-    ("AK Malayalam", "mal", 0.18, 3.37, 3.824, 4.6),
-    ("AK English", "ak", 3.53, 6.73, 3.8, 4.6),
+    ("AK Malayalam", "mal", 0.145, 3.35, 3.818, 4.61),
+    ("AK English", "ak", 3.53, 6.70, 3.805, 4.596),
     ("Cloth merchant", "cloth", -0.05, 3.59, 5.14, 6.12),
     ("Amano", "amano", 11.38, 14.64, 5.73, 6.36),
     ("Upper blue", "service", 14.81, 18.46, 5.51, 6.58),
     ("Ironing", "press", 16, 17.32, 6.97, 7.61),
     ("Sewing", "sew", 22.24, 25.84, 5.56, 6.86),
-    ("Tailors", "super", 29.71, 33.23, 6.65, 7.96),
+    ("Tailors", "super", 29.76, 33.14, 6.59, 7.92),
 ]:
     print_board(*row, -0.15)
-b.glazing("Tailor windows", "aged", "smoke", 29.68, W, 4.73, 6.22, -0.035, 3, [5.21])
 # Signs, soffits and canopies at their different measured projections.
 for row in [
     ("Tool strip", "tools", 0.23, 6.54, 1.919, 2.462, -0.5),
-    ("Mumbai", "food", 6.52, 11.23, 2.39, 3.366, -1.4),
+    ("Mumbai", "food", 6.52, 11.23, 2.353, 3.313, -1.4),
     ("Kajal", "kajal", 11.31, 14.71, 2.468, 3.772, -1.328),
     ("City", "city", 14.98, 18.29, 2.81, 3.83, -1.42),
-    ("Footwear", "shoes", 29.82, 33.28, 2.61, 4.02, -1.41),
+    ("Footwear", "shoes", 28.905, 32.89, 2.543, 3.863, -3.01),
 ]:
     print_board(*row)
 
@@ -170,16 +216,21 @@ def tin(c, x, r, y, z, t, n, m):
     def p(i, j):
         u = i / n
         return (
-            x + u * (r - x),
+            x + u * (r - x) + (0.49 * u * j if c == "Blue tin" else 0),
             y + (y * -0.99) * j,
             z
             + (t - z) * j
-            + 0.032 * (i % 2)
+            + (0.013 if c == "Blue tarp" else 0.032) * (i % 2)
             + (0.046 * math.sin(u * 10) if c == "Blue tarp" else 0),
         )
 
     for i in range(n):
-        b.face(c, m, [p(i, 0), p(i + 1, 0), p(i + 1, 1), p(i, 1)])
+        sheet = m
+        if c == "Blue tin" and i % 4 == 1:
+            sheet = "tinblue"
+        if c == "End shade" and i % 6 == 2:
+            sheet = "wood"
+        b.face(c, sheet, [p(i, 0), p(i + 1, 0), p(i + 1, 1), p(i, 1)])
         a, d = p(i, 0), p(i + 1, 0)
         b.face(
             c,
@@ -188,17 +239,17 @@ def tin(c, x, r, y, z, t, n, m):
         )
 
 
-tin("Blue tarp", -0.045, 6.51, -0.95, 2.458, 2.84, 108, "navy")
+tin("Blue tarp", -0.045, 6.51, -0.95, 2.457, 2.80, 152, "navy")
 tin("Shop eave", 10.54, 18.33, -1.67, 4.0, 4.23, 145, "aged")
-tin("Blue tin", 25.9, 29.85, -1.42, 3.18, 3.83, 66, "sky")
+tin("Blue tin", 25.77, 28.98, -2.55, 3.084, 3.813, 48, "sky")
 for x, r, y, z in [
     (0.1, 6.66, -0.49, 2.18),
     (6.56, 11.2, -1.33, 2.65),
     (11.31, 14.7, -1.28, 2.69),
     (14.98, 18.28, -1.38, 2.98),
     (18.43, 25.88, -1.79, 2.95),
-    (25.9, 29.77, -1.36, 3.19),
-    (29.8, W, -1.36, 2.83),
+    (25.9, 29.49, -2.44, 2.958),
+    (29.53, 32.88, -2.94, 2.72),
 ]:
     box("Soffits", "iron", x, r, y, 0.38, z, z + 0.13)
     for a in (x + 0.06, r - 0.06):
@@ -247,8 +298,6 @@ for a, d in [
     (11.1, 14.8),
     (14.8, 18.5),
     (18.5, 25.89),
-    (25.9, 29.6),
-    (29.6, W),
 ]:
     box("Arcade", "dark", a, d, 1.78, 2.39, 0, 3.53)
     box("Steps", "aged", a, d, -0.53, 1.86, 0, 0.17)
@@ -259,7 +308,7 @@ for a, d in [
     for i in range(6):
         z = 2.46 + i * 0.063
         box("Rolling slats", "iron", a + 0.12, d - 0.12, 0.28, 0.34, z, z + 0.049)
-for x in (12.67, 15.35, 22.9, 24.77, 30.12):
+for x in (12.67, 15.35, 22.9, 24.77):
     box("Display case", "wood", x, x + 1.23, -0.68, 0.1, 0.16, 1.14)
     b.glazing(
         "Case frame",
@@ -335,34 +384,6 @@ for x in [21.8, 22.48, 23.16, 23.84, 24.52]:
     for i in range(5):
         h = 1.14 + i * 0.069
         box("Stock", random.choice(colors), x, x + 0.6, -0.93, -0.28, h, h + 0.064)
-for i in range(3):
-    box(
-        "Shoe shelves",
-        "wood",
-        30.1,
-        32.65,
-        -0.12,
-        0.3,
-        0.51 + i * 0.49,
-        0.57 + i * 0.49,
-    )
-    for j in range(6):
-        x = 30.17 + 0.4 * j
-        h = 0.57 + 0.49 * i
-        b.prism(
-            "Stock",
-            "iron",
-            [
-                (x, h),
-                (x + 0.31, h),
-                (x + 0.31, h + 0.166),
-                (x + 0.21, h + 0.145),
-                (x, h + 0.08),
-            ],
-            -0.17,
-            0.08,
-        )
-
 # Dark hardware shop, measured from the first view. The pavement hides
 # the bottoms of the drums. Pipe bundles lean against the central jamb.
 b.mat("bottle", 0x1F4A34)
@@ -417,16 +438,16 @@ for a in [0.34, 3.24]:
     box("Shop jambs", "cord", a + 0.038, a + 0.33, -0.15, -0.12, 0.76, 1.84)
 for j in range(6):
     z = 0.27 + j * 0.256
-    box("Racks", "iron", 0.76, 3.17, 0.83, 1.16, z, z + 0.035)
+    box("Racks", "iron", 0.76, 3.17, 1.13, 1.27, z, z + 0.035)
     for i in range(8):
         a = 0.82 + i * 0.289
         box(
             "Stock",
-            ["iron", "wood", "cord", "smoke"][(j + 3 * i) % 4],
+            ["dark", "smoke", "dark", "iron"][(j + 3 * i) % 4],
             a,
             a + 0.25,
-            0.90,
-            1.15,
+            1.17,
+            1.24,
             z + 0.035,
             z + 0.184,
             "btd",
@@ -447,11 +468,17 @@ for i in range(64):
     def edge(j, v):
         u = j / 64
         return (
-            0.51 + 5.96 * u,
+            0.43 + 6.03 * u,
             -0.93 + v * 0.89,
-            2.58 + v * 0.31 + 0.05 * math.sin(10 * u) + 0.025 * math.sin(60 * u + v),
+            2.59
+            + v * 0.22
+            + 0.125 * math.exp(-(((u - 0.79) / 0.17) ** 2))
+            + 0.016 * math.cos(32 * u + v),
         )
 
+    # The folded edge returns to the underlying corrugated tin.
+    a, d = edge(i, 0), edge(i + 1, 0)
+    b.face("Patch", "tinblue", [(a[0], -0.938, 2.47), (d[0], -0.938, 2.47), d, a])
     b.face(
         "Patch",
         "navy" if i % 5 else "sky",
@@ -520,9 +547,9 @@ for i in range(6):
 # Shadow line behind gallery uprights and nested rain scars
 for x in posts:
     box("Drip", "aged", x - 0.086, x + 0.086, -0.035, 0.04, 2.98, 9.92)
-for z in (3.554, 6.895):
+for z in (3.519, 6.866):
     for i in range(330):
-        x = random.uniform(0.06, W - 0.1)
+        x = random.uniform(0.06, 29.52)
         v = z + random.uniform(0.006, 0.24)
         h = random.uniform(0.05, 0.64)
         for j in range(3):
@@ -566,10 +593,10 @@ for x in (1.6, 4.49):
     )
 # Recess below the sign track, downstand and rainwater lip
 for a, d in [(0.1, 3.36), (3.54, 6.82)]:
-    box("Track", "iron", a, d, -0.025, 0.022, 3.704, 3.803)
-    box("Track", "aged", a, d, -0.047, 0.018, 3.54, 3.59)
-    box("Track", "stain", a, d, -0.015, 0.068, 2.89, 2.953)
-    box("Track", "aged", a, d, -0.051, 0.036, 6.24, 6.285)
+    box("Track", "iron", a, d, -0.025, 0.022, 3.694, 3.789)
+    box("Track", "aged", a, d, -0.047, 0.018, 3.406, 3.467)
+    box("Track", "stain", a, d, -0.015, 0.068, 2.83, 2.90)
+    box("Track", "aged", a, d, -0.051, 0.036, 6.218, 6.264)
 for x in [0.32, 3.15, 3.73, 6.63]:
     box("Brackets", "iron", x, x + 0.041, -0.14, 0.04, 3.66, 4.84)
 # The double-faced blade at the junction projects about 1.3 m in view 2.
@@ -595,7 +622,7 @@ for side, x in [(-1, 6.811), (1, 6.919)]:
     box("Projecting sign", "sky", x - 0.02, x + 0.02, -1.23, -0.03, 4.55, 4.62)
 for x in [0.16, 3.34, 3.51, 6.8]:
     b.tube("Hardware", "iron", [(x, -0.11, 4.53), (x, -0.11, 4.79)], 0.015, 6)
-b.tube("Rail", "iron", [(0, -0.11, 4.773), (6.83, -0.11, 4.773)], 0.015, 6)
+b.tube("Rail", "iron", [(0, -0.11, 4.773), (6.83, -0.11, 4.773)], 0.011, 6)
 # Dark reveal below the slab. Blue sign border, white bottom tape.
 for x, r in [(0.19, 3.37), (3.55, 6.77)]:
     box("Returns", "iron", x, r, -0.16, -0.06, 3.767, 3.812)
@@ -608,7 +635,250 @@ for j in range(6):
 box("Ceiling", "dark", 0.12, 6.78, -0.47, 2.28, 2.07, 2.19)
 for a in (0.69, 3.17):
     box("Racks", "iron", a, a + 0.064, -0.1, 1.3, 0.15, 2.09)
+# Shallow gallery lights and the iron balustrade pickets around the open bays.
+b.mat("alloy", 0xB8B7B1, 0.33, 0.61)
+b.mat("lace", 0xD4C7BA)
+b.mat("pane", 0x566071, 0.12, alpha=0.23)
+b.mat("glow", 0xD3E0ED, emit=0.86)
+b.mat("deep", 0x100E19)
+b.mat("tinblue", 0x404B77)
+for j in (5, 6, 7, 8):
+    x, r = posts[j : j + 2]
+    for z in ([4.63, 7.98] if j == 7 else [7.98]):
+        box("Rails", "alloy", x, r, -0.029, 0.009, z, z + 0.032)
+        for a in (x + 0.12, (r + x) / 2, r - 0.12):
+            box("Rails", "aged", a, a + 0.036, -0.03, 0.004, z - 1.085, z + 0.02)
+for z in (4.46, 4.73, 5.02):
+    box("Rails", "iron", 25.98, 29.5, 0.065, 0.092, z, z + 0.019)
+for a in [28.96, 29.43]:
+    b.tube(
+        "Leads",
+        "aged",
+        [(a, 0.01, 5.91), (a - 0.49, -0.28, 4.92), (a - 1.32, -0.46, 4.26)],
+        0.015,
+        6,
+    )
+# Tailor window with drawn-back left drape and a centre sash
+box("Tailor lintel", "beige", 29.72, 33.22, -0.059, 0.29, 6.17, 6.59)
+b.glazing(
+    "Tailor windows",
+    "alloy",
+    "pane",
+    29.73,
+    33.23,
+    4.625,
+    6.191,
+    -0.075,
+    [30.82, 32.21],
+    fw=0.063,
+)
+box("Sash", "milk", 30.82, 32.22, -0.084, -0.009, 5.13, 5.194)
+rect("Curtain shadow", "smoke", 29.73, 33.25, 4.61, 6.22, 0.34)
+for i in range(48):
+
+    def fold(j, z):
+        u = j / 48
+        return (
+            30.16 + 3.12 * u + (z - 4.62) * 0.406 * (1 - u) ** 4,
+            0.135 + 0.08 * (j % 2),
+            z,
+        )
+
+    b.face(
+        "Pleats",
+        "lace",
+        [fold(i, 4.62), fold(i + 1, 4.62), fold(i + 1, 6.19), fold(i, 6.19)],
+    )
+print_board("Window lettering", "paneprint", 30.97, 32.063, 5.43, 5.91, -0.1)
+
+
+# New Badriya beyond the Walkwell pier. Sheared panel rising to the right.
+def slope(x, y, z):
+    return x, y, z + 0.373 * (x - 34.21)
+
+
+b.sign("badriya", "sign_kannan_badriya.png")
+box("Badriya frame", "wood", 34.21, W, -0.24, 0.06, 6.721, 7.691, "f", M=slope)
+b.face(
+    "Badriya",
+    "badriya",
+    [
+        slope(x, -0.243, z)
+        for x, z in [(34.21, 6.72), (W, 6.72), (W, 7.69), (34.21, 7.69)]
+    ],
+    [(0, 0), (1, 0), (1, 1), (0, 1)],
+)
+rect("Upper hall", "dark", 33.35, W, 4.47, 6.34, 1.15)
+for j in range(20):
+    x = 33.44 + j * 0.059
+    box("Pleats", "aged", x, x + 0.058, 0.58 + 0.04 * (j % 2), 0.81, 4.54, 6.22)
+box("Upright", "wood", 37.02, 37.17, 0.18, 0.36, 4.58, 6.34)
+for x in (34.91, 36.78):
+    for z in (2.47, 5.37):
+        box("Lamps", "glow", x, x + 0.83, 0.6, 0.67, z, z + 0.025)
+tin("End shade", 32.77, W, -1.76, 3.27, 3.68, 82, "aged")
+b.tube("Gutter", "alloy", [(33.04, -1.8, 3.212), (W, -1.8, 3.212)], 0.064, 10)
+for x in [33.45, 34.81, 36.59, 37.37]:
+    b.tube("Bands", "iron", [(x, -1.8, 3.212), (x + 0.032, -1.8, 3.212)], 0.071, 8)
+for a, r in [(25.9, 29.55), (29.67, 33.21), (33.39, W)]:
+    box("Shops", "deep", a, r, 2.14, 2.36, 0, 3.5)
+    box("Threshold", "aged", a, r, -0.17, 2.18, 0, 0.11)
+    box("Step", "cement", a, r, -0.52, -0.12, -0.13, 0.006)
+    box("Shade ceiling", "navy", a, r, -1.57, 2.14, 2.94, 3.03)
+    for j in range(5):
+        box("Slats", "iron", a, r, 0.114, 0.168, 2.57 + j * 0.073, 2.63 + j * 0.073)
+    for x in (a + 0.12, r - 0.16):
+        box("Architrave", "iron", x, x + 0.071, 0.08, 1.4, 0.11, 2.66)
+    for k in range(3):
+        x = a + 0.39 + k * 0.73
+        box("Hardware", "glow", x, x + 0.074, 1.16, 1.22, 2.26, 2.301)
+# Shoes in pairs on open racks and cartons at the foot of the doorway
+for a, r in [(26.26, 27.5), (29.78, 30.54), (31.62, 33.11)]:
+    for i in range(6):
+        z = 0.29 + i * 0.327
+        box("Shoe shelves", "smoke", a, r, 0.36, 0.85, z, z + 0.034)
+        for j in range(int((r - a) / 0.32)):
+            x = a + j * 0.32
+            b.prism(
+                "Exhibits",
+                random.choice(["iron", "wood", "cord", "smoke"]),
+                [
+                    (x, z + 0.04),
+                    (x + 0.285, z + 0.04),
+                    (x + 0.28, z + 0.148),
+                    (x + 0.21, z + 0.154),
+                    (x + 0.15, z + 0.104),
+                    (x, z + 0.082),
+                ],
+                0.384,
+                0.67,
+            )
+for j in range(3):
+    for i in range(4):
+        x = 29.61 + j * 0.34
+        z = 0.12 + i * 0.135
+        box(
+            "Packets",
+            random.choice(["brick", "aged", "green", "navy"]),
+            x,
+            x + 0.33,
+            -0.65,
+            -0.26,
+            z,
+            z + 0.128,
+        )
+        rect("Packets", "cement", x + 0.036, x + 0.17, z + 0.03, z + 0.094, -0.655)
+# Fascia conduit, balcony cables, brackets and soot below the upper beam at A.K.
+for i in range(5):
+    x = 6.65 + 0.044 * i
+    b.tube(
+        "Leads",
+        "iron",
+        [
+            (x + 0.19, -0.39, 5.17),
+            (x, -0.29, 4.59),
+            (x + 0.035, -0.29, 3.22),
+            (x - 0.012, -0.43, 2.65),
+        ],
+        0.015,
+        5,
+    )
+for x in (1.73, 4.91):
+    b.ring("Drain", "aged", x, 6.447, 0.084, 0.039, -0.072, 0.04, 15)
+    b.ring("Drain", "iron", x, 6.447, 0, 0.084, -0.108, 0.03, 15)
+for z in [2.867, 6.241]:
+    for x, r in [(0.16, 3.31), (3.57, 6.71)]:
+        box("Weather strip", "aged", x, r, 0.012, 0.054, z, z + 0.04)
+        for j in range(70):
+            a = random.uniform(x, r - 0.04)
+            b.face(
+                "Wear",
+                "aged",
+                [
+                    (a, 0.021, z + 0.03),
+                    (a + 0.028, 0.021, z + 0.022),
+                    (a + 0.022, 0.021, z + random.uniform(0.05, 0.21)),
+                ],
+            )
+# Service wires follow the beam and turn up from the Mumbai parapet.
+for points in [
+    [(0, 5.79), (3.42, 5.84), (6.83, 5.92), (11, 6.01)],
+    [(0, 5.67), (3.5, 5.7), (6.87, 5.79), (11, 5.82)],
+    [(0, 5.06), (3.44, 4.93), (6.84, 4.92), (11, 4.89)],
+    [(0, 4.68), (6.72, 4.62), (9.81, 4.54), (11, 4.55)],
+    [
+        (6.61, 4.56),
+        (7.13, 4.02),
+        (8.12, 3.71),
+        (9.27, 3.63),
+        (9.96, 4.04),
+        (10.38, 5.75),
+        (10.65, 6.34),
+    ],
+    [(6.6, 4.18), (7.18, 3.65), (8, 3.52), (8.4, 3.72), (9.34, 4.45), (9.77, 5.06)],
+    [
+        (6.79, 3.61),
+        (7.14, 3.56),
+        (8.05, 3.64),
+        (9.34, 4.45),
+        (9.85, 4.69),
+        (10.3, 5.16),
+        (10.72, 6.36),
+    ],
+    [(6.6, 4.55), (7.27, 4.49), (10.26, 3.47), (10.53, 4.16), (10.67, 5.63)],
+    [(3.45, 4.94), (4.12, 4.46), (5.25, 3.55), (6.6, 2.73)],
+]:
+    y = -0.32 if points[0][0] == 0 else -0.46
+    b.tube("Leads", "iron", [(x, y, z) for x, z in points], 0.009, 5)
+
+# Leads fastened at the gallery posts, including the low wire over the curtains.
+for path in [
+    [(22.64, 6.35), (26.1, 6.59), (29.79, 6.91), (33.46, 7.42), (37.7, 7.62)],
+    [(25.9, 6.69), (29.76, 7.04), (33.31, 7.23), (37.7, 7.85)],
+    [(26.18, 4.68), (29.6, 5.29), (33.31, 6.09), (37.57, 6.72)],
+    [(33.66, 3.68), (33.4, 6.1), (33.22, 8.21)],
+]:
+    b.tube("Leads", "iron", [(x, -0.31, z) for x, z in path], 0.012, 6)
+# One flat silhouette in place of the pleats at long range.
+b.to = "far"
+b.face(
+    "Distant drape",
+    "lace",
+    [(30.16, 0.19, 4.62), (33.24, 0.19, 4.62), (33.24, 0.19, 6.19), (30.8, 0.19, 6.19)],
+)
+rect("Distant drape", "aged", 33.44, 34.61, 4.54, 6.22, 0.6)
+b.to = "both"
+# The two end awnings have separate pitches and patchy oxidation on the high side.
+for i in range(104):
+    x = random.uniform(26.22, 28.85)
+    y = random.uniform(-1.4, -0.12)
+    z = 3.813 + y * 0.289 + 0.043
+    b.face(
+        "Wear",
+        random.choice(["aged", "cement", "stain"]),
+        [(x, y, z), (x + 0.041, y, z), (x + 0.016, y + 0.124, z + 0.037)],
+    )
+for x in (33.47, 35.78, 37.16):
+    b.tube("Hardware", "iron", [(x, -1.25, 3.08), (x, -1.25, 2.81)], 0.015, 6)
+    b.tube("Hardware", "aged", [(x, -1.25, 2.81), (x, -1.25, 2.74)], 0.061, 8)
 box("Forecourt", "paving", -2, W + 2, -4, 0, -0.14, 0)
 b.context.add("Forecourt")
-b.far = {c for c, _ in b.low} - {"Forecourt", "Stock", "Wear", "Hardware", "Folds"}
+b.far = {c for c, _ in b.low} - {
+    "Forecourt",
+    "Stock",
+    "Wear",
+    "Hardware",
+    "Folds",
+    "Pleats",
+    "Leads",
+    "Exhibits",
+    "Packets",
+    "Tool labels",
+    "Rolling slats",
+    "Bands",
+    "Brackets",
+    "Weather strip",
+    "Slats",
+    "Drain",
+}
 b.finish(0)

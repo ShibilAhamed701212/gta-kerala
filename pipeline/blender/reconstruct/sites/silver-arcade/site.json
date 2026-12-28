@@ -1,0 +1,19 @@
+{
+ "title": "Silver Arcade, south-west wing: Kerala Bank, Malabar Lottery, Kamaliya Agencies, Bismillah Dress Land, Global Shoes / Silver Arcade, north-east wing: TOTAL Malabar Info-Com, Malabar Associates, Design Ad, Global Cards and Badges, You Me",
+ "records": [
+  "roof:6245"
+ ],
+ "photos": [
+  "silver-1",
+  "silver-2",
+  "silver-5",
+  "silver-7",
+  "silver-8",
+  "silver-9",
+  "silver-6",
+  "silver-3",
+  "silver-4",
+  "silver-10"
+ ],
+ "note": "Three-storey arcade. silver-1 is its short end facing MG Road (Kerala Bank board, Lottery and Malabar Lottery counters; the TOTAL painted wall at the left is next door). silver-9, 8, 7 and 5 run left to right along the long side that faces the courtyard: Kamaliya Agencies, Bismillah Dress Land, Global Shoes. silver-2 shows the storeys above those shops: windows, balcony with patterned railings, Santhwanam board, ribbed sheet eaves. MG Road is at the left end of that long side. Put x along the courtyard side, model the road end too, and solve the overlapping photos together. The festival light strings are temporary: leave them out. Real shop positions are in the OpenStreetMap extract: use them to check the order. Faces the other wing across the courtyard (their signs are reflected in its glass). Left to right: pipe store, TOTAL, Goldmedal and Malabar Associates, with Design Ad, Global Cards and You Me on the floor above, then an open top storey under deep sheet eaves with water-stained concrete. No matching record in the footprint file, so take the scale from door heights and say so. OpenStreetMap points: TOTAL 12.5002259,74.9886642; Malabar Associates 12.5002487,74.9886976; Global Cards 12.500267,74.9887218; You Me 12.5002811,74.988739. The striped cloth awning is part of the shop; the water tank lorry is not."
+}

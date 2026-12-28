@@ -1,0 +1,1018 @@
+{
+ "building": "Silver Arcade, south-west wing: Kerala Bank, Malabar Lottery, Kamaliya Agencies, Bismillah Dress Land, Global Shoes / Silver Arcade, north-east wing: TOTAL Malabar Info-Com, Malabar Associates, Design Ad, Global Cards and Badges, You Me",
+ "limits": {
+  "landmark_px": 8.0,
+  "element_iou_mean": 0.8,
+  "element_iou_min": 0.6,
+  "edge_gain": 1.25,
+  "colour_de": 15.0,
+  "skyline_px": 8.0,
+  "colour_de_worst": 30.0,
+  "detail_min": 0.25
+ },
+ "photos": {
+  "silver-8": {
+   "measures": {
+    "landmark_px": 2.84,
+    "element_iou_mean": 0.947,
+    "element_iou_min": 0.932,
+    "edge_match": 0.333,
+    "edge_match_when_slid": 0.284,
+    "edge_gain": 1.17,
+    "colour_de": 10.1,
+    "skyline_px": null,
+    "colour_de_worst": 21.9,
+    "detail_min": 0.66,
+    "edge_gain_original_check": 1.09
+   },
+   "passed": {
+    "landmark_px": true,
+    "element_iou_mean": true,
+    "element_iou_min": true,
+    "edge_gain": false,
+    "colour_de": true,
+    "skyline_px": true,
+    "colour_de_worst": true,
+    "detail_min": true
+   },
+   "elements": {
+    "Kamaliya": {
+     "photo": [
+      0,
+      220,
+      433,
+      347
+     ],
+     "model": [
+      0,
+      218,
+      432,
+      354
+     ],
+     "iou": 0.937,
+     "width_ratio": 0.999,
+     "height_ratio": 1.067
+    },
+    "Gem": {
+     "photo": [
+      521,
+      177,
+      1211,
+      331
+     ],
+     "model": [
+      523,
+      180,
+      1211,
+      332
+     ],
+     "iou": 0.97,
+     "width_ratio": 0.997,
+     "height_ratio": 0.99
+    },
+    "Pans": {
+     "photo": [
+      433,
+      215,
+      523,
+      333
+     ],
+     "model": [
+      431,
+      214,
+      525,
+      336
+     ],
+     "iou": 0.932,
+     "width_ratio": 1.04,
+     "height_ratio": 1.032
+    },
+    "Sash": {
+     "photo": [
+      405,
+      0,
+      747,
+      152
+     ],
+     "model": [
+      404,
+      0,
+      748,
+      159
+     ],
+     "iou": 0.95,
+     "width_ratio": 1.005,
+     "height_ratio": 1.048
+    }
+   },
+   "held_out_px": null,
+   "colour_by_element": {
+    "Kamaliya": 11.5,
+    "Gem": 21.9,
+    "Pans": 8.7,
+    "Sash": 5.6
+   }
+  },
+  "silver-9": {
+   "measures": {
+    "landmark_px": 4.52,
+    "element_iou_mean": 0.948,
+    "element_iou_min": 0.924,
+    "edge_match": 0.354,
+    "edge_match_when_slid": 0.339,
+    "edge_gain": 1.04,
+    "colour_de": 4.2,
+    "skyline_px": null,
+    "colour_de_worst": 30.7,
+    "detail_min": 0.72,
+    "edge_gain_original_check": 1.01
+   },
+   "passed": {
+    "landmark_px": true,
+    "element_iou_mean": true,
+    "element_iou_min": true,
+    "edge_gain": false,
+    "colour_de": true,
+    "skyline_px": true,
+    "colour_de_worst": false,
+    "detail_min": true
+   },
+   "elements": {
+    "Kamaliya": {
+     "photo": [
+      0,
+      0,
+      1020,
+      173
+     ],
+     "model": [
+      0,
+      0,
+      1015,
+      161
+     ],
+     "iou": 0.924,
+     "width_ratio": 0.995,
+     "height_ratio": 0.928
+    },
+    "Pans": {
+     "photo": [
+      1019,
+      0,
+      1180,
+      163
+     ],
+     "model": [
+      1013,
+      0,
+      1184,
+      163
+     ],
+     "iou": 0.939,
+     "width_ratio": 1.063,
+     "height_ratio": 0.998
+    },
+    "Rack": {
+     "photo": [
+      372,
+      255,
+      868,
+      697
+     ],
+     "model": [
+      372,
+      257,
+      866,
+      693
+     ],
+     "iou": 0.982,
+     "width_ratio": 0.996,
+     "height_ratio": 0.986
+    }
+   },
+   "held_out_px": null,
+   "colour_by_element": {
+    "Kamaliya": 4.2,
+    "Pans": 3.3,
+    "Rack": 30.7
+   }
+  },
+  "silver-7": {
+   "measures": {
+    "landmark_px": 4.15,
+    "element_iou_mean": 0.972,
+    "element_iou_min": 0.959,
+    "edge_match": 0.435,
+    "edge_match_when_slid": 0.36,
+    "edge_gain": 1.21,
+    "colour_de": 3.2,
+    "skyline_px": null,
+    "colour_de_worst": 12.3,
+    "detail_min": 0.6,
+    "edge_gain_original_check": 1.12
+   },
+   "passed": {
+    "landmark_px": true,
+    "element_iou_mean": true,
+    "element_iou_min": true,
+    "edge_gain": false,
+    "colour_de": true,
+    "skyline_px": true,
+    "colour_de_worst": true,
+    "detail_min": true
+   },
+   "elements": {
+    "Bismillah": {
+     "photo": [
+      384,
+      43,
+      896,
+      229
+     ],
+     "model": [
+      383,
+      46,
+      896,
+      225
+     ],
+     "iou": 0.959,
+     "width_ratio": 1.002,
+     "height_ratio": 0.961
+    },
+    "Door": {
+     "photo": [
+      415,
+      393,
+      848,
+      745
+     ],
+     "model": [
+      417,
+      402,
+      846,
+      746
+     ],
+     "iou": 0.965,
+     "width_ratio": 0.993,
+     "height_ratio": 0.978
+    },
+    "Gem": {
+     "photo": [
+      0,
+      29,
+      383,
+      219
+     ],
+     "model": [
+      0,
+      28,
+      383,
+      219
+     ],
+     "iou": 0.992,
+     "width_ratio": 1.0,
+     "height_ratio": 1.006
+    }
+   },
+   "held_out_px": null,
+   "colour_by_element": {
+    "Bismillah": 0.6,
+    "Door": 12.3,
+    "Gem": 3.2
+   }
+  },
+  "silver-5": {
+   "measures": {
+    "landmark_px": 3.42,
+    "element_iou_mean": 0.926,
+    "element_iou_min": 0.855,
+    "edge_match": 0.291,
+    "edge_match_when_slid": 0.214,
+    "edge_gain": 1.36,
+    "colour_de": 4.9,
+    "skyline_px": null,
+    "colour_de_worst": 6.4,
+    "detail_min": 0.81,
+    "edge_gain_original_check": 1.09
+   },
+   "passed": {
+    "landmark_px": true,
+    "element_iou_mean": true,
+    "element_iou_min": true,
+    "edge_gain": true,
+    "colour_de": true,
+    "skyline_px": true,
+    "colour_de_worst": true,
+    "detail_min": true
+   },
+   "elements": {
+    "Shoes": {
+     "photo": [
+      175,
+      0,
+      765,
+      259
+     ],
+     "model": [
+      175,
+      0,
+      763,
+      261
+     ],
+     "iou": 0.987,
+     "width_ratio": 0.996,
+     "height_ratio": 1.009
+    },
+    "Shutter": {
+     "photo": [
+      428,
+      296,
+      887,
+      511
+     ],
+     "model": [
+      430,
+      301,
+      883,
+      505
+     ],
+     "iou": 0.935,
+     "width_ratio": 0.989,
+     "height_ratio": 0.946
+    },
+    "Transom": {
+     "photo": [
+      0,
+      336,
+      389,
+      517
+     ],
+     "model": [
+      0,
+      308,
+      389,
+      515
+     ],
+     "iou": 0.855,
+     "width_ratio": 0.999,
+     "height_ratio": 1.144
+    }
+   },
+   "held_out_px": null,
+   "colour_by_element": {
+    "Shoes": 6.4,
+    "Shutter": 4.9,
+    "Transom": 3.3
+   }
+  },
+  "silver-2": {
+   "measures": {
+    "landmark_px": 4.94,
+    "element_iou_mean": 0.921,
+    "element_iou_min": 0.85,
+    "edge_match": 0.494,
+    "edge_match_when_slid": 0.41,
+    "edge_gain": 1.21,
+    "colour_de": 13.7,
+    "skyline_px": null,
+    "colour_de_worst": 25.3,
+    "detail_min": 0.92,
+    "edge_gain_original_check": 1.08
+   },
+   "passed": {
+    "landmark_px": true,
+    "element_iou_mean": true,
+    "element_iou_min": true,
+    "edge_gain": false,
+    "colour_de": true,
+    "skyline_px": true,
+    "colour_de_worst": true,
+    "detail_min": true
+   },
+   "elements": {
+    "Gem": {
+     "photo": [
+      0,
+      656,
+      597,
+      795
+     ],
+     "model": [
+      0,
+      656,
+      602,
+      791
+     ],
+     "iou": 0.957,
+     "width_ratio": 1.008,
+     "height_ratio": 0.965
+    },
+    "Bismillah": {
+     "photo": [
+      591,
+      675,
+      952,
+      809
+     ],
+     "model": [
+      597,
+      675,
+      955,
+      805
+     ],
+     "iou": 0.946,
+     "width_ratio": 0.993,
+     "height_ratio": 0.969
+    },
+    "Santhwanam": {
+     "photo": [
+      373,
+      271,
+      873,
+      313
+     ],
+     "model": [
+      373,
+      275,
+      872,
+      311
+     ],
+     "iou": 0.85,
+     "width_ratio": 0.999,
+     "height_ratio": 0.853
+    },
+    "General": {
+     "photo": [
+      100,
+      372,
+      312,
+      439
+     ],
+     "model": [
+      102,
+      372,
+      310,
+      434
+     ],
+     "iou": 0.909,
+     "width_ratio": 0.978,
+     "height_ratio": 0.929
+    },
+    "Gallery": {
+     "photo": [
+      613,
+      449,
+      928,
+      627
+     ],
+     "model": [
+      607,
+      453,
+      923,
+      628
+     ],
+     "iou": 0.942,
+     "width_ratio": 1.005,
+     "height_ratio": 0.985
+    }
+   },
+   "held_out_px": null,
+   "colour_by_element": {
+    "Gem": 13.7,
+    "Bismillah": 10.3,
+    "Santhwanam": 25.3,
+    "General": 21.3,
+    "Gallery": 2.9
+   }
+  },
+  "silver-1": {
+   "measures": {
+    "landmark_px": 6.58,
+    "element_iou_mean": 0.944,
+    "element_iou_min": 0.898,
+    "edge_match": 0.429,
+    "edge_match_when_slid": 0.337,
+    "edge_gain": 1.27,
+    "colour_de": 10.3,
+    "skyline_px": null,
+    "colour_de_worst": 16.1,
+    "detail_min": 0.83,
+    "edge_gain_original_check": 1.16
+   },
+   "passed": {
+    "landmark_px": true,
+    "element_iou_mean": true,
+    "element_iou_min": true,
+    "edge_gain": true,
+    "colour_de": true,
+    "skyline_px": true,
+    "colour_de_worst": true,
+    "detail_min": true
+   },
+   "elements": {
+    "Lottery": {
+     "photo": [
+      117,
+      264,
+      584,
+      432
+     ],
+     "model": [
+      132,
+      257,
+      586,
+      428
+     ],
+     "iou": 0.91,
+     "width_ratio": 0.972,
+     "height_ratio": 1.018
+    },
+    "Malabar": {
+     "photo": [
+      607,
+      245,
+      1060,
+      433
+     ],
+     "model": [
+      605,
+      241,
+      1059,
+      432
+     ],
+     "iou": 0.966,
+     "width_ratio": 1.004,
+     "height_ratio": 1.017
+    },
+    "Bank": {
+     "photo": [
+      161,
+      15,
+      1211,
+      221
+     ],
+     "model": [
+      155,
+      0,
+      1211,
+      215
+     ],
+     "iou": 0.898,
+     "width_ratio": 1.006,
+     "height_ratio": 1.042
+    },
+    "LeftSlats": {
+     "photo": [
+      332,
+      444,
+      621,
+      557
+     ],
+     "model": [
+      328,
+      444,
+      621,
+      557
+     ],
+     "iou": 0.982,
+     "width_ratio": 1.012,
+     "height_ratio": 0.997
+    },
+    "RightSlats": {
+     "photo": [
+      632,
+      441,
+      931,
+      559
+     ],
+     "model": [
+      635,
+      441,
+      924,
+      559
+     ],
+     "iou": 0.964,
+     "width_ratio": 0.966,
+     "height_ratio": 1.001
+    }
+   },
+   "held_out_px": null,
+   "colour_by_element": {
+    "Lottery": 12.9,
+    "Malabar": 2.2,
+    "Bank": 16.1,
+    "LeftSlats": 8.0,
+    "RightSlats": 10.3
+   }
+  },
+  "silver-6": {
+   "measures": {
+    "landmark_px": 2.53,
+    "element_iou_mean": 0.919,
+    "element_iou_min": 0.806,
+    "edge_match": 0.39,
+    "edge_match_when_slid": 0.318,
+    "edge_gain": 1.23,
+    "colour_de": 15.3,
+    "skyline_px": null,
+    "colour_de_worst": 16.9,
+    "detail_min": 0.47,
+    "edge_gain_original_check": 1.09
+   },
+   "passed": {
+    "landmark_px": true,
+    "element_iou_mean": true,
+    "element_iou_min": true,
+    "edge_gain": false,
+    "colour_de": false,
+    "skyline_px": true,
+    "colour_de_worst": true,
+    "detail_min": true
+   },
+   "elements": {
+    "Total": {
+     "photo": [
+      185,
+      13,
+      952,
+      207
+     ],
+     "model": [
+      184,
+      13,
+      950,
+      253
+     ],
+     "iou": 0.806,
+     "width_ratio": 0.999,
+     "height_ratio": 1.235
+    },
+    "Tools": {
+     "photo": [
+      335,
+      261,
+      853,
+      776
+     ],
+     "model": [
+      334,
+      261,
+      852,
+      776
+     ],
+     "iou": 0.995,
+     "width_ratio": 1.0,
+     "height_ratio": 1.0
+    },
+    "Stand": {
+     "photo": [
+      180,
+      569,
+      419,
+      861
+     ],
+     "model": [
+      185,
+      572,
+      416,
+      861
+     ],
+     "iou": 0.956,
+     "width_ratio": 0.967,
+     "height_ratio": 0.989
+    }
+   },
+   "held_out_px": null,
+   "colour_by_element": {
+    "Total": 16.9,
+    "Tools": 1.3,
+    "Stand": 15.3
+   }
+  },
+  "silver-3": {
+   "measures": {
+    "landmark_px": 6.58,
+    "element_iou_mean": 0.872,
+    "element_iou_min": 0.775,
+    "edge_match": 0.489,
+    "edge_match_when_slid": 0.451,
+    "edge_gain": 1.09,
+    "colour_de": 9.1,
+    "skyline_px": null,
+    "colour_de_worst": 13.0,
+    "detail_min": 0.87,
+    "edge_gain_original_check": 1.03
+   },
+   "passed": {
+    "landmark_px": true,
+    "element_iou_mean": true,
+    "element_iou_min": true,
+    "edge_gain": false,
+    "colour_de": true,
+    "skyline_px": true,
+    "colour_de_worst": true,
+    "detail_min": true
+   },
+   "elements": {
+    "Total": {
+     "photo": [
+      0,
+      645,
+      312,
+      828
+     ],
+     "model": [
+      0,
+      647,
+      320,
+      873
+     ],
+     "iou": 0.775,
+     "width_ratio": 1.025,
+     "height_ratio": 1.237
+    },
+    "Design": {
+     "photo": [
+      352,
+      211,
+      775,
+      333
+     ],
+     "model": [
+      353,
+      214,
+      779,
+      331
+     ],
+     "iou": 0.948,
+     "width_ratio": 1.007,
+     "height_ratio": 0.959
+    },
+    "Cards": {
+     "photo": [
+      768,
+      243,
+      1153,
+      341
+     ],
+     "model": [
+      763,
+      237,
+      1161,
+      346
+     ],
+     "iou": 0.876,
+     "width_ratio": 1.032,
+     "height_ratio": 1.106
+    },
+    "Ideas": {
+     "photo": [
+      360,
+      593,
+      620,
+      785
+     ],
+     "model": [
+      362,
+      604,
+      611,
+      788
+     ],
+     "iou": 0.891,
+     "width_ratio": 0.957,
+     "height_ratio": 0.961
+    }
+   },
+   "held_out_px": null,
+   "colour_by_element": {
+    "Total": 12.1,
+    "Design": 6.2,
+    "Cards": 13.0,
+    "Ideas": 3.1
+   }
+  },
+  "silver-4": {
+   "measures": {
+    "landmark_px": 5.01,
+    "element_iou_mean": 0.912,
+    "element_iou_min": 0.78,
+    "edge_match": 0.331,
+    "edge_match_when_slid": 0.276,
+    "edge_gain": 1.2,
+    "colour_de": 8.9,
+    "skyline_px": null,
+    "colour_de_worst": 22.2,
+    "detail_min": 0.98,
+    "edge_gain_original_check": 1.13
+   },
+   "passed": {
+    "landmark_px": true,
+    "element_iou_mean": true,
+    "element_iou_min": true,
+    "edge_gain": false,
+    "colour_de": true,
+    "skyline_px": true,
+    "colour_de_worst": true,
+    "detail_min": true
+   },
+   "elements": {
+    "Design": {
+     "photo": [
+      0,
+      308,
+      355,
+      420
+     ],
+     "model": [
+      16,
+      323,
+      361,
+      416
+     ],
+     "iou": 0.78,
+     "width_ratio": 0.972,
+     "height_ratio": 0.829
+    },
+    "Cards": {
+     "photo": [
+      360,
+      337,
+      679,
+      429
+     ],
+     "model": [
+      355,
+      338,
+      679,
+      427
+     ],
+     "iou": 0.951,
+     "width_ratio": 1.014,
+     "height_ratio": 0.964
+    },
+    "YouMe": {
+     "photo": [
+      673,
+      365,
+      979,
+      484
+     ],
+     "model": [
+      672,
+      363,
+      975,
+      485
+     ],
+     "iou": 0.955,
+     "width_ratio": 0.988,
+     "height_ratio": 1.029
+    },
+    "Goldmedal": {
+     "photo": [
+      228,
+      643,
+      531,
+      736
+     ],
+     "model": [
+      228,
+      643,
+      530,
+      741
+     ],
+     "iou": 0.948,
+     "width_ratio": 0.998,
+     "height_ratio": 1.051
+    },
+    "Associates": {
+     "photo": [
+      531,
+      640,
+      1211,
+      741
+     ],
+     "model": [
+      529,
+      643,
+      1211,
+      737
+     ],
+     "iou": 0.925,
+     "width_ratio": 1.004,
+     "height_ratio": 0.928
+    }
+   },
+   "held_out_px": null,
+   "colour_by_element": {
+    "Design": 1.1,
+    "Cards": 9.5,
+    "YouMe": 7.1,
+    "Goldmedal": 22.2,
+    "Associates": 8.9
+   }
+  },
+  "silver-10": {
+   "measures": {
+    "landmark_px": 7.39,
+    "element_iou_mean": 0.932,
+    "element_iou_min": 0.885,
+    "edge_match": 0.286,
+    "edge_match_when_slid": 0.261,
+    "edge_gain": 1.1,
+    "colour_de": 10.1,
+    "skyline_px": null,
+    "colour_de_worst": 16.4,
+    "detail_min": 0.58,
+    "edge_gain_original_check": 1.08
+   },
+   "passed": {
+    "landmark_px": true,
+    "element_iou_mean": true,
+    "element_iou_min": true,
+    "edge_gain": false,
+    "colour_de": true,
+    "skyline_px": true,
+    "colour_de_worst": true,
+    "detail_min": true
+   },
+   "elements": {
+    "Associates": {
+     "photo": [
+      0,
+      152,
+      1188,
+      329
+     ],
+     "model": [
+      0,
+      131,
+      1187,
+      327
+     ],
+     "iou": 0.885,
+     "width_ratio": 1.0,
+     "height_ratio": 1.106
+    },
+    "Sage": {
+     "photo": [
+      207,
+      0,
+      576,
+      185
+     ],
+     "model": [
+      212,
+      0,
+      559,
+      181
+     ],
+     "iou": 0.918,
+     "width_ratio": 0.94,
+     "height_ratio": 0.976
+    },
+    "Aqua": {
+     "photo": [
+      584,
+      0,
+      944,
+      195
+     ],
+     "model": [
+      582,
+      0,
+      947,
+      203
+     ],
+     "iou": 0.948,
+     "width_ratio": 1.014,
+     "height_ratio": 1.041
+    },
+    "ShopGlass": {
+     "photo": [
+      196,
+      316,
+      555,
+      675
+     ],
+     "model": [
+      194,
+      311,
+      554,
+      676
+     ],
+     "iou": 0.976,
+     "width_ratio": 1.002,
+     "height_ratio": 1.016
+    }
+   },
+   "held_out_px": null,
+   "colour_by_element": {
+    "Associates": 16.4,
+    "Sage": 11.5,
+    "Aqua": 8.0,
+    "ShopGlass": 8.6
+   }
+  }
+ },
+ "measured_pass": false
+}

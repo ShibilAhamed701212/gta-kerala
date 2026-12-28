@@ -1,0 +1,437 @@
+{
+ "silver-8": {
+  "mask": [
+   [
+    0,
+    587,
+    125,
+    908
+   ]
+  ],
+  "elements": {
+   "Kamaliya": [
+    "Kamaliya",
+    null,
+    0,
+    220,
+    433,
+    347
+   ],
+   "Gem": [
+    "Gem",
+    null,
+    521,
+    177,
+    1211,
+    331
+   ],
+   "Pans": [
+    "Pans",
+    null,
+    433,
+    215,
+    523,
+    333
+   ],
+   "Sash": [
+    "Sash",
+    null,
+    405,
+    0,
+    747,
+    152
+   ]
+  }
+ },
+ "silver-9": {
+  "mask": [
+   [
+    0,
+    197,
+    144,
+    815
+   ]
+  ],
+  "elements": {
+   "Kamaliya": [
+    "Kamaliya",
+    null,
+    0,
+    0,
+    1020,
+    173
+   ],
+   "Pans": [
+    "Pans",
+    null,
+    1019,
+    0,
+    1180,
+    163
+   ],
+   "Rack": [
+    "Rack",
+    null,
+    372,
+    255,
+    868,
+    697
+   ]
+  }
+ },
+ "silver-7": {
+  "mask": [
+   [
+    864,
+    753,
+    1211,
+    908
+   ],
+   [
+    1161,
+    643,
+    1211,
+    757
+   ]
+  ],
+  "elements": {
+   "Bismillah": [
+    "Bismillah",
+    null,
+    384,
+    43,
+    896,
+    229
+   ],
+   "Door": [
+    "Door",
+    null,
+    415,
+    393,
+    848,
+    745
+   ],
+   "Gem": [
+    "Gem",
+    null,
+    0,
+    29,
+    383,
+    219
+   ]
+  }
+ },
+ "silver-5": {
+  "mask": [
+   [
+    957,
+    27,
+    1211,
+    908
+   ]
+  ],
+  "elements": {
+   "Shoes": [
+    "Shoes",
+    null,
+    175,
+    0,
+    765,
+    259
+   ],
+   "Shutter": [
+    "Shutter",
+    null,
+    428,
+    296,
+    887,
+    511
+   ],
+   "Transom": [
+    "Transom",
+    null,
+    0,
+    336,
+    389,
+    517
+   ]
+  }
+ },
+ "silver-2": {
+  "mask": [],
+  "elements": {
+   "Gem": [
+    "Gem",
+    null,
+    0,
+    656,
+    597,
+    795
+   ],
+   "Bismillah": [
+    "Bismillah",
+    null,
+    591,
+    675,
+    952,
+    809
+   ],
+   "Santhwanam": [
+    "Santhwanam",
+    null,
+    373,
+    271,
+    873,
+    313
+   ],
+   "General": [
+    "General",
+    null,
+    100,
+    372,
+    312,
+    439
+   ],
+   "Gallery": [
+    "Gallery",
+    null,
+    613,
+    449,
+    928,
+    627
+   ]
+  }
+ },
+ "silver-1": {
+  "mask": [
+   [
+    181,
+    737,
+    473,
+    908
+   ],
+   [
+    635,
+    645,
+    839,
+    867
+   ],
+   [
+    687,
+    800,
+    1079,
+    908
+   ],
+   [
+    0,
+    0,
+    124,
+    908
+   ]
+  ],
+  "elements": {
+   "Lottery": [
+    "Lottery",
+    null,
+    117,
+    264,
+    584,
+    432
+   ],
+   "Malabar": [
+    "Malabar",
+    null,
+    607,
+    245,
+    1060,
+    433
+   ],
+   "Bank": [
+    "Bank",
+    null,
+    161,
+    15,
+    1211,
+    221
+   ],
+   "LeftSlats": [
+    "LeftSlats",
+    null,
+    332,
+    444,
+    621,
+    557
+   ],
+   "RightSlats": [
+    "RightSlats",
+    null,
+    632,
+    441,
+    931,
+    559
+   ]
+  }
+ },
+ "silver-6": {
+  "mask": [],
+  "elements": {
+   "Total": [
+    "Total",
+    null,
+    185,
+    13,
+    952,
+    207
+   ],
+   "Tools": [
+    "Tools",
+    null,
+    335,
+    261,
+    853,
+    776
+   ],
+   "Stand": [
+    "Stand",
+    null,
+    180,
+    569,
+    419,
+    861
+   ]
+  }
+ },
+ "silver-3": {
+  "mask": [],
+  "elements": {
+   "Total": [
+    "Total",
+    null,
+    0,
+    645,
+    312,
+    828
+   ],
+   "Design": [
+    "Design",
+    null,
+    352,
+    211,
+    775,
+    333
+   ],
+   "Cards": [
+    "Cards",
+    null,
+    768,
+    243,
+    1153,
+    341
+   ],
+   "Ideas": [
+    "Ideas",
+    null,
+    360,
+    593,
+    620,
+    785
+   ]
+  }
+ },
+ "silver-4": {
+  "mask": [
+   [
+    547,
+    809,
+    751,
+    908
+   ]
+  ],
+  "elements": {
+   "Design": [
+    "Design",
+    null,
+    0,
+    308,
+    355,
+    420
+   ],
+   "Cards": [
+    "Cards",
+    null,
+    360,
+    337,
+    679,
+    429
+   ],
+   "YouMe": [
+    "YouMe",
+    null,
+    673,
+    365,
+    979,
+    484
+   ],
+   "Goldmedal": [
+    "Goldmedal",
+    null,
+    228,
+    643,
+    531,
+    736
+   ],
+   "Associates": [
+    "Associates",
+    null,
+    531,
+    640,
+    1211,
+    741
+   ]
+  }
+ },
+ "silver-10": {
+  "mask": [
+   [
+    0,
+    472,
+    416,
+    872
+   ]
+  ],
+  "elements": {
+   "Associates": [
+    "Associates",
+    null,
+    0,
+    152,
+    1188,
+    329
+   ],
+   "Sage": [
+    "Sage",
+    null,
+    207,
+    0,
+    576,
+    185
+   ],
+   "Aqua": [
+    "Aqua",
+    null,
+    584,
+    0,
+    944,
+    195
+   ],
+   "ShopGlass": [
+    "ShopGlass",
+    null,
+    196,
+    316,
+    555,
+    675
+   ]
+  }
+ }
+}

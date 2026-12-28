@@ -1,0 +1,292 @@
+{
+ "building": "Reflex, Golden Trading Company and Powrnami",
+ "limits": {
+  "landmark_px": 8.0,
+  "element_iou_mean": 0.8,
+  "element_iou_min": 0.6,
+  "edge_gain": 1.25,
+  "colour_de": 15.0,
+  "skyline_px": 8.0,
+  "colour_de_worst": 30.0,
+  "detail_min": 0.25
+ },
+ "photos": {
+  "reflex-1": {
+   "measures": {
+    "landmark_px": 5.62,
+    "element_iou_mean": 0.891,
+    "element_iou_min": 0.617,
+    "edge_match": 0.339,
+    "edge_match_when_slid": 0.253,
+    "edge_gain": 1.34,
+    "colour_de": 6.6,
+    "skyline_px": null,
+    "colour_de_worst": 20.8,
+    "detail_min": 0.78,
+    "edge_gain_original_check": 1.15
+   },
+   "passed": {
+    "landmark_px": true,
+    "element_iou_mean": true,
+    "element_iou_min": true,
+    "edge_gain": true,
+    "colour_de": true,
+    "skyline_px": true,
+    "colour_de_worst": true,
+    "detail_min": true
+   },
+   "elements": {
+    "Reflex board": {
+     "photo": [
+      0,
+      262,
+      761,
+      427
+     ],
+     "model": [
+      0,
+      250,
+      754,
+      426
+     ],
+     "iou": 0.919,
+     "width_ratio": 0.991,
+     "height_ratio": 1.067
+    },
+    "Golden board": {
+     "photo": [
+      840,
+      177,
+      1165,
+      390
+     ],
+     "model": [
+      839,
+      180,
+      1163,
+      387
+     ],
+     "iou": 0.965,
+     "width_ratio": 0.997,
+     "height_ratio": 0.972
+    },
+    "Product banner": {
+     "photo": [
+      656,
+      428,
+      920,
+      499
+     ],
+     "model": [
+      657,
+      425,
+      918,
+      499
+     ],
+     "iou": 0.943,
+     "width_ratio": 0.987,
+     "height_ratio": 1.039
+    },
+    "Aluminium front": {
+     "photo": [
+      651,
+      522,
+      877,
+      732
+     ],
+     "model": [
+      647,
+      523,
+      879,
+      734
+     ],
+     "iou": 0.957,
+     "width_ratio": 1.029,
+     "height_ratio": 1.006
+    },
+    "Glass counter": {
+     "photo": [
+      350,
+      638,
+      583,
+      745
+     ],
+     "model": [
+      343,
+      635,
+      587,
+      749
+     ],
+     "iou": 0.902,
+     "width_ratio": 1.047,
+     "height_ratio": 1.059
+    },
+    "Yellow post": {
+     "photo": [
+      305,
+      448,
+      350,
+      748
+     ],
+     "model": [
+      304,
+      441,
+      351,
+      747
+     ],
+     "iou": 0.937,
+     "width_ratio": 1.04,
+     "height_ratio": 1.018
+    },
+    "Grass on the roof": {
+     "photo": [
+      0,
+      126,
+      757,
+      268
+     ],
+     "model": [
+      35,
+      78,
+      769,
+      297
+     ],
+     "iou": 0.617,
+     "width_ratio": 0.97,
+     "height_ratio": 1.546
+    }
+   },
+   "held_out_px": null,
+   "colour_by_element": {
+    "Reflex board": 6.0,
+    "Golden board": 6.2,
+    "Product banner": 6.6,
+    "Aluminium front": 7.4,
+    "Glass counter": 4.2,
+    "Yellow post": 20.8,
+    "Grass on the roof": 12.8
+   }
+  },
+  "reflex-2": {
+   "measures": {
+    "landmark_px": 3.98,
+    "element_iou_mean": 0.917,
+    "element_iou_min": 0.828,
+    "edge_match": 0.356,
+    "edge_match_when_slid": 0.284,
+    "edge_gain": 1.25,
+    "colour_de": 5.8,
+    "skyline_px": null,
+    "colour_de_worst": 9.8,
+    "detail_min": 0.84,
+    "edge_gain_original_check": 1.13
+   },
+   "passed": {
+    "landmark_px": true,
+    "element_iou_mean": true,
+    "element_iou_min": true,
+    "edge_gain": true,
+    "colour_de": true,
+    "skyline_px": true,
+    "colour_de_worst": true,
+    "detail_min": true
+   },
+   "elements": {
+    "Golden board": {
+     "photo": [
+      295,
+      283,
+      785,
+      531
+     ],
+     "model": [
+      301,
+      276,
+      786,
+      528
+     ],
+     "iou": 0.945,
+     "width_ratio": 0.991,
+     "height_ratio": 1.014
+    },
+    "Product banner": {
+     "photo": [
+      308,
+      573,
+      654,
+      662
+     ],
+     "model": [
+      308,
+      576,
+      650,
+      659
+     ],
+     "iou": 0.927,
+     "width_ratio": 0.988,
+     "height_ratio": 0.938
+    },
+    "Powrnami board": {
+     "photo": [
+      793,
+      419,
+      1211,
+      603
+     ],
+     "model": [
+      792,
+      419,
+      1211,
+      617
+     ],
+     "iou": 0.924,
+     "width_ratio": 1.003,
+     "height_ratio": 1.076
+    },
+    "Dark closed shutter": {
+     "photo": [
+      645,
+      612,
+      915,
+      908
+     ],
+     "model": [
+      643,
+      643,
+      936,
+      908
+     ],
+     "iou": 0.828,
+     "width_ratio": 1.088,
+     "height_ratio": 0.893
+    },
+    "Aluminium front": {
+     "photo": [
+      300,
+      695,
+      617,
+      908
+     ],
+     "model": [
+      293,
+      693,
+      614,
+      908
+     ],
+     "iou": 0.961,
+     "width_ratio": 1.015,
+     "height_ratio": 1.008
+    }
+   },
+   "held_out_px": null,
+   "colour_by_element": {
+    "Golden board": 9.8,
+    "Product banner": 5.8,
+    "Powrnami board": 8.6,
+    "Dark closed shutter": 2.3,
+    "Aluminium front": 1.4
+   }
+  }
+ },
+ "measured_pass": true
+}

@@ -95,3 +95,11 @@ Malabar Gold, Qatar Gold with Outfit, Bismi Gold with New Canara and Sharada Med
 - The detail check rejects a sign that has lost its printing. It was tested by blanking the Sharada Medicals board.
 - Box edges are bevelled in the near versions only. The distant versions use plain boxes and flat lettering.
 - The version in the first comparison pictures is kept in `runs/kasaragod/versions/blender-buildings-2026-12-27/` (Blender files, GLBs, scripts, game code, reports and pictures).
+
+### Added 28 December 2026
+
+- SBI in Kallarackal's (`osm:way/802852201`), Baby World with Juice Mahal and Kasaragod Cycle Company (`osm:way/1064908747`), and Reflex with Golden Trading Company and Powrnami (`roof:9847`). Each has its own folder in `pipeline/blender/reconstruct/sites/`; the README there gives the steps.
+- All three pass `compare.py`. By the first version of the edge check, SBI passes (1.29 against 1.25); the Cycle Company building (1.13 to 1.15) and Reflex (1.13 to 1.15) do not.
+- Guesses: sides, backs and interiors; the Cycle Company courtyard, which is really sunk below the pavement and is level with it in the model; the scale of Reflex, which assumes its aluminium shopfront is 2.1 m high; the last bay at each end of the Reflex row. The board left of REFLEX is cut off by the photograph and is blank.
+- Plain paints are now merged into at most three materials per building. This restored a 16.7 ms median frame beside SBI, from 33.3 ms.
+- `scripts/geospatial/kasaragod_photo_front_row.py` counts front-row buildings on the photographed streets: 268, of which 146 on MG Road.

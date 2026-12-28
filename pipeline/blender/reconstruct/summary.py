@@ -2,7 +2,7 @@
 from pathlib import Path
 from PIL import Image,ImageDraw,ImageFont
 R=Path(__file__).resolve().parents[3]/'runs/kasaragod/reconstruction';F=ImageFont.truetype('/System/Library/Fonts/Helvetica.ttc',30)
-for name,ks in dict(malabar=['malabar-1'],outfit=['outfit-2','outfit-1'],bismi=['bismi-2','bismi-1'],krishna=['krishna-1','krishna-3'],sbi=['sbi-1'],cycle=['cycle-1','cycle-3']).items():
+for name,ks in dict(malabar=['malabar-1'],outfit=['outfit-2','outfit-1'],bismi=['bismi-2','bismi-1'],krishna=['krishna-1','krishna-3'],sbi=['sbi-1'],cycle=['cycle-1','cycle-3'],reflex=['reflex-1','reflex-2']).items():
     o=Image.new('RGB',(2400,600*len(ks)));d=ImageDraw.Draw(o)
     for i,k in enumerate(ks):
         a=Image.open(R/f'reports/{k}-side-by-side.jpg');w=a.width//2

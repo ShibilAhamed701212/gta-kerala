@@ -1,0 +1,472 @@
+{
+ "building": "Beauty Centre and Casrod Dental Clinic",
+ "limits": {
+  "landmark_px": 8.0,
+  "element_iou_mean": 0.8,
+  "element_iou_min": 0.6,
+  "edge_gain": 1.25,
+  "colour_de": 15.0,
+  "skyline_px": 8.0,
+  "colour_de_worst": 30.0,
+  "detail_min": 0.25
+ },
+ "photos": {
+  "beauty-1": {
+   "measures": {
+    "landmark_px": 4.82,
+    "element_iou_mean": 0.877,
+    "element_iou_min": 0.755,
+    "edge_match": 0.468,
+    "edge_match_when_slid": 0.318,
+    "edge_gain": 1.47,
+    "colour_de": 7.3,
+    "skyline_px": 1.7,
+    "colour_de_worst": 15.6,
+    "detail_min": 0.87,
+    "edge_gain_original_check": 1.23
+   },
+   "passed": {
+    "landmark_px": true,
+    "element_iou_mean": true,
+    "element_iou_min": true,
+    "edge_gain": true,
+    "colour_de": true,
+    "skyline_px": true,
+    "colour_de_worst": true,
+    "detail_min": true
+   },
+   "elements": {
+    "Beauty": {
+     "photo": [
+      631,
+      537,
+      950,
+      623
+     ],
+     "model": [
+      630,
+      534,
+      954,
+      621
+     ],
+     "iou": 0.925,
+     "width_ratio": 1.017,
+     "height_ratio": 1.01
+    },
+    "Badge": {
+     "photo": [
+      990,
+      502,
+      1138,
+      612
+     ],
+     "model": [
+      996,
+      496,
+      1135,
+      608
+     ],
+     "iou": 0.863,
+     "width_ratio": 0.94,
+     "height_ratio": 1.02
+    },
+    "Stall": {
+     "photo": [
+      0,
+      672,
+      118,
+      717
+     ],
+     "model": [
+      0,
+      672,
+      107,
+      712
+     ],
+     "iou": 0.818,
+     "width_ratio": 0.91,
+     "height_ratio": 0.899
+    },
+    "Dental": {
+     "photo": [
+      259,
+      111,
+      995,
+      340
+     ],
+     "model": [
+      258,
+      106,
+      992,
+      346
+     ],
+     "iou": 0.952,
+     "width_ratio": 0.998,
+     "height_ratio": 1.045
+    },
+    "Casrod": {
+     "photo": [
+      320,
+      248,
+      473,
+      299
+     ],
+     "model": [
+      307,
+      244,
+      465,
+      304
+     ],
+     "iou": 0.755,
+     "width_ratio": 1.036,
+     "height_ratio": 1.162
+    },
+    "Clinic": {
+     "photo": [
+      568,
+      159,
+      901,
+      250
+     ],
+     "model": [
+      559,
+      152,
+      893,
+      253
+     ],
+     "iou": 0.854,
+     "width_ratio": 1.002,
+     "height_ratio": 1.114
+    },
+    "Tooth": {
+     "photo": [
+      483,
+      216,
+      552,
+      284
+     ],
+     "model": [
+      479,
+      209,
+      551,
+      279
+     ],
+     "iou": 0.796,
+     "width_ratio": 1.043,
+     "height_ratio": 1.028
+    },
+    "LeftPrint": {
+     "photo": [
+      350,
+      364,
+      609,
+      503
+     ],
+     "model": [
+      347,
+      363,
+      608,
+      498
+     ],
+     "iou": 0.944,
+     "width_ratio": 1.009,
+     "height_ratio": 0.971
+    },
+    "RightPrint": {
+     "photo": [
+      653,
+      304,
+      982,
+      464
+     ],
+     "model": [
+      657,
+      303,
+      990,
+      457
+     ],
+     "iou": 0.922,
+     "width_ratio": 1.012,
+     "height_ratio": 0.961
+    },
+    "Coats": {
+     "photo": [
+      254,
+      736,
+      577,
+      908
+     ],
+     "model": [
+      257,
+      740,
+      561,
+      908
+     ],
+     "iou": 0.92,
+     "width_ratio": 0.943,
+     "height_ratio": 0.975
+    },
+    "Small": {
+     "photo": [
+      641,
+      719,
+      1015,
+      769
+     ],
+     "model": [
+      639,
+      715,
+      1017,
+      770
+     ],
+     "iou": 0.897,
+     "width_ratio": 1.011,
+     "height_ratio": 1.103
+    }
+   },
+   "held_out_px": 0.1,
+   "colour_by_element": {
+    "Beauty": 8.8,
+    "Badge": 15.6,
+    "Stall": 11.9,
+    "Dental": 7.3,
+    "Casrod": 6.1,
+    "Clinic": 0.3,
+    "Tooth": 12.6,
+    "LeftPrint": 5.5,
+    "RightPrint": 4.0,
+    "Coats": 13.8,
+    "Small": 7.3
+   }
+  },
+  "beauty-2": {
+   "measures": {
+    "landmark_px": 6.3,
+    "element_iou_mean": 0.887,
+    "element_iou_min": 0.738,
+    "edge_match": 0.449,
+    "edge_match_when_slid": 0.317,
+    "edge_gain": 1.42,
+    "colour_de": 6.1,
+    "skyline_px": null,
+    "colour_de_worst": 16.2,
+    "detail_min": 0.85,
+    "edge_gain_original_check": 1.19
+   },
+   "passed": {
+    "landmark_px": true,
+    "element_iou_mean": true,
+    "element_iou_min": true,
+    "edge_gain": true,
+    "colour_de": true,
+    "skyline_px": true,
+    "colour_de_worst": true,
+    "detail_min": true
+   },
+   "elements": {
+    "Beauty": {
+     "photo": [
+      241,
+      241,
+      579,
+      359
+     ],
+     "model": [
+      240,
+      240,
+      577,
+      358
+     ],
+     "iou": 0.975,
+     "width_ratio": 0.998,
+     "height_ratio": 1.0
+    },
+    "Centre": {
+     "photo": [
+      767,
+      278,
+      1052,
+      363
+     ],
+     "model": [
+      765,
+      280,
+      1062,
+      365
+     ],
+     "iou": 0.915,
+     "width_ratio": 1.042,
+     "height_ratio": 1.001
+    },
+    "Badge": {
+     "photo": [
+      623,
+      264,
+      724,
+      367
+     ],
+     "model": [
+      626,
+      262,
+      722,
+      362
+     ],
+     "iou": 0.893,
+     "width_ratio": 0.953,
+     "height_ratio": 0.965
+    },
+    "Small": {
+     "photo": [
+      230,
+      445,
+      590,
+      489
+     ],
+     "model": [
+      223,
+      438,
+      593,
+      488
+     ],
+     "iou": 0.824,
+     "width_ratio": 1.027,
+     "height_ratio": 1.139
+    },
+    "College": {
+     "photo": [
+      682,
+      89,
+      1093,
+      224
+     ],
+     "model": [
+      683,
+      88,
+      1091,
+      225
+     ],
+     "iou": 0.979,
+     "width_ratio": 0.993,
+     "height_ratio": 1.014
+    },
+    "RightPrint": {
+     "photo": [
+      261,
+      23,
+      614,
+      139
+     ],
+     "model": [
+      265,
+      15,
+      615,
+      170
+     ],
+     "iou": 0.738,
+     "width_ratio": 0.993,
+     "height_ratio": 1.339
+    },
+    "Coats": {
+     "photo": [
+      0,
+      434,
+      138,
+      663
+     ],
+     "model": [
+      0,
+      428,
+      127,
+      665
+     ],
+     "iou": 0.892,
+     "width_ratio": 0.921,
+     "height_ratio": 1.035
+    },
+    "Board": {
+     "photo": [
+      609,
+      712,
+      694,
+      861
+     ],
+     "model": [
+      612,
+      705,
+      691,
+      854
+     ],
+     "iou": 0.844,
+     "width_ratio": 0.925,
+     "height_ratio": 0.999
+    },
+    "Divider": {
+     "photo": [
+      632,
+      499,
+      679,
+      833
+     ],
+     "model": [
+      630,
+      498,
+      677,
+      838
+     ],
+     "iou": 0.905,
+     "width_ratio": 0.998,
+     "height_ratio": 1.017
+    },
+    "Window": {
+     "photo": [
+      671,
+      504,
+      1031,
+      837
+     ],
+     "model": [
+      665,
+      504,
+      1038,
+      834
+     ],
+     "iou": 0.958,
+     "width_ratio": 1.035,
+     "height_ratio": 0.992
+    },
+    "Grille": {
+     "photo": [
+      662,
+      36,
+      965,
+      193
+     ],
+     "model": [
+      661,
+      30,
+      966,
+      216
+     ],
+     "iou": 0.839,
+     "width_ratio": 1.005,
+     "height_ratio": 1.185
+    }
+   },
+   "held_out_px": 6.3,
+   "colour_by_element": {
+    "Beauty": 2.4,
+    "Centre": 2.4,
+    "Badge": 4.7,
+    "Small": 15.8,
+    "College": 7.3,
+    "RightPrint": 6.1,
+    "Coats": 16.2,
+    "Board": 10.3,
+    "Divider": 3.3,
+    "Window": 9.7,
+    "Grille": 2.6
+   }
+  }
+ },
+ "measured_pass": true
+}

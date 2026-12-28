@@ -1,0 +1,158 @@
+{
+ "reflex-1": {
+  "mask": [
+   [
+    0,
+    0,
+    135,
+    105
+   ],
+   [
+    1115,
+    600,
+    1211,
+    775
+   ],
+   [
+    200,
+    850,
+    250,
+    908
+   ],
+   [
+    0,
+    680,
+    50,
+    850
+   ],
+   [
+    50,
+    610,
+    115,
+    650
+   ]
+  ],
+  "elements": {
+   "Reflex board": [
+    "Reflex board",
+    "preflex",
+    0,
+    262,
+    761,
+    427
+   ],
+   "Golden board": [
+    "Golden board",
+    "pgolden",
+    840,
+    177,
+    1165,
+    390
+   ],
+   "Product banner": [
+    "Golden banner",
+    "pbanner",
+    656,
+    428,
+    920,
+    499
+   ],
+   "Aluminium front": [
+    "Golden front",
+    "alu",
+    651,
+    522,
+    877,
+    732
+   ],
+   "Glass counter": [
+    "Glass counter",
+    "maroon",
+    350,
+    638,
+    583,
+    745
+   ],
+   "Yellow post": [
+    "Workshop",
+    "yellow",
+    305,
+    448,
+    350,
+    748
+   ],
+   "Grass on the roof": [
+    "Dry roof grass",
+    "",
+    0,
+    126,
+    757,
+    268,
+    {
+     "x": [
+      -5.05,
+      -0.5
+     ]
+    }
+   ]
+  }
+ },
+ "reflex-2": {
+  "mask": [
+   [
+    870,
+    780,
+    1211,
+    908
+   ],
+   [
+    800,
+    905,
+    860,
+    908
+   ]
+  ],
+  "elements": {
+   "Golden board": [
+    "Golden board",
+    "pgolden",
+    295,
+    283,
+    785,
+    531
+   ],
+   "Product banner": [
+    "Golden banner",
+    "pbanner",
+    308,
+    573,
+    654,
+    662
+   ],
+   "Powrnami board": [
+    "Powrnami board",
+    "ppowrnami",
+    793,
+    419,
+    1211,
+    603
+   ],
+   "Dark closed shutter": [
+    "Closed shutters",
+    "shutblack",
+    645,
+    612,
+    915,
+    908
+   ],
+   "Aluminium front": [
+    "Golden front",
+    "alu",
+    300,
+    695,
+    617,
+    908
+   ]
+  }
+ }
+}

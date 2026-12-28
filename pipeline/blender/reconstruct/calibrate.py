@@ -38,7 +38,7 @@ def solve(name,S):
             if 'camz' in V:o.append((C[p][2]-V['camz'])/.05)
         o+=[(V[k]-a)/s for k,a,s in zip(names,v0,sg)];o.append((x[n]-shared[0])/shared[1]);return np.array(o)
     best=None
-    for s in range(10):
+    for s in range(S.get('tries',10)):
         rng=np.random.default_rng(s);x=x0.copy()
         if s:
             for i in range(len(ph)):x[n+1+6*i:n+4+6*i]+=rng.normal(0,[3,4,1]);x[n+4+6*i:n+7+6*i]+=rng.normal(0,[.2,.1,.02])

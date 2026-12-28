@@ -5,7 +5,7 @@ import path from 'path'
 import fs from 'fs'
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../../..'),{chromium}=createRequire(root+'/')('@playwright/test')
 const run=root+'/runs/kasaragod/reconstruction/',base=process.argv[2]||'http://127.0.0.1:8194',only=process.argv[3]?.split(',');fs.mkdirSync(run+'game',{recursive:true})
-const C=JSON.parse(fs.readFileSync(run+'cameras.json')),sites=path.dirname(fileURLToPath(import.meta.url))+'/sites/',at={malabar:[12.50462,74.99338],krishna:[12.50516,74.99368],outfit:[12.504,74.99305],bismi:[12.50315,74.9927],sbi:[12.50483,74.99352]}
+const C=JSON.parse(fs.readFileSync(run+'cameras.json')),sites=path.dirname(fileURLToPath(import.meta.url))+'/sites/',at={malabar:[12.50462,74.99338],krishna:[12.50516,74.99368],outfit:[12.504,74.99305],bismi:[12.50315,74.9927],sbi:[12.50483,74.99352],cycle:[12.50534,74.99382],reflex:[12.50612,74.99425]}
 for(const n of fs.readdirSync(sites))if(at[n]&&fs.existsSync(sites+n+'/cameras.json'))C[n]=JSON.parse(fs.readFileSync(sites+n+'/cameras.json'))
 const jobs=Object.entries(C).flatMap(([s,v])=>Object.entries(v.photos).map(([k,p])=>[s.replace('1',''),k,p.camera])).filter(j=>!only||only.includes(j[1]))
 const b=await chromium.launch({headless:true,channel:'chrome',args:['--use-gl=angle','--use-angle=metal','--enable-webgl','--ignore-gpu-blocklist']})

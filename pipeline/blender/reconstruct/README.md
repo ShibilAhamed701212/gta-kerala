@@ -7,9 +7,10 @@ The aim: someone who knows MG Road sees the photo and the model side by side and
 
 | What | Where |
 |---|---|
-| Worked example, complete | `sites/sbi/` (passes every check) |
-| Buildings to do | `sites/maharaja/`, `sites/setharam/`, `sites/kannan/`: read `site.json` first |
-| Being done elsewhere, do not touch | `sites/cycle/`, `sites/sbi/`, and `malabar.py`, `outfit.py`, `krishna.py`, `bismi.py` |
+| Worked examples, complete | `sites/sbi/`, `sites/cycle/` (three photos solved together), `sites/reflex/` |
+| Buildings to do | `sites/sulson/`, `sites/salco/`, `sites/aramana/`, `sites/silks/`, `sites/beauty/`, `sites/aishwarya/`: read `site.json` first |
+| Delivered in pull request 4 | `setharam`, `maharaja`, `kannan` |
+| Being done elsewhere, do not touch | every other folder in `sites/`, and `malabar.py`, `outfit.py`, `krishna.py`, `bismi.py` |
 | Reference photographs, 1211 x 908 | `runs/kasaragod/reconstruction/refs/`, with credits |
 | Footprints (longitude, latitude), heights, shop names | `mg-road-footprints.json` |
 | Modelling functions: boxes, tubes, lettering, glazing, export | `arch.py` |
@@ -30,8 +31,9 @@ The aim: someone who knows MG Road sees the photo and the model side by side and
 - A pass is not enough if the side-by-side looks generic. Compare by eye as well.
 - Photographs are references only. Never use one, or a crop of one, as a texture.
 - Read shop names from the photographs. Do not invent names. Leave out telephone and tax numbers.
-- Sides and backs that no photograph shows stay plain, and are listed as guesses.
+- Put the detail into the front. Where a photograph also shows a side, a corner or a back, match that too. Guess only what no photograph shows: keep it plain, and list it as a guess.
 - Do not trace or measure Google Maps, Street View or Earth.
+- Plain opaque colours are merged into at most three materials when the GLB is written, so use as many as the building needs.
 - Budget for each building: up to about 50,000 triangles near and 10,000 far.
 
 ## On a machine without a graphics card
@@ -40,7 +42,7 @@ The aim: someone who knows MG Road sees the photo and the model side by side and
 
     export KSD_ENGINE=cycles CI_CHROMIUM=1
 
-`KSD_ENGINE=cycles` renders on the processor. It was tested on macOS, where SBI took about a minute. The Linux setup script has not been tested yet.
+`KSD_ENGINE=cycles` renders on the processor. It was tested on macOS, where SBI took about a minute. The Linux setup works on a Codex cloud machine: Blender 5.3.1 ran and SBI passed there.
 `KSD_SAMPLES=16` is quicker. On Linux, `arch.py` replaces macOS fonts with the nearest installed open font and prints what it chose, so pick a close match. Do not add font files to the repository unless they are under an open licence, with the licence beside them.
 
 Credits: photographs are from Mapillary contributors, CC BY-SA 4.0. Footprints are from OpenStreetMap contributors (ODbL 1.0) and Google Open Buildings (CC BY 4.0). The wall and paving textures are drawn by `textures.py`. The sky used for test renders is from Poly Haven (CC0).

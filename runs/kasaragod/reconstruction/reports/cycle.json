@@ -1,0 +1,448 @@
+{
+ "building": "Baby World, Juice Mahal and Kasaragod Cycle Company",
+ "limits": {
+  "landmark_px": 8.0,
+  "element_iou_mean": 0.8,
+  "element_iou_min": 0.6,
+  "edge_gain": 1.25,
+  "colour_de": 15.0,
+  "skyline_px": 8.0,
+  "colour_de_worst": 30.0,
+  "detail_min": 0.25
+ },
+ "photos": {
+  "cycle-1": {
+   "measures": {
+    "landmark_px": 3.73,
+    "element_iou_mean": 0.875,
+    "element_iou_min": 0.807,
+    "edge_match": 0.451,
+    "edge_match_when_slid": 0.331,
+    "edge_gain": 1.36,
+    "colour_de": 4.4,
+    "skyline_px": 2.7,
+    "colour_de_worst": 13.8,
+    "detail_min": 0.87,
+    "edge_gain_original_check": 1.15
+   },
+   "passed": {
+    "landmark_px": true,
+    "element_iou_mean": true,
+    "element_iou_min": true,
+    "edge_gain": true,
+    "colour_de": true,
+    "skyline_px": true,
+    "colour_de_worst": true,
+    "detail_min": true
+   },
+   "elements": {
+    "Dental board": {
+     "photo": [
+      216,
+      236,
+      522,
+      316
+     ],
+     "model": [
+      218,
+      231,
+      523,
+      317
+     ],
+     "iou": 0.916,
+     "width_ratio": 0.997,
+     "height_ratio": 1.084
+    },
+    "Baby World board": {
+     "photo": [
+      202,
+      436,
+      498,
+      497
+     ],
+     "model": [
+      196,
+      435,
+      501,
+      499
+     ],
+     "iou": 0.935,
+     "width_ratio": 1.032,
+     "height_ratio": 1.037
+    },
+    "Juice Mahal board": {
+     "photo": [
+      594,
+      432,
+      931,
+      490
+     ],
+     "model": [
+      595,
+      431,
+      931,
+      492
+     ],
+     "iou": 0.949,
+     "width_ratio": 0.999,
+     "height_ratio": 1.05
+    },
+    "Dental window": {
+     "photo": [
+      285,
+      350,
+      467,
+      440
+     ],
+     "model": [
+      279,
+      349,
+      468,
+      446
+     ],
+     "iou": 0.883,
+     "width_ratio": 1.043,
+     "height_ratio": 1.086
+    },
+    "Red steps": {
+     "photo": [
+      180,
+      605,
+      500,
+      697
+     ],
+     "model": [
+      173,
+      598,
+      493,
+      708
+     ],
+     "iou": 0.807,
+     "width_ratio": 1.002,
+     "height_ratio": 1.191
+    },
+    "Balcony box": {
+     "photo": [
+      513,
+      447,
+      587,
+      480
+     ],
+     "model": [
+      512,
+      445,
+      595,
+      480
+     ],
+     "iou": 0.822,
+     "width_ratio": 1.126,
+     "height_ratio": 1.08
+    },
+    "Yellow panel": {
+     "photo": [
+      826,
+      194,
+      958,
+      265
+     ],
+     "model": [
+      828,
+      199,
+      958,
+      258
+     ],
+     "iou": 0.816,
+     "width_ratio": 0.986,
+     "height_ratio": 0.833
+    }
+   },
+   "held_out_px": null,
+   "colour_by_element": {
+    "Dental board": 2.7,
+    "Baby World board": 0.8,
+    "Juice Mahal board": 4.5,
+    "Dental window": 6.0,
+    "Red steps": 13.8,
+    "Balcony box": 4.4,
+    "Yellow panel": 3.6
+   }
+  },
+  "cycle-2": {
+   "measures": {
+    "landmark_px": 3.8,
+    "element_iou_mean": 0.89,
+    "element_iou_min": 0.855,
+    "edge_match": 0.474,
+    "edge_match_when_slid": 0.341,
+    "edge_gain": 1.39,
+    "colour_de": 8.6,
+    "skyline_px": 2.6,
+    "colour_de_worst": 13.1,
+    "detail_min": 0.99,
+    "edge_gain_original_check": 1.13
+   },
+   "passed": {
+    "landmark_px": true,
+    "element_iou_mean": true,
+    "element_iou_min": true,
+    "edge_gain": true,
+    "colour_de": true,
+    "skyline_px": true,
+    "colour_de_worst": true,
+    "detail_min": true
+   },
+   "elements": {
+    "Cycle Company board": {
+     "photo": [
+      616,
+      235,
+      979,
+      342
+     ],
+     "model": [
+      614,
+      243,
+      983,
+      336
+     ],
+     "iou": 0.859,
+     "width_ratio": 1.019,
+     "height_ratio": 0.873
+    },
+    "Yellow panel": {
+     "photo": [
+      486,
+      248,
+      609,
+      304
+     ],
+     "model": [
+      484,
+      250,
+      609,
+      306
+     ],
+     "iou": 0.918,
+     "width_ratio": 1.019,
+     "height_ratio": 0.997
+    },
+    "Hero Sprint board": {
+     "photo": [
+      721,
+      434,
+      1035,
+      500
+     ],
+     "model": [
+      717,
+      433,
+      1039,
+      497
+     ],
+     "iou": 0.916,
+     "width_ratio": 1.024,
+     "height_ratio": 0.964
+    },
+    "Cycle window": {
+     "photo": [
+      712,
+      370,
+      889,
+      440
+     ],
+     "model": [
+      712,
+      369,
+      902,
+      446
+     ],
+     "iou": 0.855,
+     "width_ratio": 1.069,
+     "height_ratio": 1.091
+    },
+    "Water tank": {
+     "photo": [
+      540,
+      222,
+      601,
+      250
+     ],
+     "model": [
+      540,
+      221,
+      602,
+      251
+     ],
+     "iou": 0.903,
+     "width_ratio": 1.014,
+     "height_ratio": 1.092
+    }
+   },
+   "held_out_px": null,
+   "colour_by_element": {
+    "Cycle Company board": 8.8,
+    "Yellow panel": 2.4,
+    "Hero Sprint board": 13.1,
+    "Cycle window": 8.6,
+    "Water tank": 0.2
+   }
+  },
+  "cycle-3": {
+   "measures": {
+    "landmark_px": 4.31,
+    "element_iou_mean": 0.858,
+    "element_iou_min": 0.631,
+    "edge_match": 0.489,
+    "edge_match_when_slid": 0.362,
+    "edge_gain": 1.35,
+    "colour_de": 5.9,
+    "skyline_px": 4.5,
+    "colour_de_worst": 11.8,
+    "detail_min": 1.18,
+    "edge_gain_original_check": 1.13
+   },
+   "passed": {
+    "landmark_px": true,
+    "element_iou_mean": true,
+    "element_iou_min": true,
+    "edge_gain": true,
+    "colour_de": true,
+    "skyline_px": true,
+    "colour_de_worst": true,
+    "detail_min": true
+   },
+   "elements": {
+    "Cycle Company board": {
+     "photo": [
+      297,
+      319,
+      655,
+      399
+     ],
+     "model": [
+      295,
+      309,
+      653,
+      399
+     ],
+     "iou": 0.872,
+     "width_ratio": 0.998,
+     "height_ratio": 1.136
+    },
+    "Firefox board": {
+     "photo": [
+      215,
+      505,
+      356,
+      558
+     ],
+     "model": [
+      214,
+      506,
+      355,
+      557
+     ],
+     "iou": 0.952,
+     "width_ratio": 1.005,
+     "height_ratio": 0.963
+    },
+    "Hero Sprint board": {
+     "photo": [
+      356,
+      503,
+      675,
+      557
+     ],
+     "model": [
+      356,
+      503,
+      675,
+      557
+     ],
+     "iou": 0.993,
+     "width_ratio": 1.001,
+     "height_ratio": 0.996
+    },
+    "Cycle window": {
+     "photo": [
+      410,
+      438,
+      593,
+      504
+     ],
+     "model": [
+      408,
+      437,
+      594,
+      509
+     ],
+     "iou": 0.903,
+     "width_ratio": 1.011,
+     "height_ratio": 1.095
+    },
+    "Cycle letters": {
+     "photo": [
+      308,
+      330,
+      642,
+      386
+     ],
+     "model": [
+      306,
+      325,
+      641,
+      386
+     ],
+     "iou": 0.897,
+     "width_ratio": 1.002,
+     "height_ratio": 1.105
+    },
+    "Brick terrace": {
+     "photo": [
+      350,
+      690,
+      648,
+      757
+     ],
+     "model": [
+      328,
+      689,
+      642,
+      786
+     ],
+     "iou": 0.631,
+     "width_ratio": 1.053,
+     "height_ratio": 1.454
+    },
+    "Upper right opening": {
+     "photo": [
+      593,
+      415,
+      640,
+      502
+     ],
+     "model": [
+      600,
+      412,
+      638,
+      498
+     ],
+     "iou": 0.756,
+     "width_ratio": 0.81,
+     "height_ratio": 0.989
+    }
+   },
+   "held_out_px": null,
+   "colour_by_element": {
+    "Cycle Company board": 4.6,
+    "Firefox board": 5.9,
+    "Hero Sprint board": 6.8,
+    "Cycle window": 5.6,
+    "Cycle letters": 4.6,
+    "Brick terrace": 6.4,
+    "Upper right opening": 11.8
+   }
+  }
+ },
+ "measured_pass": true
+}

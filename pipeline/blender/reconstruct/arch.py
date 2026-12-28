@@ -201,7 +201,27 @@ class Building:
             by={}
             for (comp,mat),items in (s.low if tag=='far' else s.parts).items():
                 if filt(comp) and not(tag=='far' and ((comp,mat) in s.farskip or (comp,'*') in s.farskip)):by.setdefault(mat,[]).extend(items)
-            c=bpy.data.collections.new(tag);S.collection.children.link(c);L=[s._mesh(v,f'{s.name}_{tag}_{k}',k,c) for k,v in by.items()];return c,L
+            c=bpy.data.collections.new(tag);S.collection.children.link(c)
+            # Plain opaque paints share a few materials coloured per face, so a building with dozens of colours stays cheap to draw
+            plain={}
+            for k in list(by):
+                n=s.mats[k].node_tree.nodes;p=n['Principled BSDF'].inputs
+                if any(x.type=='TEX_IMAGE' for x in n) or p['Alpha'].default_value<1 or p['Emission Strength'].default_value>0 or k in('pave','drain','kerbstone'):continue
+                me,ro=p['Metallic'].default_value,p['Roughness'].default_value;plain.setdefault('metal' if me>=.5 else 'satin' if ro<.6 else 'matte',[]).append(k)
+            L=[s._mesh(v,f'{s.name}_{tag}_{k}',k,c) for k,v in by.items() if not any(k in g for g in plain.values())]
+            for g,ks in plain.items():
+                if len(ks)==1:L.append(s._mesh(by[ks[0]],f'{s.name}_{tag}_{ks[0]}',ks[0],c));continue
+                name=s.name+' paint '+g;m=bpy.data.materials.get(name)
+                if not m:
+                    m=bpy.data.materials.new(name);m.use_nodes=True;q=m.node_tree.nodes['Principled BSDF'].inputs;q['Roughness'].default_value,q['Metallic'].default_value=dict(metal=(.35,.7),satin=(.48,.05),matte=(.8,0))[g]
+                    v=m.node_tree.nodes.new('ShaderNodeVertexColor');v.layer_name='Paint';m.node_tree.links.new(v.outputs[0],q['Base Color'])
+                O=[]
+                for k in ks:
+                    o=s._mesh(by[k],f'{s.name}_{tag}_{k}',k,c);u=o.data;t=u.color_attributes.new('Paint','BYTE_COLOR','CORNER');t.data.foreach_set('color',list(s.mats[k].node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value)*len(u.loops));u.color_attributes.active_color=t;u.materials[0]=m;O.append(o)
+                bpy.ops.object.select_all(action='DESELECT')
+                for o in O:o.select_set(True)
+                bpy.context.view_layer.objects.active=O[0];bpy.ops.object.join();O[0].name=f'{s.name}_{tag}_paint_{g}';L.append(O[0])
+            return c,L
         c1,L1=merged(lambda c:c not in s.context,'near');c2,L2=merged(lambda c:c in s.far,'far');export(L1,OUT/(s.name+'.glb'));export(L2,OUT/(s.name+'-far.glb'));info=dict(near_tris=tris(L1),far_tris=tris(L2),materials=len(L1))
         for c in (c1,c2):
             for o in list(c.objects):bpy.data.objects.remove(o)

@@ -38,4 +38,16 @@ c[c.sum(2)==0]=[.2,.18,.16];c*=(.8+.35*noise((10,.5),(150,.5)))[...,None];save('
 # Cream painted plaster after many monsoons: grey-green runs below ledges, faint blotches (SBI). One repeat is 4 m.
 g=noise((4,.45),(18,.35),(110,.2));k=np.array(Image.fromarray((r.random((3,38))*255).astype('u1')).resize((N,N),Image.BICUBIC))/255;d=np.clip((k-.6)*2.2,0,1)*np.linspace(1,.1,N)[:,None]
 c=np.ones((N,N,3))*np.array([.78,.775,.685]);c=c*(.86+.24*g)[...,None]*(1-.2*d[...,None]*np.array([1,.96,.9]));save('cream_weathered',c,g*2,np.full((N,N),.88),.7)
+# Bare concrete after decades of monsoon: dark upright runs, pale lime, black algae along the top (Juice Mahal). One repeat is 4 m.
+g=noise((5,.4),(26,.35),(140,.25));k=np.array(Image.fromarray((r.random((3,34))*255).astype('u1')).resize((N,N),Image.BICUBIC))/255;d=np.clip((k-.45)*1.6,0,1);e=np.array(Image.fromarray((r.random((3,160))*255).astype('u1')).resize((N,N),Image.BICUBIC))/255
+c=np.ones((N,N,3))*np.array([.60,.61,.58]);c=c*(.6+.72*g)[...,None]*(1-.26*d)[...,None]*(1-.1*np.clip((e-.55)*2,0,1))[...,None];save('monsoon_concrete',c,g*4,np.full((N,N),.93),.9)
+# Rough red brick facing with wide pale joints (cycle shop terrace). One repeat is 1.6 m.
+c=np.ones((N,N,3))*np.array([.55,.47,.43]);h=np.zeros((N,N));g=noise((30,.5),(160,.5))
+for j in range(12):
+    x=-int(r.uniform(0,160));y=j*N//12
+    while x<N:
+        w=int(r.uniform(150,260));t=r.uniform(.75,1.15);a_,b_=max(0,x+5),min(N,x+w-5)
+        if b_>a_:c[y+6:y+N//12-6,a_:b_]=np.array([.50,.24,.23])*t;h[y+6:y+N//12-6,a_:b_]=r.uniform(4,9)
+        x+=w
+c*=(.7+.6*g)[...,None];save('red_brickface',c,h+g*4,np.full((N,N),.9),.5)
 print(sorted(p.name for p in O.iterdir()))

@@ -1,0 +1,352 @@
+{
+ "building": "Maharaja Wedding Centre",
+ "limits": {
+  "landmark_px": 8.0,
+  "element_iou_mean": 0.8,
+  "element_iou_min": 0.6,
+  "edge_gain": 1.25,
+  "colour_de": 15.0,
+  "skyline_px": 8.0,
+  "colour_de_worst": 30.0,
+  "detail_min": 0.25
+ },
+ "photos": {
+  "maharaja-1": {
+   "measures": {
+    "landmark_px": 4.4,
+    "element_iou_mean": 0.908,
+    "element_iou_min": 0.836,
+    "edge_match": 0.737,
+    "edge_match_when_slid": 0.44,
+    "edge_gain": 1.67,
+    "colour_de": 5.6,
+    "skyline_px": null,
+    "colour_de_worst": 13.0,
+    "detail_min": 0.63,
+    "edge_gain_original_check": 1.3
+   },
+   "passed": {
+    "landmark_px": true,
+    "element_iou_mean": true,
+    "element_iou_min": true,
+    "edge_gain": true,
+    "colour_de": true,
+    "skyline_px": true,
+    "colour_de_worst": true,
+    "detail_min": true
+   },
+   "elements": {
+    "Fascia": {
+     "photo": [
+      246,
+      241,
+      790,
+      379
+     ],
+     "model": [
+      244,
+      242,
+      790,
+      377
+     ],
+     "iou": 0.975,
+     "width_ratio": 1.002,
+     "height_ratio": 0.979
+    },
+    "Cap": {
+     "photo": [
+      238,
+      228,
+      799,
+      266
+     ],
+     "model": [
+      237,
+      228,
+      800,
+      266
+     ],
+     "iou": 0.984,
+     "width_ratio": 1.003,
+     "height_ratio": 1.013
+    },
+    "Maharaja": {
+     "photo": [
+      363,
+      281,
+      605,
+      325
+     ],
+     "model": [
+      362,
+      279,
+      604,
+      323
+     ],
+     "iou": 0.906,
+     "width_ratio": 1.0,
+     "height_ratio": 1.007
+    },
+    "Wedding": {
+     "photo": [
+      634,
+      271,
+      760,
+      299
+     ],
+     "model": [
+      635,
+      270,
+      761,
+      296
+     ],
+     "iou": 0.867,
+     "width_ratio": 0.997,
+     "height_ratio": 0.916
+    },
+    "Centre": {
+     "photo": [
+      643,
+      298,
+      753,
+      325
+     ],
+     "model": [
+      645,
+      299,
+      754,
+      323
+     ],
+     "iou": 0.853,
+     "width_ratio": 0.992,
+     "height_ratio": 0.87
+    },
+    "Crown": {
+     "photo": [
+      315,
+      289,
+      352,
+      343
+     ],
+     "model": [
+      314,
+      286,
+      350,
+      340
+     ],
+     "iou": 0.843,
+     "width_ratio": 0.975,
+     "height_ratio": 1.0
+    },
+    "Textile": {
+     "photo": [
+      367,
+      328,
+      435,
+      347
+     ],
+     "model": [
+      366,
+      329,
+      434,
+      348
+     ],
+     "iou": 0.889,
+     "width_ratio": 1.005,
+     "height_ratio": 0.968
+    },
+    "Super": {
+     "photo": [
+      456,
+      325,
+      511,
+      345
+     ],
+     "model": [
+      457,
+      326,
+      510,
+      343
+     ],
+     "iou": 0.836,
+     "width_ratio": 0.969,
+     "height_ratio": 0.864
+    },
+    "Market": {
+     "photo": [
+      532,
+      321,
+      606,
+      341
+     ],
+     "model": [
+      533,
+      321,
+      605,
+      340
+     ],
+     "iou": 0.905,
+     "width_ratio": 0.967,
+     "height_ratio": 0.935
+    },
+    "Internet": {
+     "photo": [
+      208,
+      101,
+      277,
+      124
+     ],
+     "model": [
+      207,
+      103,
+      274,
+      124
+     ],
+     "iou": 0.864,
+     "width_ratio": 0.968,
+     "height_ratio": 0.931
+    },
+    "Cafe": {
+     "photo": [
+      278,
+      116,
+      341,
+      138
+     ],
+     "model": [
+      278,
+      117,
+      341,
+      139
+     ],
+     "iou": 0.907,
+     "width_ratio": 0.988,
+     "height_ratio": 0.965
+    },
+    "Self": {
+     "photo": [
+      597,
+      41,
+      715,
+      103
+     ],
+     "model": [
+      598,
+      40,
+      715,
+      102
+     ],
+     "iou": 0.969,
+     "width_ratio": 0.991,
+     "height_ratio": 1.003
+    },
+    "Tailors": {
+     "photo": [
+      663,
+      164,
+      836,
+      221
+     ],
+     "model": [
+      664,
+      166,
+      837,
+      219
+     ],
+     "iou": 0.923,
+     "width_ratio": 1.001,
+     "height_ratio": 0.931
+    },
+    "Faded board": {
+     "photo": [
+      210,
+      171,
+      663,
+      235
+     ],
+     "model": [
+      211,
+      172,
+      662,
+      235
+     ],
+     "iou": 0.965,
+     "width_ratio": 0.995,
+     "height_ratio": 0.971
+    },
+    "West glazing": {
+     "photo": [
+      209,
+      98,
+      345,
+      185
+     ],
+     "model": [
+      208,
+      102,
+      347,
+      186
+     ],
+     "iou": 0.917,
+     "width_ratio": 1.024,
+     "height_ratio": 0.971
+    },
+    "Xerox": {
+     "photo": [
+      501,
+      94,
+      526,
+      175
+     ],
+     "model": [
+      500,
+      92,
+      527,
+      174
+     ],
+     "iou": 0.899,
+     "width_ratio": 1.076,
+     "height_ratio": 1.005
+    },
+    "Office": {
+     "photo": [
+      741,
+      22,
+      801,
+      73
+     ],
+     "model": [
+      742,
+      23,
+      800,
+      73
+     ],
+     "iou": 0.939,
+     "width_ratio": 0.962,
+     "height_ratio": 0.975
+    }
+   },
+   "held_out_px": 4.4,
+   "colour_by_element": {
+    "Fascia": 5.5,
+    "Cap": 7.6,
+    "Maharaja": 4.9,
+    "Wedding": 10.9,
+    "Centre": 13.0,
+    "Crown": 7.1,
+    "Textile": 2.1,
+    "Super": 2.6,
+    "Market": 2.6,
+    "Internet": 12.9,
+    "Cafe": 9.3,
+    "Self": 5.1,
+    "Tailors": 2.0,
+    "Faded board": 4.0,
+    "West glazing": 5.6,
+    "Xerox": 11.9,
+    "Office": 6.7
+   }
+  }
+ },
+ "measured_pass": true
+}

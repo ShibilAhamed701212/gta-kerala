@@ -1,0 +1,198 @@
+{
+ "sbi-1": {
+  "mask": [
+   [
+    0,
+    680,
+    245,
+    908
+   ],
+   [
+    100,
+    655,
+    175,
+    755
+   ],
+   [
+    250,
+    668,
+    312,
+    760
+   ],
+   [
+    330,
+    645,
+    406,
+    752
+   ],
+   [
+    498,
+    590,
+    540,
+    690
+   ],
+   [
+    560,
+    620,
+    622,
+    745
+   ],
+   [
+    615,
+    640,
+    682,
+    735
+   ],
+   [
+    700,
+    630,
+    1211,
+    908
+   ],
+   [
+    704,
+    640,
+    740,
+    712
+   ],
+   [
+    1000,
+    0,
+    1211,
+    908
+   ]
+  ],
+  "elements": {
+   "Main SBI board": [
+    "Main SBI board",
+    "pmain",
+    322,
+    198,
+    632,
+    271
+   ],
+   "Old restaurant board": [
+    "Old restaurant board",
+    "poldboard",
+    319,
+    301,
+    626,
+    352
+   ],
+   "Side SBI board": [
+    "Side SBI board",
+    "pside",
+    646,
+    401,
+    809,
+    468
+   ],
+   "E-corner board": [
+    "E-corner board",
+    "pecorner",
+    668,
+    489,
+    800,
+    543
+   ],
+   "Inner SBI board": [
+    "Inner SBI board",
+    "pinner",
+    352,
+    461,
+    603,
+    504
+   ],
+   "Name in letters": [
+    "Kallarackal's letters",
+    "",
+    371,
+    161,
+    572,
+    197
+   ],
+   "Lower left window": [
+    "Lower windows",
+    "",
+    175,
+    360,
+    250,
+    476,
+    {
+     "x": [
+      0,
+      5
+     ]
+    }
+   ],
+   "Upper left window": [
+    "Upper windows",
+    "blue",
+    181,
+    114,
+    254,
+    222,
+    {
+     "x": [
+      0,
+      5
+     ]
+    }
+   ],
+   "Canopy": [
+    "Canopy slab",
+    "conc",
+    637,
+    572,
+    846,
+    589
+   ],
+   "Blue string, left": [
+    "Blue string",
+    "blue",
+    99,
+    302,
+    318,
+    312,
+    {
+     "x": [
+      -1,
+      5
+     ],
+     "y": [
+      -1,
+      0.09
+     ]
+    }
+   ],
+   "Upper right window": [
+    "Upper windows",
+    "blue",
+    677,
+    166,
+    738,
+    235,
+    {
+     "x": [
+      9,
+      14
+     ]
+    }
+   ]
+  },
+  "skyline": [
+   [
+    588,
+    46
+   ],
+   [
+    697,
+    10
+   ],
+   [
+    806,
+    57
+   ]
+  ]
+ }
+}

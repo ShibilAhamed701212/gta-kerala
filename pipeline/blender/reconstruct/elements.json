@@ -1,0 +1,777 @@
+{
+ "_note": "Boxes are the pixel extents of each element, read by eye from the photograph. Component names are the model's. 'z','x' and 'y' narrow a component to part of itself. Masks cover vehicles, people, poles and anything else in front of the building.",
+ "malabar-1": {
+  "mask": [
+   [
+    650,
+    640,
+    850,
+    775
+   ],
+   [
+    515,
+    600,
+    810,
+    908
+   ],
+   [
+    1018,
+    680,
+    1211,
+    908
+   ],
+   [
+    0,
+    720,
+    220,
+    908
+   ],
+   [
+    700,
+    665,
+    760,
+    795
+   ],
+   [
+    935,
+    640,
+    1000,
+    770
+   ]
+  ],
+  "elements": {
+   "Patterned screen": [
+    "Patterned screen",
+    "",
+    582,
+    3,
+    1030,
+    522
+   ],
+   "Pink panel": [
+    "Pink panel",
+    "",
+    688,
+    145,
+    944,
+    516
+   ],
+   "Main logo and lettering": [
+    "Main sign",
+    "",
+    741,
+    286,
+    906,
+    438
+   ],
+   "Stair windows, three bands": [
+    "Stair glazing",
+    "",
+    323,
+    64,
+    565,
+    497
+   ],
+   "Entrance with garland": [
+    "Flower garland",
+    "",
+    765,
+    531,
+    943,
+    650
+   ],
+   "Green wall": [
+    "Green wall",
+    "",
+    622,
+    537,
+    732,
+    632,
+    {
+     "z": [
+      -2.45,
+      3
+     ]
+    }
+   ],
+   "Pylon sign": [
+    "Pylon sign",
+    "",
+    211,
+    443,
+    276,
+    798
+   ]
+  },
+  "skyline": [
+   [
+    600,
+    4
+   ],
+   [
+    998,
+    42
+   ]
+  ]
+ },
+ "krishna-1": {
+  "mask": [
+   [
+    780,
+    262,
+    850,
+    812
+   ],
+   [
+    1012,
+    630,
+    1211,
+    740
+   ],
+   [
+    380,
+    770,
+    1015,
+    875
+   ],
+   [
+    0,
+    520,
+    80,
+    908
+   ]
+  ],
+  "elements": {
+   "Front sign": [
+    "Front sign",
+    "",
+    801,
+    335,
+    1010,
+    425
+   ],
+   "Side sign": [
+    "Side sign",
+    "",
+    640,
+    373,
+    750,
+    467
+   ],
+   "Triple white frame": [
+    "Triple white frame",
+    "",
+    530,
+    222,
+    1090,
+    592
+   ],
+   "Pylon board": [
+    "Pylon board",
+    "",
+    630,
+    547,
+    678,
+    685,
+    {
+     "z": [
+      -0.8,
+      3
+     ]
+    }
+   ],
+   "Neighbour's tall window": [
+    "Timber-look neighbour",
+    "stair",
+    324,
+    403,
+    382,
+    638
+   ],
+   "Neighbour's timber panel": [
+    "Timber-look neighbour",
+    "wood",
+    48,
+    275,
+    262,
+    605
+   ],
+   "Utility pole": [
+    "Utility pole",
+    "poleconc",
+    780,
+    262,
+    830,
+    812
+   ]
+  },
+  "skyline": [
+   [
+    470,
+    414
+   ],
+   [
+    738,
+    132
+   ],
+   [
+    960,
+    160
+   ],
+   [
+    1205,
+    191
+   ]
+  ]
+ },
+ "krishna-2": {
+  "mask": [
+   [
+    480,
+    660,
+    1180,
+    908
+   ],
+   [
+    150,
+    310,
+    235,
+    835
+   ],
+   [
+    0,
+    760,
+    300,
+    908
+   ]
+  ],
+  "elements": {
+   "Front sign": [
+    "Front sign",
+    "",
+    497,
+    348,
+    742,
+    440
+   ],
+   "Triple white frame": [
+    "Triple white frame",
+    "",
+    453,
+    241,
+    829,
+    556,
+    {
+     "y": [
+      -0.2,
+      0.001
+     ]
+    }
+   ],
+   "Ribbed portal": [
+    "Ribbed portal",
+    "rib",
+    905,
+    260,
+    1172,
+    760
+   ],
+   "Utility pole": [
+    "Utility pole",
+    "poleconc",
+    150,
+    311,
+    222,
+    832
+   ]
+  },
+  "skyline": [
+   [
+    432,
+    158
+   ],
+   [
+    800,
+    154
+   ],
+   [
+    1205,
+    150
+   ]
+  ]
+ },
+ "krishna-3": {
+  "mask": [
+   [
+    165,
+    560,
+    600,
+    745
+   ],
+   [
+    450,
+    590,
+    600,
+    710
+   ],
+   [
+    750,
+    610,
+    1211,
+    760
+   ],
+   [
+    540,
+    370,
+    560,
+    395
+   ]
+  ],
+  "elements": {
+   "Front sign": [
+    "Front sign",
+    "",
+    224,
+    302,
+    437,
+    384
+   ],
+   "Triple white frame": [
+    "Triple white frame",
+    "",
+    180,
+    206,
+    515,
+    486,
+    {
+     "y": [
+      -0.2,
+      0.001
+     ]
+    }
+   ],
+   "Ribbed portal": [
+    "Ribbed portal",
+    "rib",
+    573,
+    234,
+    793,
+    672
+   ],
+   "Glass canopy": [
+    "Glass canopy",
+    "white",
+    572,
+    390,
+    787,
+    436
+   ],
+   "Wide shutter": [
+    "Wide shutter",
+    "",
+    886,
+    428,
+    1190,
+    552
+   ],
+   "Upper-floor doors": [
+    "Ribbed portal",
+    "dark",
+    622,
+    500,
+    682,
+    547,
+    {
+     "z": [
+      0.8,
+      1.95
+     ]
+    }
+   ]
+  },
+  "skyline": [
+   [
+    176,
+    132
+   ],
+   [
+    700,
+    120
+   ],
+   [
+    1205,
+    110
+   ]
+  ]
+ },
+ "outfit-1": {
+  "mask": [
+   [
+    0,
+    0,
+    350,
+    908
+   ],
+   [
+    0,
+    590,
+    470,
+    870
+   ],
+   [
+    650,
+    590,
+    1015,
+    840
+   ],
+   [
+    1050,
+    560,
+    1211,
+    800
+   ],
+   [
+    365,
+    575,
+    470,
+    660
+   ]
+  ],
+  "elements": {
+   "Qatar Gold sign": [
+    "Qatar Gold sign",
+    "",
+    461,
+    316,
+    602,
+    408
+   ],
+   "Qatar Gold fascia and frame": [
+    "Qatar Gold",
+    "",
+    366,
+    240,
+    878,
+    650
+   ],
+   "Ethihad board": [
+    "Tenant boards",
+    "ethihad",
+    879,
+    285,
+    1037,
+    342
+   ],
+   "Insurance board": [
+    "Tenant boards",
+    "insurance",
+    900,
+    203,
+    1136,
+    286
+   ],
+   "Shop openings": [
+    "Qatar Gold shopfront",
+    "",
+    440,
+    474,
+    783,
+    642
+   ]
+  },
+  "skyline": null
+ },
+ "outfit-2": {
+  "mask": [
+   [
+    0,
+    645,
+    470,
+    908
+   ],
+   [
+    435,
+    610,
+    492,
+    722
+   ],
+   [
+    655,
+    612,
+    735,
+    735
+   ],
+   [
+    955,
+    655,
+    1040,
+    840
+   ],
+   [
+    1132,
+    205,
+    1211,
+    860
+   ]
+  ],
+  "elements": {
+   "Outfit sign": [
+    "Outfit sign",
+    "",
+    748,
+    281,
+    1018,
+    346
+   ],
+   "Outfit sign box": [
+    "Outfit sign box",
+    "",
+    640,
+    279,
+    1110,
+    388
+   ],
+   "Ethihad board": [
+    "Tenant boards",
+    "ethihad",
+    460,
+    322,
+    643,
+    381
+   ],
+   "Dentist's board": [
+    "Tenant boards",
+    "dental",
+    742,
+    195,
+    880,
+    246
+   ],
+   "Tilted board": [
+    "Tenant boards",
+    "dental2",
+    896,
+    199,
+    981,
+    268
+   ],
+   "Category strip": [
+    "Outfit category strip",
+    "",
+    600,
+    498,
+    1043,
+    560
+   ],
+   "Upper display window": [
+    "Outfit upper display panes",
+    "",
+    645,
+    380,
+    1016,
+    497
+   ],
+   "Festival poster": [
+    "Outfit shopfront",
+    "festival",
+    645,
+    547,
+    740,
+    711
+   ],
+   "Qatar Gold sign": [
+    "Qatar Gold sign",
+    "",
+    14,
+    367,
+    163,
+    460
+   ],
+   "Garden sign": [
+    "Garden wall",
+    "brick",
+    1062,
+    537,
+    1133,
+    652
+   ]
+  },
+  "skyline": null
+ },
+ "bismi-1": {
+  "mask": [
+   [
+    640,
+    0,
+    775,
+    908
+   ],
+   [
+    515,
+    660,
+    765,
+    908
+   ],
+   [
+    1015,
+    660,
+    1211,
+    908
+   ],
+   [
+    470,
+    580,
+    522,
+    806
+   ],
+   [
+    0,
+    880,
+    210,
+    908
+   ]
+  ],
+  "elements": {
+   "Sharada Medicals board": [
+    "Sharada Medicals board",
+    "sharada",
+    66,
+    284,
+    504,
+    506
+   ],
+   "New Canara lettering": [
+    "New Canara sign",
+    "orange",
+    633,
+    316,
+    953,
+    393
+   ],
+   "Canara roundel": [
+    "New Canara sign",
+    "white",
+    701,
+    165,
+    941,
+    298
+   ],
+   "Medicine counter": [
+    "Sharada Medicals",
+    "redframe",
+    133,
+    664,
+    478,
+    799
+   ],
+   "Ice cream parlour strip": [
+    "New Canara sign",
+    "black",
+    673,
+    398,
+    925,
+    433
+   ]
+  },
+  "skyline": null
+ },
+ "bismi-2": {
+  "mask": [
+   [
+    0,
+    730,
+    580,
+    908
+   ],
+   [
+    522,
+    595,
+    618,
+    870
+   ],
+   [
+    590,
+    700,
+    825,
+    908
+   ],
+   [
+    935,
+    645,
+    1211,
+    908
+   ]
+  ],
+  "elements": {
+   "Bismi Gold sign": [
+    "Bismi sign",
+    "",
+    661,
+    224,
+    1143,
+    318
+   ],
+   "Fascia": [
+    "Bismi fascia",
+    "",
+    22,
+    182,
+    1211,
+    372
+   ],
+   "Similia board": [
+    "Similia board",
+    "",
+    529,
+    64,
+    835,
+    157
+   ],
+   "Black door panel": [
+    "Bismi shopfront",
+    "bismidoor",
+    831,
+    456,
+    891,
+    564
+   ],
+   "Right-hand glass": [
+    "Bismi shopfront panes",
+    "",
+    637,
+    455,
+    893,
+    742,
+    {
+     "x": [
+      4.0,
+      7
+     ]
+    }
+   ],
+   "White end block": [
+    "Bismi shopfront",
+    "white",
+    872,
+    600,
+    945,
+    744,
+    {
+     "x": [
+      6.0,
+      7
+     ],
+     "z": [
+      -0.2,
+      1.21
+     ],
+     "y": [
+      0.4,
+      1.12
+     ]
+    }
+   ]
+  },
+  "skyline": null
+ }
+}

@@ -1,0 +1,382 @@
+{
+ "building": "Akbar Travels of India and Jet International",
+ "limits": {
+  "landmark_px": 8.0,
+  "element_iou_mean": 0.8,
+  "element_iou_min": 0.6,
+  "edge_gain": 1.25,
+  "colour_de": 15.0,
+  "skyline_px": 8.0,
+  "colour_de_worst": 30.0,
+  "detail_min": 0.25
+ },
+ "photos": {
+  "akbar-1": {
+   "measures": {
+    "landmark_px": 6.05,
+    "element_iou_mean": 0.879,
+    "element_iou_min": 0.741,
+    "edge_match": 0.503,
+    "edge_match_when_slid": 0.377,
+    "edge_gain": 1.33,
+    "colour_de": 5.1,
+    "skyline_px": null,
+    "colour_de_worst": 7.9,
+    "detail_min": 0.92,
+    "edge_gain_original_check": 1.16
+   },
+   "passed": {
+    "landmark_px": true,
+    "element_iou_mean": true,
+    "element_iou_min": true,
+    "edge_gain": true,
+    "colour_de": true,
+    "skyline_px": true,
+    "colour_de_worst": true,
+    "detail_min": true
+   },
+   "elements": {
+    "Fascia": {
+     "photo": [
+      631,
+      226,
+      1211,
+      372
+     ],
+     "model": [
+      628,
+      229,
+      1211,
+      376
+     ],
+     "iou": 0.951,
+     "width_ratio": 1.005,
+     "height_ratio": 1.009
+    },
+    "Corner": {
+     "photo": [
+      522,
+      226,
+      636,
+      431
+     ],
+     "model": [
+      521,
+      229,
+      639,
+      431
+     ],
+     "iou": 0.957,
+     "width_ratio": 1.03,
+     "height_ratio": 0.985
+    },
+    "Yellow": {
+     "photo": [
+      629,
+      375,
+      1143,
+      444
+     ],
+     "model": [
+      632,
+      377,
+      1137,
+      439
+     ],
+     "iou": 0.88,
+     "width_ratio": 0.982,
+     "height_ratio": 0.897
+    },
+    "Windows": {
+     "photo": [
+      701,
+      92,
+      919,
+      188
+     ],
+     "model": [
+      704,
+      86,
+      923,
+      194
+     ],
+     "iou": 0.855,
+     "width_ratio": 1.005,
+     "height_ratio": 1.133
+    },
+    "Green": {
+     "photo": [
+      448,
+      0,
+      674,
+      297
+     ],
+     "model": [
+      499,
+      0,
+      681,
+      301
+     ],
+     "iou": 0.741,
+     "width_ratio": 0.805,
+     "height_ratio": 1.012
+    },
+    "Banner": {
+     "photo": [
+      694,
+      173,
+      1032,
+      250
+     ],
+     "model": [
+      680,
+      171,
+      1025,
+      260
+     ],
+     "iou": 0.814,
+     "width_ratio": 1.022,
+     "height_ratio": 1.157
+    },
+    "Display": {
+     "photo": [
+      688,
+      433,
+      1105,
+      601
+     ],
+     "model": [
+      688,
+      431,
+      1109,
+      597
+     ],
+     "iou": 0.957,
+     "width_ratio": 1.01,
+     "height_ratio": 0.993
+    }
+   },
+   "held_out_px": null,
+   "colour_by_element": {
+    "Fascia": 3.7,
+    "Corner": 2.2,
+    "Yellow": 7.9,
+    "Windows": 6.2,
+    "Green": 6.1,
+    "Banner": 5.1,
+    "Display": 3.1
+   }
+  },
+  "akbar-2": {
+   "measures": {
+    "landmark_px": 5.05,
+    "element_iou_mean": 0.894,
+    "element_iou_min": 0.73,
+    "edge_match": 0.528,
+    "edge_match_when_slid": 0.382,
+    "edge_gain": 1.38,
+    "colour_de": 3.6,
+    "skyline_px": null,
+    "colour_de_worst": 12.5,
+    "detail_min": 0.77,
+    "edge_gain_original_check": 1.19
+   },
+   "passed": {
+    "landmark_px": true,
+    "element_iou_mean": true,
+    "element_iou_min": true,
+    "edge_gain": true,
+    "colour_de": true,
+    "skyline_px": true,
+    "colour_de_worst": true,
+    "detail_min": true
+   },
+   "elements": {
+    "Fascia": {
+     "photo": [
+      24,
+      286,
+      803,
+      430
+     ],
+     "model": [
+      30,
+      285,
+      802,
+      429
+     ],
+     "iou": 0.974,
+     "width_ratio": 0.991,
+     "height_ratio": 1.001
+    },
+    "Jet": {
+     "photo": [
+      830,
+      318,
+      1164,
+      443
+     ],
+     "model": [
+      826,
+      317,
+      1164,
+      442
+     ],
+     "iou": 0.974,
+     "width_ratio": 1.013,
+     "height_ratio": 0.996
+    },
+    "Green": {
+     "photo": [
+      29,
+      0,
+      244,
+      296
+     ],
+     "model": [
+      18,
+      0,
+      243,
+      358
+     ],
+     "iou": 0.782,
+     "width_ratio": 1.046,
+     "height_ratio": 1.21
+    },
+    "Yellow": {
+     "photo": [
+      170,
+      430,
+      743,
+      500
+     ],
+     "model": [
+      175,
+      437,
+      748,
+      496
+     ],
+     "iou": 0.829,
+     "width_ratio": 1.0,
+     "height_ratio": 0.842
+    },
+    "Windows": {
+     "photo": [
+      252,
+      146,
+      492,
+      242
+     ],
+     "model": [
+      247,
+      141,
+      490,
+      246
+     ],
+     "iou": 0.884,
+     "width_ratio": 1.015,
+     "height_ratio": 1.098
+    },
+    "Second": {
+     "photo": [
+      526,
+      161,
+      749,
+      266
+     ],
+     "model": [
+      524,
+      159,
+      747,
+      260
+     ],
+     "iou": 0.906,
+     "width_ratio": 1.002,
+     "height_ratio": 0.961
+    },
+    "Third": {
+     "photo": [
+      773,
+      177,
+      986,
+      272
+     ],
+     "model": [
+      778,
+      176,
+      988,
+      272
+     ],
+     "iou": 0.952,
+     "width_ratio": 0.984,
+     "height_ratio": 1.018
+    },
+    "Banner": {
+     "photo": [
+      214,
+      227,
+      593,
+      312
+     ],
+     "model": [
+      215,
+      226,
+      600,
+      311
+     ],
+     "iou": 0.963,
+     "width_ratio": 1.016,
+     "height_ratio": 1.002
+    },
+    "Display": {
+     "photo": [
+      252,
+      491,
+      728,
+      665
+     ],
+     "model": [
+      242,
+      492,
+      724,
+      669
+     ],
+     "iou": 0.945,
+     "width_ratio": 1.013,
+     "height_ratio": 1.014
+    },
+    "Shade": {
+     "photo": [
+      219,
+      110,
+      1029,
+      165
+     ],
+     "model": [
+      209,
+      97,
+      1053,
+      169
+     ],
+     "iou": 0.73,
+     "width_ratio": 1.042,
+     "height_ratio": 1.315
+    }
+   },
+   "held_out_px": null,
+   "colour_by_element": {
+    "Fascia": 3.2,
+    "Jet": 12.5,
+    "Green": 8.3,
+    "Yellow": 9.1,
+    "Windows": 1.3,
+    "Second": 7.1,
+    "Third": 3.3,
+    "Banner": 3.9,
+    "Display": 2.0,
+    "Shade": 2.8
+   }
+  }
+ },
+ "measured_pass": true
+}

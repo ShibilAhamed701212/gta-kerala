@@ -1,0 +1,454 @@
+{
+ "building": "Mubarak, Peoples Cycle Toys, Medica Medical, C.K. Brothers and CKH Store / Rukya's Foot Wear corner",
+ "limits": {
+  "landmark_px": 8.0,
+  "element_iou_mean": 0.8,
+  "element_iou_min": 0.6,
+  "edge_gain": 1.25,
+  "colour_de": 15.0,
+  "skyline_px": 8.0,
+  "colour_de_worst": 30.0,
+  "detail_min": 0.25
+ },
+ "photos": {
+  "mubarak-1": {
+   "measures": {
+    "landmark_px": 2.55,
+    "element_iou_mean": 0.925,
+    "element_iou_min": 0.864,
+    "edge_match": 0.406,
+    "edge_match_when_slid": 0.295,
+    "edge_gain": 1.38,
+    "colour_de": 2.7,
+    "skyline_px": null,
+    "colour_de_worst": 5.4,
+    "detail_min": 0.97,
+    "edge_gain_original_check": 1.13
+   },
+   "passed": {
+    "landmark_px": true,
+    "element_iou_mean": true,
+    "element_iou_min": true,
+    "edge_gain": true,
+    "colour_de": true,
+    "skyline_px": true,
+    "colour_de_worst": true,
+    "detail_min": true
+   },
+   "elements": {
+    "Peoples": {
+     "photo": [
+      376,
+      209,
+      723,
+      404
+     ],
+     "model": [
+      370,
+      212,
+      720,
+      403
+     ],
+     "iou": 0.954,
+     "width_ratio": 1.007,
+     "height_ratio": 0.979
+    },
+    "Medica": {
+     "photo": [
+      939,
+      303,
+      1108,
+      417
+     ],
+     "model": [
+      941,
+      301,
+      1106,
+      418
+     ],
+     "iou": 0.956,
+     "width_ratio": 0.977,
+     "height_ratio": 1.022
+    },
+    "Mubarak": {
+     "photo": [
+      0,
+      117,
+      383,
+      357
+     ],
+     "model": [
+      0,
+      84,
+      383,
+      362
+     ],
+     "iou": 0.864,
+     "width_ratio": 1.001,
+     "height_ratio": 1.156
+    }
+   },
+   "held_out_px": null,
+   "colour_by_element": {
+    "Peoples": 2.7,
+    "Medica": 5.4,
+    "Mubarak": 0.0
+   }
+  },
+  "mubarak-3": {
+   "measures": {
+    "landmark_px": 2.6,
+    "element_iou_mean": 0.95,
+    "element_iou_min": 0.927,
+    "edge_match": 0.386,
+    "edge_match_when_slid": 0.27,
+    "edge_gain": 1.43,
+    "colour_de": 2.5,
+    "skyline_px": null,
+    "colour_de_worst": 5.8,
+    "detail_min": 0.93,
+    "edge_gain_original_check": 1.17
+   },
+   "passed": {
+    "landmark_px": true,
+    "element_iou_mean": true,
+    "element_iou_min": true,
+    "edge_gain": true,
+    "colour_de": true,
+    "skyline_px": true,
+    "colour_de_worst": true,
+    "detail_min": true
+   },
+   "elements": {
+    "Peoples": {
+     "photo": [
+      457,
+      224,
+      775,
+      407
+     ],
+     "model": [
+      450,
+      226,
+      775,
+      408
+     ],
+     "iou": 0.961,
+     "width_ratio": 1.024,
+     "height_ratio": 0.99
+    },
+    "Medica": {
+     "photo": [
+      985,
+      309,
+      1143,
+      419
+     ],
+     "model": [
+      984,
+      308,
+      1142,
+      420
+     ],
+     "iou": 0.962,
+     "width_ratio": 0.998,
+     "height_ratio": 1.023
+    },
+    "Mubarak": {
+     "photo": [
+      0,
+      127,
+      464,
+      367
+     ],
+     "model": [
+      0,
+      112,
+      462,
+      370
+     ],
+     "iou": 0.927,
+     "width_ratio": 0.996,
+     "height_ratio": 1.074
+    }
+   },
+   "held_out_px": null,
+   "colour_by_element": {
+    "Peoples": 2.5,
+    "Medica": 5.8,
+    "Mubarak": 1.0
+   }
+  },
+  "mubarak-2": {
+   "measures": {
+    "landmark_px": 3.76,
+    "element_iou_mean": 0.866,
+    "element_iou_min": 0.681,
+    "edge_match": 0.382,
+    "edge_match_when_slid": 0.313,
+    "edge_gain": 1.22,
+    "colour_de": 3.4,
+    "skyline_px": null,
+    "colour_de_worst": 18.3,
+    "detail_min": 0.41,
+    "edge_gain_original_check": 1.13
+   },
+   "passed": {
+    "landmark_px": true,
+    "element_iou_mean": true,
+    "element_iou_min": true,
+    "edge_gain": false,
+    "colour_de": true,
+    "skyline_px": true,
+    "colour_de_worst": true,
+    "detail_min": true
+   },
+   "elements": {
+    "CKH": {
+     "photo": [
+      441,
+      168,
+      869,
+      383
+     ],
+     "model": [
+      443,
+      170,
+      868,
+      387
+     ],
+     "iou": 0.965,
+     "width_ratio": 0.991,
+     "height_ratio": 1.012
+    },
+    "Brothers": {
+     "photo": [
+      0,
+      89,
+      169,
+      227
+     ],
+     "model": [
+      0,
+      30,
+      170,
+      232
+     ],
+     "iou": 0.681,
+     "width_ratio": 1.005,
+     "height_ratio": 1.461
+    },
+    "Loft": {
+     "photo": [
+      192,
+      112,
+      291,
+      245
+     ],
+     "model": [
+      189,
+      111,
+      291,
+      243
+     ],
+     "iou": 0.952,
+     "width_ratio": 1.028,
+     "height_ratio": 0.996
+    }
+   },
+   "held_out_px": null,
+   "colour_by_element": {
+    "CKH": 3.0,
+    "Brothers": 3.4,
+    "Loft": 18.3
+   }
+  },
+  "mubarak-4": {
+   "measures": {
+    "landmark_px": 3.56,
+    "element_iou_mean": 0.9,
+    "element_iou_min": 0.832,
+    "edge_match": 0.375,
+    "edge_match_when_slid": 0.319,
+    "edge_gain": 1.18,
+    "colour_de": 2.7,
+    "skyline_px": null,
+    "colour_de_worst": 8.4,
+    "detail_min": 0.86,
+    "edge_gain_original_check": 1.06
+   },
+   "passed": {
+    "landmark_px": true,
+    "element_iou_mean": true,
+    "element_iou_min": true,
+    "edge_gain": false,
+    "colour_de": true,
+    "skyline_px": true,
+    "colour_de_worst": true,
+    "detail_min": true
+   },
+   "elements": {
+    "Mubarak": {
+     "photo": [
+      836,
+      167,
+      1123,
+      327
+     ],
+     "model": [
+      826,
+      168,
+      1120,
+      329
+     ],
+     "iou": 0.94,
+     "width_ratio": 1.021,
+     "height_ratio": 1.003
+    },
+    "Return": {
+     "photo": [
+      612,
+      168,
+      837,
+      343
+     ],
+     "model": [
+      612,
+      171,
+      834,
+      336
+     ],
+     "iou": 0.927,
+     "width_ratio": 0.988,
+     "height_ratio": 0.939
+    },
+    "Peoples": {
+     "photo": [
+      1119,
+      220,
+      1211,
+      336
+     ],
+     "model": [
+      1109,
+      219,
+      1211,
+      345
+     ],
+     "iou": 0.832,
+     "width_ratio": 1.111,
+     "height_ratio": 1.082
+    }
+   },
+   "held_out_px": null,
+   "colour_by_element": {
+    "Mubarak": 0.0,
+    "Return": 8.4,
+    "Peoples": 2.7
+   }
+  },
+  "rukya-1": {
+   "measures": {
+    "landmark_px": 3.56,
+    "element_iou_mean": 0.946,
+    "element_iou_min": 0.936,
+    "edge_match": 0.409,
+    "edge_match_when_slid": 0.291,
+    "edge_gain": 1.41,
+    "colour_de": 9.4,
+    "skyline_px": null,
+    "colour_de_worst": 19.7,
+    "detail_min": 0.66,
+    "edge_gain_original_check": 1.17
+   },
+   "passed": {
+    "landmark_px": true,
+    "element_iou_mean": true,
+    "element_iou_min": true,
+    "edge_gain": true,
+    "colour_de": true,
+    "skyline_px": true,
+    "colour_de_worst": true,
+    "detail_min": true
+   },
+   "elements": {
+    "Wood": {
+     "photo": [
+      472,
+      280,
+      840,
+      427
+     ],
+     "model": [
+      476,
+      281,
+      847,
+      422
+     ],
+     "iou": 0.936,
+     "width_ratio": 1.008,
+     "height_ratio": 0.961
+    },
+    "Upper": {
+     "photo": [
+      429,
+      67,
+      721,
+      273
+     ],
+     "model": [
+      433,
+      68,
+      729,
+      274
+     ],
+     "iou": 0.954,
+     "width_ratio": 1.015,
+     "height_ratio": 1.001
+    },
+    "Road": {
+     "photo": [
+      837,
+      281,
+      1211,
+      396
+     ],
+     "model": [
+      829,
+      281,
+      1211,
+      401
+     ],
+     "iou": 0.936,
+     "width_ratio": 1.022,
+     "height_ratio": 1.044
+    },
+    "Cap": {
+     "photo": [
+      719,
+      68,
+      1163,
+      241
+     ],
+     "model": [
+      713,
+      68,
+      1159,
+      244
+     ],
+     "iou": 0.957,
+     "width_ratio": 1.005,
+     "height_ratio": 1.021
+    }
+   },
+   "held_out_px": null,
+   "colour_by_element": {
+    "Wood": 4.1,
+    "Upper": 19.7,
+    "Road": 11.4,
+    "Cap": 7.3
+   }
+  }
+ },
+ "measured_pass": false
+}

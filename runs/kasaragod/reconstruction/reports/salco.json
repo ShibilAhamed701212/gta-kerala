@@ -1,0 +1,280 @@
+{
+ "building": "Salco with Manavatty and Deenar Jewellery",
+ "limits": {
+  "landmark_px": 8.0,
+  "element_iou_mean": 0.8,
+  "element_iou_min": 0.6,
+  "edge_gain": 1.25,
+  "colour_de": 15.0,
+  "skyline_px": 8.0,
+  "colour_de_worst": 30.0,
+  "detail_min": 0.25
+ },
+ "photos": {
+  "salco-1": {
+   "measures": {
+    "landmark_px": 2.9,
+    "element_iou_mean": 0.901,
+    "element_iou_min": 0.824,
+    "edge_match": 0.55,
+    "edge_match_when_slid": 0.334,
+    "edge_gain": 1.65,
+    "colour_de": 5.5,
+    "skyline_px": null,
+    "colour_de_worst": 13.5,
+    "detail_min": 0.6,
+    "edge_gain_original_check": 1.29
+   },
+   "passed": {
+    "landmark_px": true,
+    "element_iou_mean": true,
+    "element_iou_min": true,
+    "edge_gain": true,
+    "colour_de": true,
+    "skyline_px": true,
+    "colour_de_worst": true,
+    "detail_min": true
+   },
+   "elements": {
+    "SALCO": {
+     "photo": [
+      581,
+      204,
+      788,
+      254
+     ],
+     "model": [
+      580,
+      203,
+      786,
+      249
+     ],
+     "iou": 0.884,
+     "width_ratio": 0.992,
+     "height_ratio": 0.919
+    },
+    "Medallion": {
+     "photo": [
+      795,
+      203,
+      848,
+      252
+     ],
+     "model": [
+      793,
+      204,
+      845,
+      249
+     ],
+     "iou": 0.85,
+     "width_ratio": 0.982,
+     "height_ratio": 0.926
+    },
+    "Subtitle": {
+     "photo": [
+      631,
+      259,
+      794,
+      276
+     ],
+     "model": [
+      631,
+      259,
+      793,
+      275
+     ],
+     "iou": 0.909,
+     "width_ratio": 0.999,
+     "height_ratio": 0.953
+    },
+    "Hood": {
+     "photo": [
+      572,
+      150,
+      862,
+      179
+     ],
+     "model": [
+      571,
+      150,
+      862,
+      177
+     ],
+     "iou": 0.94,
+     "width_ratio": 1.002,
+     "height_ratio": 0.943
+    },
+    "Manavatty": {
+     "photo": [
+      154,
+      551,
+      481,
+      616
+     ],
+     "model": [
+      148,
+      553,
+      478,
+      616
+     ],
+     "iou": 0.939,
+     "width_ratio": 1.009,
+     "height_ratio": 0.962
+    },
+    "Deenar": {
+     "photo": [
+      637,
+      561,
+      957,
+      635
+     ],
+     "model": [
+      636,
+      565,
+      953,
+      633
+     ],
+     "iou": 0.909,
+     "width_ratio": 0.992,
+     "height_ratio": 0.923
+    },
+    "West sill": {
+     "photo": [
+      151,
+      531,
+      486,
+      563
+     ],
+     "model": [
+      153,
+      531,
+      486,
+      564
+     ],
+     "iou": 0.95,
+     "width_ratio": 0.995,
+     "height_ratio": 1.014
+    },
+    "East sill": {
+     "photo": [
+      632,
+      542,
+      939,
+      579
+     ],
+     "model": [
+      630,
+      544,
+      939,
+      577
+     ],
+     "iou": 0.869,
+     "width_ratio": 1.008,
+     "height_ratio": 0.875
+    },
+    "Pillar": {
+     "photo": [
+      619,
+      348,
+      648,
+      578
+     ],
+     "model": [
+      619,
+      347,
+      649,
+      581
+     ],
+     "iou": 0.932,
+     "width_ratio": 1.029,
+     "height_ratio": 1.016
+    },
+    "Handles": {
+     "photo": [
+      601,
+      441,
+      620,
+      499
+     ],
+     "model": [
+      600,
+      444,
+      620,
+      503
+     ],
+     "iou": 0.853,
+     "width_ratio": 1.05,
+     "height_ratio": 1.025
+    },
+    "Flight": {
+     "photo": [
+      403,
+      576,
+      626,
+      766
+     ],
+     "model": [
+      402,
+      574,
+      620,
+      767
+     ],
+     "iou": 0.959,
+     "width_ratio": 0.978,
+     "height_ratio": 1.014
+    },
+    "Blue cartons": {
+     "photo": [
+      640,
+      495,
+      777,
+      548
+     ],
+     "model": [
+      641,
+      495,
+      771,
+      551
+     ],
+     "iou": 0.895,
+     "width_ratio": 0.946,
+     "height_ratio": 1.049
+    },
+    "Packing cases": {
+     "photo": [
+      774,
+      495,
+      910,
+      554
+     ],
+     "model": [
+      767,
+      499,
+      915,
+      557
+     ],
+     "iou": 0.824,
+     "width_ratio": 1.091,
+     "height_ratio": 0.978
+    }
+   },
+   "held_out_px": null,
+   "colour_by_element": {
+    "SALCO": 5.5,
+    "Medallion": 7.2,
+    "Subtitle": 4.9,
+    "Hood": 4.5,
+    "Manavatty": 3.3,
+    "Deenar": 10.6,
+    "West sill": 2.4,
+    "East sill": 6.3,
+    "Pillar": 5.5,
+    "Handles": 10.4,
+    "Flight": 0.7,
+    "Blue cartons": 13.5,
+    "Packing cases": 5.3
+   }
+  }
+ },
+ "measured_pass": true
+}

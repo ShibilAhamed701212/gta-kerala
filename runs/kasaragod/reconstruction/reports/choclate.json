@@ -1,0 +1,172 @@
+{
+ "building": "Choclate Fancy 'N' Bags",
+ "limits": {
+  "landmark_px": 8.0,
+  "element_iou_mean": 0.8,
+  "element_iou_min": 0.6,
+  "edge_gain": 1.25,
+  "colour_de": 15.0,
+  "skyline_px": 8.0,
+  "colour_de_worst": 30.0,
+  "detail_min": 0.25
+ },
+ "photos": {
+  "choclate-1": {
+   "measures": {
+    "landmark_px": 6.26,
+    "element_iou_mean": 0.899,
+    "element_iou_min": 0.678,
+    "edge_match": 0.304,
+    "edge_match_when_slid": 0.237,
+    "edge_gain": 1.29,
+    "colour_de": 5.6,
+    "skyline_px": null,
+    "colour_de_worst": 14.6,
+    "detail_min": 0.73,
+    "edge_gain_original_check": 1.14
+   },
+   "passed": {
+    "landmark_px": true,
+    "element_iou_mean": true,
+    "element_iou_min": true,
+    "edge_gain": true,
+    "colour_de": true,
+    "skyline_px": true,
+    "colour_de_worst": true,
+    "detail_min": true
+   },
+   "elements": {
+    "Door": {
+     "photo": [
+      236,
+      325,
+      623,
+      804
+     ],
+     "model": [
+      238,
+      324,
+      618,
+      796
+     ],
+     "iou": 0.964,
+     "width_ratio": 0.982,
+     "height_ratio": 0.986
+    },
+    "Display": {
+     "photo": [
+      616,
+      261,
+      1103,
+      611
+     ],
+     "model": [
+      612,
+      271,
+      1099,
+      603
+     ],
+     "iou": 0.932,
+     "width_ratio": 1.0,
+     "height_ratio": 0.946
+    },
+    "Panels": {
+     "photo": [
+      624,
+      588,
+      1103,
+      757
+     ],
+     "model": [
+      624,
+      586,
+      1108,
+      757
+     ],
+     "iou": 0.977,
+     "width_ratio": 1.012,
+     "height_ratio": 1.011
+    },
+    "Fascia": {
+     "photo": [
+      0,
+      0,
+      1200,
+      240
+     ],
+     "model": [
+      0,
+      0,
+      1202,
+      245
+     ],
+     "iou": 0.976,
+     "width_ratio": 1.002,
+     "height_ratio": 1.023
+    },
+    "LED": {
+     "photo": [
+      0,
+      300,
+      177,
+      387
+     ],
+     "model": [
+      0,
+      300,
+      175,
+      396
+     ],
+     "iou": 0.89,
+     "width_ratio": 0.987,
+     "height_ratio": 1.106
+    },
+    "Brand": {
+     "photo": [
+      8,
+      35,
+      661,
+      149
+     ],
+     "model": [
+      12,
+      32,
+      674,
+      140
+     ],
+     "iou": 0.875,
+     "width_ratio": 1.014,
+     "height_ratio": 0.944
+    },
+    "Fancy": {
+     "photo": [
+      160,
+      156,
+      552,
+      197
+     ],
+     "model": [
+      153,
+      149,
+      544,
+      189
+     ],
+     "iou": 0.678,
+     "width_ratio": 0.998,
+     "height_ratio": 0.974
+    }
+   },
+   "held_out_px": null,
+   "colour_by_element": {
+    "Door": 10.0,
+    "Display": 14.6,
+    "Panels": 3.3,
+    "Fascia": 0.0,
+    "LED": 9.4,
+    "Brand": 3.4,
+    "Fancy": 5.6
+   }
+  }
+ },
+ "measured_pass": true
+}

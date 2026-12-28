@@ -1,0 +1,262 @@
+{
+ "building": "Aramana Silks Bazar",
+ "limits": {
+  "landmark_px": 8.0,
+  "element_iou_mean": 0.8,
+  "element_iou_min": 0.6,
+  "edge_gain": 1.25,
+  "colour_de": 15.0,
+  "skyline_px": 8.0,
+  "colour_de_worst": 30.0,
+  "detail_min": 0.25
+ },
+ "photos": {
+  "silks-1": {
+   "measures": {
+    "landmark_px": 3.82,
+    "element_iou_mean": 0.914,
+    "element_iou_min": 0.811,
+    "edge_match": 0.495,
+    "edge_match_when_slid": 0.33,
+    "edge_gain": 1.5,
+    "colour_de": 8.7,
+    "skyline_px": null,
+    "colour_de_worst": 16.9,
+    "detail_min": 0.64,
+    "edge_gain_original_check": 1.25
+   },
+   "passed": {
+    "landmark_px": true,
+    "element_iou_mean": true,
+    "element_iou_min": true,
+    "edge_gain": true,
+    "colour_de": true,
+    "skyline_px": true,
+    "colour_de_worst": true,
+    "detail_min": true
+   },
+   "elements": {
+    "Aramana": {
+     "photo": [
+      158,
+      308,
+      743,
+      394
+     ],
+     "model": [
+      147,
+      306,
+      742,
+      394
+     ],
+     "iou": 0.96,
+     "width_ratio": 1.017,
+     "height_ratio": 1.022
+    },
+    "Silks": {
+     "photo": [
+      314,
+      412,
+      575,
+      462
+     ],
+     "model": [
+      310,
+      409,
+      576,
+      461
+     ],
+     "iou": 0.896,
+     "width_ratio": 1.019,
+     "height_ratio": 1.044
+    },
+    "Bazar": {
+     "photo": [
+      733,
+      370,
+      953,
+      464
+     ],
+     "model": [
+      732,
+      367,
+      951,
+      465
+     ],
+     "iou": 0.951,
+     "width_ratio": 0.996,
+     "height_ratio": 1.04
+    },
+    "Crossbeam": {
+     "photo": [
+      350,
+      144,
+      731,
+      206
+     ],
+     "model": [
+      353,
+      144,
+      730,
+      210
+     ],
+     "iou": 0.922,
+     "width_ratio": 0.989,
+     "height_ratio": 1.064
+    },
+    "Louvers": {
+     "photo": [
+      826,
+      0,
+      971,
+      310
+     ],
+     "model": [
+      825,
+      0,
+      974,
+      331
+     ],
+     "iou": 0.913,
+     "width_ratio": 1.027,
+     "height_ratio": 1.067
+    },
+    "Curtains": {
+     "photo": [
+      449,
+      224,
+      669,
+      308
+     ],
+     "model": [
+      448,
+      225,
+      670,
+      313
+     ],
+     "iou": 0.925,
+     "width_ratio": 1.007,
+     "height_ratio": 1.057
+    },
+    "West": {
+     "photo": [
+      295,
+      497,
+      362,
+      783
+     ],
+     "model": [
+      296,
+      496,
+      365,
+      779
+     ],
+     "iou": 0.928,
+     "width_ratio": 1.025,
+     "height_ratio": 0.992
+    },
+    "East": {
+     "photo": [
+      554,
+      504,
+      583,
+      789
+     ],
+     "model": [
+      553,
+      502,
+      584,
+      788
+     ],
+     "iou": 0.939,
+     "width_ratio": 1.056,
+     "height_ratio": 1.004
+    },
+    "Terminal": {
+     "photo": [
+      854,
+      508,
+      893,
+      799
+     ],
+     "model": [
+      852,
+      510,
+      899,
+      801
+     ],
+     "iou": 0.811,
+     "width_ratio": 1.216,
+     "height_ratio": 0.999
+    },
+    "Offer": {
+     "photo": [
+      656,
+      559,
+      707,
+      579
+     ],
+     "model": [
+      655,
+      558,
+      708,
+      580
+     ],
+     "iou": 0.894,
+     "width_ratio": 1.029,
+     "height_ratio": 1.086
+    },
+    "Display": {
+     "photo": [
+      583,
+      577,
+      856,
+      783
+     ],
+     "model": [
+      572,
+      573,
+      859,
+      779
+     ],
+     "iou": 0.917,
+     "width_ratio": 1.052,
+     "height_ratio": 1.001
+    },
+    "Step": {
+     "photo": [
+      20,
+      757,
+      926,
+      831
+     ],
+     "model": [
+      0,
+      753,
+      932,
+      832
+     ],
+     "iou": 0.917,
+     "width_ratio": 1.028,
+     "height_ratio": 1.06
+    }
+   },
+   "held_out_px": 3.82,
+   "colour_by_element": {
+    "Aramana": 7.1,
+    "Silks": 8.8,
+    "Bazar": 4.7,
+    "Crossbeam": 5.9,
+    "Louvers": 13.6,
+    "Curtains": 10.1,
+    "West": 5.7,
+    "East": 8.5,
+    "Terminal": 13.7,
+    "Offer": 16.9,
+    "Display": 11.4,
+    "Step": 6.6
+   }
+  }
+ },
+ "measured_pass": true
+}

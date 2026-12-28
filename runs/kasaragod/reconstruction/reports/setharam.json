@@ -1,0 +1,226 @@
+{
+ "building": "S.R. Juice Centre and N Setharam",
+ "limits": {
+  "landmark_px": 8.0,
+  "element_iou_mean": 0.8,
+  "element_iou_min": 0.6,
+  "edge_gain": 1.25,
+  "colour_de": 15.0,
+  "skyline_px": 8.0,
+  "colour_de_worst": 30.0,
+  "detail_min": 0.25
+ },
+ "photos": {
+  "setharam-1": {
+   "measures": {
+    "landmark_px": 5.1,
+    "element_iou_mean": 0.925,
+    "element_iou_min": 0.834,
+    "edge_match": 0.663,
+    "edge_match_when_slid": 0.465,
+    "edge_gain": 1.43,
+    "colour_de": 7.8,
+    "skyline_px": 0.9,
+    "colour_de_worst": 19.5,
+    "detail_min": 0.51,
+    "edge_gain_original_check": 1.19
+   },
+   "passed": {
+    "landmark_px": true,
+    "element_iou_mean": true,
+    "element_iou_min": true,
+    "edge_gain": true,
+    "colour_de": true,
+    "skyline_px": true,
+    "colour_de_worst": true,
+    "detail_min": true
+   },
+   "elements": {
+    "Pavan": {
+     "photo": [
+      559,
+      157,
+      949,
+      261
+     ],
+     "model": [
+      561,
+      157,
+      949,
+      261
+     ],
+     "iou": 0.99,
+     "width_ratio": 0.996,
+     "height_ratio": 0.995
+    },
+    "Juice fascia": {
+     "photo": [
+      196,
+      314,
+      550,
+      396
+     ],
+     "model": [
+      195,
+      314,
+      551,
+      394
+     ],
+     "iou": 0.965,
+     "width_ratio": 1.006,
+     "height_ratio": 0.971
+    },
+    "Shop lettering": {
+     "photo": [
+      213,
+      344,
+      533,
+      378
+     ],
+     "model": [
+      211,
+      344,
+      531,
+      376
+     ],
+     "iou": 0.916,
+     "width_ratio": 0.998,
+     "height_ratio": 0.928
+    },
+    "Tea board": {
+     "photo": [
+      549,
+      301,
+      1032,
+      380
+     ],
+     "model": [
+      547,
+      294,
+      1031,
+      379
+     ],
+     "iou": 0.896,
+     "width_ratio": 1.001,
+     "height_ratio": 1.075
+    },
+    "Left shutter": {
+     "photo": [
+      337,
+      76,
+      574,
+      273
+     ],
+     "model": [
+      329,
+      74,
+      577,
+      274
+     ],
+     "iou": 0.938,
+     "width_ratio": 1.046,
+     "height_ratio": 1.018
+    },
+    "Right shutter": {
+     "photo": [
+      589,
+      51,
+      921,
+      254
+     ],
+     "model": [
+      586,
+      56,
+      924,
+      264
+     ],
+     "iou": 0.913,
+     "width_ratio": 1.018,
+     "height_ratio": 1.022
+    },
+    "Maroon shade": {
+     "photo": [
+      176,
+      379,
+      474,
+      444
+     ],
+     "model": [
+      175,
+      383,
+      473,
+      443
+     ],
+     "iou": 0.918,
+     "width_ratio": 1.001,
+     "height_ratio": 0.923
+    },
+    "Canvas": {
+     "photo": [
+      596,
+      358,
+      1004,
+      439
+     ],
+     "model": [
+      597,
+      361,
+      1001,
+      439
+     ],
+     "iou": 0.942,
+     "width_ratio": 0.99,
+     "height_ratio": 0.963
+    },
+    "Counter": {
+     "photo": [
+      808,
+      474,
+      1012,
+      546
+     ],
+     "model": [
+      809,
+      479,
+      1010,
+      540
+     ],
+     "iou": 0.834,
+     "width_ratio": 0.985,
+     "height_ratio": 0.846
+    },
+    "Tin": {
+     "photo": [
+      89,
+      259,
+      1095,
+      330
+     ],
+     "model": [
+      90,
+      255,
+      1092,
+      330
+     ],
+     "iou": 0.934,
+     "width_ratio": 0.996,
+     "height_ratio": 1.067
+    }
+   },
+   "held_out_px": 5.1,
+   "colour_by_element": {
+    "Pavan": 8.1,
+    "Juice fascia": 9.3,
+    "Shop lettering": 14.6,
+    "Tea board": 7.3,
+    "Left shutter": 4.9,
+    "Right shutter": 6.0,
+    "Maroon shade": 7.6,
+    "Canvas": 6.9,
+    "Counter": 19.5,
+    "Tin": 9.0
+   }
+  }
+ },
+ "measured_pass": true
+}

@@ -1,0 +1,280 @@
+{
+ "building": "Sulson",
+ "limits": {
+  "landmark_px": 8.0,
+  "element_iou_mean": 0.8,
+  "element_iou_min": 0.6,
+  "edge_gain": 1.25,
+  "colour_de": 15.0,
+  "skyline_px": 8.0,
+  "colour_de_worst": 30.0,
+  "detail_min": 0.25
+ },
+ "photos": {
+  "sulson-1": {
+   "measures": {
+    "landmark_px": 6.5,
+    "element_iou_mean": 0.887,
+    "element_iou_min": 0.791,
+    "edge_match": 0.478,
+    "edge_match_when_slid": 0.338,
+    "edge_gain": 1.41,
+    "colour_de": 7.1,
+    "skyline_px": null,
+    "colour_de_worst": 12.2,
+    "detail_min": 0.72,
+    "edge_gain_original_check": 1.17
+   },
+   "passed": {
+    "landmark_px": true,
+    "element_iou_mean": true,
+    "element_iou_min": true,
+    "edge_gain": true,
+    "colour_de": true,
+    "skyline_px": true,
+    "colour_de_worst": true,
+    "detail_min": true
+   },
+   "elements": {
+    "Roof letters": {
+     "photo": [
+      334,
+      0,
+      805,
+      90
+     ],
+     "model": [
+      333,
+      0,
+      799,
+      87
+     ],
+     "iou": 0.948,
+     "width_ratio": 0.991,
+     "height_ratio": 0.961
+    },
+    "Malayalam": {
+     "photo": [
+      98,
+      351,
+      518,
+      463
+     ],
+     "model": [
+      97,
+      351,
+      517,
+      463
+     ],
+     "iou": 0.992,
+     "width_ratio": 1.0,
+     "height_ratio": 0.996
+    },
+    "Kannada": {
+     "photo": [
+      703,
+      352,
+      1077,
+      442
+     ],
+     "model": [
+      703,
+      348,
+      1075,
+      439
+     ],
+     "iou": 0.915,
+     "width_ratio": 0.996,
+     "height_ratio": 1.01
+    },
+    "West crown": {
+     "photo": [
+      96,
+      329,
+      194,
+      375
+     ],
+     "model": [
+      93,
+      330,
+      200,
+      381
+     ],
+     "iou": 0.806,
+     "width_ratio": 1.087,
+     "height_ratio": 1.107
+    },
+    "East crown": {
+     "photo": [
+      677,
+      325,
+      760,
+      371
+     ],
+     "model": [
+      673,
+      324,
+      768,
+      373
+     ],
+     "iou": 0.825,
+     "width_ratio": 1.143,
+     "height_ratio": 1.061
+    },
+    "Kids": {
+     "photo": [
+      0,
+      111,
+      362,
+      345
+     ],
+     "model": [
+      0,
+      119,
+      364,
+      356
+     ],
+     "iou": 0.918,
+     "width_ratio": 1.004,
+     "height_ratio": 1.014
+    },
+    "Women": {
+     "photo": [
+      403,
+      118,
+      800,
+      345
+     ],
+     "model": [
+      405,
+      121,
+      794,
+      351
+     ],
+     "iou": 0.941,
+     "width_ratio": 0.98,
+     "height_ratio": 1.013
+    },
+    "Fresh": {
+     "photo": [
+      825,
+      127,
+      1173,
+      343
+     ],
+     "model": [
+      827,
+      124,
+      1168,
+      346
+     ],
+     "iou": 0.952,
+     "width_ratio": 0.979,
+     "height_ratio": 1.03
+    },
+    "School": {
+     "photo": [
+      20,
+      652,
+      295,
+      706
+     ],
+     "model": [
+      14,
+      659,
+      292,
+      705
+     ],
+     "iou": 0.824,
+     "width_ratio": 1.011,
+     "height_ratio": 0.846
+    },
+    "Available": {
+     "photo": [
+      95,
+      699,
+      222,
+      732
+     ],
+     "model": [
+      88,
+      703,
+      222,
+      734
+     ],
+     "iou": 0.801,
+     "width_ratio": 1.05,
+     "height_ratio": 0.956
+    },
+    "Handles": {
+     "photo": [
+      599,
+      602,
+      640,
+      705
+     ],
+     "model": [
+      597,
+      601,
+      639,
+      707
+     ],
+     "iou": 0.888,
+     "width_ratio": 1.019,
+     "height_ratio": 1.037
+    },
+    "Left pier": {
+     "photo": [
+      355,
+      469,
+      389,
+      829
+     ],
+     "model": [
+      360,
+      469,
+      390,
+      811
+     ],
+     "iou": 0.791,
+     "width_ratio": 0.88,
+     "height_ratio": 0.948
+    },
+    "Right pier": {
+     "photo": [
+      814,
+      460,
+      860,
+      775
+     ],
+     "model": [
+      813,
+      460,
+      861,
+      788
+     ],
+     "iou": 0.925,
+     "width_ratio": 1.037,
+     "height_ratio": 1.042
+    }
+   },
+   "held_out_px": 6.5,
+   "colour_by_element": {
+    "Roof letters": 12.2,
+    "Malayalam": 7.1,
+    "Kannada": 7.8,
+    "West crown": 11.7,
+    "East crown": 9.0,
+    "Kids": 9.6,
+    "Women": 5.0,
+    "Fresh": 3.4,
+    "School": 8.4,
+    "Available": 6.6,
+    "Handles": 3.5,
+    "Left pier": 5.1,
+    "Right pier": 6.1
+   }
+  }
+ },
+ "measured_pass": true
+}

@@ -1,0 +1,142 @@
+{
+ "sulson-1": {
+  "mask": [
+   [
+    949,
+    640,
+    1065,
+    859
+   ],
+   [
+    0,
+    803,
+    366,
+    908
+   ],
+   [
+    359,
+    782,
+    539,
+    908
+   ],
+   [
+    820,
+    750,
+    1211,
+    908
+   ],
+   [
+    160,
+    758,
+    249,
+    820
+   ]
+  ],
+  "elements": {
+   "Roof letters": [
+    "Roof letters",
+    "coral",
+    334,
+    0,
+    805,
+    90
+   ],
+   "Malayalam": [
+    "Malayalam",
+    "coral",
+    98,
+    351,
+    518,
+    463
+   ],
+   "Kannada": [
+    "Kannada",
+    "coral",
+    703,
+    352,
+    1077,
+    442
+   ],
+   "West crown": [
+    "West crown",
+    "coral",
+    96,
+    329,
+    194,
+    375
+   ],
+   "East crown": [
+    "East crown",
+    "coral",
+    677,
+    325,
+    760,
+    371
+   ],
+   "Kids": [
+    "Kids",
+    "kids",
+    0,
+    111,
+    362,
+    345
+   ],
+   "Women": [
+    "Women",
+    "women",
+    403,
+    118,
+    800,
+    345
+   ],
+   "Fresh": [
+    "Fresh",
+    "fresh",
+    825,
+    127,
+    1173,
+    343
+   ],
+   "School": [
+    "School",
+    "print",
+    20,
+    652,
+    295,
+    706
+   ],
+   "Available": [
+    "Available",
+    "print",
+    95,
+    699,
+    222,
+    732
+   ],
+   "Handles": [
+    "Handles",
+    "steel",
+    599,
+    602,
+    640,
+    705
+   ],
+   "Left pier": [
+    "Left pier",
+    "trim",
+    355,
+    469,
+    389,
+    829
+   ],
+   "Right pier": [
+    "Right pier",
+    "trim",
+    814,
+    460,
+    860,
+    775
+   ]
+  }
+ }
+}

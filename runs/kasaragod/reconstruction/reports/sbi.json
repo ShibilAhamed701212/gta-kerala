@@ -1,0 +1,244 @@
+{
+ "building": "SBI, Kallarackal's",
+ "limits": {
+  "landmark_px": 8.0,
+  "element_iou_mean": 0.8,
+  "element_iou_min": 0.6,
+  "edge_gain": 1.25,
+  "colour_de": 15.0,
+  "skyline_px": 8.0,
+  "colour_de_worst": 30.0,
+  "detail_min": 0.25
+ },
+ "photos": {
+  "sbi-1": {
+   "measures": {
+    "landmark_px": 6.0,
+    "element_iou_mean": 0.88,
+    "element_iou_min": 0.694,
+    "edge_match": 0.598,
+    "edge_match_when_slid": 0.377,
+    "edge_gain": 1.59,
+    "colour_de": 5.2,
+    "skyline_px": 0.7,
+    "colour_de_worst": 10.3,
+    "detail_min": 0.62,
+    "edge_gain_original_check": 1.29
+   },
+   "passed": {
+    "landmark_px": true,
+    "element_iou_mean": true,
+    "element_iou_min": true,
+    "edge_gain": true,
+    "colour_de": true,
+    "skyline_px": true,
+    "colour_de_worst": true,
+    "detail_min": true
+   },
+   "elements": {
+    "Main SBI board": {
+     "photo": [
+      322,
+      198,
+      632,
+      271
+     ],
+     "model": [
+      322,
+      197,
+      630,
+      264
+     ],
+     "iou": 0.887,
+     "width_ratio": 0.996,
+     "height_ratio": 0.909
+    },
+    "Old restaurant board": {
+     "photo": [
+      319,
+      301,
+      626,
+      352
+     ],
+     "model": [
+      318,
+      298,
+      627,
+      347
+     ],
+     "iou": 0.847,
+     "width_ratio": 1.009,
+     "height_ratio": 0.979
+    },
+    "Side SBI board": {
+     "photo": [
+      646,
+      401,
+      809,
+      468
+     ],
+     "model": [
+      647,
+      400,
+      811,
+      466
+     ],
+     "iou": 0.946,
+     "width_ratio": 1.004,
+     "height_ratio": 0.986
+    },
+    "E-corner board": {
+     "photo": [
+      668,
+      489,
+      800,
+      543
+     ],
+     "model": [
+      670,
+      487,
+      803,
+      543
+     ],
+     "iou": 0.93,
+     "width_ratio": 1.008,
+     "height_ratio": 1.028
+    },
+    "Inner SBI board": {
+     "photo": [
+      352,
+      461,
+      603,
+      504
+     ],
+     "model": [
+      353,
+      458,
+      601,
+      502
+     ],
+     "iou": 0.879,
+     "width_ratio": 0.988,
+     "height_ratio": 1.006
+    },
+    "Name in letters": {
+     "photo": [
+      371,
+      161,
+      572,
+      197
+     ],
+     "model": [
+      373,
+      158,
+      573,
+      197
+     ],
+     "iou": 0.91,
+     "width_ratio": 0.994,
+     "height_ratio": 1.062
+    },
+    "Lower left window": {
+     "photo": [
+      175,
+      360,
+      250,
+      476
+     ],
+     "model": [
+      170,
+      359,
+      251,
+      478
+     ],
+     "iou": 0.908,
+     "width_ratio": 1.074,
+     "height_ratio": 1.025
+    },
+    "Upper left window": {
+     "photo": [
+      181,
+      114,
+      254,
+      222
+     ],
+     "model": [
+      179,
+      115,
+      256,
+      221
+     ],
+     "iou": 0.939,
+     "width_ratio": 1.051,
+     "height_ratio": 0.986
+    },
+    "Canopy": {
+     "photo": [
+      637,
+      572,
+      846,
+      589
+     ],
+     "model": [
+      626,
+      568,
+      847,
+      587
+     ],
+     "iou": 0.694,
+     "width_ratio": 1.056,
+     "height_ratio": 1.102
+    },
+    "Blue string, left": {
+     "photo": [
+      99,
+      302,
+      318,
+      312
+     ],
+     "model": [
+      95,
+      303,
+      319,
+      313
+     ],
+     "iou": 0.83,
+     "width_ratio": 1.025,
+     "height_ratio": 1.032
+    },
+    "Upper right window": {
+     "photo": [
+      677,
+      166,
+      738,
+      235
+     ],
+     "model": [
+      676,
+      166,
+      741,
+      238
+     ],
+     "iou": 0.911,
+     "width_ratio": 1.059,
+     "height_ratio": 1.036
+    }
+   },
+   "held_out_px": 6.0,
+   "colour_by_element": {
+    "Main SBI board": 4.3,
+    "Old restaurant board": 4.4,
+    "Side SBI board": 6.2,
+    "E-corner board": 9.4,
+    "Inner SBI board": 9.8,
+    "Name in letters": 10.3,
+    "Lower left window": 2.2,
+    "Upper left window": 3.3,
+    "Canopy": 5.2,
+    "Blue string, left": 6.2,
+    "Upper right window": 2.6
+   }
+  }
+ },
+ "measured_pass": true
+}

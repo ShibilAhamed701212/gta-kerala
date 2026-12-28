@@ -1,0 +1,208 @@
+{
+ "building": "Adnox, Big Sale and Antique mall",
+ "limits": {
+  "landmark_px": 8.0,
+  "element_iou_mean": 0.8,
+  "element_iou_min": 0.6,
+  "edge_gain": 1.25,
+  "colour_de": 15.0,
+  "skyline_px": 8.0,
+  "colour_de_worst": 30.0,
+  "detail_min": 0.25
+ },
+ "photos": {
+  "adnox-1": {
+   "measures": {
+    "landmark_px": 3.57,
+    "element_iou_mean": 0.846,
+    "element_iou_min": 0.7,
+    "edge_match": 0.454,
+    "edge_match_when_slid": 0.291,
+    "edge_gain": 1.56,
+    "colour_de": 8.9,
+    "skyline_px": null,
+    "colour_de_worst": 17.4,
+    "detail_min": 0.96,
+    "edge_gain_original_check": 1.23
+   },
+   "passed": {
+    "landmark_px": true,
+    "element_iou_mean": true,
+    "element_iou_min": true,
+    "edge_gain": true,
+    "colour_de": true,
+    "skyline_px": true,
+    "colour_de_worst": true,
+    "detail_min": true
+   },
+   "elements": {
+    "Adnox": {
+     "photo": [
+      0,
+      49,
+      497,
+      178
+     ],
+     "model": [
+      0,
+      46,
+      504,
+      213
+     ],
+     "iou": 0.765,
+     "width_ratio": 1.014,
+     "height_ratio": 1.29
+    },
+    "Return": {
+     "photo": [
+      494,
+      49,
+      683,
+      184
+     ],
+     "model": [
+      477,
+      46,
+      681,
+      192
+     ],
+     "iou": 0.84,
+     "width_ratio": 1.081,
+     "height_ratio": 1.085
+    },
+    "Pylon": {
+     "photo": [
+      870,
+      162,
+      980,
+      224
+     ],
+     "model": [
+      872,
+      159,
+      978,
+      225
+     ],
+     "iou": 0.916,
+     "width_ratio": 0.967,
+     "height_ratio": 1.058
+    },
+    "Antique": {
+     "photo": [
+      894,
+      218,
+      963,
+      400
+     ],
+     "model": [
+      893,
+      218,
+      964,
+      398
+     ],
+     "iou": 0.961,
+     "width_ratio": 1.027,
+     "height_ratio": 0.987
+    },
+    "Stairs": {
+     "photo": [
+      980,
+      321,
+      1211,
+      452
+     ],
+     "model": [
+      980,
+      300,
+      1211,
+      458
+     ],
+     "iou": 0.827,
+     "width_ratio": 1.001,
+     "height_ratio": 1.208
+    },
+    "Crown": {
+     "photo": [
+      679,
+      149,
+      760,
+      211
+     ],
+     "model": [
+      672,
+      145,
+      756,
+      223
+     ],
+     "iou": 0.7,
+     "width_ratio": 1.044,
+     "height_ratio": 1.259
+    },
+    "Big": {
+     "photo": [
+      74,
+      373,
+      225,
+      421
+     ],
+     "model": [
+      73,
+      374,
+      228,
+      419
+     ],
+     "iou": 0.917,
+     "width_ratio": 1.03,
+     "height_ratio": 0.943
+    },
+    "Flag": {
+     "photo": [
+      605,
+      191,
+      663,
+      233
+     ],
+     "model": [
+      604,
+      190,
+      663,
+      233
+     ],
+     "iou": 0.958,
+     "width_ratio": 1.016,
+     "height_ratio": 1.027
+    },
+    "Upper": {
+     "photo": [
+      0,
+      0,
+      494,
+      118
+     ],
+     "model": [
+      0,
+      0,
+      500,
+      160
+     ],
+     "iou": 0.728,
+     "width_ratio": 1.012,
+     "height_ratio": 1.357
+    }
+   },
+   "held_out_px": null,
+   "colour_by_element": {
+    "Adnox": 8.9,
+    "Return": 12.1,
+    "Pylon": 8.2,
+    "Antique": 10.0,
+    "Stairs": 5.2,
+    "Crown": 3.3,
+    "Big": 7.1,
+    "Flag": 17.4,
+    "Upper": 10.4
+   }
+  }
+ },
+ "measured_pass": true
+}

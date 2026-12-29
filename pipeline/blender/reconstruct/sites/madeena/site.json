@@ -1,0 +1,26 @@
+{
+ "title": "Madeena Gulf Tech and the tiled shops east of Canara ATM",
+ "records": [
+  "roof:6193"
+ ],
+ "photos": [
+  "w095"
+ ],
+ "front_left_lon_lat": [
+  74.988365,
+  12.4998114
+ ],
+ "front_right_lon_lat": [
+  74.988244,
+  12.4997887
+ ],
+ "left_x": -6.29,
+ "ground_m": 34.34,
+ "doors_x": [
+  -4.6,
+  -1.6,
+  1.5,
+  5.05
+ ],
+ "note": "The white wall at the lane and the Canara ATM are neighbours. Shop widths follow the windows and the two signs. The roof continues under separate narrow ridges at the eastern end."
+}

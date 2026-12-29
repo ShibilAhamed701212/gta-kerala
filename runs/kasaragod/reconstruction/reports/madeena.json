@@ -1,0 +1,190 @@
+{
+ "building": "Madeena Gulf Tech and the tiled shops east of Canara ATM",
+ "limits": {
+  "landmark_px": 8.0,
+  "element_iou_mean": 0.8,
+  "element_iou_min": 0.6,
+  "edge_gain": 1.25,
+  "colour_de": 15.0,
+  "skyline_px": 8.0,
+  "colour_de_worst": 30.0,
+  "detail_min": 0.25
+ },
+ "photos": {
+  "w095": {
+   "measures": {
+    "landmark_px": 4.26,
+    "element_iou_mean": 0.752,
+    "element_iou_min": 0.429,
+    "edge_match": 0.679,
+    "edge_match_when_slid": 0.585,
+    "edge_gain": 1.16,
+    "colour_de": 10.3,
+    "skyline_px": null,
+    "colour_de_worst": 15.8,
+    "detail_min": 0.89,
+    "edge_gain_original_check": 1.07
+   },
+   "passed": {
+    "landmark_px": true,
+    "element_iou_mean": false,
+    "element_iou_min": false,
+    "edge_gain": false,
+    "colour_de": true,
+    "skyline_px": true,
+    "colour_de_worst": true,
+    "detail_min": true
+   },
+   "elements": {
+    "Board": {
+     "photo": [
+      352,
+      325,
+      600,
+      397
+     ],
+     "model": [
+      349,
+      325,
+      602,
+      394
+     ],
+     "iou": 0.937,
+     "width_ratio": 1.02,
+     "height_ratio": 0.955
+    },
+    "Fashion": {
+     "photo": [
+      607,
+      321,
+      961,
+      401
+     ],
+     "model": [
+      607,
+      323,
+      959,
+      400
+     ],
+     "iou": 0.947,
+     "width_ratio": 0.992,
+     "height_ratio": 0.954
+    },
+    "Tin": {
+     "photo": [
+      48,
+      366,
+      269,
+      405
+     ],
+     "model": [
+      54,
+      364,
+      353,
+      402
+     ],
+     "iou": 0.632,
+     "width_ratio": 1.354,
+     "height_ratio": 0.975
+    },
+    "Rust": {
+     "photo": [
+      199,
+      364,
+      414,
+      393
+     ],
+     "model": [
+      200,
+      366,
+      480,
+      391
+     ],
+     "iou": 0.677,
+     "width_ratio": 1.302,
+     "height_ratio": 0.862
+    },
+    "Glass": {
+     "photo": [
+      427,
+      425,
+      609,
+      545
+     ],
+     "model": [
+      428,
+      426,
+      611,
+      573
+     ],
+     "iou": 0.794,
+     "width_ratio": 1.004,
+     "height_ratio": 1.226
+    },
+    "Bars": {
+     "photo": [
+      325,
+      278,
+      608,
+      367
+     ],
+     "model": [
+      320,
+      283,
+      608,
+      361
+     ],
+     "iou": 0.863,
+     "width_ratio": 1.017,
+     "height_ratio": 0.876
+    },
+    "Dress": {
+     "photo": [
+      613,
+      399,
+      701,
+      548
+     ],
+     "model": [
+      598,
+      405,
+      695,
+      555
+     ],
+     "iou": 0.734,
+     "width_ratio": 1.093,
+     "height_ratio": 1.004
+    },
+    "Pillar": {
+     "photo": [
+      397,
+      402,
+      425,
+      493
+     ],
+     "model": [
+      392,
+      389,
+      425,
+      568
+     ],
+     "iou": 0.429,
+     "width_ratio": 1.182,
+     "height_ratio": 1.973
+    }
+   },
+   "held_out_px": null,
+   "colour_by_element": {
+    "Board": 7.9,
+    "Fashion": 13.3,
+    "Tin": 7.7,
+    "Rust": 11.9,
+    "Glass": 2.2,
+    "Bars": 8.7,
+    "Dress": 13.5,
+    "Pillar": 15.8
+   }
+  }
+ },
+ "measured_pass": false
+}

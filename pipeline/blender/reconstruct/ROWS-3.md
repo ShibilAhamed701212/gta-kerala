@@ -19,11 +19,11 @@ Public Mapillary photographs matched using camera positions, adjacent shop signs
 | added:11604-7618-41 | Built in Canara, PR 11 (p007–010, partial) |
 | roof:6187 | Built in Digital, PR 12 (w080–082, partial) |
 | roof:6189 | Built Nakshathra Jewellery and kiosk w166 (PASS). Join Fashion’s on PR 11. p012, w083 and w084 show side lane shops without a confirmed 6189 match. |
-| roof:6193 | Madeena w095. Camera solved and model drafted. |
-| roof:6192 | Safa Fruits to Selection Centre w085–090. Joint solve in progress. |
-| roof:6244 | Safa Fruits to Selection Centre w085–090. Joint solve in progress. |
-| roof:6247 | Checking w096–098 and the road junction. |
-| roof:6250 | Checking w096–098 and the road junction. |
+| roof:6193 | Built Madeena (w095, partial). REJECT on edge gain and overlap. The car hides the lower part of the pillar. |
+| roof:6192 | Safa Fruits to Selection Centre w085–090 modelled. Six cameras solved, rendering. |
+| roof:6244 | Safa Fruits to Selection Centre w085–090 modelled. Six cameras solved, rendering. |
+| roof:6247 | Kundadukam and the Kadavath row, w096, w097, w099 and w115. Checking lane width. |
+| roof:6250 | Kundadukam and the Kadavath row, w096, w097, w099 and w115. Checking lane width. |
 | roof:6260 | Checking public references |
 | osm:way/806482397 | Checking public references |
 | roof:6259 | Checking public references |

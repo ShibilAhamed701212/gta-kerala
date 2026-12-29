@@ -1,0 +1,22 @@
+{
+ "title": "Life Insurance Corporation of India",
+ "records": [
+  "roof:9587"
+ ],
+ "photos": [
+  "w057"
+ ],
+ "front_left_lon_lat": [
+  74.9927267,
+  12.502977
+ ],
+ "front_right_lon_lat": [
+  74.9926302,
+  12.5028068
+ ],
+ "left_x": -21.8,
+ "ground_m": 38.37,
+ "doors_x": [
+  -7.4
+ ]
+}

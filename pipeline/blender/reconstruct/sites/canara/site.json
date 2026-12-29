@@ -1,0 +1,35 @@
+{
+  "title": "Canara to Mangalore Fruit Stall",
+  "records": [
+    "roof:6183",
+    "added:11604-7618-41",
+    "roof:6189"
+  ],
+  "photos": [
+    "p007",
+    "p008",
+    "p009",
+    "p010"
+  ],
+  "front_left_lon_lat": [
+    74.9880539,
+    12.4997524
+  ],
+  "front_right_lon_lat": [
+    74.9878064,
+    12.4996988
+  ],
+  "left_x": -18.6,
+  "ground_m": 30.68,
+  "doors_x": [
+    -15.4,
+    -11,
+    -7.8,
+    -4.85,
+    -1.43,
+    1.49,
+    4.8,
+    6.64
+  ],
+  "note": "Approximate split. Only the cropped shop and upper return in front of 6189 are included."
+}

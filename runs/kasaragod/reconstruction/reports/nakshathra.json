@@ -1,0 +1,154 @@
+{
+ "building": "Nakshathra Jewellery and corner kiosk",
+ "limits": {
+  "landmark_px": 8.0,
+  "element_iou_mean": 0.8,
+  "element_iou_min": 0.6,
+  "edge_gain": 1.25,
+  "colour_de": 15.0,
+  "skyline_px": 8.0,
+  "colour_de_worst": 30.0,
+  "detail_min": 0.25
+ },
+ "photos": {
+  "w166": {
+   "measures": {
+    "landmark_px": 2.91,
+    "element_iou_mean": 0.833,
+    "element_iou_min": 0.669,
+    "edge_match": 0.602,
+    "edge_match_when_slid": 0.4,
+    "edge_gain": 1.5,
+    "colour_de": 5.0,
+    "skyline_px": null,
+    "colour_de_worst": 10.6,
+    "detail_min": 0.93,
+    "edge_gain_original_check": 1.23
+   },
+   "passed": {
+    "landmark_px": true,
+    "element_iou_mean": true,
+    "element_iou_min": true,
+    "edge_gain": true,
+    "colour_de": true,
+    "skyline_px": true,
+    "colour_de_worst": true,
+    "detail_min": true
+   },
+   "elements": {
+    "Nakshathra": {
+     "photo": [
+      412,
+      385,
+      683,
+      481
+     ],
+     "model": [
+      413,
+      386,
+      680,
+      476
+     ],
+     "iou": 0.926,
+     "width_ratio": 0.987,
+     "height_ratio": 0.939
+    },
+    "Counter": {
+     "photo": [
+      320,
+      570,
+      457,
+      645
+     ],
+     "model": [
+      318,
+      576,
+      468,
+      647
+     ],
+     "iou": 0.823,
+     "width_ratio": 1.095,
+     "height_ratio": 0.953
+    },
+    "Left": {
+     "photo": [
+      521,
+      353,
+      576,
+      394
+     ],
+     "model": [
+      521,
+      352,
+      575,
+      400
+     ],
+     "iou": 0.832,
+     "width_ratio": 0.98,
+     "height_ratio": 1.182
+    },
+    "Right": {
+     "photo": [
+      621,
+      347,
+      675,
+      391
+     ],
+     "model": [
+      620,
+      347,
+      676,
+      397
+     ],
+     "iou": 0.847,
+     "width_ratio": 1.04,
+     "height_ratio": 1.135
+    },
+    "Shop": {
+     "photo": [
+      479,
+      493,
+      702,
+      651
+     ],
+     "model": [
+      479,
+      493,
+      697,
+      664
+     ],
+     "iou": 0.904,
+     "width_ratio": 0.978,
+     "height_ratio": 1.079
+    },
+    "Awning": {
+     "photo": [
+      206,
+      373,
+      477,
+      469
+     ],
+     "model": [
+      238,
+      381,
+      530,
+      472
+     ],
+     "iou": 0.669,
+     "width_ratio": 1.078,
+     "height_ratio": 0.957
+    }
+   },
+   "held_out_px": null,
+   "colour_by_element": {
+    "Nakshathra": 7.0,
+    "Counter": 10.6,
+    "Left": 4.2,
+    "Right": 5.7,
+    "Shop": 3.1,
+    "Awning": 4.4
+   }
+  }
+ },
+ "measured_pass": true
+}

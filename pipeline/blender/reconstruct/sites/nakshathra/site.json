@@ -1,0 +1,24 @@
+{
+ "title": "Nakshathra Jewellery and corner kiosk",
+ "records": [
+  "roof:6189"
+ ],
+ "photos": [
+  "w166"
+ ],
+ "front_left_lon_lat": [
+  74.9881061,
+  12.4997638
+ ],
+ "front_right_lon_lat": [
+  74.9880544,
+  12.4997526
+ ],
+ "left_x": -5.75,
+ "ground_m": 30.68,
+ "doors_x": [
+  -4.83,
+  -1.5
+ ],
+ "note": "Use the neighbouring Canara datum instead of the 32.35 m roof sample. Align x=0 to Canara x=-18.6 at Fashion’s. The MG Road edge is forward of the roof outline. This is the street frontage only. The lane-side concrete shops appear to be a separate structure."
+}

@@ -5,4 +5,5 @@ Street photographs from Mapillary, CC BY-SA 4.0 (https://creativecommons.org/lic
 - sbi-1, cycle-1, cycle-2, cycle-3, reflex-1, reflex-2, stocks-ui, maharaja-1, setharam-1, kannan-1 to kannan-4, walkwell-1, maco-1, maco-2, peoples-1, peoples-2, sulson-1, salco-1, aramana-1 to aramana-3, silks-1, beauty-1, beauty-2, aishwarya-2 (same photograph as kannan-1), badar-1: Anjasasok, 30 May 2022
 - aishwarya-1: Smijo_Saji, 2 June 2022
 - w076 to w079: Anjasasok, 30 May 2022 (Mapillary)
+- w080 to w082: Anjasasok, 30 May 2022 (Mapillary)
 Comparison pictures that include these photographs are shared under the same licence.

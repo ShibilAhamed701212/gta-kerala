@@ -1,0 +1,358 @@
+{
+ "building": "Digital, Sheematty Fancy, Mat & Carpet Centre and K.H. Traders",
+ "limits": {
+  "landmark_px": 8.0,
+  "element_iou_mean": 0.8,
+  "element_iou_min": 0.6,
+  "edge_gain": 1.25,
+  "colour_de": 15.0,
+  "skyline_px": 8.0,
+  "colour_de_worst": 30.0,
+  "detail_min": 0.25
+ },
+ "photos": {
+  "w080": {
+   "measures": {
+    "landmark_px": 3.44,
+    "element_iou_mean": 0.876,
+    "element_iou_min": 0.766,
+    "edge_match": 0.579,
+    "edge_match_when_slid": 0.466,
+    "edge_gain": 1.24,
+    "colour_de": 5.2,
+    "skyline_px": null,
+    "colour_de_worst": 8.5,
+    "detail_min": 0.97,
+    "edge_gain_original_check": 1.13
+   },
+   "passed": {
+    "landmark_px": true,
+    "element_iou_mean": true,
+    "element_iou_min": true,
+    "edge_gain": false,
+    "colour_de": true,
+    "skyline_px": true,
+    "colour_de_worst": true,
+    "detail_min": true
+   },
+   "elements": {
+    "Digital": {
+     "photo": [
+      438,
+      279,
+      830,
+      389
+     ],
+     "model": [
+      441,
+      282,
+      829,
+      391
+     ],
+     "iou": 0.945,
+     "width_ratio": 0.99,
+     "height_ratio": 0.988
+    },
+    "Fancy": {
+     "photo": [
+      828,
+      310,
+      1107,
+      406
+     ],
+     "model": [
+      823,
+      312,
+      1107,
+      408
+     ],
+     "iou": 0.947,
+     "width_ratio": 1.015,
+     "height_ratio": 1.0
+    },
+    "Phone": {
+     "photo": [
+      542,
+      430,
+      731,
+      608
+     ],
+     "model": [
+      533,
+      421,
+      744,
+      607
+     ],
+     "iou": 0.845,
+     "width_ratio": 1.118,
+     "height_ratio": 1.044
+    },
+    "Bars": {
+     "photo": [
+      594,
+      217,
+      1082,
+      329
+     ],
+     "model": [
+      595,
+      216,
+      1093,
+      359
+     ],
+     "iou": 0.766,
+     "width_ratio": 1.02,
+     "height_ratio": 1.276
+    }
+   },
+   "held_out_px": null,
+   "colour_by_element": {
+    "Digital": 3.1,
+    "Fancy": 7.3,
+    "Phone": 8.5,
+    "Bars": 2.9
+   }
+  },
+  "w081": {
+   "measures": {
+    "landmark_px": 3.13,
+    "element_iou_mean": 0.829,
+    "element_iou_min": 0.612,
+    "edge_match": 0.418,
+    "edge_match_when_slid": 0.341,
+    "edge_gain": 1.22,
+    "colour_de": 10.2,
+    "skyline_px": null,
+    "colour_de_worst": 13.2,
+    "detail_min": 1.55,
+    "edge_gain_original_check": 1.09
+   },
+   "passed": {
+    "landmark_px": true,
+    "element_iou_mean": true,
+    "element_iou_min": true,
+    "edge_gain": false,
+    "colour_de": true,
+    "skyline_px": true,
+    "colour_de_worst": true,
+    "detail_min": true
+   },
+   "elements": {
+    "Fancy": {
+     "photo": [
+      225,
+      336,
+      462,
+      408
+     ],
+     "model": [
+      227,
+      335,
+      466,
+      410
+     ],
+     "iou": 0.938,
+     "width_ratio": 1.007,
+     "height_ratio": 1.038
+    },
+    "Mat": {
+     "photo": [
+      461,
+      322,
+      794,
+      409
+     ],
+     "model": [
+      461,
+      322,
+      795,
+      406
+     ],
+     "iou": 0.964,
+     "width_ratio": 1.003,
+     "height_ratio": 0.973
+    },
+    "Bars": {
+     "photo": [
+      279,
+      237,
+      722,
+      333
+     ],
+     "model": [
+      272,
+      233,
+      724,
+      353
+     ],
+     "iou": 0.78,
+     "width_ratio": 1.02,
+     "height_ratio": 1.257
+    },
+    "Rolls": {
+     "photo": [
+      561,
+      482,
+      655,
+      611
+     ],
+     "model": [
+      572,
+      482,
+      655,
+      616
+     ],
+     "iou": 0.849,
+     "width_ratio": 0.889,
+     "height_ratio": 1.042
+    },
+    "Pails": {
+     "photo": [
+      1060,
+      490,
+      1190,
+      635
+     ],
+     "model": [
+      1089,
+      502,
+      1210,
+      637
+     ],
+     "iou": 0.612,
+     "width_ratio": 0.93,
+     "height_ratio": 0.931
+    }
+   },
+   "held_out_px": null,
+   "colour_by_element": {
+    "Fancy": 2.9,
+    "Mat": 13.2,
+    "Bars": 9.1,
+    "Rolls": 10.2,
+    "Pails": 11.1
+   }
+  },
+  "w082": {
+   "measures": {
+    "landmark_px": 3.9,
+    "element_iou_mean": 0.862,
+    "element_iou_min": 0.821,
+    "edge_match": 0.321,
+    "edge_match_when_slid": 0.282,
+    "edge_gain": 1.14,
+    "colour_de": 9.7,
+    "skyline_px": null,
+    "colour_de_worst": 25.9,
+    "detail_min": 1.14,
+    "edge_gain_original_check": 1.06
+   },
+   "passed": {
+    "landmark_px": true,
+    "element_iou_mean": true,
+    "element_iou_min": true,
+    "edge_gain": false,
+    "colour_de": true,
+    "skyline_px": true,
+    "colour_de_worst": true,
+    "detail_min": true
+   },
+   "elements": {
+    "KH": {
+     "photo": [
+      592,
+      224,
+      889,
+      343
+     ],
+     "model": [
+      593,
+      225,
+      889,
+      344
+     ],
+     "iou": 0.977,
+     "width_ratio": 0.996,
+     "height_ratio": 1.004
+    },
+    "Mat": {
+     "photo": [
+      0,
+      303,
+      141,
+      390
+     ],
+     "model": [
+      0,
+      300,
+      149,
+      381
+     ],
+     "iou": 0.831,
+     "width_ratio": 1.059,
+     "height_ratio": 0.932
+    },
+    "Pails": {
+     "photo": [
+      452,
+      463,
+      543,
+      600
+     ],
+     "model": [
+      446,
+      472,
+      541,
+      593
+     ],
+     "iou": 0.821,
+     "width_ratio": 1.05,
+     "height_ratio": 0.886
+    },
+    "Rack": {
+     "photo": [
+      334,
+      371,
+      429,
+      577
+     ],
+     "model": [
+      327,
+      386,
+      433,
+      580
+     ],
+     "iou": 0.822,
+     "width_ratio": 1.121,
+     "height_ratio": 0.942
+    },
+    "Grille": {
+     "photo": [
+      339,
+      0,
+      1043,
+      161
+     ],
+     "model": [
+      276,
+      0,
+      1040,
+      172
+     ],
+     "iou": 0.857,
+     "width_ratio": 1.085,
+     "height_ratio": 1.066
+    }
+   },
+   "held_out_px": null,
+   "colour_by_element": {
+    "KH": 6.2,
+    "Mat": 9.7,
+    "Pails": 5.9,
+    "Rack": 18.9,
+    "Grille": 25.9
+   }
+  }
+ },
+ "measured_pass": false
+}

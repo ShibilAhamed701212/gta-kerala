@@ -1,0 +1,172 @@
+{
+ "building": "Life Insurance Corporation of India",
+ "limits": {
+  "landmark_px": 8.0,
+  "element_iou_mean": 0.8,
+  "element_iou_min": 0.6,
+  "edge_gain": 1.25,
+  "colour_de": 15.0,
+  "skyline_px": 8.0,
+  "colour_de_worst": 30.0,
+  "detail_min": 0.25
+ },
+ "photos": {
+  "w057": {
+   "measures": {
+    "landmark_px": 3.36,
+    "element_iou_mean": 0.793,
+    "element_iou_min": 0.505,
+    "edge_match": 0.582,
+    "edge_match_when_slid": 0.489,
+    "edge_gain": 1.19,
+    "colour_de": 6.3,
+    "skyline_px": null,
+    "colour_de_worst": 12.1,
+    "detail_min": 0.9,
+    "edge_gain_original_check": 1.08
+   },
+   "passed": {
+    "landmark_px": true,
+    "element_iou_mean": false,
+    "element_iou_min": false,
+    "edge_gain": false,
+    "colour_de": true,
+    "skyline_px": true,
+    "colour_de_worst": true,
+    "detail_min": true
+   },
+   "elements": {
+    "AC": {
+     "photo": [
+      619,
+      441,
+      696,
+      503
+     ],
+     "model": [
+      612,
+      436,
+      695,
+      502
+     ],
+     "iou": 0.818,
+     "width_ratio": 1.084,
+     "height_ratio": 1.075
+    },
+    "Sign": {
+     "photo": [
+      930,
+      420,
+      1095,
+      638
+     ],
+     "model": [
+      927,
+      416,
+      1093,
+      638
+     ],
+     "iou": 0.948,
+     "width_ratio": 1.007,
+     "height_ratio": 1.021
+    },
+    "Upper": {
+     "photo": [
+      0,
+      198,
+      975,
+      361
+     ],
+     "model": [
+      0,
+      52,
+      973,
+      375
+     ],
+     "iou": 0.505,
+     "width_ratio": 0.998,
+     "height_ratio": 1.98
+    },
+    "Lower": {
+     "photo": [
+      0,
+      493,
+      911,
+      607
+     ],
+     "model": [
+      0,
+      421,
+      911,
+      606
+     ],
+     "iou": 0.605,
+     "width_ratio": 1.0,
+     "height_ratio": 1.624
+    },
+    "Canopy": {
+     "photo": [
+      207,
+      489,
+      655,
+      541
+     ],
+     "model": [
+      192,
+      489,
+      659,
+      541
+     ],
+     "iou": 0.944,
+     "width_ratio": 1.044,
+     "height_ratio": 0.984
+    },
+    "Generator": {
+     "photo": [
+      296,
+      648,
+      578,
+      790
+     ],
+     "model": [
+      284,
+      637,
+      570,
+      796
+     ],
+     "iou": 0.832,
+     "width_ratio": 1.017,
+     "height_ratio": 1.124
+    },
+    "Glass": {
+     "photo": [
+      590,
+      322,
+      842,
+      442
+     ],
+     "model": [
+      589,
+      312,
+      843,
+      440
+     ],
+     "iou": 0.902,
+     "width_ratio": 1.005,
+     "height_ratio": 1.06
+    }
+   },
+   "held_out_px": null,
+   "colour_by_element": {
+    "AC": 3.2,
+    "Sign": 11.9,
+    "Upper": 6.5,
+    "Lower": 2.6,
+    "Canopy": 2.8,
+    "Generator": 6.3,
+    "Glass": 12.1
+   }
+  }
+ },
+ "measured_pass": false
+}

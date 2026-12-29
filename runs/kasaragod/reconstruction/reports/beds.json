@@ -1,0 +1,388 @@
+{
+ "building": "City Bed Centre, J.J. and National",
+ "limits": {
+  "landmark_px": 8.0,
+  "element_iou_mean": 0.8,
+  "element_iou_min": 0.6,
+  "edge_gain": 1.25,
+  "colour_de": 15.0,
+  "skyline_px": 8.0,
+  "colour_de_worst": 30.0,
+  "detail_min": 0.25
+ },
+ "photos": {
+  "w076": {
+   "measures": {
+    "landmark_px": 1.87,
+    "element_iou_mean": 0.858,
+    "element_iou_min": 0.701,
+    "edge_match": 0.183,
+    "edge_match_when_slid": 0.148,
+    "edge_gain": 1.24,
+    "colour_de": 12.6,
+    "skyline_px": null,
+    "colour_de_worst": 22.3,
+    "detail_min": 1.77,
+    "edge_gain_original_check": 1.14
+   },
+   "passed": {
+    "landmark_px": true,
+    "element_iou_mean": true,
+    "element_iou_min": true,
+    "edge_gain": false,
+    "colour_de": true,
+    "skyline_px": true,
+    "colour_de_worst": true,
+    "detail_min": true
+   },
+   "elements": {
+    "Nil": {
+     "photo": [
+      217,
+      160,
+      1116,
+      369
+     ],
+     "model": [
+      213,
+      159,
+      1116,
+      368
+     ],
+     "iou": 0.989,
+     "width_ratio": 1.005,
+     "height_ratio": 1.0
+    },
+    "Brooms": {
+     "photo": [
+      655,
+      487,
+      801,
+      581
+     ],
+     "model": [
+      662,
+      507,
+      804,
+      587
+     ],
+     "iou": 0.701,
+     "width_ratio": 0.975,
+     "height_ratio": 0.858
+    },
+    "Swing": {
+     "photo": [
+      1005,
+      380,
+      1100,
+      505
+     ],
+     "model": [
+      1006,
+      379,
+      1110,
+      503
+     ],
+     "iou": 0.885,
+     "width_ratio": 1.091,
+     "height_ratio": 0.992
+    }
+   },
+   "held_out_px": null,
+   "colour_by_element": {
+    "Nil": 0.0,
+    "Brooms": 12.6,
+    "Swing": 22.3
+   }
+  },
+  "w077": {
+   "measures": {
+    "landmark_px": 2.39,
+    "element_iou_mean": 0.797,
+    "element_iou_min": 0.681,
+    "edge_match": 0.236,
+    "edge_match_when_slid": 0.196,
+    "edge_gain": 1.21,
+    "colour_de": 6.1,
+    "skyline_px": null,
+    "colour_de_worst": 31.1,
+    "detail_min": 2.26,
+    "edge_gain_original_check": 1.12
+   },
+   "passed": {
+    "landmark_px": true,
+    "element_iou_mean": false,
+    "element_iou_min": true,
+    "edge_gain": false,
+    "colour_de": true,
+    "skyline_px": true,
+    "colour_de_worst": false,
+    "detail_min": true
+   },
+   "elements": {
+    "Hi": {
+     "photo": [
+      186,
+      168,
+      1159,
+      410
+     ],
+     "model": [
+      188,
+      168,
+      1158,
+      414
+     ],
+     "iou": 0.981,
+     "width_ratio": 0.997,
+     "height_ratio": 1.017
+    },
+    "Swing": {
+     "photo": [
+      195,
+      423,
+      282,
+      524
+     ],
+     "model": [
+      187,
+      419,
+      267,
+      522
+     ],
+     "iou": 0.728,
+     "width_ratio": 0.917,
+     "height_ratio": 1.022
+    },
+    "Stack": {
+     "photo": [
+      420,
+      574,
+      787,
+      881
+     ],
+     "model": [
+      377,
+      552,
+      794,
+      823
+     ],
+     "iou": 0.681,
+     "width_ratio": 1.137,
+     "height_ratio": 0.885
+    }
+   },
+   "held_out_px": null,
+   "colour_by_element": {
+    "Hi": 6.1,
+    "Swing": 31.1,
+    "Stack": 3.5
+   }
+  },
+  "w078": {
+   "measures": {
+    "landmark_px": 4.91,
+    "element_iou_mean": 0.789,
+    "element_iou_min": 0.581,
+    "edge_match": 0.324,
+    "edge_match_when_slid": 0.264,
+    "edge_gain": 1.23,
+    "colour_de": 6.9,
+    "skyline_px": null,
+    "colour_de_worst": 12.6,
+    "detail_min": 1.93,
+    "edge_gain_original_check": 1.14
+   },
+   "passed": {
+    "landmark_px": true,
+    "element_iou_mean": false,
+    "element_iou_min": false,
+    "edge_gain": false,
+    "colour_de": true,
+    "skyline_px": true,
+    "colour_de_worst": true,
+    "detail_min": true
+   },
+   "elements": {
+    "JJ": {
+     "photo": [
+      437,
+      238,
+      1044,
+      443
+     ],
+     "model": [
+      435,
+      240,
+      1045,
+      451
+     ],
+     "iou": 0.948,
+     "width_ratio": 1.005,
+     "height_ratio": 1.03
+    },
+    "Hi": {
+     "photo": [
+      0,
+      301,
+      392,
+      506
+     ],
+     "model": [
+      0,
+      301,
+      402,
+      506
+     ],
+     "iou": 0.974,
+     "width_ratio": 1.024,
+     "height_ratio": 0.998
+    },
+    "Balcony": {
+     "photo": [
+      558,
+      141,
+      1211,
+      250
+     ],
+     "model": [
+      561,
+      125,
+      1211,
+      291
+     ],
+     "iou": 0.655,
+     "width_ratio": 0.996,
+     "height_ratio": 1.523
+    },
+    "Gutter": {
+     "photo": [
+      400,
+      450,
+      1211,
+      495
+     ],
+     "model": [
+      399,
+      430,
+      1211,
+      488
+     ],
+     "iou": 0.581,
+     "width_ratio": 1.001,
+     "height_ratio": 1.3
+    }
+   },
+   "held_out_px": null,
+   "colour_by_element": {
+    "JJ": 12.6,
+    "Hi": 4.9,
+    "Balcony": 5.3,
+    "Gutter": 8.4
+   }
+  },
+  "w079": {
+   "measures": {
+    "landmark_px": 3.52,
+    "element_iou_mean": 0.753,
+    "element_iou_min": 0.636,
+    "edge_match": 0.359,
+    "edge_match_when_slid": 0.31,
+    "edge_gain": 1.16,
+    "colour_de": 8.8,
+    "skyline_px": null,
+    "colour_de_worst": 9.8,
+    "detail_min": 1.2,
+    "edge_gain_original_check": 1.1
+   },
+   "passed": {
+    "landmark_px": true,
+    "element_iou_mean": false,
+    "element_iou_min": true,
+    "edge_gain": false,
+    "colour_de": true,
+    "skyline_px": true,
+    "colour_de_worst": true,
+    "detail_min": true
+   },
+   "elements": {
+    "Nat": {
+     "photo": [
+      148,
+      274,
+      903,
+      491
+     ],
+     "model": [
+      152,
+      274,
+      901,
+      496
+     ],
+     "iou": 0.968,
+     "width_ratio": 0.992,
+     "height_ratio": 1.021
+    },
+    "JJ": {
+     "photo": [
+      0,
+      254,
+      153,
+      475
+     ],
+     "model": [
+      0,
+      157,
+      157,
+      478
+     ],
+     "iou": 0.675,
+     "width_ratio": 1.023,
+     "height_ratio": 1.449
+    },
+    "Balcony": {
+     "photo": [
+      0,
+      157,
+      686,
+      307
+     ],
+     "model": [
+      0,
+      110,
+      685,
+      346
+     ],
+     "iou": 0.636,
+     "width_ratio": 0.998,
+     "height_ratio": 1.571
+    },
+    "Gutter": {
+     "photo": [
+      0,
+      493,
+      914,
+      527
+     ],
+     "model": [
+      0,
+      483,
+      925,
+      526
+     ],
+     "iou": 0.732,
+     "width_ratio": 1.012,
+     "height_ratio": 1.25
+    }
+   },
+   "held_out_px": null,
+   "colour_by_element": {
+    "Nat": 9.8,
+    "JJ": 9.3,
+    "Balcony": 6.8,
+    "Gutter": 8.2
+   }
+  }
+ },
+ "measured_pass": false
+}

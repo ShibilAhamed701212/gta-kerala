@@ -1,0 +1,31 @@
+{
+ "title": "Digital, Sheematty Fancy, Mat & Carpet Centre and K.H. Traders",
+ "photos": [
+  "w080",
+  "w081",
+  "w082"
+ ],
+ "records": [
+  "roof:6181",
+  "roof:6187"
+ ],
+ "front_left_lon_lat": [
+  74.987862,
+  12.4998685
+ ],
+ "front_right_lon_lat": [
+  74.988036,
+  12.4999025
+ ],
+ "left_x": -3.66,
+ "ground_m": 33.67,
+ "doors_x": [
+  -0.74,
+  1.33,
+  4.84,
+  8.86,
+  11.75,
+  14.98
+ ],
+ "note": "Provisional split. Align the break after Mat & Carpet near x=6.9 to the gap between 6181 and 6187. Wall plane stepped back from fascia. Far end cropped."
+}

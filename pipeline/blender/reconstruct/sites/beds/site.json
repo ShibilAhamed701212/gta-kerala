@@ -1,0 +1,33 @@
+{
+  "title": "City Bed Centre, J.J. and National",
+  "photos": [
+    "w076",
+    "w077",
+    "w078",
+    "w079"
+  ],
+  "records": [
+    "roof:6180",
+    "added:11604-7618-158",
+    "roof:6179"
+  ],
+  "front_left_lon_lat": [
+    74.9875617,
+    12.4998251
+  ],
+  "front_right_lon_lat": [
+    74.9877612,
+    12.4998705
+  ],
+  "left_x": -17.08,
+  "ground_m": 32,
+  "doors_x": [
+    -13.9,
+    -10.92,
+    -5.04,
+    -1.25,
+    1.05,
+    3.47
+  ],
+  "note": "Door centres include paths through open displays. Placement based on the City Bed Centre to J.J. break near the end of record 158. Only the visible part of 6179 is represented."
+}

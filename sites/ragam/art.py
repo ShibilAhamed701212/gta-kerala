@@ -107,6 +107,20 @@ board(
     ],
 )
 board(4, "1e3c5a", [("CROWN", 118, 131, 717, 164, "ded4ba")])
+board(
+    5,
+    "efdfa2",
+    [
+        ("MANGALORE", 209, 78, 696, 135, "c58b64"),
+        ("Fruit Stall", 326, 243, 456, 103, "695744"),
+        ("WHOLESALE & RETAIL", 406, 383, 311, 52, "664936"),
+        ("circle", 21, 229, 164, 191, "e0ad48"),
+        ("circle", 115, 264, 166, 187, "efd281"),
+        ("circle", 821, 303, 136, 164, "5e824d"),
+        ("circle", 922, 311, 92, 132, "de9c35"),
+        ("circle", 768, 392, 97, 111, "85962a"),
+    ],
+)
 
 
 def noise(h, w):
@@ -130,9 +144,18 @@ a = (
 Image.fromarray((a[:, :, 0] + 208).clip(0, 255).astype("uint8")).convert("RGB").save(
     "plaster.jpg", quality=89
 )
-for c in ["ebca96", "c9b999", "bdbab0", "968774", "877965", "655d52", "c0ac91"]:
+for c in [
+    "efc6ae",
+    "ebca96",
+    "c9b999",
+    "bdbab0",
+    "968774",
+    "877965",
+    "655d52",
+    "c0ac91",
+]:
     Image.fromarray(
-        ((a + 208) * np.array(list(bytes.fromhex(c))) / 255)
+        ((a + 235) * np.array(list(bytes.fromhex(c))) / 255)
         .clip(0, 255)
         .astype("uint8")
     ).resize((768, 768)).save("/tmp/" + c + ".jpg", quality=91)

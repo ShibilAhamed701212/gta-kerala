@@ -22,23 +22,23 @@
     }
   },
   "ragam.glb": {
-    "triangles": 37180,
+    "triangles": 52766,
     "size_xyz": [
-      16.857,
+      20.006,
       7.418,
-      8.803
+      8.816
     ]
   },
   "ragam-far.glb": {
-    "triangles": 9190,
+    "triangles": 11192,
     "size_xyz": [
-      16.857,
+      20.006,
       7.382,
-      8.769
+      8.782
     ]
   },
-  "measured": "Use the two solved views only. Level against image verticals. Mat Center printed swatch corners give 1.71 scene units in height, residual norms 0.034\u20130.037. Ground reference via visible thresholds. The local reconstruction spans 24.5 units. Applied 0.68 m/unit uniformly to geometry and camera positions to fit the supplied approximate 17.2 m frontage. Scale provisional.",
-  "by_eye": "Ragam and pharmacy proportions from 1106862790259249 alone. Its pose in the last comparison is fitted for illustration only. Shop recesses, mats, clothing, packaging, colours and post positions are approximate.",
-  "designed": "Rear depths and roof returns, hidden divisions, extent of the right shutter bay. No neighbouring fruit shop or lane.",
+  "measured": "Use the two solved views only. Level against image verticals. Mat Center printed swatch corners give 1.71 scene units in height, residual norms 0.034\u20130.037. Ground reference via visible thresholds. The original four bays span 24.5 units. Applied 0.68 m/unit uniformly to geometry and camera positions to fit the supplied approximate 17.2 m frontage. Adding the 4.7 unit fruit concession brings the total frontage to 19.86 m. Scale provisional.",
+  "by_eye": "Mangalore Fruit Stall, Ragam and pharmacy proportions from 1106862790259249 alone. Its pose in the last comparison is fitted for illustration only. Shop recesses, mats, clothing, packaging, colours and post positions are approximate. Lightened the plaster and roof finish after daylight comparison.",
+  "designed": "Rear depths and roof returns, hidden divisions, extent of the right shutter bay. Brick parapet height and fruit stall depth inferred from a single crop. Rear plaster, timber door and barred ventilation windows are designed.",
   "limitations": "No stereo connection from Ragam to the Mat Center end. Depth, scale, sign setback and thresholds remain uncertain. Only a selection of the merchandise and lettering is reproduced."
 }

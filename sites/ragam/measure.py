@@ -91,7 +91,7 @@ def plane(i, y, *points):
         print(x, z, (C + (y - C[1]) / d[1] * d).round(2))
 
 
-origin = [2.25, 11, 0]
+origin = [-0.1, 11, 0]
 scale = 0.68
 out = [
     dict(

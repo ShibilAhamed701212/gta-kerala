@@ -1,0 +1,32 @@
+{
+  "name": "padmas",
+  "frame": "metres, Y up, +Z towards viewer, +X right. Origin at midpoint of front baseline at floor level.",
+  "photographs": {
+    "692158342065066": {
+      "source": "https://www.mapillary.com/app/?pKey=692158342065066&focus=photo",
+      "credit": "Image by Smijo_Saji, May 30, 2022",
+      "licence": "CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/",
+      "changes": "Public viewer frame placed beside original render"
+    }
+  },
+  "padmas.glb": {
+    "triangles": 12748,
+    "size_xyz": [
+      20.616,
+      7.71,
+      11.619
+    ]
+  },
+  "padmas-far.glb": {
+    "triangles": 8620,
+    "size_xyz": [
+      20.616,
+      7.71,
+      11.619
+    ]
+  },
+  "measured": "20.54 m approximate line from supplied coordinates. Single viewer crop. Relative corners of the AVT projecting sign, Padmas fascia, lower studio panel and adjacent boards constrain a comparison pose only.",
+  "by_eye": "Split between blocks, exposed stair, tin shades, louvres, glass cabinets with medicines, packet strips, cooler and grocery counter. Posters reduced to objects and colour fields.",
+  "designed": "Outer ends beyond crop completed plainly, including most of Platinum, left printing bay, unseen roofs, stair landing, floors, plaster backs, doors and barred vents.",
+  "limitations": "Partial. No overlapping neighbour recovered. Less than half the width is visible, with no scale control inside the crop. Absolute bay positions, height, depth and the sign extensions are uncertain."
+}

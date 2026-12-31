@@ -1,0 +1,38 @@
+{
+  "name": "bakepalace",
+  "frame": "metres, Y up, +Z towards viewer, +X right. Origin at midpoint of front baseline at floor level.",
+  "photographs": {
+    "3094838667446479": {
+      "source": "https://www.mapillary.com/app/?pKey=3094838667446479&focus=photo",
+      "credit": "Image by smitha, May 30, 2022",
+      "licence": "CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/",
+      "changes": "Public viewer frame placed beside original render"
+    },
+    "590942019217078": {
+      "source": "https://www.mapillary.com/app/?pKey=590942019217078&focus=photo",
+      "credit": "Image by smitha, May 30, 2022",
+      "licence": "CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/",
+      "changes": "Public viewer frame placed beside original render"
+    }
+  },
+  "bakepalace.glb": {
+    "triangles": 16864,
+    "size_xyz": [
+      9.949,
+      7.691,
+      11.668
+    ]
+  },
+  "bakepalace-far.glb": {
+    "triangles": 7876,
+    "size_xyz": [
+      9.949,
+      7.691,
+      11.668
+    ]
+  },
+  "measured": "Six crossings around the alley, residuals 0.005\u20130.057 m. Right pier top and foot x 1.47, depth 7.75 m. Gym glazing and shop fascia projected on adjacent planes. Shared solve with Mariyam, own ground datum.",
+  "by_eye": "Curved awning, wheat logo, cart depths, table, gym blinds, alley sheets, rail detail and billboard proportions. Human posters left as pale panels.",
+  "designed": "Clipped left end finished symmetrically about the bakery board, 8.48 m main body. Cropped upper edge, flat roof, rear depth and concealed walls estimated.",
+  "limitations": "Only the right edge is shared. Left extent and floor height uncertain. Gym artwork, cabinet contents, advertising and script simplified."
+}

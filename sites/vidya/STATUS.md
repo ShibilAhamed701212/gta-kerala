@@ -4,12 +4,12 @@ Basis yaw 55 degrees, tilt checked on uprights and corrected to level the long g
 
 | GLB | Triangles | Size in metres X × Y × Z |
 |---|---:|---|
-| vidya.glb | 8620 | 20.74 × 10.622 × 11.94 |
-| vidya-far.glb | 5476 | 20.74 × 10.622 × 11.94 |
+| vidya.glb | 16384 | 20.74 × 10.622 × 11.94 |
+| vidya-far.glb | 10624 | 20.74 × 10.622 × 11.94 |
 
 metres, Y up, +Z towards viewer, +X right. Origin at midpoint of front baseline at floor level. Separate signs and collision nodes. Both exports checked with the Khronos validator.
 
-**By eye** — Jockey left extent, panel divisions, interior merchandise and glazing, stair direction and roof sign. Obscured text and poster figures omitted.
+**By eye** — Jockey left extent, panel divisions, interior merchandise and glazing, stair direction and roof sign. Obscured text and poster figures omitted. Illuminated lining, shaped mannequins, counter positions and folded cloth colours inferred from the displays.
 
 **Designed** — Top at left is cropped. Flat rear mass, concealed stair connections, upper floor layout and returns are designed.
 

@@ -132,8 +132,14 @@ def export(name, w, d, h):
         m.use_nodes = True
         bs = m.node_tree.nodes.get("Principled BSDF")
         bs.inputs["Roughness"].default_value = 0.86
+        if c.startswith("!"):
+            rgb = tuple((q / 255) ** 2.2 for q in bytes.fromhex(c[1:])) + (1,)
+            bs.inputs["Base Color"].default_value = rgb
+            bs.inputs["Emission Color"].default_value = rgb
+            bs.inputs["Emission Strength"].default_value = 0.21
+            return m
         if c == "glass":
-            bs.inputs["Alpha"].default_value = 0.31
+            bs.inputs["Alpha"].default_value = 0.093
             bs.inputs["Base Color"].default_value = (0.225, 0.28, 0.275, 1)
             bs.inputs["Roughness"].default_value = 0.27
             m.surface_render_method = "BLENDED"

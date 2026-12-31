@@ -1,0 +1,21 @@
+{
+ "title": "Vypin lighthouse",
+ "kind": "landmark",
+ "origin": "middle of the tower, on the ground",
+ "photos": "Wikimedia Commons, Category:Vypin lighthouse (CC BY 4.0, CC BY-SA 4.0), used for measuring only",
+ "measured": "Tower height 46 m from its own plaque; stripes, width, galleries from three solved photographs and two distant ones",
+ "designed": "Hidden parts of the ground floor behind the trees",
+ "name": "vypin-lighthouse",
+ "size_m": {
+  "x": 13.64,
+  "y": 50.07,
+  "z": 14.57
+ },
+ "width_m": 13.64,
+ "triangles": 18622,
+ "triangles_far": 9248,
+ "bytes": {
+  "near": 2953760,
+  "-far": 2372360
+ }
+}

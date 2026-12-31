@@ -1,0 +1,32 @@
+{
+  "name": "stocks",
+  "frame": "metres, Y up, +Z towards viewer, +X right. Origin at midpoint of front baseline at floor level.",
+  "photographs": {
+    "715803516340348": {
+      "source": "https://www.mapillary.com/app/?pKey=715803516340348&focus=photo",
+      "credit": "Image by Anjasasok, May 30, 2022",
+      "licence": "CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/",
+      "changes": "Public viewer frame placed beside original render"
+    }
+  },
+  "stocks.glb": {
+    "triangles": 12634,
+    "size_xyz": [
+      9.835,
+      4.855,
+      8.989
+    ]
+  },
+  "stocks-far.glb": {
+    "triangles": 6294,
+    "size_xyz": [
+      9.835,
+      4.855,
+      8.989
+    ]
+  },
+  "measured": "Single-view fit from fascia and window corners. The 11.0 m endpoint line appears to include margins. Used 9.16 m shell provisionally to match display and door proportions, 9.59 m including projecting sign. No matching adjacent facade.",
+  "by_eye": "Finned charcoal sign, cream piers, recessed glazing, one dressed display form, hanging bags, footwear, green threshold and AC.",
+  "designed": "Top behind fascia, depth, unseen stock layout, closed rear service wall and vents.",
+  "limitations": "Glass reflections hide most merchandise. Absolute scale and side details uncertain. Neighbouring shed and freestanding kiosk excluded."
+}

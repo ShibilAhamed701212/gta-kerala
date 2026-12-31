@@ -1,0 +1,50 @@
+{
+  "name": "pnm",
+  "frame": "metres, Y up, +Z towards viewer, +X right. Origin at midpoint of front baseline at floor level.",
+  "photographs": {
+    "2846427148834800": {
+      "source": "https://www.mapillary.com/app/?pKey=2846427148834800&focus=photo",
+      "credit": "Image by Smijo_Saji, Jun 2, 2022",
+      "licence": "CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/",
+      "changes": "Public viewer frame placed beside original render"
+    },
+    "586403236040050": {
+      "source": "https://www.mapillary.com/app/?pKey=586403236040050&focus=photo",
+      "credit": "Image by Smijo_Saji, Jun 2, 2022",
+      "licence": "CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/",
+      "changes": "Public viewer frame placed beside original render"
+    },
+    "1193611738071865": {
+      "source": "https://www.mapillary.com/app/?pKey=1193611738071865&focus=photo",
+      "credit": "Image by Smijo_Saji, Jun 2, 2022",
+      "licence": "CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/",
+      "changes": "Public viewer frame placed beside original render"
+    },
+    "1076773949860353": {
+      "source": "https://www.mapillary.com/app/?pKey=1076773949860353&focus=photo",
+      "credit": "Image by Smijo_Saji, Jun 2, 2022",
+      "licence": "CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/",
+      "changes": "Public viewer frame placed beside original render"
+    }
+  },
+  "pnm.glb": {
+    "triangles": 37928,
+    "size_xyz": [
+      23.745,
+      6.962,
+      10.935
+    ]
+  },
+  "pnm-far.glb": {
+    "triangles": 10904,
+    "size_xyz": [
+      23.745,
+      6.908,
+      10.885
+    ]
+  },
+  "measured": "Emerald and XL Mobile share eight landmarks. Rotated 187.2 degrees in ENU and levelled using seven uprights. XL board width 12.9 reconstruction units. Ray residuals 0.33\u20130.53 units. Used provisional 0.25 m/unit to reconcile the 23.5 m row with the endpoints and floor levels. Two independent comparison poses fitted on Winners and PNM.",
+  "by_eye": "Bay widths left of Emerald, pharmacy tins, gold cases, hanging bags, electrical fittings and side of projecting LED display.",
+  "designed": "Roof behind the high Winners advertisement, cropped parapet, rear finish and hidden interiors. Right boundary at XL Mobile.",
+  "limitations": "SfM baseline implies implausibly large bays if used directly in metres. Provisional scale and sill heights. Fine print and poster people omitted. The unnamed adjacent shop before Moulavi is excluded."
+}

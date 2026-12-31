@@ -1,0 +1,184 @@
+{
+ "building": "K R & Sons, Madeena Medicals, A.R., Thahira Medicals, Suit Well and KeyeM",
+ "limits": {
+  "landmark_px": 8.0,
+  "element_iou_mean": 0.8,
+  "element_iou_min": 0.6,
+  "edge_gain": 1.25,
+  "colour_de": 15.0,
+  "skyline_px": 8.0,
+  "colour_de_worst": 30.0,
+  "detail_min": 0.25
+ },
+ "photos": {
+  "w122": {
+   "measures": {
+    "landmark_px": 5.36,
+    "element_iou_mean": 0.752,
+    "element_iou_min": 0.396,
+    "edge_match": 0.482,
+    "edge_match_when_slid": 0.451,
+    "edge_gain": 1.07,
+    "colour_de": 2.1,
+    "skyline_px": null,
+    "colour_de_worst": 10.6,
+    "detail_min": 1.15,
+    "edge_gain_original_check": 1.02
+   },
+   "passed": {
+    "landmark_px": true,
+    "element_iou_mean": false,
+    "element_iou_min": false,
+    "edge_gain": false,
+    "colour_de": true,
+    "skyline_px": true,
+    "colour_de_worst": true,
+    "detail_min": true
+   },
+   "elements": {
+    "KR": {
+     "photo": [
+      330,
+      250,
+      832,
+      360
+     ],
+     "model": [
+      332,
+      251,
+      828,
+      361
+     ],
+     "iou": 0.972,
+     "width_ratio": 0.988,
+     "height_ratio": 0.999
+    },
+    "Madeena": {
+     "photo": [
+      836,
+      284,
+      1011,
+      381
+     ],
+     "model": [
+      832,
+      283,
+      1007,
+      375
+     ],
+     "iou": 0.888,
+     "width_ratio": 0.996,
+     "height_ratio": 0.949
+    },
+    "Thahira": {
+     "photo": [
+      1071,
+      314,
+      1194,
+      378
+     ],
+     "model": [
+      1126,
+      312,
+      1211,
+      367
+     ],
+     "iou": 0.396,
+     "width_ratio": 0.687,
+     "height_ratio": 0.861
+    }
+   },
+   "held_out_px": null,
+   "colour_by_element": {
+    "KR": 10.6,
+    "Madeena": 2.1,
+    "Thahira": 0.7
+   }
+  },
+  "w124": {
+   "measures": {
+    "landmark_px": 3.99,
+    "element_iou_mean": 0.842,
+    "element_iou_min": 0.764,
+    "edge_match": 0.523,
+    "edge_match_when_slid": 0.473,
+    "edge_gain": 1.11,
+    "colour_de": 9.2,
+    "skyline_px": null,
+    "colour_de_worst": 13.3,
+    "detail_min": 1.2,
+    "edge_gain_original_check": 1.02
+   },
+   "passed": {
+    "landmark_px": true,
+    "element_iou_mean": true,
+    "element_iou_min": true,
+    "edge_gain": false,
+    "colour_de": true,
+    "skyline_px": true,
+    "colour_de_worst": true,
+    "detail_min": true
+   },
+   "elements": {
+    "Thahira": {
+     "photo": [
+      347,
+      344,
+      616,
+      429
+     ],
+     "model": [
+      376,
+      335,
+      633,
+      429
+     ],
+     "iou": 0.764,
+     "width_ratio": 0.955,
+     "height_ratio": 1.099
+    },
+    "Suit": {
+     "photo": [
+      354,
+      270,
+      688,
+      346
+     ],
+     "model": [
+      356,
+      276,
+      662,
+      349
+     ],
+     "iou": 0.806,
+     "width_ratio": 0.916,
+     "height_ratio": 0.958
+    },
+    "Keyem": {
+     "photo": [
+      644,
+      358,
+      920,
+      442
+     ],
+     "model": [
+      640,
+      359,
+      918,
+      441
+     ],
+     "iou": 0.957,
+     "width_ratio": 1.008,
+     "height_ratio": 0.975
+    }
+   },
+   "held_out_px": null,
+   "colour_by_element": {
+    "Thahira": 9.2,
+    "Suit": 13.3,
+    "Keyem": 0.0
+   }
+  }
+ },
+ "measured_pass": false
+}

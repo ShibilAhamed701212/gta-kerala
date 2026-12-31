@@ -1,0 +1,181 @@
+{
+  "frame": "x east, z south, metres. Centres, yaw about Y in radians, width along local X.",
+  "street_2": [
+    {
+      "kind": "railing",
+      "x": 39.202,
+      "z": -34.624,
+      "width": 2.76,
+      "depth": 0.24,
+      "yaw": 0.91806
+    },
+    {
+      "kind": "railing",
+      "x": 41.245,
+      "z": -37.971,
+      "width": 2.76,
+      "depth": 0.24,
+      "yaw": 0.91806
+    },
+    {
+      "kind": "railing",
+      "x": 43.972,
+      "z": -42.558,
+      "width": 2.76,
+      "depth": 0.24,
+      "yaw": 0.91806
+    },
+    {
+      "kind": "railing",
+      "x": 46.486,
+      "z": -45.419,
+      "width": 2.76,
+      "depth": 0.24,
+      "yaw": 0.91806
+    },
+    {
+      "kind": "cable pole",
+      "x": 41.272,
+      "z": -34.301,
+      "width": 0.24,
+      "depth": 0.24,
+      "yaw": 0.91806
+    },
+    {
+      "kind": "cross pole",
+      "x": 50.802,
+      "z": -48.413,
+      "width": 0.24,
+      "depth": 0.24,
+      "yaw": 0.91806
+    },
+    {
+      "kind": "pole",
+      "x": 51.354,
+      "z": -48.558,
+      "width": 0.24,
+      "depth": 0.24,
+      "yaw": 0.91806
+    },
+    {
+      "kind": "pole",
+      "x": 104.312,
+      "z": -130.567,
+      "width": 0.24,
+      "depth": 0.24,
+      "yaw": 0.516307
+    },
+    {
+      "kind": "pole",
+      "x": 104.497,
+      "z": -130.81,
+      "width": 0.24,
+      "depth": 0.24,
+      "yaw": 0.516307
+    },
+    {
+      "kind": "pole",
+      "x": 114.968,
+      "z": -135.294,
+      "width": 0.24,
+      "depth": 0.24,
+      "yaw": 0.516307
+    },
+    {
+      "kind": "railing",
+      "x": 50.814,
+      "z": -49.663,
+      "width": 2.76,
+      "depth": 0.24,
+      "yaw": 0.91806
+    },
+    {
+      "kind": "railing",
+      "x": 52.222,
+      "z": -51.52,
+      "width": 2.76,
+      "depth": 0.24,
+      "yaw": 0.879737
+    },
+    {
+      "kind": "railing",
+      "x": 53.509,
+      "z": -52.976,
+      "width": 2.76,
+      "depth": 0.24,
+      "yaw": 0.810359
+    },
+    {
+      "kind": "railing",
+      "x": 55.168,
+      "z": -54.57,
+      "width": 2.76,
+      "depth": 0.24,
+      "yaw": 0.769607
+    },
+    {
+      "kind": "railing",
+      "x": 57.179,
+      "z": -56.518,
+      "width": 2.76,
+      "depth": 0.24,
+      "yaw": 0.769607
+    },
+    {
+      "kind": "railing",
+      "x": 59.19,
+      "z": -58.466,
+      "width": 2.76,
+      "depth": 0.24,
+      "yaw": 0.769607
+    },
+    {
+      "kind": "railing",
+      "x": 61.201,
+      "z": -60.415,
+      "width": 2.76,
+      "depth": 0.24,
+      "yaw": 0.769607
+    },
+    {
+      "kind": "railing",
+      "x": 63.185,
+      "z": -62.337,
+      "width": 2.76,
+      "depth": 0.24,
+      "yaw": 0.766554
+    },
+    {
+      "kind": "railing",
+      "x": 65.159,
+      "z": -64.228,
+      "width": 2.76,
+      "depth": 0.24,
+      "yaw": 0.761117
+    },
+    {
+      "kind": "railing",
+      "x": 70.195,
+      "z": -68.307,
+      "width": 2.76,
+      "depth": 0.24,
+      "yaw": 0.757956
+    },
+    {
+      "kind": "railing",
+      "x": 72.229,
+      "z": -70.231,
+      "width": 2.76,
+      "depth": 0.24,
+      "yaw": 0.757956
+    },
+    {
+      "kind": "railing",
+      "x": 74.262,
+      "z": -72.156,
+      "width": 2.76,
+      "depth": 0.24,
+      "yaw": 0.757956
+    }
+  ]
+}

@@ -1,0 +1,813 @@
+{
+ "units": "Metres from Bank Road. Offsets positive left. Each entry inherits its status and photo except listed measurements. Null means unseen.",
+ "sections": [
+  {
+   "s": 407.404,
+   "width": 13,
+   "left": {
+    "edge": 6,
+    "footpath": 0,
+    "extent": 6,
+    "paint": null,
+    "surface": null,
+    "kerb": null,
+    "drain": null,
+    "forecourt": null
+   },
+   "right": {
+    "edge": 7,
+    "footpath": 1.75,
+    "extent": 16.5,
+    "paint": null,
+    "surface": "red tile",
+    "kerb": null,
+    "drain": null,
+    "forecourt": null
+   },
+   "divider": 0,
+   "lane": null,
+   "centre": 0,
+   "status": "estimated",
+   "photo": "sulson-1",
+   "measured_from_camera": []
+  },
+  {
+   "s": 409,
+   "width": 18.3,
+   "left": {
+    "edge": 6.4,
+    "footpath": 0,
+    "extent": 6.4,
+    "paint": null,
+    "surface": null,
+    "kerb": null,
+    "drain": null,
+    "forecourt": null
+   },
+   "right": {
+    "edge": 11.9,
+    "footpath": 2.16,
+    "extent": 16.6,
+    "paint": null,
+    "surface": "red tile",
+    "kerb": null,
+    "drain": null,
+    "forecourt": "plain"
+   },
+   "divider": 0,
+   "lane": null,
+   "centre": 0,
+   "status": "estimated",
+   "photo": "sulson-1",
+   "measured_from_camera": []
+  },
+  {
+   "s": 412,
+   "width": 18.6,
+   "left": {
+    "edge": 6.8,
+    "footpath": 0,
+    "extent": 6.8,
+    "paint": null,
+    "surface": null,
+    "kerb": null,
+    "drain": null,
+    "forecourt": null
+   },
+   "right": {
+    "edge": 11.8,
+    "footpath": 2.16,
+    "extent": 17.1,
+    "paint": null,
+    "surface": "red tile",
+    "kerb": null,
+    "drain": null,
+    "forecourt": "plain"
+   },
+   "divider": 0,
+   "lane": null,
+   "centre": 0,
+   "status": "estimated",
+   "photo": "salco-1",
+   "measured_from_camera": []
+  },
+  {
+   "s": 415,
+   "width": 17.7,
+   "left": {
+    "edge": 7,
+    "footpath": 0,
+    "extent": 7,
+    "paint": null,
+    "surface": null,
+    "kerb": null,
+    "drain": null,
+    "forecourt": null
+   },
+   "right": {
+    "edge": 10.7,
+    "footpath": 2.16,
+    "extent": 17,
+    "paint": null,
+    "surface": "red tile",
+    "kerb": null,
+    "drain": null,
+    "forecourt": "plain"
+   },
+   "divider": 0,
+   "lane": null,
+   "centre": 0,
+   "status": "estimated",
+   "photo": "salco-1",
+   "measured_from_camera": []
+  },
+  {
+   "s": 424,
+   "width": 18.3,
+   "left": {
+    "edge": 7.3,
+    "footpath": 0,
+    "extent": 7.3,
+    "paint": null,
+    "surface": null,
+    "kerb": null,
+    "drain": null,
+    "forecourt": null
+   },
+   "right": {
+    "edge": 11,
+    "footpath": 2.16,
+    "extent": 17.8,
+    "paint": null,
+    "surface": "red tile",
+    "kerb": null,
+    "drain": null,
+    "forecourt": "plain"
+   },
+   "divider": 0,
+   "lane": null,
+   "centre": 0,
+   "status": "estimated",
+   "photo": "salco-1",
+   "measured_from_camera": []
+  },
+  {
+   "s": 431,
+   "width": 18.9,
+   "left": {
+    "edge": 7.4,
+    "footpath": 0,
+    "extent": 7.4,
+    "paint": null,
+    "surface": null,
+    "kerb": null,
+    "drain": null,
+    "forecourt": null
+   },
+   "right": {
+    "edge": 11.5,
+    "footpath": 2.16,
+    "extent": 21.2,
+    "paint": null,
+    "surface": "red tile",
+    "kerb": null,
+    "drain": null,
+    "forecourt": "plain"
+   },
+   "divider": 0,
+   "lane": null,
+   "centre": 0,
+   "status": "estimated",
+   "photo": "aramana-1",
+   "measured_from_camera": []
+  },
+  {
+   "s": 444,
+   "width": 19.1,
+   "left": {
+    "edge": 7.4,
+    "footpath": 0,
+    "extent": 7.4,
+    "paint": null,
+    "surface": null,
+    "kerb": null,
+    "drain": null,
+    "forecourt": null
+   },
+   "right": {
+    "edge": 11.7,
+    "footpath": 2.16,
+    "extent": 20.6,
+    "paint": null,
+    "surface": "red tile",
+    "kerb": null,
+    "drain": null,
+    "forecourt": "plain"
+   },
+   "divider": 0,
+   "lane": null,
+   "centre": 0,
+   "status": "estimated",
+   "photo": "aramana-1",
+   "measured_from_camera": []
+  },
+  {
+   "s": 453,
+   "width": 19.7,
+   "left": {
+    "edge": 7.4,
+    "footpath": 0,
+    "extent": 7.4,
+    "paint": null,
+    "surface": null,
+    "kerb": null,
+    "drain": null,
+    "forecourt": null
+   },
+   "right": {
+    "edge": 12.3,
+    "footpath": 2.16,
+    "extent": 20.6,
+    "paint": null,
+    "surface": "red tile",
+    "kerb": null,
+    "drain": null,
+    "forecourt": "plain"
+   },
+   "divider": 0,
+   "lane": null,
+   "centre": 0,
+   "status": "estimated",
+   "photo": "aramana-1 silks-1",
+   "measured_from_camera": []
+  },
+  {
+   "s": 465,
+   "width": 20.3,
+   "left": {
+    "edge": 7.8,
+    "footpath": 0,
+    "extent": 7.8,
+    "paint": null,
+    "surface": null,
+    "kerb": null,
+    "drain": null,
+    "forecourt": null
+   },
+   "right": {
+    "edge": 12.5,
+    "footpath": 2.16,
+    "extent": 19.2,
+    "paint": null,
+    "surface": "red tile",
+    "kerb": null,
+    "drain": null,
+    "forecourt": "plain"
+   },
+   "divider": 0,
+   "lane": null,
+   "centre": 0,
+   "status": "estimated",
+   "photo": "silks-1",
+   "measured_from_camera": []
+  },
+  {
+   "s": 474,
+   "width": 20.5,
+   "left": {
+    "edge": 8.1,
+    "footpath": 0,
+    "extent": 8.1,
+    "paint": null,
+    "surface": null,
+    "kerb": null,
+    "drain": null,
+    "forecourt": null
+   },
+   "right": {
+    "edge": 12.4,
+    "footpath": 2.16,
+    "extent": 15.9,
+    "paint": null,
+    "surface": "concrete",
+    "kerb": null,
+    "drain": null,
+    "forecourt": "plain"
+   },
+   "divider": 0,
+   "lane": null,
+   "centre": 0,
+   "status": "estimated",
+   "photo": "beauty-2",
+   "measured_from_camera": []
+  },
+  {
+   "s": 483,
+   "width": 21.0,
+   "left": {
+    "edge": 8.4,
+    "footpath": 0,
+    "extent": 8.4,
+    "paint": null,
+    "surface": null,
+    "kerb": null,
+    "drain": null,
+    "forecourt": null
+   },
+   "right": {
+    "edge": 12.6,
+    "footpath": 2.16,
+    "extent": 17.3,
+    "paint": null,
+    "surface": "concrete",
+    "kerb": null,
+    "drain": null,
+    "forecourt": "plain"
+   },
+   "divider": 0,
+   "lane": null,
+   "centre": 0,
+   "status": "estimated",
+   "photo": "beauty-2",
+   "measured_from_camera": []
+  },
+  {
+   "s": 494,
+   "width": 19,
+   "left": {
+    "edge": 9,
+    "footpath": 0,
+    "extent": 9,
+    "paint": null,
+    "surface": null,
+    "kerb": null,
+    "drain": null,
+    "forecourt": null
+   },
+   "right": {
+    "edge": 10,
+    "footpath": 0,
+    "extent": 10,
+    "paint": null,
+    "surface": null,
+    "kerb": null,
+    "drain": null,
+    "forecourt": null
+   },
+   "divider": 0,
+   "lane": null,
+   "centre": 0,
+   "status": "estimated",
+   "photo": null,
+   "measured_from_camera": []
+  },
+  {
+   "s": 506,
+   "width": 20.2,
+   "left": {
+    "edge": 11.2,
+    "footpath": 0,
+    "extent": 11.2,
+    "paint": null,
+    "surface": null,
+    "kerb": null,
+    "drain": null,
+    "forecourt": null
+   },
+   "right": {
+    "edge": 9,
+    "footpath": 0,
+    "extent": 9,
+    "paint": null,
+    "surface": null,
+    "kerb": null,
+    "drain": null,
+    "forecourt": null
+   },
+   "divider": 0,
+   "lane": null,
+   "centre": 0,
+   "status": "estimated",
+   "photo": null,
+   "measured_from_camera": []
+  },
+  {
+   "s": 517,
+   "width": 22.78,
+   "left": {
+    "edge": 14.78,
+    "footpath": 0.94,
+    "extent": 17.77,
+    "paint": 13.32,
+    "surface": "red tile in Adnox",
+    "kerb": "part of Adnox GLB",
+    "drain": null,
+    "forecourt": null
+   },
+   "right": {
+    "edge": 8,
+    "footpath": 0,
+    "extent": 8,
+    "paint": null,
+    "surface": null,
+    "kerb": null,
+    "drain": null,
+    "forecourt": null
+   },
+   "divider": 0,
+   "lane": "faded dash",
+   "centre": 10.64,
+   "status": "estimated",
+   "photo": "adnox-1",
+   "measured_from_camera": []
+  },
+  {
+   "s": 531,
+   "width": 21,
+   "left": {
+    "edge": 14,
+    "footpath": 0.94,
+    "extent": 16.990000000000002,
+    "paint": 12.54,
+    "surface": "red tile in Adnox",
+    "kerb": "part of Adnox GLB",
+    "drain": null,
+    "forecourt": null
+   },
+   "right": {
+    "edge": 7,
+    "footpath": 0,
+    "extent": 7,
+    "paint": null,
+    "surface": null,
+    "kerb": null,
+    "drain": null,
+    "forecourt": null
+   },
+   "divider": 0,
+   "lane": "faded dash",
+   "centre": 9.86,
+   "status": "estimated",
+   "photo": "adnox-1",
+   "measured_from_camera": [
+    "left.paint",
+    "centre"
+   ]
+  },
+  {
+   "s": 543,
+   "width": 20.3,
+   "left": {
+    "edge": 13.3,
+    "footpath": 0.94,
+    "extent": 16.29,
+    "paint": 11.84,
+    "surface": "red tile in Adnox",
+    "kerb": "part of Adnox GLB",
+    "drain": null,
+    "forecourt": null
+   },
+   "right": {
+    "edge": 7,
+    "footpath": 0,
+    "extent": 7,
+    "paint": null,
+    "surface": null,
+    "kerb": null,
+    "drain": null,
+    "forecourt": null
+   },
+   "divider": 0,
+   "lane": "faded dash",
+   "centre": 9.16,
+   "status": "estimated",
+   "photo": "adnox-1",
+   "measured_from_camera": []
+  },
+  {
+   "s": 555,
+   "width": 18,
+   "left": {
+    "edge": 11,
+    "footpath": 0,
+    "extent": 11,
+    "paint": null,
+    "surface": null,
+    "kerb": null,
+    "drain": null,
+    "forecourt": null
+   },
+   "right": {
+    "edge": 7,
+    "footpath": 0,
+    "extent": 7,
+    "paint": null,
+    "surface": null,
+    "kerb": null,
+    "drain": null,
+    "forecourt": null
+   },
+   "divider": 0,
+   "lane": null,
+   "centre": 0,
+   "status": "estimated",
+   "photo": null,
+   "measured_from_camera": []
+  },
+  {
+   "s": 570,
+   "width": 16.2,
+   "left": {
+    "edge": 9.2,
+    "footpath": 0,
+    "extent": 9.2,
+    "paint": null,
+    "surface": null,
+    "kerb": null,
+    "drain": null,
+    "forecourt": null
+   },
+   "right": {
+    "edge": 7,
+    "footpath": 0,
+    "extent": 7,
+    "paint": null,
+    "surface": null,
+    "kerb": null,
+    "drain": null,
+    "forecourt": null
+   },
+   "divider": 0,
+   "lane": null,
+   "centre": 0,
+   "status": "estimated",
+   "photo": null,
+   "measured_from_camera": []
+  },
+  {
+   "s": 580,
+   "width": 15,
+   "left": {
+    "edge": 8,
+    "footpath": 0,
+    "extent": 8,
+    "paint": null,
+    "surface": null,
+    "kerb": null,
+    "drain": null,
+    "forecourt": null
+   },
+   "right": {
+    "edge": 7,
+    "footpath": 0,
+    "extent": 7,
+    "paint": null,
+    "surface": null,
+    "kerb": null,
+    "drain": null,
+    "forecourt": null
+   },
+   "divider": 0,
+   "lane": null,
+   "centre": 0,
+   "status": "estimated",
+   "photo": null,
+   "measured_from_camera": []
+  },
+  {
+   "s": 587.106,
+   "width": 15,
+   "left": {
+    "edge": 8,
+    "footpath": 0,
+    "extent": 8,
+    "paint": null,
+    "surface": null,
+    "kerb": null,
+    "drain": null,
+    "forecourt": null
+   },
+   "right": {
+    "edge": 7,
+    "footpath": 0,
+    "extent": 7,
+    "paint": null,
+    "surface": null,
+    "kerb": null,
+    "drain": null,
+    "forecourt": null
+   },
+   "divider": 0,
+   "lane": null,
+   "centre": 0,
+   "status": "estimated",
+   "photo": null,
+   "measured_from_camera": []
+  }
+ ],
+ "objects": [
+  {
+   "s": 409,
+   "offset": -12.16,
+   "height": 0.93,
+   "kind": "railing",
+   "photo": "sulson-1",
+   "status": "estimated"
+  },
+  {
+   "s": 412.9,
+   "offset": -11.75,
+   "height": 0.93,
+   "kind": "railing",
+   "photo": "salco-1",
+   "status": "estimated"
+  },
+  {
+   "s": 418.2,
+   "offset": -11.13,
+   "height": 0.93,
+   "kind": "railing",
+   "photo": "salco-1",
+   "status": "estimated"
+  },
+  {
+   "s": 422,
+   "offset": -11.39,
+   "height": 0.93,
+   "kind": "railing",
+   "photo": "salco-1",
+   "status": "estimated"
+  },
+  {
+   "s": 410,
+   "offset": -14,
+   "height": 7.5,
+   "kind": "cable pole",
+   "photo": "salco-1",
+   "status": "estimated"
+  },
+  {
+   "s": 427,
+   "offset": -13,
+   "height": 8,
+   "kind": "cross pole",
+   "photo": "aramana-3",
+   "status": "estimated"
+  },
+  {
+   "s": 427.45,
+   "offset": -13.35,
+   "height": 7.8,
+   "kind": "pole",
+   "photo": "aramana-3",
+   "status": "estimated"
+  },
+  {
+   "s": 521.4,
+   "offset": 15.7,
+   "height": 7.1,
+   "kind": "pole",
+   "photo": "adnox-1",
+   "status": "estimated"
+  },
+  {
+   "s": 521.68,
+   "offset": 15.82,
+   "height": 7.22,
+   "kind": "pole",
+   "photo": "adnox-1",
+   "status": "estimated"
+  },
+  {
+   "s": 533,
+   "offset": 14.55,
+   "height": 6,
+   "kind": "pole",
+   "photo": "adnox-1",
+   "status": "estimated"
+  },
+  {
+   "s": 428,
+   "offset": -12.25,
+   "height": 0.94,
+   "kind": "railing",
+   "status": "estimated",
+   "photo": "aramana-1"
+  },
+  {
+   "s": 430.8,
+   "offset": -12.25,
+   "height": 0.94,
+   "kind": "railing",
+   "status": "estimated",
+   "photo": "aramana-1"
+  },
+  {
+   "s": 433.6,
+   "offset": -12.25,
+   "height": 0.94,
+   "kind": "railing",
+   "status": "estimated",
+   "photo": "aramana-1"
+  },
+  {
+   "s": 436.4,
+   "offset": -12.25,
+   "height": 0.94,
+   "kind": "railing",
+   "status": "estimated",
+   "photo": "aramana-1"
+  },
+  {
+   "s": 439.2,
+   "offset": -12.25,
+   "height": 0.94,
+   "kind": "railing",
+   "status": "estimated",
+   "photo": "aramana-1"
+  },
+  {
+   "s": 442,
+   "offset": -12.25,
+   "height": 0.94,
+   "kind": "railing",
+   "status": "estimated",
+   "photo": "aramana-1"
+  },
+  {
+   "s": 444.8,
+   "offset": -12.25,
+   "height": 0.94,
+   "kind": "railing",
+   "status": "estimated",
+   "photo": "aramana-1"
+  },
+  {
+   "s": 447.6,
+   "offset": -12.25,
+   "height": 0.94,
+   "kind": "railing",
+   "status": "estimated",
+   "photo": "aramana-1"
+  },
+  {
+   "s": 450.4,
+   "offset": -12.25,
+   "height": 0.94,
+   "kind": "railing",
+   "status": "estimated",
+   "photo": "aramana-1"
+  },
+  {
+   "s": 456.9,
+   "offset": -12.75,
+   "height": 0.94,
+   "kind": "railing",
+   "status": "estimated",
+   "photo": "silks-1"
+  },
+  {
+   "s": 459.7,
+   "offset": -12.75,
+   "height": 0.94,
+   "kind": "railing",
+   "status": "estimated",
+   "photo": "silks-1"
+  },
+  {
+   "s": 462.5,
+   "offset": -12.75,
+   "height": 0.94,
+   "kind": "railing",
+   "status": "estimated",
+   "photo": "silks-1"
+  }
+ ],
+ "returns": [
+  {
+   "s": 454,
+   "side": -1,
+   "length": 25,
+   "width": 2.2,
+   "status": "estimated",
+   "photo": "silks-1"
+  }
+ ],
+ "wires": {
+  "supports": [
+   410,
+   427
+  ],
+  "rise_at_support": {},
+  "heights": [
+   4.5,
+   4.72,
+   4.9,
+   5.48,
+   5.6
+  ],
+  "sag_fraction": 0.014,
+  "status": "estimated",
+  "photo": "salco-1 aramana-3"
+ }
+}

@@ -1,0 +1,11 @@
+{
+	"buildings": {
+		"bismi": "assets/maps/towns/kasaragod/buildings/bismi.glb",
+		"cycle": "assets/maps/towns/kasaragod/buildings/cycle.glb",
+		"krishna": "assets/maps/towns/kasaragod/buildings/krishna.glb",
+		"malabar": "assets/maps/towns/kasaragod/buildings/malabar.glb",
+		"outfit": "assets/maps/towns/kasaragod/buildings/outfit.glb",
+		"reflex": "assets/maps/towns/kasaragod/buildings/reflex.glb",
+		"sbi": "assets/maps/towns/kasaragod/buildings/sbi.glb"
+	}
+}

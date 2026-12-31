@@ -1,0 +1,12 @@
+# Made by Unreal or Visual Studio. Never committed.
+build-log.txt
+Binaries/
+DerivedDataCache/
+Intermediate/
+Saved/
+.vs/
+*.sln
+*.slnx
+*.vsconfig
+# Made by Tools/import_models.py from the GLB files elsewhere in this repository.
+Content/Kerala/

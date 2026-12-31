@@ -1,0 +1,46 @@
+{
+	"version": 1,
+	"name": "Test street",
+	"about": "A made-up street for the first test, not the real map. Distances are in metres. at = east, south, up. faces = compass direction, 0 north, 90 east. Sizes in the model lists are x right, y up, z front.",
+	"origin": [0, 0],
+	"ground_from": [-250, -250],
+	"ground_to": [250, 250],
+	"building_models": [
+		{"id": "bismi", "asset": "/Game/Kerala/Buildings/bismi.bismi", "min": [-9.21, -0.26, -16.0], "max": [20.0, 8.11, 3.46]},
+		{"id": "cycle", "asset": "/Game/Kerala/Buildings/cycle.cycle", "min": [-3.0, -1.66, -20.61], "max": [24.8, 15.25, 7.45]},
+		{"id": "krishna", "asset": "/Game/Kerala/Buildings/krishna.krishna", "min": [-16.0, -2.61, -34.0], "max": [21.55, 11.25, 9.0]},
+		{"id": "malabar", "asset": "/Game/Kerala/Buildings/malabar.malabar", "min": [-11.11, -1.61, -14.01], "max": [16.62, 15.61, 8.7]},
+		{"id": "outfit", "asset": "/Game/Kerala/Buildings/outfit.outfit", "min": [-0.45, -0.31, -15.4], "max": [21.2, 12.39, 4.4]},
+		{"id": "reflex", "asset": "/Game/Kerala/Buildings/reflex.reflex", "min": [-7.6, -0.21, -5.6], "max": [11.7, 9.1, 7.0]},
+		{"id": "sbi", "asset": "/Game/Kerala/Buildings/sbi.sbi", "min": [-2.0, -0.1, -47.6], "max": [15.92, 14.67, 6.0]}
+	],
+	"car_models": [
+		{"id": "car", "asset": "", "min": [-0.85, 0, -2.15], "max": [0.85, 1.6, 2.15], "mass_kg": 1150, "top_speed_kmh": 115, "wheels": [{"asset": "", "hub": [-0.68, 0.32, 1.3], "radius": 0.32, "steers": true, "driven": false}, {"asset": "", "hub": [0.68, 0.32, 1.3], "radius": 0.32, "steers": true, "driven": false}, {"asset": "", "hub": [-0.68, 0.32, -1.25], "radius": 0.32, "steers": false, "driven": true}, {"asset": "", "hub": [0.68, 0.32, -1.25], "radius": 0.32, "steers": false, "driven": true}]},
+		{"id": "auto", "asset": "", "min": [-0.65, 0, -1.3], "max": [0.65, 1.75, 1.3], "mass_kg": 400, "top_speed_kmh": 60, "wheels": [{"asset": "", "hub": [0, 0.22, 1.0], "radius": 0.22, "steers": true, "driven": false}, {"asset": "", "hub": [-0.55, 0.22, -0.85], "radius": 0.22, "steers": false, "driven": true}, {"asset": "", "hub": [0.55, 0.22, -0.85], "radius": 0.22, "steers": false, "driven": true}]}
+	],
+	"buildings": [
+		{"id": "sbi-1", "model": "sbi", "at": [-11.0, 73.0, 0.05], "faces": 90},
+		{"id": "cycle-1", "model": "cycle", "at": [-12.45, 51.08, 0.05], "faces": 90},
+		{"id": "bismi-1", "model": "bismi", "at": [-8.46, 14.07, 0.05], "faces": 90},
+		{"id": "outfit-1", "model": "outfit", "at": [-9.4, -9.38, 0.05], "faces": 90},
+		{"id": "krishna-1", "model": "krishna", "at": [14.0, 53.45, 0.05], "faces": 270},
+		{"id": "malabar-1", "model": "malabar", "at": [13.7, 17.83, 0.05], "faces": 270},
+		{"id": "reflex-1", "model": "reflex", "at": [12.0, -7.98, 0.05], "faces": 270}
+	],
+	"roads": [
+		{"id": "main-road", "width": 8, "points": [{"at": [0, 200, 0]}, {"at": [0, -60, 0]}, {"at": [20, -110, 0]}, {"at": [70, -140, 0]}, {"at": [200, -140, 0]}]},
+		{"id": "side-road", "width": 6, "points": [{"at": [0, 110, 0]}, {"at": [-200, 110, 0]}]}
+	],
+	"cars": [
+		{"id": "car-1", "model": "car", "at": [2.5, 85, 0], "faces": 0},
+		{"id": "car-2", "model": "auto", "at": [-2.5, 60, 0], "faces": 180},
+		{"id": "car-3", "model": "car", "at": [2.5, 20, 0], "faces": 0},
+		{"id": "car-4", "model": "auto", "at": [-2.5, -30, 0], "faces": 180}
+	],
+	"player_spawns": [
+		{"at": [0, 95, 0], "faces": 0},
+		{"at": [0, 97, 0], "faces": 0},
+		{"at": [-1.5, 96, 0], "faces": 0},
+		{"at": [1.5, 96, 0], "faces": 0}
+	]
+}

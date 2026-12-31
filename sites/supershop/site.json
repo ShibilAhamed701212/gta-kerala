@@ -1,0 +1,44 @@
+{
+  "name": "supershop",
+  "frame": "metres, Y up, +Z towards viewer, +X right. Origin at midpoint of front baseline at floor level.",
+  "photographs": {
+    "817059372600901": {
+      "source": "https://www.mapillary.com/app/?pKey=817059372600901&focus=photo",
+      "credit": "Image by Anjasasok, May 30, 2022",
+      "licence": "CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/",
+      "changes": "Public viewer frame placed beside original render"
+    },
+    "561062052293274": {
+      "source": "https://www.mapillary.com/app/?pKey=561062052293274&focus=photo",
+      "credit": "Image by Anjasasok, May 30, 2022",
+      "licence": "CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/",
+      "changes": "Public viewer frame placed beside original render"
+    }
+  },
+  "supershop.glb": {
+    "triangles": 22988,
+    "size_xyz": [
+      13.504,
+      6.555,
+      11.336
+    ]
+  },
+  "supershop-far.glb": {
+    "triangles": 11348,
+    "size_xyz": [
+      13.504,
+      6.555,
+      11.336
+    ]
+  },
+  "measured": "13.11 m estimated frontage using supplied 12.9 m line and shared pharmacy sign corners across two uncalibrated views. No stereo. 969954753696955 shows the already modelled Mangala through Best Bakery, used for boundary identification only.",
+  "by_eye": "Glass width, pharmacy pillar, height of sheet canopy, timber balcony, tin shades, footwear and bulk stock. Milma at PK Vegetables already exists in Kadavath. Vi is beyond Milma at the other end.",
+  "designed": "Rear walls with service doors and barred windows, depth, roof backs, cropped left return and interior display arrangement.",
+  "limitations": "Left edge hidden, no solved camera pair. Obscured stock and secondary graphics simplified. The high cover continues over the next row.",
+  "boundary_reference": {
+    "source": "https://www.mapillary.com/app/?pKey=969954753696955&focus=photo",
+    "credit": "Image by Anjasasok, May 30, 2022",
+    "licence": "CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/",
+    "changes": "Public viewer frame placed beside original render"
+  }
+}

@@ -21,3 +21,14 @@ Next are the missing frontages along street 1, then street 2 to Deira, street 3 
 ## Visual checks
 
 The full-size matches use the original 1211 × 908 cameras. Kannan's edge stripe follows the photo, though the kerb is largely hidden in the reference. The round sign was moved left and down. At CKH the street pole now sits by the end of the board. The edge stripe still diverges at the bottom left, and the separate shop step creates a second striped edge. On the corner return the Aishwarya side threshold sits above the flat lane. At Setharam the cable bundle was lifted above the oil board. The kerb ramp by Maharaja was widened. The Rukya return and upstairs infill do not meet Maharaja as they do in the photo. These legacy meshes were left unchanged.
+
+## Adjacent row register
+
+| Record | Coverage |
+|---|---|
+| 6260 | No confirmed photo match. Gift Palace in w118 is opposite Badriya but has no reliable tie to this roof. |
+| 6259, 6258 | [PR 15](https://github.com/ShibilAhamed701212/gta-kerala/pull/15) covers the provisional 21.7 m K R & Sons to KeyeM frontage. Partial. The rest of the roof line is unresolved. |
+| 6264 | No confirmed photo past the fan stall. |
+| 6267, 6268 | No confirmed assignment. Shukriya and Jyothi in w036 and w037 are near this group. The camera positions alone do not identify which wall they face. |
+| 6266 | [PR 16](https://github.com/ShibilAhamed701212/gta-kerala/pull/16) covers the Vinayaka corner and Different Tailor. w127 passes, remainder unseen. |
+| Street 2 | [PR 17](https://github.com/ShibilAhamed701212/gta-kerala/pull/17) in progress. |

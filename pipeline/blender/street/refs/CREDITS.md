@@ -4,3 +4,5 @@ Mapillary street photographs, [CC BY-SA 4.0](https://creativecommons.org/license
 - Smijo_Saji, 2 June 2022 — aishwarya-1, mubarak-1, mubarak-2, mubarak-4, rukya-1.
 
 See the building reference folders on main and in PR 7 for the named views.
+
+Placement checks only, Anjasasok, 30 May 2022 — [w036](https://www.mapillary.com/app/?pKey=746809813142683), [w037](https://www.mapillary.com/app/?pKey=738293714029171), [w118](https://www.mapillary.com/app/?pKey=379987850826342).

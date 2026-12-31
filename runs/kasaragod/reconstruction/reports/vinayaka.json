@@ -1,0 +1,100 @@
+{
+ "building": "Vinayaka Jewellery and Different Tailor",
+ "limits": {
+  "landmark_px": 8.0,
+  "element_iou_mean": 0.8,
+  "element_iou_min": 0.6,
+  "edge_gain": 1.25,
+  "colour_de": 15.0,
+  "skyline_px": 8.0,
+  "colour_de_worst": 30.0,
+  "detail_min": 0.25
+ },
+ "photos": {
+  "w127": {
+   "measures": {
+    "landmark_px": 4.88,
+    "element_iou_mean": 0.927,
+    "element_iou_min": 0.866,
+    "edge_match": 0.374,
+    "edge_match_when_slid": 0.283,
+    "edge_gain": 1.32,
+    "colour_de": 14.5,
+    "skyline_px": null,
+    "colour_de_worst": 16.2,
+    "detail_min": 0.95,
+    "edge_gain_original_check": 1.16
+   },
+   "passed": {
+    "landmark_px": true,
+    "element_iou_mean": true,
+    "element_iou_min": true,
+    "edge_gain": true,
+    "colour_de": true,
+    "skyline_px": true,
+    "colour_de_worst": true,
+    "detail_min": true
+   },
+   "elements": {
+    "Vinayaka": {
+     "photo": [
+      292,
+      139,
+      626,
+      260
+     ],
+     "model": [
+      291,
+      135,
+      622,
+      260
+     ],
+     "iou": 0.955,
+     "width_ratio": 0.99,
+     "height_ratio": 1.029
+    },
+    "Glass": {
+     "photo": [
+      301,
+      258,
+      614,
+      702
+     ],
+     "model": [
+      302,
+      261,
+      612,
+      692
+     ],
+     "iou": 0.96,
+     "width_ratio": 0.99,
+     "height_ratio": 0.97
+    },
+    "Tailor": {
+     "photo": [
+      854,
+      0,
+      1112,
+      310
+     ],
+     "model": [
+      866,
+      0,
+      1137,
+      311
+     ],
+     "iou": 0.866,
+     "width_ratio": 1.052,
+     "height_ratio": 1.003
+    }
+   },
+   "held_out_px": null,
+   "colour_by_element": {
+    "Vinayaka": 16.2,
+    "Glass": 5.1,
+    "Tailor": 14.5
+   }
+  }
+ },
+ "measured_pass": true
+}

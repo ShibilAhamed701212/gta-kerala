@@ -29,7 +29,7 @@ for m, c in dict(
     b.mat(m, c, 0.36 if m == "steel" else 0.63)
 b.mat("plaster", 0xC5C0B9, scan="cream_weathered", uv=5)
 b.mat("lamp", 0xFFF4DA, emit=2)
-b.mat("clear", 0x619399, 0.13, alpha=0.22)
+b.mat("clear", 0x918588, 0.13, alpha=0.123)
 
 
 def printface(c, m, p):
@@ -306,8 +306,8 @@ for z in [0.71, 1.11, 1.62]:
 box("paint", 3.29, 3.44, 0.73, 7.8, G, 3.45)
 box("paint", 1.821, 1.91, 1.26, 7.8, G, 3.46)
 for i in range(17):
-    z = G + 0.154 * (i + 1)
-    y = 0.52 + 0.29 * i
+    z = G + 0.142 * (i + 1)
+    y = 1.69 + 0.29 * i
     box("stair", 1.823, 3.31, y, y + 0.302, G, z, "Flight")
     box("cream", 1.84, 3.288, y - 0.011, y + 0.016, z - 0.026, z, "Nosing")
 box("slate", 3.4, 5.22, -1.81, 7.8, 1.72, 3.54)
@@ -331,9 +331,44 @@ for i in range(3):
     box("marble", 3.53, 5.21, y, 0.49, G, z, "Steps")
     box("slate", 3.52, 5.22, y - 0.01, y + 0.067, z - 0.017, z + 0.012, "Steps")
 showcase(3.76, 5.12, 0.246, 0.226)
-box("iron", 3.48, 5.22, 1.96, 7.77, G, 1.72)
+box("wood", 3.48, 5.22, 1.96, 7.77, G, 1.72)
 for z in (1.08, 1.37, 1.57):
     box("steel", 3.49, 5.21, 1.71, 1.99, z, z + 0.029)
+# Plinths flank the neighbouring case. Necklace busts behind its glazed return
+box("cream", 3.49, 3.8, 0.12, 1.88, 0.196, 1.78)
+for i in range(2):
+    z = 0.61 + i * 0.65
+    B("Display", "iron", 3.522, 3.781, 0.09, 0.116, z, z + 0.364)
+    T(
+        "Display",
+        "gold",
+        [(3.55, 0.08, z + 0.28), (3.64, 0.076, z + 0.112), (3.735, 0.08, z + 0.28)],
+        0.011,
+    )
+for x in (3.92, 4.31, 4.7):
+    loft(
+        "Display",
+        "cream",
+        [
+            (x, 0.71, 1.048, 0.119, 0.087),
+            (x, 0.71, 1.213, 0.146, 0.102),
+            (x, 0.71, 1.393, 0.073, 0.072),
+        ],
+    )
+    T(
+        "Display",
+        "gold",
+        [(x - 0.092, 0.59, 1.346), (x, 0.598, 1.147), (x + 0.092, 0.59, 1.346)],
+        0.012,
+    )
+box("lamp", 3.81, 4.81, 0.48, 0.55, 1.657, 1.677)
+box("rose", -0.27, 3.54, -2, 0, G - 0.065, G + 0.021)
+for y in (-1.92, -0.32):
+    T("Rail", "iron", [(-0.22, y, G), (-0.22, y, 0.64)], 0.033)
+for z in (0.24, 0.62):
+    T("Rail", "iron", [(-0.22, -1.97, z), (-0.22, -0.23, z)], 0.031)
+for x in (0.09, 0.71, 1.33):
+    T("Trim", "bronze", [(x, 0.002, 2.945), (x, 0.003, 3.48)], 0.008)
 b.far.update(
     ["Shell", "Tailor", "Vinayaka", "Case", "Soffit", "Flight", "Steps", "Glass"]
 )

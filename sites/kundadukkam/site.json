@@ -1,0 +1,32 @@
+{
+  "name": "kundadukkam",
+  "frame": "metres, Y up, +Z towards viewer, +X right. Origin at midpoint of front baseline at floor level.",
+  "photographs": {
+    "704055487494684": {
+      "source": "https://www.mapillary.com/app/?pKey=704055487494684&focus=photo",
+      "credit": "Image by Anjasasok, May 30, 2022",
+      "licence": "CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/",
+      "changes": "Public viewer frame placed beside original render"
+    }
+  },
+  "kundadukkam.glb": {
+    "triangles": 20436,
+    "size_xyz": [
+      12.0,
+      9.27,
+      11.343
+    ]
+  },
+  "kundadukkam-far.glb": {
+    "triangles": 10456,
+    "size_xyz": [
+      12.0,
+      9.27,
+      11.343
+    ]
+  },
+  "measured": "12.00 m frontage rounded from the supplied endpoints. Single-view proportions from parapet and lower fascia corners and plinth. Neighbour frames show other shops.",
+  "by_eye": "Pink concrete returns, louvre pitch, mirrored panes, raised names, backpacks, shoe boxes, glass counters and syrup bottles. Ad graphics simplified without figures.",
+  "designed": "Flat roof, rear wall and service door, barred windows, returns and depth of sales rooms.",
+  "limitations": "No stereo scale. Foreground obscures parts of both counters and the right step. Exact stock, glass reflections and small print unresolved."
+}

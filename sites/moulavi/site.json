@@ -1,0 +1,38 @@
+{
+  "name": "moulavi",
+  "frame": "metres, Y up, +Z towards viewer, +X right. Origin at midpoint of front baseline at floor level.",
+  "photographs": {
+    "1076773949860353": {
+      "source": "https://www.mapillary.com/app/?pKey=1076773949860353&focus=photo",
+      "credit": "Image by Smijo_Saji, Jun 2, 2022",
+      "licence": "CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/",
+      "changes": "Public viewer frame placed beside original render"
+    }
+  },
+  "moulavi.glb": {
+    "triangles": 16112,
+    "size_xyz": [
+      7.86,
+      8.693,
+      10.06
+    ]
+  },
+  "moulavi-far.glb": {
+    "triangles": 5828,
+    "size_xyz": [
+      7.86,
+      8.641,
+      9.977
+    ]
+  },
+  "measured": "7.34 m from the supplied endpoints. Transferred PNM camera frame using the Emerald and XL Mobile crossings. Projected Book Depot fascia to depth 22, upper panels at about 3.5\u20135.2 m. Only the final camera sees this frontage.",
+  "by_eye": "Upper panel widths, fascia typography, book stacks, red counter and supports partly hidden by traffic.",
+  "designed": "Right end outside crop completed with plain plaster, last recessed panel, shop return and shelving. Roof ridge, side walls, rear vents and door inferred.",
+  "limitations": "Oblique crop and a single view of this building. Exact sign proportions, rear depth and interior colours uncertain.",
+  "orientation_reference": {
+    "source": "https://www.mapillary.com/app/?pKey=1193611738071865&focus=photo",
+    "credit": "Image by Smijo_Saji, Jun 2, 2022",
+    "licence": "CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/",
+    "changes": "Public viewer frame placed beside original render"
+  }
+}

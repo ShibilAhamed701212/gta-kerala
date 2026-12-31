@@ -1,0 +1,44 @@
+{
+  "name": "komal",
+  "frame": "metres, Y up, +Z towards viewer, +X right. Origin at midpoint of front baseline at floor level.",
+  "photographs": {
+    "957198308288663": {
+      "source": "https://www.mapillary.com/app/?pKey=957198308288663&focus=photo",
+      "credit": "Image by Anjasasok, May 30, 2022",
+      "licence": "CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/",
+      "changes": "Public viewer frame placed beside original render"
+    },
+    "745598383121793": {
+      "source": "https://www.mapillary.com/app/?pKey=745598383121793&focus=photo",
+      "credit": "Image by Anjasasok, May 30, 2022",
+      "licence": "CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/",
+      "changes": "Public viewer frame placed beside original render"
+    },
+    "733852671138566": {
+      "source": "https://www.mapillary.com/app/?pKey=733852671138566&focus=photo",
+      "credit": "Image by Anjasasok, May 30, 2022",
+      "licence": "CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/",
+      "changes": "Public viewer frame placed beside original render"
+    }
+  },
+  "komal.glb": {
+    "triangles": 33538,
+    "size_xyz": [
+      20.92,
+      9.062,
+      11.042
+    ]
+  },
+  "komal-far.glb": {
+    "triangles": 5674,
+    "size_xyz": [
+      20.92,
+      9.014,
+      10.78
+    ]
+  },
+  "measured": "OpenSfM ray intersections from image pixels in measure.py. KL14 board corners separated by 2.86 m with residual norms 0.04 and 0.07 m, upper gold board 0.094 m, furniture right column 0.024 m in the two clearest frames. Komal right edge is weakly constrained at the crop. Coordinates relative to 12.499,74.987 before recentering.",
+  "by_eye": "Left shutter widths and depth, roof slopes and colour, merchandise, shutters, awnings, wire sag and tile wear. Simplified board graphics omit portraits, contact details and unclear lettering.",
+  "designed": "8 m depth, rear roof slopes, gable ends, closed back, hidden partitions and stair landing. Floor level reconciles the varying threshold elevations.",
+  "limitations": "White City and Jio only visible in the leftmost view. No neighbouring buildings. Roof ridge and glazing reflections cannot be matched exactly. Camera height variation leaves threshold error at the left edge."
+}

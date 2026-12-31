@@ -1,0 +1,44 @@
+{
+  "name": "kadavath",
+  "frame": "metres, Y up, +Z towards viewer, +X right. Origin at midpoint of front baseline at floor level.",
+  "photographs": {
+    "352332193636887": {
+      "source": "https://www.mapillary.com/app/?pKey=352332193636887&focus=photo",
+      "credit": "Image by Anjasasok, May 30, 2022",
+      "licence": "CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/",
+      "changes": "Public viewer frame placed beside original render"
+    },
+    "433728078145475": {
+      "source": "https://www.mapillary.com/app/?pKey=433728078145475&focus=photo",
+      "credit": "Image by Anjasasok, May 30, 2022",
+      "licence": "CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/",
+      "changes": "Public viewer frame placed beside original render"
+    },
+    "969954753696955": {
+      "source": "https://www.mapillary.com/app/?pKey=969954753696955&focus=photo",
+      "credit": "Image by Anjasasok, May 30, 2022",
+      "licence": "CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/",
+      "changes": "Public viewer frame placed beside original render"
+    }
+  },
+  "kadavath.glb": {
+    "triangles": 46845,
+    "size_xyz": [
+      24.524,
+      9.335,
+      15.08
+    ]
+  },
+  "kadavath-far.glb": {
+    "triangles": 9685,
+    "size_xyz": [
+      24.524,
+      9.335,
+      15.03
+    ]
+  },
+  "measured": "Local axes turned 207 degrees in ENU then levelled against column and board edges. Widths across Rahman 4.0 m, Best 3.64 m and Brothers 3.23 m. Blue gutter z about 9.3 m from estimated floor. Ray residual norms vary from 0.007 to 0.15 m. Camera datum reconciled at \u22121.65 m.",
+  "by_eye": "End shops, partly hidden doorways, fore and aft offsets of the deep shop recesses, balusters, awning supports, quantity and type of stock. Some threshold heights differ due to the level floor. Lightened the plaster and roof finish after daylight comparison.",
+  "designed": "Mangala left boundary behind van, roof backs, rear walls, return depth, internal partitions. Rear plaster, timber door and barred ventilation windows are designed.",
+  "limitations": "Mangala is partially cropped and obstructed in the only view showing it. Secondary advertising, obscured stock, wiring and sheet structure are simplified."
+}

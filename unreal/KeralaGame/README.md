@@ -24,7 +24,7 @@ Not started: missions, money, police, passengers, traffic, people on the street,
 - `Tools/tests/world_test.cpp` builds the real world with the game's own shapes. It checks that the ground has no gaps, that roads are on top of it, that bridges clear the water, that the tunnel is open and that no tree stands on a road. The shapes were also drawn in another 3D viewer.
 - The loading code in `KGLand` was compiled against a small stand-in for Unreal and driven along Coconut Highway at 144 km/h with a second player waiting in the town. Both always had ground under them. This says nothing about how it looks or how fast it runs in Unreal.
 - `Tools/check_layout.py` checks the layout files for overlaps and mistakes.
-- `Tools/prepare_models.py` was run on all seven buildings, and the results were opened in another 3D viewer.
+- `Tools/prepare_models.py` was run on all 33 Main Road buildings. The first seven results were opened in another 3D viewer.
 
 ## The world
 
@@ -34,7 +34,7 @@ Not started: missions, money, police, passengers, traffic, people on the street,
 - The ground is finest near each player and coarser far away. Buildings appear within about 1.1 km, walls and poles within 300 m, plants within 1.5 km.
 - Where a hill street would be too steep to drive, half of the climb is cut into the hill and half is banked up.
 - The tunnel is only where the hill is high enough to cover it, about 300 m.
-- `Models` holds the 66 building, boat and plant models, with their sources in `Models/index.json`. A model that is not imported yet is a plain box or simple tree of the right size.
+- `Models` holds 99 models. The 66 for the whole map have their sources in `Models/index.json`. The 33 named `mg_` are the Main Road shops from the browser game. A model that is not imported yet is a plain box or simple tree of the right size.
 
 ## The layout files
 
@@ -46,7 +46,7 @@ Not started: missions, money, police, passengers, traffic, people on the street,
 - To use another file, change `LayoutFile` in `Config/DefaultGame.ini`. Host and players need the same file.
 - `world` names the folder with the hills, water and roads. Without it the ground is flat and the roads come from the file itself.
 
-To add a building, add its GLB to `Tools/models.json`, run `python3 Tools/prepare_models.py --sizes`, and copy the sizes into the street file.
+To add a building to the test street, put its GLB in `Models` with a name that starts with `mg_`, run `python3 Tools/prepare_models.py --sizes`, and copy the sizes into the file.
 
 ## Done by hand in the editor
 
@@ -59,4 +59,4 @@ Nothing else. The map, keys, light and settings all come from text files.
 
 - **Cars run on the host only.** That stops cheating and keeps everyone's view the same. A player far from the host will feel the steering a moment late. If that is annoying in the online test, the next step is to predict the car on the driver's own PC.
 - **The cars do not use Unreal's own vehicle system.** That one needs a rigged model and several files made by hand in the editor for every vehicle. Here a vehicle is one line in the street file.
-- **No code or files from Unreal are in this folder**, and no other outside code. Seven buildings come from the browser game in this repository. The models in `Models` are free ones (CC0) or made for this game, as listed in `Models/index.json`. Their signs show real shop names, which should be settled before the game is released.
+- **No code or files from Unreal are in this folder**, and no other outside code. The 33 Main Road shops come from the browser game. The other models are free ones (CC0) or made for this game, as listed in `Models/index.json`. Their signs show real shop names, which should be settled before the game is released.

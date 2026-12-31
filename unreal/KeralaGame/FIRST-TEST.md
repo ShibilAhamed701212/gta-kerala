@@ -36,7 +36,7 @@ If the world does not load or is very slow, open `Config\DefaultGame.ini` with N
 
 Press **Esc** to stop.
 
-**6. Bring in the real buildings.** In the **Tools** menu choose **Execute Python Script**, and pick `import_models.py` in the `Tools` folder. It takes some minutes. When it finishes, press Play again. Most boxes and simple trees should now be real houses, shops and palms. Some shops on Main Road stay plain boxes, because their models are not in this folder yet.
+**6. Bring in the real buildings.** In the **Tools** menu choose **Execute Python Script**, and pick `import_models.py` in the `Tools` folder. It takes some minutes. When it finishes, press Play again. Most boxes and simple trees should now be real houses, shops and palms.
 
 **7. Try two players on one PC.** Next to the Play button, open the small menu with three dots. Set **Number of Players** to 2 and **Net Mode** to **Play As Listen Server**. Press Play. Two windows open. Click one to play in it, and press **Shift + F1** to get the mouse back.
 

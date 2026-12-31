@@ -1,4 +1,4 @@
-"""Turn the repository's GLB models into the form the Unreal importer wants.
+"""Turn the GLB models of the Main Road buildings into the form the Unreal importer wants.
 
 Our files keep one mesh per material, which Unreal would import as 15 loose pieces for one building.
 This joins them into one mesh with several materials and moves node positions into the points. The models themselves are not changed. Standard Python only, because it
@@ -15,9 +15,7 @@ import sys
 from pathlib import Path
 
 PROJECT = Path(__file__).resolve().parent.parent
-REPO = PROJECT.parent.parent
 OUT = PROJECT / "Intermediate" / "Models"
-LIST = Path(__file__).resolve().parent / "models.json"
 
 
 def read_glb(path):
@@ -156,13 +154,12 @@ def compact(doc, blob):
 
 
 def prepare():
-    """Write every model in models.json. Returns [(name, file, low corner, high corner)]."""
+    """Write every Models/mg_*.glb, the Main Road buildings. Returns [(name, file, low corner, high corner)]."""
     OUT.mkdir(parents=True, exist_ok=True)
-    wanted = json.loads(LIST.read_text(encoding="utf-8"))
     done = []
-
-    for name, source in wanted["buildings"].items():
-        (doc, blob), low, high = join(*read_glb(REPO / source), name)
+    for source in sorted((PROJECT / "Models").glob("mg_*.glb")):
+        name = source.stem.removeprefix("mg_")
+        (doc, blob), low, high = join(*read_glb(source), name)
         path = OUT / f"{name}.glb"
         write_glb(path, doc, blob)
         done.append((name, path, low, high))

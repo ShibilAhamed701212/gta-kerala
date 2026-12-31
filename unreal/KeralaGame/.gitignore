@@ -8,5 +8,5 @@ Saved/
 *.sln
 *.slnx
 *.vsconfig
-# Made by Tools/import_models.py from the GLB files elsewhere in this repository.
+# Made by Tools/import_models.py from the GLB files in Models.
 Content/Kerala/

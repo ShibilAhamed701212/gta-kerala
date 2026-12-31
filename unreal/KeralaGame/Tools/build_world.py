@@ -187,6 +187,26 @@ class World:
         t = np.clip((nearest - 2.0) / (blend - 2.0), 0, 1)
         t = t * t * (3 - 2 * t)
         self.ground = np.where(nearest < blend, (level - UNDER) * (1 - t) + self.ground * t, self.ground)
+        # Where two steep roads meet, a corner of the ground can still reach a road's surface. Lower just those corners.
+        for _ in range(4):
+            for road in self.roads:
+                line = road["line"]
+                free = np.zeros(len(line) - 1, bool)
+                for _, a, b in road["spans"]:
+                    free[max(a - 1, 0):b + 1] = True
+                step = np.diff(line, axis=0)[~free]
+                side = np.stack([-step[:, 1], step[:, 0]], 1) / np.hypot(step[:, 0], step[:, 1])[:, None] * road["width"] / 2
+                for t in np.linspace(0, 1, 11):
+                    for u in np.linspace(-1, 1, 9):
+                        at = line[:-1][~free] + step * t
+                        x, y = (at[:, :2] + side * u).T
+                        i, j = (x / CELL).astype(int), (y / CELL).astype(int)
+                        a, b = x / CELL - i, y / CELL - j
+                        g = self.ground
+                        high = np.where(a > b, g[j, i] + (g[j, i + 1] - g[j, i]) * a + (g[j + 1, i + 1] - g[j, i + 1]) * b,
+                                        g[j, i] + (g[j + 1, i] - g[j, i]) * b + (g[j + 1, i + 1] - g[j + 1, i]) * a) - at[:, 2] + 0.04
+                        for k in np.flatnonzero(high > 0):
+                            g[j[k]:j[k] + 2, i[k]:i[k] + 2] -= high[k]
         self.kind[(nearest < 2.5) & (self.kind != 0) & (self.kind != 6)] = VERGE
 
     def open_tunnels(self):

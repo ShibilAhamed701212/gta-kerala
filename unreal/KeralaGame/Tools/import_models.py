@@ -2,7 +2,7 @@
 
     Tools menu > Execute Python Script... > choose this file
 
-It makes /Game/Kerala/Buildings from the older models of the project and /Game/Kerala/World from the
+It makes /Game/Kerala/Buildings and /Game/Kerala/World from the files in the
 Models folder. Running it again replaces them. It takes some minutes.
 NOT TESTED YET: nobody has run this in Unreal.
 """

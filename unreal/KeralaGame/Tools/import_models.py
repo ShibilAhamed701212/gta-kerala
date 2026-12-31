@@ -43,6 +43,12 @@ def bring_in(folder, name, path):
     body = mesh.get_editor_property("body_setup")
     body.set_editor_property("collision_trace_flag", unreal.CollisionTraceFlag.CTF_USE_COMPLEX_AS_SIMPLE)
 
+    if name.endswith("_glass"):
+        # Unreal's Nanite cannot draw see-through surfaces.
+        nanite = mesh.get_editor_property("nanite_settings")
+        nanite.set_editor_property("enabled", False)
+        mesh.set_editor_property("nanite_settings", nanite)
+
     if library.does_asset_exist(wanted):
         library.delete_asset(wanted)
     if not library.rename_loaded_asset(mesh, wanted):

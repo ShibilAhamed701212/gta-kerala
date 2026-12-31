@@ -34,6 +34,9 @@ struct FKGBlock
 
 	/** Plants only: whether every plant is here, or only the few that are drawn far away. */
 	bool bAll = false;
+
+	/** Buildings only: how many of the square's models are here. A model can have more than one part. */
+	int32 Loaded = 0;
 };
 
 /** One square of ground. */
@@ -140,6 +143,10 @@ private:
 
 	UPROPERTY()
 	TArray<TObjectPtr<UStaticMesh>> KindMeshes;
+
+	/** The windows of a building model, which are a mesh of their own. Null where there are none. */
+	UPROPERTY()
+	TArray<TObjectPtr<UStaticMesh>> KindGlass;
 
 	UPROPERTY()
 	TArray<TObjectPtr<UStaticMesh>> PlantMeshes;

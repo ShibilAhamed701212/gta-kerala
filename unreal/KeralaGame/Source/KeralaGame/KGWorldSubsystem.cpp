@@ -198,6 +198,13 @@ void UKGWorldSubsystem::AddStreet(AActor* Street) const
 		if (UStaticMesh* Mesh = FindModel(Model.Asset))
 		{
 			AddShape(Street, Mesh, Building.Transform, nullptr, true);
+			FString Package;
+			FString Name;
+			Model.Asset.Split(TEXT("."), &Package, &Name);
+			if (UStaticMesh* Glass = FindModel(Package + TEXT("_glass.") + Name + TEXT("_glass")))
+			{
+				AddShape(Street, Glass, Building.Transform, nullptr, false);
+			}
 			continue;
 		}
 		// Not imported yet: a plain box of the right size stands in for it.

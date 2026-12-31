@@ -1,7 +1,8 @@
 """Turn the GLB models of the Main Road buildings into the form the Unreal importer wants.
 
-Our files keep one mesh per material, which Unreal would import as 15 loose pieces for one building.
-This joins them into one mesh with several materials and moves node positions into the points. The models themselves are not changed. Standard Python only, because it
+The files keep walls, signs and glass as separate meshes, which Unreal would import as loose pieces.
+This joins the walls and signs into one mesh and makes the glass a second one called <name>_glass, because
+see-through surfaces need other settings. The models themselves are not changed. Standard Python only, because it
 also runs inside Unreal's own Python.
 
     python3 prepare_models.py            writes Intermediate/Models/*.glb
@@ -45,26 +46,28 @@ def write_glb(path, doc, blob):
 
 
 def walk(doc):
-    """Every mesh in the scene as (position, mesh index)."""
+    """Every mesh in the scene as (position, mesh index, is it glass)."""
     def visit(index, at):
         node = doc["nodes"][index]
         if "matrix" in node or node.get("rotation", [0, 0, 0, 1]) != [0, 0, 0, 1] or node.get("scale", [1, 1, 1]) != [1, 1, 1]:
             raise ValueError(f"node {node.get('name')} is turned or scaled, which this script does not handle")
         at = [a + b for a, b in zip(at, node.get("translation", [0, 0, 0]))]
         if "mesh" in node:
-            yield at, node["mesh"]
+            yield at, node["mesh"], node.get("name", "").endswith("_glass")
         for child in node.get("children", []):
             yield from visit(child, at)
     for root in doc["scenes"][doc.get("scene", 0)]["nodes"]:
         yield from visit(root, [0, 0, 0])
 
 
-def join(doc, blob, name):
-    """One mesh from every mesh in the scene. Returns the new file and its size."""
+def join(doc, blob, name, glass):
+    """One mesh from all the glass in the scene, or from everything else. Returns the new file and its size."""
     out = copy.deepcopy(doc)
     data = bytearray(blob)
     primitives, low, high = [], [1e9] * 3, [-1e9] * 3
-    for shift, mesh in walk(doc):
+    for shift, mesh, is_glass in walk(doc):
+        if is_glass != glass:
+            continue
         for primitive in doc["meshes"][mesh]["primitives"]:
             primitive = copy.deepcopy(primitive)
             old = doc["accessors"][primitive["attributes"]["POSITION"]]
@@ -154,15 +157,17 @@ def compact(doc, blob):
 
 
 def prepare():
-    """Write every Models/mg_*.glb, the Main Road buildings. Returns [(name, file, low corner, high corner)]."""
+    """Write every file in Models/Buildings. Returns [(name, file, low corner, high corner)]."""
     OUT.mkdir(parents=True, exist_ok=True)
     done = []
-    for source in sorted((PROJECT / "Models").glob("mg_*.glb")):
-        name = source.stem.removeprefix("mg_")
-        (doc, blob), low, high = join(*read_glb(source), name)
-        path = OUT / f"{name}.glb"
-        write_glb(path, doc, blob)
-        done.append((name, path, low, high))
+    for source in sorted((PROJECT / "Models" / "Buildings").glob("*.glb")):
+        doc, blob = read_glb(source)
+        for glass in sorted({is_glass for _, _, is_glass in walk(doc)}):
+            name = source.stem + ("_glass" if glass else "")
+            (joined, data), low, high = join(doc, blob, name, glass)
+            path = OUT / f"{name}.glb"
+            write_glb(path, joined, data)
+            done.append((name, path, low, high))
     return done
 
 

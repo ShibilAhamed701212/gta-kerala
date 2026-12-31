@@ -324,6 +324,11 @@ void AKGLand::SortBuildings(const FKGLayout& Layout)
 			Kind.Fit = FTransform(FQuat::Identity, (Box.Min + Box.Max) / 2.0, Size / 100.0);
 		}
 		Numbers.Add(Pair.Key, Kinds.Add(Kind));
+		// Asset paths look like /Game/Folder/Name.Name.
+		FString Package;
+		FString Name;
+		const bool bPath = Mesh && Pair.Value.Asset.Split(TEXT("."), &Package, &Name);
+		KindGlass.Add(bPath ? UKGWorldSubsystem::FindModel(Package + TEXT("_glass.") + Name + TEXT("_glass")) : nullptr);
 		KindMeshes.Add(Mesh ? Mesh : Shapes->Cube.Get());
 	}
 	for (const FKGPlacement& Building : Layout.Buildings)
@@ -609,7 +614,7 @@ void AKGLand::UpdateBuildings(const TArray<FVector>& Places, bool bNow)
 		{
 			const FLot* Lot = Lots.Find(Square);
 			const FKGBlock* Block = Blocks.Find(Square);
-			if (Lot && (!Block || Block->Parts.Num() < Lot->Things.Num()))
+			if (Lot && (!Block || Block->Loaded < Lot->Things.Num()))
 			{
 				Missing.Add(Square);
 			}
@@ -624,13 +629,18 @@ void AKGLand::UpdateBuildings(const TArray<FVector>& Places, bool bNow)
 			int32 Index = 0;
 			for (const TPair<int32, TArray<FTransform>>& Pair : Lots[Square].Things)
 			{
-				if (Index++ < Block.Parts.Num())
+				if (Index++ < Block.Loaded)
 				{
 					continue;
 				}
 				if (Budget-- <= 0)
 				{
 					break;
+				}
+				++Block.Loaded;
+				if (UStaticMesh* Glass = KindGlass[Pair.Key])
+				{
+					Block.Parts.Add(AddInstances(Glass, Pair.Value, nullptr, false, Reach + LotSize));
 				}
 				Block.Parts.Add(AddInstances(KindMeshes[Pair.Key], Pair.Value, Kinds[Pair.Key].bImported ? nullptr : WallPaint.Get(), true, Reach + LotSize));
 			}

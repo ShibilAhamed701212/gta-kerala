@@ -1,0 +1,32 @@
+{
+  "name": "metrohotel",
+  "frame": "metres, Y up, +Z towards viewer, +X right. Origin at midpoint of front baseline at floor level.",
+  "photographs": {
+    "706117833969971": {
+      "source": "https://www.mapillary.com/app/?pKey=706117833969971&focus=photo",
+      "credit": "Image by Anjasasok, May 30, 2022",
+      "licence": "CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/",
+      "changes": "Public viewer frame placed beside original render"
+    }
+  },
+  "metrohotel.glb": {
+    "triangles": 7906,
+    "size_xyz": [
+      12.256,
+      8.398,
+      12.625
+    ]
+  },
+  "metrohotel-far.glb": {
+    "triangles": 4138,
+    "size_xyz": [
+      12.256,
+      8.398,
+      12.625
+    ]
+  },
+  "measured": "12.18 m rounded from supplied endpoints. Comparison camera fitted to hotel fascia, entrance and Nirmal Bang sign. The neighbouring photograph shows Benzer.",
+  "by_eye": "Glazing and wood panels, red blind, fluted fascia with raised yellow type, logo, upper balcony, shutters and corrugated shelters, right gate.",
+  "designed": "Left edge, unseen floor above Bachelor sign, roof termination, internal counters, rear service door and barred windows, depth.",
+  "limitations": "Partial above the first floor. Entrance partly occluded and roof outside crop. No overlapping solved view. Scale, fine lettering and reflections approximate."
+}

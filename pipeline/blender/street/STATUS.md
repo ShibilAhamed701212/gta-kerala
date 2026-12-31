@@ -17,3 +17,7 @@ Run texture.py once to regenerate aggregate.jpg with NumPy, SciPy and Pillow. Ru
 ## Queue
 
 Next are the missing frontages along street 1, then street 2 to Deira, street 3 through General Hospital, street 4 from Bank Road, and street 5 to the flyover, with the adjacent rows after each street. Nakshathra and Madeena are already in PR 13. Dream, Safa, Kadavath and the small market stall have earlier local drafts for review on the Bank Road pass.
+
+## Visual checks
+
+The full-size matches use the original 1211 × 908 cameras. Kannan's edge stripe follows the photo, though the kerb is largely hidden in the reference. The round sign was moved left and down. At CKH the street pole now sits by the end of the board. The edge stripe still diverges at the bottom left, and the separate shop step creates a second striped edge. On the corner return the Aishwarya side threshold sits above the flat lane. At Setharam the cable bundle was lifted above the oil board. The kerb ramp by Maharaja was widened. The Rukya return and upstairs infill do not meet Maharaja as they do in the photo. These legacy meshes were left unchanged.

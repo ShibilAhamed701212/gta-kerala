@@ -1,0 +1,32 @@
+{
+  "name": "trends",
+  "frame": "metres, Y up, +Z towards viewer, +X right. Origin at midpoint of front baseline at floor level.",
+  "photographs": {
+    "351681833741414": {
+      "source": "https://www.mapillary.com/app/?pKey=351681833741414&focus=photo",
+      "credit": "Image by Anjasasok, May 30, 2022",
+      "licence": "CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/",
+      "changes": "Public viewer frame placed beside original render"
+    }
+  },
+  "trends.glb": {
+    "triangles": 16972,
+    "size_xyz": [
+      15.99,
+      16.25,
+      16.215
+    ]
+  },
+  "trends-far.glb": {
+    "triangles": 12216,
+    "size_xyz": [
+      15.99,
+      16.25,
+      16.215
+    ]
+  },
+  "measured": "Approximate 15.99 m frontage from supplied coordinates. Fitted two fascia outlines and glass corners from the one photograph. Adjacent frame shows Benzer.",
+  "by_eye": "Panel spacing, two display floors, advertising colours, display forms and garment racks, upper lighting and rooftop name.",
+  "designed": "Wall returns, roof, internal floor layout, rear door and vents. Red cloth motif replaces model in poster. No street furniture, parking equipment or freestanding generators included.",
+  "limitations": "Single-frame proportions. Ground floor largely obscured, window contents simplified. Exact upper depth, lettering and clothing shapes uncertain."
+}

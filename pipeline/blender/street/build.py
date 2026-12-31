@@ -225,11 +225,12 @@ def build(far):
                 o = rng.uniform(-a + 1, c - 1)
                 pts = [
                     pos(
-                        u + 0.6 * math.cos(i) * rng.random(),
-                        o + 0.34 * math.sin(i) * rng.random(),
+                        u + 0.6 * math.cos(i) * radius,
+                        o + 0.34 * math.sin(i) * radius,
                         0.001,
                     )
                     for i in np.arange(0, 6.2, 0.4)
+                    for radius in [0.45 + 0.25 * (rng.random() + rng.random())]
                 ]
                 for i, p in enumerate(pts):
                     face("asphalt.796c68", pos(u, o, 0.001), pts[i - 1], p)
@@ -243,8 +244,8 @@ def build(far):
                 "ground.958376" if i > 6 else "drain.998577",
                 s - w,
                 s + w,
-                o - 1.1,
-                o + 0.1,
+                o - 1,
+                o,
                 -0.012,
             )
     for obj in j["objects"]:
@@ -372,7 +373,7 @@ def build(far):
                 )
 
             for i in range(12):
-                rod(wire, cable(i / 12), cable((i + 1) / 12), 0.012, 4)
+                rod(wire, cable(i / 12), cable((i + 1) / 12), 0.007, 4)
     bpy.ops.wm.read_factory_settings(use_empty=True)
     for k, (verts, faces) in mesh.items():
         m = bpy.data.meshes.new(k)

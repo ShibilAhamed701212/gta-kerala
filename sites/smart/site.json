@@ -1,0 +1,50 @@
+{
+  "name": "smart",
+  "frame": "metres, Y up, +Z towards viewer, +X right. Origin at midpoint of front baseline at floor level.",
+  "photographs": {
+    "102168262505919": {
+      "source": "https://www.mapillary.com/app/?pKey=102168262505919&focus=photo",
+      "credit": "Image by Smijo_Saji, Jun 2, 2022",
+      "licence": "CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/",
+      "changes": "Public viewer frame placed beside original render"
+    },
+    "1105205000035097": {
+      "source": "https://www.mapillary.com/app/?pKey=1105205000035097&focus=photo",
+      "credit": "Image by Smijo_Saji, Jun 2, 2022",
+      "licence": "CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/",
+      "changes": "Public viewer frame placed beside original render"
+    },
+    "545455697035457": {
+      "source": "https://www.mapillary.com/app/?pKey=545455697035457&focus=photo",
+      "credit": "Image by Smijo_Saji, Jun 2, 2022",
+      "licence": "CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/",
+      "changes": "Public viewer frame placed beside original render"
+    },
+    "887700099291661": {
+      "source": "https://www.mapillary.com/app/?pKey=887700099291661&focus=photo",
+      "credit": "Image by Smijo_Saji, Jun 2, 2022",
+      "licence": "CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/",
+      "changes": "Public viewer frame placed beside original render"
+    }
+  },
+  "smart.glb": {
+    "triangles": 39550,
+    "size_xyz": [
+      15.882,
+      8.532,
+      10.692
+    ]
+  },
+  "smart-far.glb": {
+    "triangles": 13572,
+    "size_xyz": [
+      15.882,
+      8.48,
+      10.642
+    ]
+  },
+  "measured": "14.8 m span constrained by supplied endpoints. Pixel corners on the lane window, pier, watch board, garment fascia, stair and end table recorded in measure.py. The single solved view sees the lane. All local poses fitted for comparison, including a local alignment of the lane view using its supplied lens. No second solved camera on this block.",
+  "by_eye": "Side shutter and Dubai Mobile opening, projecting balcony, fascia heights, cabinet setbacks, hanging dresses and umbrellas. Stair rises inside the left of Fathima Garments. Narrow online service frontage inferred from the crop.",
+  "designed": "Upper front out of shot, right-hand roof termination, stair landing and closed plaster back with door and barred vents.",
+  "limitations": "Provisional bay widths. Side vanishing point, arcade depth, lettering, garment prints, reflections and lighting approximate. The upper board figures are omitted."
+}

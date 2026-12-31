@@ -1,0 +1,32 @@
+{
+  "name": "amstore",
+  "frame": "metres, Y up, +Z towards viewer, +X right. Origin at midpoint of front baseline at floor level.",
+  "photographs": {
+    "307186628148834": {
+      "source": "https://www.mapillary.com/app/?pKey=307186628148834&focus=photo",
+      "credit": "Image by Smijo_Saji, Jun 2, 2022",
+      "licence": "CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/",
+      "changes": "Public viewer frame placed beside original render"
+    }
+  },
+  "amstore.glb": {
+    "triangles": 13528,
+    "size_xyz": [
+      13.057,
+      8.31,
+      10.503
+    ]
+  },
+  "amstore-far.glb": {
+    "triangles": 9568,
+    "size_xyz": [
+      13.057,
+      8.31,
+      10.503
+    ]
+  },
+  "measured": "13.03 m baseline inferred from endpoints. One comparison pose fitted to the A.M Store, Megha Tools and partly obscured electrical boards.",
+  "by_eye": "Stepped roof, patchwork shutters, exposed tank, corrugated awning, hanging banana bunches and packet strips, jars, crates, counter and coils.",
+  "designed": "Hidden side and shop behind trees completed plainly. Depth, interior layout, roof back, rear door and windows inferred.",
+  "limitations": "Partial to the right. No overlapping viewer frame. Small logos and obscured lettering simplified."
+}

@@ -1,0 +1,52 @@
+{
+  "name": "vi",
+  "frame": "metres, Y up, +Z towards viewer, +X right. Origin at midpoint of front baseline at floor level.",
+  "photographs": {
+    "352332193636887": {
+      "source": "https://www.mapillary.com/app/?pKey=352332193636887&focus=photo",
+      "credit": "Image by Anjasasok, May 30, 2022",
+      "licence": "CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/",
+      "changes": "Public viewer frame placed beside original render"
+    }
+  },
+  "vi.glb": {
+    "triangles": 6346,
+    "size_xyz": [
+      5.634,
+      9.062,
+      10.298
+    ]
+  },
+  "vi-far.glb": {
+    "triangles": 1234,
+    "size_xyz": [
+      5.634,
+      9.007,
+      10.248
+    ]
+  },
+  "measured": "Single shutter projected into Kadavath\u2019s levelled frame. At depth 13.25 m the shutter feet span X 11.12 to 15.55 and roof trim lies at about Z 5.7 before floor correction. Separate shop immediately beyond PK Vegetables, not adjacent to Super Shop.",
+  "by_eye": "Column width, pink board, orange placard, exposed window frames and stucco panels.",
+  "designed": "Right edge behind crop, tile ridge and returns, depth, rear plaster and door with vents.",
+  "limitations": "Oblique crop. No second view of the shutter. Very small advertising text omitted.",
+  "orientation_references": {
+    "352332193636887": {
+      "source": "https://www.mapillary.com/app/?pKey=352332193636887&focus=photo",
+      "credit": "Image by Anjasasok, May 30, 2022",
+      "licence": "CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/",
+      "changes": "Public viewer frame placed beside original render"
+    },
+    "433728078145475": {
+      "source": "https://www.mapillary.com/app/?pKey=433728078145475&focus=photo",
+      "credit": "Image by Anjasasok, May 30, 2022",
+      "licence": "CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/",
+      "changes": "Public viewer frame placed beside original render"
+    },
+    "969954753696955": {
+      "source": "https://www.mapillary.com/app/?pKey=969954753696955&focus=photo",
+      "credit": "Image by Anjasasok, May 30, 2022",
+      "licence": "CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/",
+      "changes": "Public viewer frame placed beside original render"
+    }
+  }
+}

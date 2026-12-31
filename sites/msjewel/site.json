@@ -1,0 +1,44 @@
+{
+  "name": "msjewel",
+  "frame": "metres, Y up, +Z towards viewer, +X right. Origin at midpoint of front baseline at floor level.",
+  "photographs": {
+    "887700099291661": {
+      "source": "https://www.mapillary.com/app/?pKey=887700099291661&focus=photo",
+      "credit": "Image by Smijo_Saji, Jun 2, 2022",
+      "licence": "CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/",
+      "changes": "Public viewer frame placed beside original render"
+    },
+    "269034185404404": {
+      "source": "https://www.mapillary.com/app/?pKey=269034185404404&focus=photo",
+      "credit": "Image by Smijo_Saji, Jun 2, 2022",
+      "licence": "CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/",
+      "changes": "Public viewer frame placed beside original render"
+    },
+    "181710144192507": {
+      "source": "https://www.mapillary.com/app/?pKey=181710144192507&focus=photo",
+      "credit": "Image by Smijo_Saji, Jun 2, 2022",
+      "licence": "CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/",
+      "changes": "Public viewer frame placed beside original render"
+    }
+  },
+  "msjewel.glb": {
+    "triangles": 19644,
+    "size_xyz": [
+      14.39,
+      5.415,
+      10.076
+    ]
+  },
+  "msjewel-far.glb": {
+    "triangles": 8804,
+    "size_xyz": [
+      14.39,
+      5.415,
+      10.076
+    ]
+  },
+  "measured": "Aligned the shared Sai shutter, MS dividing pier, adjoining fascia and Dream Tex hanging rail in three consecutive views. One solved frame on this frontage. No independent stereo scale. Reprojected at the supplied focal lengths with fitted local poses. Signs, floor and pier corners in measure.py.",
+  "by_eye": "Frontage 14.23 m inferred from a 2.7 m shop opening and storefront proportions. Shorter than the approximate 18.4 m endpoint span. Case interiors, hanging garments and textile colours estimated.",
+  "designed": "Upper termination above cropped advertising, flat roof, concealed partitions, depth, rear door and vents.",
+  "limitations": "Partial views. Jewellery motifs, silk patterns, obscured text and highlights simplified. Provisional metric width."
+}

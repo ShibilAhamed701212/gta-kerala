@@ -8,14 +8,14 @@
  "name": "vypin-lighthouse",
  "size_m": {
   "x": 13.64,
-  "y": 50.07,
+  "y": 51.11,
   "z": 14.57
  },
  "width_m": 13.64,
- "triangles": 18622,
- "triangles_far": 9248,
+ "triangles": 18586,
+ "triangles_far": 9788,
  "bytes": {
-  "near": 2953760,
-  "-far": 2372360
+  "near": 2740804,
+  "-far": 2197420
  }
 }

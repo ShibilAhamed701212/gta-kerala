@@ -1,5 +1,5 @@
 """Surface pictures for the landmarks, made from CC0 scans and drawn by hand. uv run --no-project --with pillow --with numpy --with scipy python tex.py"""
-import numpy as np
+import sys,numpy as np
 from pathlib import Path
 from PIL import Image,ImageDraw,ImageFont,ImageFilter
 from scipy.ndimage import gaussian_filter as gf,zoom
@@ -10,21 +10,22 @@ def noise(w,h,s,seed=0):
 def scan(n,w,h,rx=1,ry=1):
     a=np.asarray(Image.open(S/n).convert('RGB').resize((w//rx,h//ry),3),float)/255;a=np.concatenate([a,a[:,::-1]],1);a=np.concatenate([a,a[::-1]],0);return np.tile(a,(ry,rx,1))[:h,:w]
 def save(a,n,q=90):Image.fromarray((np.clip(a,0,1)*255).astype('uint8')).save(O/n,quality=q)
-def paint(name,col,seed,W=1024,Hh=1536,dirt=.5,topdark=.3):
+def paint(name,col,seed,W=1024,Hh=1536,dirt=.5,topdark=.3,grain=1.1):
     """one painted stripe, 3.4 m wide and 5.5 m high: plaster grain, blotches, rain streaks"""
     g=scan('white_plaster_color.jpg',W,Hh,2,3).mean(2);g=g/gf(g,60,mode='wrap')
     r=np.random.default_rng(seed);blot=noise(W,Hh,38,seed)*.5+noise(W,Hh,9,seed+1)*.35+noise(W,Hh,2.2,seed+2)*.45
-    col=np.array(col,float);a=np.ones((Hh,W,3))*col*(1+.045*noise(W,Hh,70,seed+3))[...,None]
-    a*=(1+(g-1)*1.1)[...,None]
+    col=np.array(col,float);a=np.ones((Hh,W,3))*col*(1+.041*grain*noise(W,Hh,70,seed+3))[...,None]
+    a*=(1+(g-1)*grain)[...,None]
     st=gf(r.standard_normal((Hh,W)),(130,3.2),mode='wrap');st/=st.std();st2=gf(r.standard_normal((Hh,W)),(300,7),mode='wrap');st2/=st2.std()
     d=np.clip(blot-.35,0,2)*.55+np.clip(st-1.1,0,2)*.3*np.clip(blot+.9,0,1.5)+np.clip(st2-.7,0,2)*.3
     y=np.linspace(0,1,Hh)[:,None];x=np.linspace(0,1,W)[None];d=d*(.55+topdark*np.exp(-y*5)*2)+np.exp(-np.minimum(x,1-x)*28)*.18*(1+blot*.4)
     d=np.clip(d*dirt,0,.8)[...,None];a=a*(1-d)+np.array([.21,.21,.2])*(.55+.45*col.max())*d
     save(a,name)
-paint('white1.jpg',(.86,.86,.89),1,dirt=.36);paint('white2.jpg',(.87,.87,.9),2,dirt=.3)
-paint('red1.jpg',(.74,.085,.115),3,dirt=.24);paint('red2.jpg',(.72,.08,.11),4,dirt=.28)
-paint('lilac.jpg',(.84,.83,.9),5,dirt=.09,topdark=.1)
-for n in('white1','white2','red1','red2'):i=Image.open(O/(n+'.jpg')).resize((512,768),3);save(np.asarray(i,float)/255*(.6 if n[0]=='w' else .55),n+'s.jpg')
+paint('white1.jpg',(.9,.9,.92),1,dirt=.17,grain=.6);paint('white2.jpg',(.9,.9,.92),2,dirt=.14,grain=.6)
+paint('red1.jpg',(.74,.085,.115),3,dirt=.13);paint('red2.jpg',(.72,.08,.11),4,dirt=.15)
+paint('lilac.jpg',(.84,.83,.9),5,dirt=.02,topdark=.1,grain=.25)
+for n in('white1','white2','red1','red2'):i=Image.open(O/(n+'.jpg')).resize((512,768),3);save(np.asarray(i,float)/255*(.88 if n[0]=='w' else .85),n+'s.jpg')
+if len(sys.argv)>1 and sys.argv[1]=='paint':sys.exit()      # just the wall paint
 # weathered white slab edge: black algae running from the top
 W,Hh=2048,256;b=noise(W,Hh,14,9)*.5+noise(W,Hh,4,10)*.5+noise(W,Hh,60,11)*.8;y=np.linspace(0,1,Hh)[:,None]
 d=np.clip(b*.34+.22-y*.25,0,.7)[...,None];a=np.array([.83,.82,.78])*(1-d)+np.array([.2,.2,.17])*d;m=np.clip(noise(W,Hh,30,12)-1,0,1)[...,None]*.6;save(a*(1-m)+np.array([.42,.42,.2])*m,'algae.jpg')

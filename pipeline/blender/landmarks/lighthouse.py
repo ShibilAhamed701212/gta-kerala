@@ -25,12 +25,13 @@ def loop():
         out+=[(L0,k)]+[(p,k) for p in P]
     return out
 LP=loop()
+def vault(p):t=2*(((math.atan2(p[0],-p[1])%tau)/(tau/12)+.5)%1)-1;return 3.46+.6*(1-t*t)+.1     # underside of the canopy above a wall point
 def wallband(m,z0,z1,vtop=None,vh=5.5):
     n=len(LP);per=n//6
     for i in range(n):
         (p,k),(q,_)=LP[i],LP[(i+1)%n];j=i%per
         d=math.dist(p[:2],q[:2]);u0=.02 if j in(0,per-1,per-2) else .03+.94*max(0,min(1,(j-1)/(per-3)));u1=u0+d/3.4 if j in(0,per-1,per-2) else .03+.94*max(0,min(1,j/(per-3)));o=k*.37
-        gr=j in(0,per-1,per-2) and m!='lilac';l.f(m+'s' if gr else m,[(p[0],p[1],z0),(q[0],q[1],z0),(q[0],q[1],z1),(p[0],p[1],z1)],[(u0+o,1-(z1-z0)/vh),(u1+o,1-(z1-z0)/vh),(u1+o,1),(u0+o,1)],smooth=28)
+        side=j in(0,per-1,per-2);gr=side and m!='lilac';b0,b1=(vault(p),vault(q)) if side and z0==3.5 else(z0,z0);t0,t1=(vault(p),vault(q)) if side and z1==3.5 else(z1,z1);l.f(m+'s' if gr else m,[(p[0],p[1],b0),(q[0],q[1],b1),(q[0],q[1],t1),(p[0],p[1],t0)],[(u0+o,1-(z1-z0)/vh),(u1+o,1-(z1-z0)/vh),(u1+o,1),(u0+o,1)],smooth=28)
 # tower: ground wall, red foot, five stripes, red collar
 wallband('lilac',FL-.3,3.5);wallband('red1',3.5,z6)
 for i in range(5):wallband(('white1','red2','white2','red1','white1')[i],E[i],E[i+1])
@@ -50,7 +51,7 @@ rail(3.88,39.8,1.0,24)
 dr=[(2.62,39.5),(2.62,40.4),(2.68,41.2),(2.82,41.9),(3.02,42.55)];l.lathe('red1',dr,72,uv=3.4)
 for k in range(6):
     for s in(-1,1):
-        a=k*pi/3+pi/6+s*4.6*D2;w=.075;ip=[(2.5,39.5),(2.6,41.),(2.95,42.6)];op=[(2.86,39.5),(2.9,40.4),(2.98,41.3),(3.12,42.),(3.27,42.6)]
+        a=k*pi/3+pi/6+s*4.6*D2;w=.1;ip=[(2.5,39.5),(2.6,41.),(2.95,42.6)];op=[(2.98,39.5),(3.02,40.4),(3.1,41.3),(3.2,42.),(3.3,42.6)]
         ip=[(2.5,z) for _,z in op];C=lambda r,z,e:(r*sin(a)+e*w*cos(a),-r*cos(a)+e*w*sin(a),z)
         for (r,z),(q,y),(ri,_),(qi,_) in zip(op,op[1:],ip,ip[1:]):
             l.f('red2',[C(r,z,-1),C(r,z,1),C(q,y,1),C(q,y,-1)]);l.f('red2',[C(r,z,1),C(ri,z,1),C(qi,y,1),C(q,y,1)]);l.f('red2',[C(ri,z,-1),C(r,z,-1),C(q,y,-1),C(qi,y,-1)])
@@ -72,20 +73,22 @@ l.lathe('wpaint',[(1.22,43.3),(1.22,43.75)],24);l.lathe('glass',[(1.2,43.75),(1.
 for i in range(12):a=i*tau/12;l.tube('wpaint',[P3(1.21,a,43.7),P3(1.21,a,45.02)],.022,4)
 l.ring('wpaint',1.21,44.35,.018,24,k=4)
 # lattice stand of the radar
-def lat(r0,z0,r1,z1,t=.045):
+UP=.85
+def lat(r0,z0,r1,z1,t=.07):
     for i in range(6):
         a=i*pi/3+.3;b=a+pi/3;l.tube('wpaint',[P3(r0,a,z0),P3(r1,a,z1)],t*1.25,6);l.tube('wpaint',[P3(r0,a,z0),P3(r1,b,z1)],t*.75,5);l.tube('wpaint',[P3(r0,b,z0),P3(r1,a,z1)],t*.75,5)
-lat(1.5,43.3,1.5,44.95);l.ring('wpaint',1.5,44.95,.05,24);lat(1.5,44.95,1.36,46.0);l.ring('wpaint',1.36,46.0,.05,24);lat(1.36,46.0,.84,47.3);l.lathe('wpaint',[(0,47.26),(.9,47.26),(.92,47.34),(0,47.36)],6,a0=.3,a1=tau+.3,smooth=None)
+lat(1.5,43.3,1.5,45.2);l.ring('wpaint',1.5,45.2,.07,24);lat(1.5,45.2,1.36,46.55);l.ring('wpaint',1.36,46.55,.07,24);lat(1.36,46.55,.84,47.3+UP);l.xf=lambda x,y,z:(x,y,z+UP);l.lathe('wpaint',[(0,47.26),(.9,47.26),(.92,47.34),(0,47.36)],6,a0=.3,a1=tau+.3,smooth=None)
 for i in range(30):a=.3+i*tau/30;c=cos(pi/6)/cos((i*tau/30)%(pi/3)-pi/6);l.tube('wpaint',[P3(.9*c,a,47.34),P3(.9*c,a,48.2)],.016,4)
 for z in(47.75,48.2):l.ring('wpaint',.9,z,.022,6,.3,tau+.3,4)
 l.lathe('wpaint',[(.34,47.34),(.3,47.5),(.3,48.55),(.42,48.6),(.42,48.72)],14);l.box('radar',-.36,.36,-.62,.5,48.72,49.12);l.lathe('radar',[(.2,49.1),(.2,49.32),(0,49.33)],12)
-ca,sa=cos(.45),sin(.45);l.xf=lambda x,y,z:(x*ca-y*sa,x*sa+y*ca,z);pr_=[(-.2,49.28),(.17,49.24),(.24,49.36),(.24,49.62),(.17,49.74),(-.2,49.7),(-.24,49.5)];X=2.75
+ca,sa=cos(.45),sin(.45);l.xf=lambda x,y,z:(x*ca-y*sa,x*sa+y*ca,z+UP);pr_=[(-.28,49.3),(.24,49.25),(.33,49.41),(.33,49.76),(.24,49.93),(-.28,49.88),(-.33,49.6)];X=3.4
 for (a,z),(b,y),m in zip(pr_,pr_[1:]+pr_[:1],['radard','radar','radard','radar','radard','radar','radar']):l.f(m,[(X,a,z),(X,b,y),(-X,b,y),(-X,a,z)])
-l.f('ltgrey',[(X,a,z) for a,z in pr_][::-1]);l.f('ltgrey',[(-X,a,z) for a,z in pr_]);l.box('radar',-.1,.1,-.27,.27,49.2,49.77);l.xf=None
+l.f('ltgrey',[(X,a,z) for a,z in pr_][::-1]);l.f('ltgrey',[(-X,a,z) for a,z in pr_]);l.box('radar',-.1,.1,-.27,.27,49.2,49.96);l.xf=lambda x,y,z:(x,y,z+UP)
 def bx(m,c,w,d,z0,z1):l.box(m,c[0]-w/2,c[0]+w/2,c[1]-d/2,c[1]+d/2,z0,z1)
 p=P3(.95,2.0,0);l.tube('wpaint',[(*p[:2],47.34),(*p[:2],48.55)],.07,8);bx('ltgrey',p,.5,.42,48.55,49.0);l.lathe('dark',[(0,48.62),(.11,48.64),(.11,48.9),(0,48.92)],10,c=(p[0]+.27,p[1]))
+l.xf=None
 # mast, whip aerials, wind vane, floodlights on brackets, cable
-a=-75*D2;l.tube('wpaint',[P3(3.0,a,43.3),P3(3.0,a,48.7)],.05,8);l.tube('wpaint',[P3(3.0,a,48.7),P3(3.0,a,49.1)],.02,5)
+a=-84*D2;l.tube('wpaint',[P3(3.1,a,43.3),P3(3.1,a,50.3)],.065,8);l.tube('wpaint',[P3(3.1,a,50.3),P3(3.1,a,50.8)],.025,5)
 for r,a,z in((3.3,-1.75,44.9),(3.3,1.2,45.4),(3.3,1.0,45.1),(3.32,2.6,45.),(2.9,-1.2,45.7)):l.tube('wpaint',[P3(r,a,43.35),P3(r,a,z)],.016,4)
 a=-1.0;l.tube('dark',[P3(1.5,a,45.0),P3(2.25,a,45.25),P3(2.3,a,46.1)],.025,5);l.tube('dark',[P3(2.0,a-.1,45.75),P3(2.6,a+.1,45.75)],.02,4);[l.tube('dark',[P3(r,a+s,45.75),P3(r,a+s,46.25)],.02,4) for r,s in((2.0,-.1),(2.6,.1))]
 for a in(-48*D2,-36*D2,-62*D2):
@@ -122,10 +125,12 @@ for k in range(NL):
         a,b=-1+2*i/ns,-1+2*(i+1)/ns
         l.f('lilac',[can(k,a,2.7),can(k,b,2.7),can(k,b,6.72),can(k,a,6.72)][::-1] if 0 else [can(k,a,2.7),can(k,b,2.7),can(k,b,6.72),can(k,a,6.72)][::1],smooth=50)
         l.f('red1',[can(k,a,6.72,-.03),can(k,b,6.72,-.03),can(k,b,6.72,.13),can(k,a,6.72,.13)],smooth=50);l.f('red2',[can(k,a,6.72,.13),can(k,b,6.72,.13),can(k,b,2.7,.13),can(k,a,2.7,.13)],smooth=50)
-    a=(k+.5)*tau/NL;l.lathe('lilac',[(.12,FL),(.115,ze+.12)],16,c=P3(5.95,a,0)[:2],uv=3.4)
+    a=(k+.5)*tau/NL;l.lathe('white1',[(.12,FL),(.115,ze+.12)],16,c=P3(5.95,a,0)[:2],uv=3.4)
 for i in range(len(LP)):       # white wall inside each vault
     def up(p,o=.015):r=math.hypot(*p[:2]);a=math.atan2(p[0],-p[1])%tau;t=2*((a/(tau/NL)+.5)%1)-1;return (p[0]*(1+o/r),p[1]*(1+o/r)),ze+ap*(1-t*t)-.02
-    (p,_),(q,_)=LP[i],LP[(i+1)%len(LP)];(p,zp),(q,zq)=up(p),up(q);l.f('lilac',[(*p,3.46),(*q,3.46),(*q,max(zq,3.47)),(*p,max(zp,3.47))])
+    (p,_),(q,_)=LP[i],LP[(i+1)%len(LP)]
+    if i%(len(LP)//6) in(0,len(LP)//6-1,len(LP)//6-2):continue      # groove sides carry the colour change themselves
+    (p,zp),(q,zq)=up(p),up(q);l.f('lilac',[(*p,3.46),(*q,3.46),(*q,max(zq,3.47)),(*p,max(zp,3.47))])
 # platform: marble slab on a set-back plinth, steps, cast-iron rail
 R=6.78;l.lathe('marble',[(R,FL-.27),(R,FL)],72,uv=1.6);l.lathe('conc',[(5.6,FL-.27),(R,FL-.27)],72,uv=3);l.lathe('conc',[(5.6,-.3),(5.6,FL-.27)],48,uv=3)
 N=72
@@ -157,7 +162,7 @@ def sg(x0,x1,z0,z1,px,dep=.05):
 sg(-1.32,-.78,2.3,3.15,(780,0,1400,900));sg(.72,1.32,1.72,2.92,(0,0,760,1240));sg(-.22,.22,2.98,3.08,(1420,490,2047,600));sg(-1.28,-.82,3.2,3.32,(1420,620,2047,730));sg(.74,1.24,3.0,3.3,(1820,750,2047,960));sg(-.6,.5,3.36,3.58,(780,980,1860,1240),.03) if 0 else None
 sg(-.56,.56,3.3,3.53,(780,1030,1850,1240),.02);sg(-.2,.2,3.58,3.8,(1420,750,1800,960),.02)
 x0,x1=-1.38,-.62;l.box('lilac',x0,x1,-3.42,-2.6,FL,2.28,'b');l.group='signs';l.f('signs',[(x0+.06,-3.425,1.68),(x1-.06,-3.425,1.68),(x1-.06,-3.425,2.2),(x0+.06,-3.425,2.2)],[(1420/2048,1-470/1720),(2047/2048,1-470/1720),(2047/2048,1),(1420/2048,1)]);l.group='body'
-l.near=True;l.tube('wpaint',[(-.05,-3.5,4.35),(-.02,-3.75,4.9)],.05,8);l.tube('grey',[(-.05,-3.3,4.15),(-.05,-3.5,4.35)],.02,5);l.near=False
+l.near=True;l.tube('wpaint',[(-.05,-3.5,4.45),(-.02,-3.75,5.45)],.05,8);l.tube('grey',[(-.05,-3.3,4.15),(-.05,-3.5,4.35)],.02,5);l.near=False
 l.coll(-3.6,3.6,-3.6,3.6,0,39.5);l.coll(-6.4,6.4,-4.2,4.2,0,FL);l.coll(-4.2,4.2,-6.4,6.4,0,FL);l.coll(-1.9,1.9,-7.4,-6.4,0,.45);l.coll(-3.9,3.9,-3.9,3.9,38.9,39.55)
 l.export('vypin-lighthouse',dict(title='Vypin lighthouse',kind='landmark',origin='middle of the tower, on the ground',photos='Wikimedia Commons, Category:Vypin lighthouse (CC BY 4.0, CC BY-SA 4.0), used for measuring only',measured='Tower height 46 m from its own plaque; stripes, width, galleries from three solved photographs and two distant ones',designed='Hidden parts of the ground floor behind the trees'))
 if '--' in sys.argv:
@@ -169,3 +174,4 @@ if '--' in sys.argv:
         loc=Z@np.array([d*sin(az),-d*cos(az),h-.5])*1.02;rot=(Z@np.stack([X,U,-F],1)).tolist();shot(P/f'{n}.jpg',tuple(loc),rot=rot,f=f,size=(round(w*k),round(hh*k)))
     shot(P/'top.jpg',tuple(np.array([48*1.02*sin(pi/3),-48*1.02*cos(pi/3),1.6])),(0,0,44.3),f=4.2,size=(1100,1300));shot(P/'door.jpg',(1.5,-13,1.9),(0,0,2.1),f=.9,size=(1300,900));shot(P/'bal.jpg',(-14,34,24),(0,0,27),f=2.2,size=(800,900))
     shot(P/'back.jpg',(22,45,14),(0,0,22),f=.8,size=(900,1400))
+    shot(P/'thumb.jpg',(-32,-62,9),(0,0,25),f=1.05,size=(640,480))

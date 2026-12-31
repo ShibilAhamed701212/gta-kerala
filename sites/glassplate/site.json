@@ -1,0 +1,38 @@
+{
+  "name": "glassplate",
+  "frame": "metres, Y up, +Z towards viewer, +X right. Origin at midpoint of front baseline at floor level.",
+  "photographs": {
+    "404002418294585": {
+      "source": "https://www.mapillary.com/app/?pKey=404002418294585&focus=photo",
+      "credit": "Image by Anjasasok, May 30, 2022",
+      "licence": "CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/",
+      "changes": "Public viewer frame placed beside original render"
+    },
+    "531542528674471": {
+      "source": "https://www.mapillary.com/app/?pKey=531542528674471&focus=photo",
+      "credit": "Image by Anjasasok, May 30, 2022",
+      "licence": "CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/",
+      "changes": "Public viewer frame placed beside original render"
+    }
+  },
+  "glassplate.glb": {
+    "triangles": 43404,
+    "size_xyz": [
+      12.589,
+      8.811,
+      11.692
+    ]
+  },
+  "glassplate-far.glb": {
+    "triangles": 9468,
+    "size_xyz": [
+      12.589,
+      8.768,
+      11.571
+    ]
+  },
+  "measured": "Levelled from two views. Gable peaks 3.50 m apart at 7.22 and 7.28 m in camera frame, valley 6.15 m. Board projects to depth 12.53 m against 14.91 m at the railing. Stool, upper pot, counter and corner fixed by two rays. Residual norms 0.001\u20130.034 m. Floor datum \u22120.394 m.",
+  "by_eye": "Timber scallops, gallery balusters, basket stacks, merchandise colours and labels, window depths, Milk Magic ridge height.",
+  "designed": "Rear slopes and gables, shop depth, back walls and partitions behind balcony, shelving concealed by vehicles.",
+  "limitations": "Glazing reflections, small labels, cable crossings and individual pot shapes simplified."
+}

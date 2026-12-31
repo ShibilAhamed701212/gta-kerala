@@ -20,7 +20,7 @@ def roof(a, b, y, z, slope):
                 for dz in [-0.095, 0]
                 for x, t in [(a, 0), (b, 0), (b, 4.98), (a, 4.98)]
             ],
-            "#655d52",
+            "#877965",
         )
         if far:
             continue
@@ -30,7 +30,7 @@ def roof(a, b, y, z, slope):
                 w = (b - a) / round((b - a) / 0.245)
                 x = a + i * w
                 base = z + slope * t + random.uniform(0.015, 0.038)
-                c = choice(["716356", "6b6658", "82796a", "746d5f", "645f53", "817563"])
+                c = choice(["927c67", "948776", "a2947e", "978873", "897a66", "a18b70"])
 
                 def pt(dx, l, h):
                     return (
@@ -109,11 +109,56 @@ def canopy(a, b, y, z, d, col):
 
 
 def shop(a, b, y, h, col):
-    box((a + b) / 2, y + 6, h / 2, b - a, 4, h, "161916")
+    box((a + b) / 2, y + 6, h / 2, b - a, 4, h, col)
+    service_wall(a, b, y + 8, h, col, a == 37.3, 1)
+    box((a + b) / 2, y + 3.98, h / 2, b - a - 0.26, 0.051, h, "161916")
     box((a + b) / 2, y + 2, 0.076, b - a, 4, 0.152, "756c59")
     for x in [a + 0.11, b - 0.11]:
         box(x, y + 2, h / 2, 0.22, 4, h, col)
     box((a + b) / 2, y + 2, h - 0.08, b - a, 4, 0.16, iron)
+
+
+def service_wall(a, b, y, height, finish, door=False, windows=1, scale=1):
+    """Designed exterior finish. Keep the dark surface inside the shop."""
+    mid = (a + b) / 2
+    box(mid, y - 0.043, height / 2, b - a, 0.112, height, finish)
+    box(mid, y + 0.019, 0.091, b - a, 0.024, 0.182, "8c7963")
+
+    def slab(x, z, w, h, depth, c):
+        box(
+            x,
+            y + 0.019 + scale * depth,
+            z * scale,
+            w * scale,
+            scale * 0.044,
+            h * scale,
+            c,
+        )
+
+    if door:
+        x = mid if not windows else mid - 0.22 * (b - a)
+        slab(x, 1.04, 1.037, 2.08, 0.024, "e4d4bb")
+        slab(x, 1.003, 0.908, 2.006, 0.062, "593e2a")
+        for j in range(6):
+            slab(
+                x - 0.357 + j * 0.143,
+                1.024,
+                0.136,
+                1.933,
+                0.089,
+                "886348" if j % 2 else "795742",
+            )
+        slab(x + 0.307, 1.012, 0.129, 0.052, 0.127, "242527")
+    for j in range(windows):
+        x = mid + (
+            0.225 * (b - a) if door else (j - (windows - 1) / 2) * (b - a) / windows
+        )
+        slab(x, 1.593, 0.969, 0.822, 0.026, "e3d3b4")
+        slab(x, 1.593, 0.822, 0.677, 0.052, "323934")
+        slab(x, 1.19, 1.05, 0.086, 0.091, "b29f87")
+        for k in range(5):
+            slab(x - 0.286 + k * 0.143, 1.593, 0.021, 0.701, 0.083, "736e61")
+        slab(x, 1.563, 0.839, 0.026, 0.098, "585548")
 
 
 def build():
@@ -208,10 +253,24 @@ def build():
     goods()
     for x in [41.82, 45.98, 49.8]:
         box(x, 85.33, 3.34, 0.027, 1.07, 0.038, iron)
-    for i in range(8):
-        z = 3.71 + i * 0.118
-        cable((29.5, 84.68, z + 0.15), (41.83, 84.54, z), random.uniform(0.1, 0.55))
-        cable((41.83, 84.54, z), (50.02, 85.06, z - 0.22), random.uniform(0.14, 0.6))
+    for x in [42.64, 43.62, 44.57, 45.28]:
+        for j in range(3):
+            z = 0.431 + j * 0.437
+            box(x, 87.32, z, 0.657, 0.635, 0.073, "976645")
+            for side in [-1, 1]:
+                box(x + side * 0.284, 87.33, z - 0.215, 0.051, 0.59, 0.431, "754b34")
+    for j in range(4):
+        box(49.316, 86.228, 0.45 + 0.462 * j, 0.793, 0.471, 0.04, "bf9b6a")
+        for k in range(3):
+            box(
+                49.078 + k * 0.237,
+                86.178,
+                0.586 + 0.462 * j,
+                0.201,
+                0.221,
+                0.221,
+                ["7b4235", "b69872", "3f4d4c"][k],
+            )
     export("komal", 20.7, 8.44, 5.9)
 
 
@@ -311,11 +370,11 @@ def goods():
         return
     for i in range(3):
         for x in [39.48]:
-            box(x, 87.7, 0.58 + i * 0.61, 3.5, 0.51, 0.052, oak)
+            box(x, 86.85, 0.58 + i * 0.61, 3.5, 0.51, 0.052, oak)
             for j in range(12):
                 box(
                     x - 1.55 + j * 0.28,
-                    87.63,
+                    86.78,
                     0.792 + i * 0.61,
                     0.237,
                     0.27,

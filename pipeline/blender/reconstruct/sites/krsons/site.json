@@ -1,0 +1,30 @@
+{
+ "title": "K R & Sons, Madeena Medicals, A.R., Thahira Medicals, Suit Well and KeyeM",
+ "records": [
+  "roof:6259",
+  "roof:6258"
+ ],
+ "photos": [
+  "w122",
+  "w124"
+ ],
+ "front_left_lon_lat": [
+  74.9893757,
+  12.5006631
+ ],
+ "front_right_lon_lat": [
+  74.989511,
+  12.5008053
+ ],
+ "left_x": 0,
+ "ground_m": 35.16,
+ "doors_x": [
+  3.6,
+  8.3,
+  11,
+  13.2,
+  16.8,
+  19.4
+ ],
+ "note": "Provisional alignment from the two north-west facing photographs and their approximate capture positions. The 6259/6258 break may fall inside Madeena. Only the southwest part of the combined line is visible. Roofing behind the ridge, party walls and backs estimated. The right-hand cut through the unlabelled fan stall is not a measured end wall."
+}

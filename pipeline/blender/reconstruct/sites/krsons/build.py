@@ -241,7 +241,7 @@ def panel(c, key, l, r, y, z, h):
 
 panel("KR", "kr", 0, kr, 0, v["low"], v["high"])
 panel("Madeena", "med", kr, md, v["my"], v["ml"], v["mh"])
-panel("Thahira", "th", th, tr, v["ty"], v["tl"], v["tt"])
+panel("Thahira", "th", th + 0.31, tr - 0.06, -0.76, v["tl"], v["tt"])
 panel("Suit", "suit", v["swl"], v["swr"], v["sy"], v["swb"], v["swt"])
 panel("Keyem", "key", tr, end, v["ky"], v["kl"], v["kt"])
 panel("AR", "ar", md, th - 0.08, -0.16, 1.92, 2.46)
@@ -310,13 +310,13 @@ for i in range(114):
             (x + 0.08, y, z + 0.06),
         ],
     )
-tiles(-0.51, v["end"], -0.65, 4.34, v["eave"] + 0.18, 1.38)
+tiles(-0.51, v["end"], -0.65, 4.34, v["eave"] + 0.18, 1.70)
 F(
     "Tiles",
     "terracotta",
     [
-        (-0.51, 3.69, v["eave"] + 1.56),
-        (v["end"], 3.69, v["eave"] + 1.56),
+        (-0.51, 3.69, v["eave"] + 1.88),
+        (v["end"], 3.69, v["eave"] + 1.88),
         (v["end"], 8.24, v["eave"]),
         (-0.51, 8.24, v["eave"]),
     ],
@@ -325,12 +325,12 @@ for x in [-0.45, v["end"]]:
     F(
         "Shell",
         "ochre",
-        [(x, -0.61, v["eave"]), (x, 3.69, v["eave"] + 1.33), (x, 8.17, v["eave"])],
+        [(x, -0.61, v["eave"]), (x, 3.69, v["eave"] + 1.78), (x, 8.17, v["eave"])],
     )
 T(
     "Ridge",
     "wood",
-    [(-0.51, 3.69, v["eave"] + 1.58), (v["end"], 3.69, v["eave"] + 1.58)],
+    [(-0.51, 3.69, v["eave"] + 1.90), (v["end"], 3.69, v["eave"] + 1.90)],
     0.1,
 )
 sheet("Zinc", "steel", md, 21.63, -0.7, 1, 2.69, 2.95, 118)
@@ -363,16 +363,16 @@ def crate(x, y, z, m):
 
 for i in range(11):
     x = 0.12 + i * 0.594
-    m = choice(["tray", "blue", "ruby", "palm"])
+    m = choice(["tray", "blue", "tray", "palm", "ruby", "iron"])
     for z in [0.12, 0.376]:
         crate(x, 0.21, z, m)
     for u in range(3):
         for t in range(3):
-            for h in range(2 if t > 0 and u else 1):
+            for h in range(choice([1, 2, 2]) if t > 0 and u else 1):
                 r = random.uniform(0.062, 0.093)
                 a = x + 0.079 + u * 0.177 - h * 0.06
                 y = 0.26 + t * 0.15 - h * 0.05
-                z = 0.61 + h * 0.113
+                z = 0.61 + h * 0.114 + random.uniform(0, 0.03)
                 loft(
                     "Fruit",
                     choice(
@@ -390,8 +390,8 @@ for i in range(11):
                     ],
                     7,
                 )
-for i in range(18):
-    x = 1 + i * 0.325
+for i in range(24):
+    x = 0.52 + i * 0.247
     for h in range(choice([3, 5, 7])):
         B(
             "Packets",
@@ -414,6 +414,9 @@ for i in range(18):
             2.329 - h * 0.112,
         )
 for x in (0.53, 4.55):
+    for t in (x, x + 1.34):
+        B("Bins", "wood", t, t + 0.041, 1.15, 1.67, 0.12, 1.99)
+    B("Bins", "iron", x, x + 1.37, 1.665, 1.7, 0.12, 1.99)
     for z in (0.59, 1.11, 1.63):
         B("Bins", "wood", x, x + 1.37, 1.15, 1.69, z, z + 0.05)
         for i in range(7):
@@ -433,6 +436,8 @@ for l, r in [(kr, md), (th, tr)]:
     B("Counter", "clear", l + 0.13, r - 0.13, 0.31, 0.32, 0.56, 0.9)
     for x in (l + 0.2, r - 0.19):
         T("Jamb", "steel", [(x, 0.39, 0.12), (x, 0.39, 2.21)], 0.03)
+    for t in (l + 0.14, r - 0.15):
+        B("Medicine", "steel", t, t + 0.035, 1.83, 2.25, 0.14, 2.44)
     for row in range(5):
         z = 0.83 + row * 0.28
         B("Medicine", "steel", l + 0.14, r - 0.13, 1.82, 2.25, z, z + 0.023)
@@ -509,6 +514,34 @@ for x in [end + 0.44, end + 1.42, end + 2.43]:
                     (x + 0.28 * cos(t + 0.68), 0.51, 1.26 + 0.28 * sin(t + 0.68)),
                 ],
             )
+# Painted fascia behind the raised letters, narrow surviving painted lettering under the eaves
+panel("Painted", "old", 0.65, 5.32, 0.31, 3.39, 3.75)
+panel("Counter front", "counter", kr + 0.16, md - 0.16, 0.30, 0.34, 0.73)
+for x in [kr + 0.23, kr + 0.79, md - 0.61]:
+    crate(x, -0.15, 0.13, "blue")
+    for i in range(4):
+        pot("Medicine", "cream", x + 0.081 + i * 0.124, 0.04, 0.39, 0.048, 0.158)
+for x in [kr - 0.11, md - 0.06, th - 0.067, tr - 0.045, end]:
+    T("Posts", "steel", [(x, -0.17, 0.12), (x, -0.17, 2.73)], 0.043)
+# The A.R. board leans down to the left below small faded windows
+for i in range(5):
+    x = md + 0.16 + i * 0.29
+    for z in (1.51, 1.78):
+        pot("Tins", choice(["steel", "gold", "green"]), x, 0.55, z, 0.126, 0.246)
+for z in (1.45, 1.725):
+    B("Tins", "wood", md + 0.08, th - 0.14, 0.26, 0.73, z, z + 0.056)
+for x in (md + 0.09, th - 0.18):
+    B("Tins", "steel", x, x + 0.031, 0.27, 0.71, 0.12, 2.03)
+for x in (tr + 0.19, end - 0.19, end + 1.84):
+    T("Supports", "iron", [(x, 0.01, 0.12), (x, 0.01, 2.77), (x, -0.69, 2.77)], 0.026)
+for i in range(4):
+    x = tr + 0.28 + i * 0.515
+    pot("Pans", "steel", x, 0.85, 0.13, 0.23, 0.64)
+    for z in (0.79, 1, 1.21):
+        pot("Pans", choice(["steel", "wood", "blue"]), x, 0.83, z, 0.157, 0.174)
+for i in range(5):
+    crate(end + 0.09 + i * 0.603, -0.03, 0.12, "wood" if i % 2 else "ruby")
+panel("Tailor", "tailor", 18.24, 19.19, -0.63, 1.95, 2.52)
 b.far.update(
     [
         "Shell",

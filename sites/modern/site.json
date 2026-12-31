@@ -1,0 +1,32 @@
+{
+  "name": "modern",
+  "frame": "metres, Y up, +Z towards viewer, +X right. Origin at midpoint of front baseline at floor level.",
+  "photographs": {
+    "134921218890020": {
+      "source": "https://www.mapillary.com/app/?pKey=134921218890020&focus=photo",
+      "credit": "Image by Anjasasok, May 30, 2022",
+      "licence": "CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/",
+      "changes": "Public viewer frame placed beside original render"
+    }
+  },
+  "modern.glb": {
+    "triangles": 10340,
+    "size_xyz": [
+      9.06,
+      5.413,
+      10.06
+    ]
+  },
+  "modern-far.glb": {
+    "triangles": 7664,
+    "size_xyz": [
+      9.06,
+      5.392,
+      10.06
+    ]
+  },
+  "measured": "7.95 m baseline from supplied endpoints. Single-view proportions from blue board, Sprite board, upper window and plinth. Adjacent captures show other shops.",
+  "by_eye": "Two floor levels, square-edged red and cream cladding, steel roof, projecting corner, shelves, hanging packets, blue counter, backpacks, books and newsprint.",
+  "designed": "Leftmost strip of Shaan, hidden roof pitch, corner return and unseen sides, service doors and barred windows.",
+  "limitations": "One cropped view. Roof top outside frame and lower shop fittings obscured. Camera pose estimated, no stereo. Exact lettering, merchandise and depth uncertain."
+}

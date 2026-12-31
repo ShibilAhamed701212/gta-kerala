@@ -241,7 +241,7 @@ def panel(c, key, l, r, y, z, h):
 
 panel("KR", "kr", 0, kr, 0, v["low"], v["high"])
 panel("Madeena", "med", kr, md, v["my"], v["ml"], v["mh"])
-panel("Thahira", "th", th + 0.31, tr - 0.06, -0.76, v["tl"], v["tt"])
+panel("Thahira", "th", th, tr, v["ty"], v["tl"], v["tt"])
 panel("Suit", "suit", v["swl"], v["swr"], v["sy"], v["swb"], v["swt"])
 panel("Keyem", "key", tr, end, v["ky"], v["kl"], v["kt"])
 panel("AR", "ar", md, th - 0.08, -0.16, 1.92, 2.46)
@@ -333,7 +333,9 @@ T(
     [(-0.51, 3.69, v["eave"] + 1.90), (v["end"], 3.69, v["eave"] + 1.90)],
     0.1,
 )
-sheet("Zinc", "steel", md, 21.63, -0.7, 1, 2.69, 2.95, 118)
+sheet("Zinc", "steel", md, th-.03, -.55, 1, 2.69, 2.95, 19)
+sheet("Zinc", "steel", th-.03, tr+.03, .21, 1, 2.69, 2.95, 30)
+sheet("Zinc", "steel", tr+.03, 21.63, -.7, 1, 2.69, 2.95, 65)
 box("stone", v["end"], 21.7, 0.67, 8, 2.81, 3.09)
 for x in (0.35, 2.75, 4.9, 8, 13.1, 16.45, 19.2):
     box("lamp", x, x + 0.88, 0.59, 0.69, 2.11, 2.14, "Striplight")

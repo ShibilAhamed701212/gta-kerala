@@ -1,0 +1,38 @@
+{
+  "name": "mobile",
+  "frame": "metres, Y up, +Z towards viewer, +X right. Origin at midpoint of front baseline at floor level.",
+  "photographs": {
+    "847590869457428": {
+      "source": "https://www.mapillary.com/app/?pKey=847590869457428&focus=photo",
+      "credit": "Image by Anjasasok, May 30, 2022",
+      "licence": "CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/",
+      "changes": "Public viewer frame placed beside original render"
+    },
+    "5244877582214879": {
+      "source": "https://www.mapillary.com/app/?pKey=5244877582214879&focus=photo",
+      "credit": "Image by Anjasasok, May 30, 2022",
+      "licence": "CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/",
+      "changes": "Public viewer frame placed beside original render"
+    }
+  },
+  "mobile.glb": {
+    "triangles": 9164,
+    "size_xyz": [
+      8.328,
+      4.731,
+      8.18
+    ]
+  },
+  "mobile-far.glb": {
+    "triangles": 4340,
+    "size_xyz": [
+      8.328,
+      4.731,
+      8.18
+    ]
+  },
+  "measured": "Shared landmarks on the adjacent Ramraj and distant blue board cross with residuals 0.021\u20130.163 m. Leveled on the long roof. Its corners project 8.19 m apart at depth 12.66 using the supplied approximate endpoint span as constraint. Side cladding at depth 18 gives a consistent bottom height.",
+  "by_eye": "No clear common corner on Mobile itself. Side and front meet by plane projection, with uncertain depth. Shutter, raised letters, phone cases, interior fittings, soffit and fence by eye.",
+  "designed": "Concealed back, roof beyond the blue edging, hidden shop depth and the surface beneath the counters. Base leveled across the two shops.",
+  "limitations": "Right return appears wider in the render. Billboard figures omitted, small promotional text, products, dirt and reflections simplified. Adjacent properties and street objects excluded."
+}

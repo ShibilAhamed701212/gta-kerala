@@ -104,6 +104,8 @@ def check(path):
     for road in data["roads"]:
         points = [numbers(p, "at", 3) for p in road["points"]]
         half = road["width"] / 2
+        if any(not (w <= x <= e and n <= y <= s) for x, y, _ in points):
+            problems.append(f'{road["id"]} runs off the ground')
         if len(points) < 2 or half <= 0:
             problems.append(f'{road["id"]}: needs two points and a width')
         for (x0, y0, _), (x1, y1, _) in zip(points, points[1:]):

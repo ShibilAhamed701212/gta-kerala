@@ -1,0 +1,38 @@
+{
+  "name": "basil",
+  "frame": "metres, Y up, +Z towards viewer, +X right. Origin at midpoint of front baseline at floor level.",
+  "photographs": {
+    "150908340818378": {
+      "source": "https://www.mapillary.com/app/?pKey=150908340818378&focus=photo",
+      "credit": "Image by Anjasasok, May 30, 2022",
+      "licence": "CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/",
+      "changes": "Public viewer frame placed beside original render"
+    },
+    "372474381528610": {
+      "source": "https://www.mapillary.com/app/?pKey=372474381528610&focus=photo",
+      "credit": "Image by Anjasasok, May 30, 2022",
+      "licence": "CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/",
+      "changes": "Public viewer frame placed beside original render"
+    }
+  },
+  "basil.glb": {
+    "triangles": 18386,
+    "size_xyz": [
+      6.809,
+      5.115,
+      9.064
+    ]
+  },
+  "basil-far.glb": {
+    "triangles": 7442,
+    "size_xyz": [
+      6.809,
+      5.115,
+      9.064
+    ]
+  },
+  "measured": "15 shared marks, ray residual norms 0.005\u20130.091 scene units. Airtel depth around 7.85, Shahala board 8.28, shelf behind at 8.8\u20139.8. Rotated \u2212106\u00b0 in ENU and leveled using verticals. Provisional similarity scale 0.4 m/unit based on the heights of the cameras above the inferred shop floor and counter and product sizes. This gives 6.69 m for the two visible bays, much shorter than the approximate 14.5 m endpoint span.",
+  "by_eye": "Counter depth, mobile and watch display, logos, bags shutter sill, notices, lights and interior behind glass. Redrawn phone and watch illustrations, character graphics omitted.",
+  "designed": "Only the shops inside a covered arcade are visible. Roof above the soffit, floor line, side returns and rear are designed. No surrounding shops or assumed upper storeys.",
+  "limitations": "Scale and cropped edges need independent confirmation. Vertical image residuals on the case and counter, simplified lettering, reflections and stock."
+}

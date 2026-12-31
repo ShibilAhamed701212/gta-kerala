@@ -59,4 +59,7 @@ private:
 	TArray<TObjectPtr<UStaticMeshComponent>> Limbs;
 
 	float Stride = 0.f;
+
+	/** Server only: where this person last stood out of the water. Nobody can swim yet. */
+	FVector DryPlace = FVector::ZeroVector;
 };

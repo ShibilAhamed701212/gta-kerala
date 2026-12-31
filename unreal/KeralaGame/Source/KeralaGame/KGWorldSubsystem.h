@@ -5,12 +5,14 @@
 #include "Subsystems/WorldSubsystem.h"
 #include "KGWorldSubsystem.generated.h"
 
+class AKGLand;
 class UMaterialInterface;
 class UPrimitiveComponent;
 class UStaticMesh;
 
 /**
- * Reads the layout file and builds the ground, roads, buildings and light from it.
+ * Reads the layout file and builds the ground, roads, buildings and light from it. For the whole world it
+ * leaves everything but the light to AKGLand.
  * Every machine builds its own copy, because nothing here moves. Cars are not built here:
  * the server spawns those in AKGGameMode.
  */
@@ -24,6 +26,9 @@ public:
 
 	const FKGLayout& GetLayout();
 
+	/** The hills, water and roads. Null when the layout is a single flat street. */
+	AKGLand* GetLand() const { return Land; }
+
 	/** What is wrong with the layout file, or empty. The HUD shows it. */
 	const FString& GetProblem() const { return Problem; }
 
@@ -32,6 +37,9 @@ public:
 
 	/** Paints one of the simple shapes below in a plain colour. */
 	void Paint(UPrimitiveComponent* Shape, const FLinearColor& Color) const;
+
+	/** A plain colour that many shapes can share. */
+	UMaterialInterface* MakePaint(const FLinearColor& Color) const;
 
 	UPROPERTY()
 	TObjectPtr<UStaticMesh> Cube;
@@ -49,12 +57,16 @@ protected:
 private:
 	void AddShape(AActor* Owner, UStaticMesh* Mesh, const FTransform& Transform, const FLinearColor* Color, bool bSolid) const;
 	void AddLight(AActor* Owner) const;
+	void AddStreet(AActor* Owner) const;
 
 	UPROPERTY(Config)
 	FString LayoutFile;
 
 	UPROPERTY()
 	TObjectPtr<UMaterialInterface> ShapeMaterial;
+
+	UPROPERTY()
+	TObjectPtr<AKGLand> Land;
 
 	FKGLayout Layout;
 	FString Problem;

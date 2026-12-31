@@ -79,6 +79,9 @@ protected:
 private:
 	void Build();
 	void DriveOnServer(float DeltaTime);
+
+	/** Holds the car still where the ground is not loaded, and lifts it out of deep water. Returns false while it is held. */
+	bool KeepOnLand();
 	void FollowServer(float DeltaTime);
 	void MoveWheels(float DeltaTime);
 
@@ -114,6 +117,7 @@ private:
 	TArray<FVector> Hubs;
 	TArray<bool> bRearWheel;
 	FTransform FirstPlace;
+	FTransform DryPlace;
 	float SteerNow = 0.f;
 	float WheelTurn = 0.f;
 	double LastInputTime = 0.0;

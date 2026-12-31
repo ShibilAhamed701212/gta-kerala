@@ -9,6 +9,7 @@
 #include "GameFramework/SpringArmComponent.h"
 #include "KGCar.h"
 #include "KGCharacterMovement.h"
+#include "KGLand.h"
 #include "KGWorldSubsystem.h"
 #include "Net/UnrealNetwork.h"
 
@@ -18,6 +19,7 @@ AKGCharacter::AKGCharacter(const FObjectInitializer& ObjectInitializer)
 	PrimaryActorTick.bCanEverTick = true;
 	GetCapsuleComponent()->InitCapsuleSize(35.f, 88.f);
 	bUseControllerRotationYaw = false;
+	SetNetCullDistanceSquared(FMath::Square(40000.f));
 	SpawnCollisionHandlingMethod = ESpawnActorCollisionHandlingMethod::AdjustIfPossibleButAlwaysSpawn;
 
 	CameraArm = CreateDefaultSubobject<USpringArmComponent>(TEXT("CameraArm"));
@@ -91,6 +93,20 @@ void AKGCharacter::BeginPlay()
 void AKGCharacter::Tick(float DeltaTime)
 {
 	Super::Tick(DeltaTime);
+	if (const AKGLand* Land = GetWorld()->GetSubsystem<UKGWorldSubsystem>()->GetLand(); Land && HasAuthority() && !Car)
+	{
+		const FVector Feet = GetActorLocation() - FVector(0.0, 0.0, 88.0);
+		const double Under = Land->WaterAbove(Feet);
+		if (Under > 140.0 && !DryPlace.IsZero())
+		{
+			GetCharacterMovement()->StopMovementImmediately();
+			TeleportTo(DryPlace, GetActorRotation());
+		}
+		else if (Under < 30.0 && GetCharacterMovement()->IsMovingOnGround())
+		{
+			DryPlace = GetActorLocation() + FVector(0.0, 0.0, 5.0);
+		}
+	}
 	if (Limbs.Num() == 4)
 	{
 		const float Speed = GetVelocity().Size2D();
@@ -134,7 +150,13 @@ void AKGCharacter::FellOutOfWorld(const UDamageType& DamageType)
 {
 	if (HasAuthority())
 	{
-		const FTransform& Spawn = GetWorld()->GetSubsystem<UKGWorldSubsystem>()->GetLayout().Spawns[0];
+		UKGWorldSubsystem* World = GetWorld()->GetSubsystem<UKGWorldSubsystem>();
+		const TArray<FTransform>& Spawns = World->GetLayout().Spawns;
+		const FTransform Spawn = Spawns.IsEmpty() ? FTransform::Identity : Spawns[0];
+		if (AKGLand* Land = World->GetLand())
+		{
+			Land->Prepare(Spawn.GetLocation());
+		}
 		GetCharacterMovement()->StopMovementImmediately();
 		TeleportTo(Spawn.GetLocation() + FVector(0.0, 0.0, 100.0), Spawn.Rotator());
 	}

@@ -1,94 +1,12 @@
 #include "KGLayout.h"
-#include "Dom/JsonObject.h"
-#include "Dom/JsonValue.h"
-#include "Misc/FileHelper.h"
-#include "Serialization/JsonReader.h"
-#include "Serialization/JsonSerializer.h"
+#include "KGJson.h"
+
+using KGJson::FJsonPtr;
 
 namespace
 {
-	using FJsonPtr = TSharedPtr<FJsonObject>;
-
-	/** Reads the file and remembers the first problem, so the caller can check once at the end. */
-	struct FReader
+	struct FLayoutReader : KGJson::FReader
 	{
-		FString Problem;
-
-		void Fail(const FString& Text)
-		{
-			if (Problem.IsEmpty())
-			{
-				Problem = Text;
-			}
-		}
-
-		TArray<double> Numbers(const FJsonPtr& From, const TCHAR* Field, int32 Count)
-		{
-			TArray<double> Out;
-			const TArray<TSharedPtr<FJsonValue>>* Values = nullptr;
-			if (From->TryGetArrayField(Field, Values))
-			{
-				for (const TSharedPtr<FJsonValue>& Value : *Values)
-				{
-					double Number = 0.0;
-					if (Value.IsValid() && Value->TryGetNumber(Number))
-					{
-						Out.Add(Number);
-					}
-				}
-			}
-			if (Out.Num() != Count)
-			{
-				Fail(FString::Printf(TEXT("\"%s\" needs %d numbers"), Field, Count));
-				Out.SetNumZeroed(Count);
-			}
-			return Out;
-		}
-
-		double Number(const FJsonPtr& From, const TCHAR* Field)
-		{
-			double Out = 0.0;
-			if (!From->TryGetNumberField(Field, Out))
-			{
-				Fail(FString::Printf(TEXT("\"%s\" needs a number"), Field));
-			}
-			return Out;
-		}
-
-		FString Text(const FJsonPtr& From, const TCHAR* Field)
-		{
-			FString Out;
-			if (!From->TryGetStringField(Field, Out))
-			{
-				Fail(FString::Printf(TEXT("\"%s\" needs a text"), Field));
-			}
-			return Out;
-		}
-
-		TArray<FJsonPtr> Objects(const FJsonPtr& From, const TCHAR* Field)
-		{
-			TArray<FJsonPtr> Out;
-			const TArray<TSharedPtr<FJsonValue>>* Values = nullptr;
-			if (!From->TryGetArrayField(Field, Values))
-			{
-				Fail(FString::Printf(TEXT("\"%s\" needs a list"), Field));
-				return Out;
-			}
-			for (const TSharedPtr<FJsonValue>& Value : *Values)
-			{
-				const TSharedPtr<FJsonObject>* Object = nullptr;
-				if (Value.IsValid() && Value->TryGetObject(Object))
-				{
-					Out.Add(*Object);
-				}
-				else
-				{
-					Fail(FString::Printf(TEXT("\"%s\" has an entry that is not in { }"), Field));
-				}
-			}
-			return Out;
-		}
-
 		/** A point inside a model file: metres, x right, y up, z towards the front. The importer turns it into x, z, y. */
 		FVector ModelPoint(const FJsonPtr& From, const TCHAR* Field)
 		{
@@ -131,27 +49,22 @@ namespace
 
 FString FKGLayout::Load(const FString& Path)
 {
-	FString Json;
-	if (!FFileHelper::LoadFileToString(Json, *Path))
+	FLayoutReader Read;
+	const FJsonPtr Root = Read.Open(Path);
+	if (!Root)
 	{
-		return FString::Printf(TEXT("Could not read %s"), *Path);
+		return Read.Problem;
 	}
-	FJsonPtr Root;
-	const TSharedRef<TJsonReader<>> JsonReader = TJsonReaderFactory<>::Create(Json);
-	if (!FJsonSerializer::Deserialize(JsonReader, Root) || !Root.IsValid())
-	{
-		return FString::Printf(TEXT("%s is not valid JSON: %s"), *Path, *JsonReader->GetErrorMessage());
-	}
-
-	FReader Read;
 	if (Read.Number(Root, TEXT("version")) != 1.0)
 	{
 		Read.Fail(TEXT("\"version\" must be 1"));
 	}
 	Name = Read.Text(Root, TEXT("name"));
+	Root->TryGetStringField(TEXT("world"), World);
 
 	const TArray<double> Middle = Read.Numbers(Root, TEXT("origin"), 2);
-	Read.Origin = FVector2D(Middle[0], Middle[1]);
+	Origin = FVector2D(Middle[0], Middle[1]);
+	Read.Origin = Origin;
 	Ground = FBox2D(Read.MapCorner(Root, TEXT("ground_from")), Read.MapCorner(Root, TEXT("ground_to")));
 
 	for (const FJsonPtr& Item : Read.Objects(Root, TEXT("building_models")))

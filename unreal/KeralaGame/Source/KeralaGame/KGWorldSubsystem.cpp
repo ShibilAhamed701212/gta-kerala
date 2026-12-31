@@ -8,6 +8,7 @@
 #include "Engine/World.h"
 #include "GameFramework/Actor.h"
 #include "GameFramework/WorldSettings.h"
+#include "KGLand.h"
 #include "KeralaGame.h"
 #include "Materials/MaterialInstanceDynamic.h"
 #include "Misc/PackageName.h"
@@ -63,9 +64,14 @@ UStaticMesh* UKGWorldSubsystem::FindModel(const FString& Path)
 
 void UKGWorldSubsystem::Paint(UPrimitiveComponent* Shape, const FLinearColor& Color) const
 {
-	UMaterialInstanceDynamic* Material = UMaterialInstanceDynamic::Create(ShapeMaterial, Shape);
+	Shape->SetMaterial(0, MakePaint(Color));
+}
+
+UMaterialInterface* UKGWorldSubsystem::MakePaint(const FLinearColor& Color) const
+{
+	UMaterialInstanceDynamic* Material = UMaterialInstanceDynamic::Create(ShapeMaterial, GetTransientPackage());
 	Material->SetVectorParameterValue(TEXT("Color"), Color);
-	Shape->SetMaterial(0, Material);
+	return Material;
 }
 
 void UKGWorldSubsystem::AddShape(AActor* Owner, UStaticMesh* Mesh, const FTransform& Transform, const FLinearColor* Color, bool bSolid) const
@@ -112,7 +118,8 @@ void UKGWorldSubsystem::AddLight(AActor* Owner) const
 
 	UExponentialHeightFogComponent* Haze = NewObject<UExponentialHeightFogComponent>(Owner);
 	Add(Haze);
-	Haze->SetFogDensity(0.012f);
+	// Thin enough to see the hills from the town, which are kilometres away.
+	Haze->SetFogDensity(Layout.World.IsEmpty() ? 0.012f : 0.003f);
 	Haze->RegisterComponent();
 }
 
@@ -134,6 +141,31 @@ void UKGWorldSubsystem::OnWorldBeginPlay(UWorld& InWorld)
 	{
 		AddLight(Street);
 	}
+
+	if (Map.World.IsEmpty())
+	{
+		AddStreet(Street);
+		return;
+	}
+
+	// The sea bed is below zero, so only someone who fell through the ground gets this far down.
+	InWorld.GetWorldSettings()->KillZ = -20000.f;
+	Land = InWorld.SpawnActor<AKGLand>();
+	Problem = Land->Build(Map, FPaths::ProjectContentDir() / TEXT("KeralaData") / Map.World);
+	if (!Problem.IsEmpty())
+	{
+		UE_LOG(LogKerala, Error, TEXT("World files: %s"), *Problem);
+		// An empty ground to stand on, with the message on the screen, is better than falling for ever.
+		Land->Destroy();
+		Land = nullptr;
+		Layout = FKGLayout();
+		AddStreet(Street);
+	}
+}
+
+void UKGWorldSubsystem::AddStreet(AActor* Street) const
+{
+	const FKGLayout& Map = Layout;
 
 	// The simple cube is 100 cm wide with its centre in the middle.
 	const FVector2D Size = Map.Ground.GetSize();

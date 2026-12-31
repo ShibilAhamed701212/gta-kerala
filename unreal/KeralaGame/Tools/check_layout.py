@@ -94,11 +94,15 @@ def check(path):
     for name, shape in shapes.items():
         if any(not (w <= x <= e and n <= y <= s) for x, y in shape):
             problems.append(f"{name} is off the ground")
-    names = list(shapes)
-    for i, a in enumerate(names):
-        for b in names[i + 1:]:
-            if overlap(shapes[a], shapes[b]):
-                problems.append(f"{a} and {b} overlap")
+    # Only things that touch the same 50 m square can overlap.
+    squares = {}
+    for name, shape in shapes.items():
+        xs, ys = [int(x // 50) for x, _ in shape], [int(y // 50) for _, y in shape]
+        for x in range(min(xs), max(xs) + 1):
+            for y in range(min(ys), max(ys) + 1):
+                squares.setdefault((x, y), []).append(name)
+    pairs = {(a, b) for names in squares.values() for i, a in enumerate(names) for b in names[i + 1:]}
+    problems += [f"{a} and {b} overlap" for a, b in sorted(pairs) if overlap(shapes[a], shapes[b])]
 
     buildings = [item["id"] for item in data["buildings"] if item["id"] in shapes]
     for road in data["roads"]:

@@ -52,6 +52,12 @@ struct FKGRoad
 struct FKGLayout
 {
 	FString Name;
+
+	/** The folder with the hills, water and roads, for the whole world. Empty for a single flat street. */
+	FString World;
+
+	/** The map point, in metres, that is the middle of the Unreal world. */
+	FVector2D Origin = FVector2D::ZeroVector;
 	FBox2D Ground = FBox2D(FVector2D(-20000.0, -20000.0), FVector2D(20000.0, 20000.0));
 	TMap<FName, FKGBuildingModel> BuildingModels;
 	TMap<FName, FKGCarSpec> CarModels;

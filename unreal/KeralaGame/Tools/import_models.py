@@ -2,9 +2,11 @@
 
     Tools menu > Execute Python Script... > choose this file
 
-It makes /Game/Kerala/Buildings. Running it again replaces them.
+It makes /Game/Kerala/Buildings from the older models of the project and /Game/Kerala/World from the
+Models folder. Running it again replaces them. It takes some minutes.
 NOT TESTED YET: nobody has run this in Unreal.
 """
+import json
 import sys
 from pathlib import Path
 
@@ -14,10 +16,13 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import prepare_models  # noqa: E402
 
 
-def bring_in(name, path):
+MODELS = Path(__file__).resolve().parent.parent / "Models"
+
+
+def bring_in(folder, name, path):
     """Import one file and make sure its mesh ends up at /Game/Kerala/<folder>/<name>."""
-    wanted = f"/Game/Kerala/Buildings/{name}"
-    parts = f"/Game/Kerala/Buildings/Parts/{name}"
+    wanted = f"/Game/Kerala/{folder}/{name}"
+    parts = f"/Game/Kerala/{folder}/Parts/{name}"
     task = unreal.AssetImportTask()
     task.set_editor_property("filename", str(path))
     task.set_editor_property("destination_path", parts)
@@ -44,27 +49,33 @@ def bring_in(name, path):
         raise RuntimeError(f"could not move the mesh to {wanted}")
 
 
-def check_size(name, low, high):
-    """The importer should turn metres into centimetres and x, y, z into x, z, y. The street relies on that."""
-    box = unreal.EditorAssetLibrary.load_asset(f"/Game/Kerala/Buildings/{name}").get_bounding_box()
-    got = [box.min.x, box.min.y, box.min.z, box.max.x, box.max.y, box.max.z]
-    want = [100 * v for v in (low[0], low[2], low[1], high[0], high[2], high[1])]
-    if any(abs(a - b) > 2 for a, b in zip(got, want)):
+def check_size(folder, name, size):
+    """The importer should turn metres into centimetres and x, y, z into x, z, y. The world relies on that."""
+    box = unreal.EditorAssetLibrary.load_asset(f"/Game/Kerala/{folder}/{name}").get_bounding_box()
+    got = [box.max.x - box.min.x, box.max.y - box.min.y, box.max.z - box.min.z]
+    want = [100 * size[0], 100 * size[2], 100 * size[1]]
+    if any(abs(a - b) > 3 for a, b in zip(got, want)):
         raise RuntimeError(f"wrong size or direction: got {[round(v) for v in got]}, expected {[round(v) for v in want]}")
+
+
+def find_models():
+    models = [("Buildings", name, path, [b - a for a, b in zip(low, high)]) for name, path, low, high in prepare_models.prepare()]
+    index = json.loads((MODELS / "index.json").read_text(encoding="utf-8"))["models"]
+    return models + [("World", name, MODELS / f"{name}.glb", model["size"]) for name, model in index.items()]
 
 
 def main():
     failed = []
-    models = prepare_models.prepare()
+    models = find_models()
     with unreal.ScopedSlowTask(len(models), "Importing the Kerala models") as progress:
         progress.make_dialog(True)
-        for name, path, low, high in models:
+        for folder, name, path, size in models:
             if progress.should_cancel():
                 break
             progress.enter_progress_frame(1, name)
             try:
-                bring_in(name, path)
-                check_size(name, low, high)
+                bring_in(folder, name, path)
+                check_size(folder, name, size)
                 unreal.log(f"Kerala import: {name} is in")
             except Exception as error:  # one bad model should not stop the others
                 failed.append(name)

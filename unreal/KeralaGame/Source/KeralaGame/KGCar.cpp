@@ -7,6 +7,7 @@
 #include "GameFramework/SpringArmComponent.h"
 #include "KeralaGame.h"
 #include "KGCharacter.h"
+#include "KGLand.h"
 #include "KGPlayerController.h"
 #include "KGWorldSubsystem.h"
 #include "Net/UnrealNetwork.h"
@@ -25,6 +26,8 @@ AKGCar::AKGCar()
 	SetReplicateMovement(false);
 	SetNetUpdateFrequency(30.f);
 	SetMinNetUpdateFrequency(10.f);
+	// A car can be seen from much further away than Unreal expects.
+	SetNetCullDistanceSquared(FMath::Square(40000.f));
 	AutoPossessAI = EAutoPossessAI::Disabled;
 	SpawnCollisionHandlingMethod = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
 
@@ -160,6 +163,7 @@ void AKGCar::Build()
 		// The layout gives the point on the road under the car. The actor sits at the middle of the body.
 		SetActorLocation(FirstPlace.TransformPosition(Middle) + FVector(0.0, 0.0, 10.0));
 		FirstPlace = GetActorTransform();
+		DryPlace = FirstPlace;
 		Body->SetLinearDamping(0.02f);
 		Body->SetAngularDamping(0.6f);
 		Body->SetSimulatePhysics(true);
@@ -178,7 +182,10 @@ void AKGCar::Tick(float DeltaTime)
 	}
 	if (HasAuthority())
 	{
-		DriveOnServer(DeltaTime);
+		if (KeepOnLand())
+		{
+			DriveOnServer(DeltaTime);
+		}
 	}
 	else
 	{
@@ -206,6 +213,47 @@ float AKGCar::FindGround(int32 Wheel, FVector& OutPoint, FVector& OutNormal) con
 	OutPoint = Hit.ImpactPoint;
 	OutNormal = Hit.ImpactNormal;
 	return Length - Hit.Distance;
+}
+
+bool AKGCar::KeepOnLand()
+{
+	const AKGLand* Land = GetWorld()->GetSubsystem<UKGWorldSubsystem>()->GetLand();
+	if (!Land)
+	{
+		return true;
+	}
+	const FVector Place = Body->GetComponentLocation();
+	const bool bReady = Land->IsReady(Place);
+	if (Body->IsSimulatingPhysics() != bReady)
+	{
+		Body->SetSimulatePhysics(bReady);
+	}
+	State.Location = Place;
+	State.Rotation = Body->GetComponentQuat();
+	if (!bReady)
+	{
+		State.Velocity = FVector::ZeroVector;
+		return false;
+	}
+
+	const double Under = Land->WaterAbove(Place);
+	if (Under > 30.0)
+	{
+		SetActorTransform(DryPlace, false, nullptr, ETeleportType::TeleportPhysics);
+		Body->SetPhysicsLinearVelocity(FVector::ZeroVector);
+		Body->SetPhysicsAngularVelocityInDegrees(FVector::ZeroVector);
+	}
+	else if (Under < -60.0 && Body->GetUpVector().Z > 0.8 && FVector::DistSquared(Place, DryPlace.GetLocation()) > FMath::Square(800.0))
+	{
+		FVector Point;
+		FVector Normal;
+		// Remember a place only while the wheels are on something, so nobody is put back in the air.
+		if (FindGround(0, Point, Normal) > 0.f && FindGround(Hubs.Num() - 1, Point, Normal) > 0.f)
+		{
+			DryPlace = FTransform(FRotator(0.0, GetActorRotation().Yaw, 0.0), Place + FVector(0.0, 0.0, 30.0));
+		}
+	}
+	return true;
 }
 
 void AKGCar::DriveOnServer(float DeltaTime)

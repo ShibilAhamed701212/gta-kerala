@@ -1,0 +1,141 @@
+{
+  "frame": "x east, z south, metres. Centres, yaw about Y in radians, width along local X.",
+  "street_1": [
+    {
+      "kind": "transformer",
+      "x": -94.62,
+      "z": 87.568,
+      "width": 0.24,
+      "depth": 0.24,
+      "yaw": 0.618849
+    },
+    {
+      "kind": "transformer",
+      "x": -93.516,
+      "z": 86.423,
+      "width": 0.24,
+      "depth": 0.24,
+      "yaw": 0.728772
+    },
+    {
+      "kind": "pole",
+      "x": -96.604,
+      "z": 88.183,
+      "width": 0.24,
+      "depth": 0.24,
+      "yaw": 0.477888
+    },
+    {
+      "kind": "pole",
+      "x": -71.84,
+      "z": 84.932,
+      "width": 0.24,
+      "depth": 0.24,
+      "yaw": 0.765608
+    },
+    {
+      "kind": "no parking",
+      "x": -68.783,
+      "z": 82.341,
+      "width": 0.24,
+      "depth": 0.24,
+      "yaw": 0.765608
+    },
+    {
+      "kind": "pole",
+      "x": -56.756,
+      "z": 73.208,
+      "width": 0.24,
+      "depth": 0.24,
+      "yaw": 0.765608
+    },
+    {
+      "kind": "rust sign",
+      "x": -49.841,
+      "z": 67.518,
+      "width": 0.24,
+      "depth": 0.24,
+      "yaw": 0.749479
+    },
+    {
+      "kind": "cable pole",
+      "x": -39.291,
+      "z": 55.515,
+      "width": 0.24,
+      "depth": 0.24,
+      "yaw": 0.749479
+    },
+    {
+      "kind": "pole",
+      "x": -38.575,
+      "z": 55.257,
+      "width": 0.24,
+      "depth": 0.24,
+      "yaw": 0.749479
+    },
+    {
+      "kind": "pole",
+      "x": -35.246,
+      "z": 52.237,
+      "width": 0.24,
+      "depth": 0.24,
+      "yaw": 0.812918
+    },
+    {
+      "kind": "pole",
+      "x": -21.575,
+      "z": 32.488,
+      "width": 0.24,
+      "depth": 0.24,
+      "yaw": 0.879571
+    },
+    {
+      "kind": "pole",
+      "x": -21.723,
+      "z": 32.769,
+      "width": 0.24,
+      "depth": 0.24,
+      "yaw": 0.890007
+    },
+    {
+      "kind": "cross pole",
+      "x": -22.046,
+      "z": 32.959,
+      "width": 0.24,
+      "depth": 0.24,
+      "yaw": 0.901761
+    },
+    {
+      "kind": "solar",
+      "x": -10.683,
+      "z": 19.569,
+      "width": 0.24,
+      "depth": 0.24,
+      "yaw": 0.867416
+    },
+    {
+      "kind": "pole",
+      "x": -10.316,
+      "z": 19.29,
+      "width": 0.24,
+      "depth": 0.24,
+      "yaw": 0.867416
+    },
+    {
+      "kind": "railing",
+      "x": -6.162,
+      "z": 18.814,
+      "width": 0.24,
+      "depth": 2.8,
+      "yaw": 0.867416
+    },
+    {
+      "kind": "pole",
+      "x": -40.245,
+      "z": 34.015,
+      "width": 0.24,
+      "depth": 0.24,
+      "yaw": 0.907438
+    }
+  ]
+}

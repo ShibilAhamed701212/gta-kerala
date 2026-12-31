@@ -22,7 +22,7 @@
     }
   },
   "friends.glb": {
-    "triangles": 22920,
+    "triangles": 23532,
     "size_xyz": [
       14.08,
       7.746,
@@ -30,7 +30,7 @@
     ]
   },
   "friends-far.glb": {
-    "triangles": 5220,
+    "triangles": 5832,
     "size_xyz": [
       14.08,
       7.701,
@@ -38,7 +38,7 @@
     ]
   },
   "measured": "Crossed rays from three cameras. Friends board endpoints differ in depth by about 0.52 m over 2.49 m. Central Saloon board width about 2.35 m. Online Service Centre projects about 1.1 m ahead of the window. Ray residual norms 0.003\u20130.024 m. Ground datum 0.25 m.",
-  "by_eye": "Shine and shutter widths, roof pitches, window bars, merchandise, sheet edges, air conditioners and cables. Jewellery drawings replace portraits.",
-  "designed": "Rear pitches and party walls, hidden shop depth, closed ends, stair undercuts and roof junctions behind the eaves.",
+  "by_eye": "Shine and shutter widths, roof pitches, window bars, merchandise, sheet edges, air conditioners and cables. Jewellery drawings replace portraits. Lightened the plaster and roof finish after daylight comparison.",
+  "designed": "Rear pitches and party walls, hidden shop depth, closed ends, stair undercuts and roof junctions behind the eaves. Rear plaster, timber door and barred ventilation windows are designed.",
   "limitations": "Bus and car hide parts of the thresholds. Reflections, board graphics, moss and cable runs simplified. Shine is only clear in the last frame."
 }

@@ -78,6 +78,49 @@ def coil(x, y, z, r, c):
         beam(pt(j), pt(j + 1), r * 0.26, c)
 
 
+def service_wall(a, b, y, height, finish, door=False, windows=1, scale=1):
+    """Designed exterior finish. Keep the dark surface inside the shop."""
+    mid = (a + b) / 2
+    box(mid, y - 0.043, height / 2, b - a, 0.112, height, finish)
+    box(mid, y + 0.019, 0.091, b - a, 0.024, 0.182, "8c7963")
+
+    def slab(x, z, w, h, depth, c):
+        box(
+            x,
+            y + 0.019 + scale * depth,
+            z * scale,
+            w * scale,
+            scale * 0.044,
+            h * scale,
+            c,
+        )
+
+    if door:
+        x = mid if not windows else mid - 0.22 * (b - a)
+        slab(x, 1.04, 1.037, 2.08, 0.024, "e4d4bb")
+        slab(x, 1.003, 0.908, 2.006, 0.062, "593e2a")
+        for j in range(6):
+            slab(
+                x - 0.357 + j * 0.143,
+                1.024,
+                0.136,
+                1.933,
+                0.089,
+                "886348" if j % 2 else "795742",
+            )
+        slab(x + 0.307, 1.012, 0.129, 0.052, 0.127, "242527")
+    for j in range(windows):
+        x = mid + (
+            0.225 * (b - a) if door else (j - (windows - 1) / 2) * (b - a) / windows
+        )
+        slab(x, 1.593, 0.969, 0.822, 0.026, "e3d3b4")
+        slab(x, 1.593, 0.822, 0.677, 0.052, "323934")
+        slab(x, 1.19, 1.05, 0.086, 0.091, "b29f87")
+        for k in range(5):
+            slab(x - 0.286 + k * 0.143, 1.593, 0.021, 0.701, 0.083, "736e61")
+        slab(x, 1.563, 0.839, 0.026, 0.098, "585548")
+
+
 def build():
     start(54.39, 85.55, far)
     for a, b, y, c, e in [
@@ -86,7 +129,9 @@ def build():
         (56.72, 58.73, 85.58, "#ebca96", 6.42),
     ]:
         box((a + b) / 2, y + 3.85, 3.06 + e / 2 - 1.53, b - a, 7.7, e - 3.06, c)
-        box((a + b) / 2, y + 5.85, 1.53, b - a, 3.7, 3.06, "222422")
+        box((a + b) / 2, y + 5.85, 1.53, b - a, 3.7, 3.06, c)
+        service_wall(a, b, y + 7.7, 3.06, c, a == 53.34, int(a != 53.34))
+        box((a + b) / 2, y + 3.98, 3.06 / 2, b - a - 0.26, 0.051, 3.06, "222422")
         box((a + b) / 2, y + 2, 0.07, b - a, 4, 0.14, "655c4d")
         for x in [a + 0.082, b - 0.082]:
             box(x, y + 2, 1.53, 0.164, 4, 3.06, c)
@@ -225,19 +270,6 @@ def build():
     for x in [57.16, 57.93, 58.64]:
         box(x, 84.8, 4.37, 0.041, 0.05, 1.27, iron)
         beam((x, 84.8, 4.99), (x, 85.62, 3.49), 0.045, iron)
-    box(50.13, 84.7, 3.8, 0.035, 0.04, 0.81, iron)
-    box(50.13, 85.19, 3.71, 0.04, 1.02, 0.045, iron)
-    box(57.47, 84.56, 4.05, 0.047, 0.042, 0.96, iron)
-    box(57.47, 84.86, 4.05, 0.048, 0.63, 0.046, iron)
-    box(59.04, 84.84, 4.05, 0.049, 0.048, 1.22, iron)
-    box(58.83, 84.84, 4.05, 0.45, 0.045, 0.04, iron)
-    box(58.97, 87.53, 4.25, 0.045, 0.046, 1.5, iron)
-    box(58.82, 87.53, 4.1, 0.43, 0.045, 0.04, iron)
-    for i in range(9):
-        a = 3.46 + i * 0.085
-        cable((50.13, 84.7, a), (57.47, 84.56, a + 0.26), random.uniform(0.11, 0.65))
-        cable((57.47, 84.56, a + 0.26), (59.04, 84.84, a + 0.31), 0.11)
-        cable((59.04, 84.84, a + 0.31), (58.97, 87.53, 3.62 + i * 0.17), 0.17)
     export("samsung", 8.68, 7.92, 6.54)
 
 

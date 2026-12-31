@@ -4,14 +4,14 @@ Pixel rays from three OpenSfM views give 2.99 m across the Electronics board, 1.
 
 | GLB | Triangles | Size in metres X × Y × Z |
 |---|---:|---|
-| samsung.glb | 16304 | 9.515 × 7.002 × 9.661 |
-| samsung-far.glb | 7268 | 9.5 × 6.985 × 9.661 |
+| samsung.glb | 13724 | 9.515 × 7.002 × 9.678 |
+| samsung-far.glb | 7604 | 9.5 × 6.985 × 9.678 |
 
 metres, Y up, +Z towards viewer, +X right. Origin at midpoint of front baseline at floor level. Separate signs and collision nodes. Both exports checked with the Khronos validator.
 
-**By eye** — Coir Centre width, curtain colours, hanging stock, electronics display, watch graphics, side windows and bent sheet supports. Phone Shop corner visible only in the first frame.
+**By eye** — Coir Centre width, curtain colours, hanging stock, electronics display, watch graphics, side windows and bent sheet supports. Phone Shop corner visible only in the first frame. Lightened the plaster and roof finish after daylight comparison.
 
-**Designed** — Rear wall, hidden lane return, roof above crop and interior partitions. Only the building and attached stock are included.
+**Designed** — Rear wall, hidden lane return, roof above crop and interior partitions. Only the building and attached stock are included. Rear plaster, timber door and barred ventilation windows are designed.
 
 **Limitations** — Simplified glass reflections, basket weaving and poster designs. Side length uncertain.
 
@@ -28,3 +28,7 @@ metres, Y up, +Z towards viewer, +X right. Origin at midpoint of front baseline 
 ![745598383121793](https://raw.githubusercontent.com/ShibilAhamed701212/gta-kerala/library/samsung/sites/samsung/745598383121793.jpg)
 
 Rebuild from this directory with Python (art.py then measure.py), then Blender in background (build.py then render.py). Pass the viewer frames to compare.py in site.json order.
+
+Rear verification, close and far
+
+![Rear](https://raw.githubusercontent.com/ShibilAhamed701212/gta-kerala/library/samsung/sites/samsung/rear.jpg)

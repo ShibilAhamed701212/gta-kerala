@@ -1,0 +1,32 @@
+{
+  "name": "sulthan",
+  "frame": "metres, Y up, +Z towards viewer, +X right. Origin at midpoint of front baseline at floor level.",
+  "photographs": {
+    "695168918452760": {
+      "source": "https://www.mapillary.com/app/?pKey=695168918452760&focus=photo",
+      "credit": "Image by Anjasasok, May 30, 2022",
+      "licence": "CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/",
+      "changes": "Public viewer frame placed beside original render"
+    }
+  },
+  "sulthan.glb": {
+    "triangles": 10108,
+    "size_xyz": [
+      16.14,
+      14.81,
+      16.845
+    ]
+  },
+  "sulthan-far.glb": {
+    "triangles": 8092,
+    "size_xyz": [
+      16.14,
+      14.81,
+      16.845
+    ]
+  },
+  "measured": "16.04 m baseline from the supplied coordinates. Compared panel corners, entrance, overhang and lower edge of high sign. Adjacent photograph shows a separate watch shop.",
+  "by_eye": "Light blue cladding grid, reflective upper panes, arch profile, rails, flowers, jewellery boards and display busts. Camera adjusted by proportions.",
+  "designed": "Top above crop, left return, rear wall with service door and barred vents, roof and unseen showroom depth.",
+  "limitations": "Single image. Lower corners hidden, top cropped. Jewellery art simplified to drawn chains and medallions. No measured depth, reflections or small print."
+}

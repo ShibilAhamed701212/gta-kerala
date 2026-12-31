@@ -144,7 +144,7 @@ Image.fromarray((a[:, :, 0] + 208).clip(0, 255).astype("uint8")).convert("RGB").
 )
 for c in ["ebca96", "c9b999", "bdbab0", "968774", "877965", "655d52", "c0ac91"]:
     Image.fromarray(
-        ((a + 208) * np.array(list(bytes.fromhex(c))) / 255)
+        ((a + 235) * np.array(list(bytes.fromhex(c))) / 255)
         .clip(0, 255)
         .astype("uint8")
     ).resize((768, 768)).save("/tmp/" + c + ".jpg", quality=91)

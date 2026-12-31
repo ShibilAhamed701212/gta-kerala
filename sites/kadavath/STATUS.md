@@ -4,14 +4,14 @@ Local axes turned 207 degrees in ENU then levelled against column and board edge
 
 | GLB | Triangles | Size in metres X × Y × Z |
 |---|---:|---|
-| kadavath.glb | 46197 | 24.524 × 9.335 × 15.08 |
-| kadavath-far.glb | 9037 | 24.524 × 9.335 × 15.03 |
+| kadavath.glb | 46845 | 24.524 × 9.335 × 15.08 |
+| kadavath-far.glb | 9685 | 24.524 × 9.335 × 15.03 |
 
 metres, Y up, +Z towards viewer, +X right. Origin at midpoint of front baseline at floor level. Separate signs and collision nodes. Both exports checked with the Khronos validator.
 
-**By eye** — End shops, partly hidden doorways, fore and aft offsets of the deep shop recesses, balusters, awning supports, quantity and type of stock. Some threshold heights differ due to the level floor.
+**By eye** — End shops, partly hidden doorways, fore and aft offsets of the deep shop recesses, balusters, awning supports, quantity and type of stock. Some threshold heights differ due to the level floor. Lightened the plaster and roof finish after daylight comparison.
 
-**Designed** — Mangala left boundary behind van, roof backs, rear walls, return depth, internal partitions.
+**Designed** — Mangala left boundary behind van, roof backs, rear walls, return depth, internal partitions. Rear plaster, timber door and barred ventilation windows are designed.
 
 **Limitations** — Mangala is partially cropped and obstructed in the only view showing it. Secondary advertising, obscured stock, wiring and sheet structure are simplified.
 
@@ -28,3 +28,7 @@ metres, Y up, +Z towards viewer, +X right. Origin at midpoint of front baseline 
 ![969954753696955](https://raw.githubusercontent.com/ShibilAhamed701212/gta-kerala/library/kadavath/sites/kadavath/969954753696955.jpg)
 
 Rebuild from this directory with Python (art.py then measure.py), then Blender in background (build.py then render.py). Pass the viewer frames to compare.py in site.json order.
+
+Rear verification, close and far
+
+![Rear](https://raw.githubusercontent.com/ShibilAhamed701212/gta-kerala/library/kadavath/sites/kadavath/rear.jpg)

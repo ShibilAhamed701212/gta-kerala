@@ -22,7 +22,7 @@
     }
   },
   "kadavath.glb": {
-    "triangles": 46197,
+    "triangles": 46845,
     "size_xyz": [
       24.524,
       9.335,
@@ -30,7 +30,7 @@
     ]
   },
   "kadavath-far.glb": {
-    "triangles": 9037,
+    "triangles": 9685,
     "size_xyz": [
       24.524,
       9.335,
@@ -38,7 +38,7 @@
     ]
   },
   "measured": "Local axes turned 207 degrees in ENU then levelled against column and board edges. Widths across Rahman 4.0 m, Best 3.64 m and Brothers 3.23 m. Blue gutter z about 9.3 m from estimated floor. Ray residual norms vary from 0.007 to 0.15 m. Camera datum reconciled at \u22121.65 m.",
-  "by_eye": "End shops, partly hidden doorways, fore and aft offsets of the deep shop recesses, balusters, awning supports, quantity and type of stock. Some threshold heights differ due to the level floor.",
-  "designed": "Mangala left boundary behind van, roof backs, rear walls, return depth, internal partitions.",
+  "by_eye": "End shops, partly hidden doorways, fore and aft offsets of the deep shop recesses, balusters, awning supports, quantity and type of stock. Some threshold heights differ due to the level floor. Lightened the plaster and roof finish after daylight comparison.",
+  "designed": "Mangala left boundary behind van, roof backs, rear walls, return depth, internal partitions. Rear plaster, timber door and barred ventilation windows are designed.",
   "limitations": "Mangala is partially cropped and obstructed in the only view showing it. Secondary advertising, obscured stock, wiring and sheet structure are simplified."
 }

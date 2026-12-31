@@ -70,7 +70,7 @@ def roof(a, b, y, z, slope):
                 for dz in [-0.095, 0]
                 for x, t in [(a, 0), (b, 0), (b, 4.98), (a, 4.98)]
             ],
-            "#655d52",
+            "#877965",
         )
         if far:
             continue
@@ -80,7 +80,7 @@ def roof(a, b, y, z, slope):
                 w = (b - a) / round((b - a) / 0.245)
                 x = a + i * w
                 base = z + slope * t + random.uniform(0.015, 0.038)
-                c = choice(["716356", "6b6658", "82796a", "746d5f", "645f53", "817563"])
+                c = choice(["927c67", "948776", "a2947e", "978873", "897a66", "a18b70"])
 
                 def pt(dx, l, h):
                     return (
@@ -146,6 +146,49 @@ def lean(a, b, y, z, d, r, c):
             beam((x, y, z + 0.009), (x, y + d, z + r + 0.009), 0.025, c)
 
 
+def service_wall(a, b, y, height, finish, door=False, windows=1, scale=1):
+    """Designed exterior finish. Keep the dark surface inside the shop."""
+    mid = (a + b) / 2
+    box(mid, y - 0.043, height / 2, b - a, 0.112, height, finish)
+    box(mid, y + 0.019, 0.091, b - a, 0.024, 0.182, "8c7963")
+
+    def slab(x, z, w, h, depth, c):
+        box(
+            x,
+            y + 0.019 + scale * depth,
+            z * scale,
+            w * scale,
+            scale * 0.044,
+            h * scale,
+            c,
+        )
+
+    if door:
+        x = mid if not windows else mid - 0.22 * (b - a)
+        slab(x, 1.04, 1.037, 2.08, 0.024, "e4d4bb")
+        slab(x, 1.003, 0.908, 2.006, 0.062, "593e2a")
+        for j in range(6):
+            slab(
+                x - 0.357 + j * 0.143,
+                1.024,
+                0.136,
+                1.933,
+                0.089,
+                "886348" if j % 2 else "795742",
+            )
+        slab(x + 0.307, 1.012, 0.129, 0.052, 0.127, "242527")
+    for j in range(windows):
+        x = mid + (
+            0.225 * (b - a) if door else (j - (windows - 1) / 2) * (b - a) / windows
+        )
+        slab(x, 1.593, 0.969, 0.822, 0.026, "e3d3b4")
+        slab(x, 1.593, 0.822, 0.677, 0.052, "323934")
+        slab(x, 1.19, 1.05, 0.086, 0.091, "b29f87")
+        for k in range(5):
+            slab(x - 0.286 + k * 0.143, 1.593, 0.021, 0.701, 0.083, "736e61")
+        slab(x, 1.563, 0.839, 0.026, 0.098, "585548")
+
+
 def build():
     start(-1.05, 11, far)
     for a, b, y, Y, h, e, c in [
@@ -166,7 +209,9 @@ def build():
             0.324,
             c,
         )
-        box((a + b) / 2, Y + 5.4, h / 2, b - a, 3.88, h, "1a1917")
+        box((a + b) / 2, Y + 5.4, h / 2, b - a, 3.88, h, c)
+        service_wall(a, b, Y + 7.34, h, c, a == -1.99, int(a in (-13.18, -4.21, 6.43)))
+        box((a + b) / 2, Y + 3.44, h / 2, b - a - 0.26, 0.051, h, "1a1917")
         for x in [a + 0.139, b - 0.139]:
             box(x, (Y + y + 7.34) / 2, h / 2, 0.276, Y - y + 7.34, h, c)
         box(

@@ -1,6 +1,5 @@
 #include "KGLiveView.h"
-#include "Engine/GameViewportClient.h"
-#include "Engine/World.h"
+#include "Engine/GameEngine.h"
 #include "FrameGrabber.h"
 #include "HAL/Event.h"
 #include "HAL/Runnable.h"
@@ -138,16 +137,16 @@ UKGLiveView* UKGLiveView::Make(AKGPlayerController* Player)
 
 void UKGLiveView::Start()
 {
-	const UGameViewportClient* Client = GetWorld() ? GetWorld()->GetGameViewport() : nullptr;
-	FSceneViewport* Viewport = Client ? Client->GetGameViewport() : nullptr;
-	if (!Viewport || Viewport->GetSizeXY().X <= 0)
+	const UGameEngine* Engine = Cast<UGameEngine>(GEngine);
+	if (!Engine || !Engine->SceneViewport || Engine->SceneViewport->GetSizeXY().X <= 0)
 	{
 		return;
 	}
-	Grabber = MakeShared<FFrameGrabber>(StaticCastSharedRef<FSceneViewport>(Viewport->AsShared()), Viewport->GetSizeXY());
+	const FIntPoint Size = Engine->SceneViewport->GetSizeXY();
+	Grabber = MakeShared<FFrameGrabber>(Engine->SceneViewport.ToSharedRef(), Size);
 	Grabber->StartCapturingFrames();
 	Sender = MakeShared<FKGFrameSender>(Port);
-	UE_LOG(LogKerala, Display, TEXT("Live: sending %d x %d"), Viewport->GetSizeXY().X, Viewport->GetSizeXY().Y);
+	UE_LOG(LogKerala, Display, TEXT("Live: sending %d x %d"), Size.X, Size.Y);
 }
 
 void UKGLiveView::Tick(AKGPlayerController& Player, float DeltaTime)

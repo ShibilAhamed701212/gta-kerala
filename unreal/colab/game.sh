@@ -10,13 +10,21 @@ mkdir -p "$OUT"
 EDITOR="$ENGINE/Engine/Binaries/Linux/UnrealEditor-Cmd"
 
 as_player() { # Unreal will not start as root
-	runuser -u kerala -- env HOME=/home/kerala XDG_RUNTIME_DIR=/tmp/kerala-run "$@"
+	# A clean start, because Colab's own settings (a preloaded memory library) crash Unreal's build tool
+	env -i PATH=/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin LANG=C.UTF-8 HOME=/home/kerala USER=kerala XDG_RUNTIME_DIR=/tmp/kerala-run \
+		runuser -u kerala -- "$@"
 }
 
 prepare() {
 	apt-get update -qq
 	DEBIAN_FRONTEND=noninteractive apt-get install -y -qq vulkan-tools libvulkan1 libgl1 libegl1 libxext6 libx11-6 \
 		libnss3 libasound2-dev libxkbcommon0 zstd >/dev/null || return 1
+	# Unreal 5.9's own .NET 10.0.7 crashes on the way Colab limits its programs. Ubuntu's newer 10.0.16 does not.
+	DEBIAN_FRONTEND=noninteractive apt-get install -y -qq dotnet-runtime-10.0 >/dev/null || return 1
+	local net
+	net=$(echo "$ENGINE"/Engine/Binaries/ThirdParty/DotNet/10.0/linux-x64)
+	cp -a /usr/lib/dotnet/shared/Microsoft.NETCore.App/10.0.* "$net/shared/Microsoft.NETCore.App/"
+	cp -a /usr/lib/dotnet/host/fxr/10.0.* "$net/host/fxr/"
 	# Colab has the driver but has not told Vulkan about it. Only the EGL file works without a screen.
 	echo /usr/lib64-nvidia >/etc/ld.so.conf.d/zz-nvidia.conf && ldconfig
 	mkdir -p /etc/vulkan/icd.d
@@ -41,8 +49,7 @@ import() {
 look() { # plays by itself for some seconds and keeps the pictures
 	local shots="$GAME/Saved/Screenshots"
 	rm -rf -- "$shots"
-	timeout 1800 runuser -u kerala -- env HOME=/home/kerala XDG_RUNTIME_DIR=/tmp/kerala-run \
-		"$EDITOR" "$GAME/KeralaGame.uproject" -game -RenderOffscreen -vulkan -unattended -nosplash -nosound \
+	as_player timeout 1800 "$EDITOR" "$GAME/KeralaGame.uproject" -game -RenderOffscreen -vulkan -unattended -nosplash -nosound \
 		-ResX=1920 -ResY=1080 -ForceRes -benchmark -fps=10 -benchmarkseconds="${SECONDS_TO_PLAY:-30}" -dumpmovie \
 		-stdout -FullStdOutLogOutput
 	local code=$?

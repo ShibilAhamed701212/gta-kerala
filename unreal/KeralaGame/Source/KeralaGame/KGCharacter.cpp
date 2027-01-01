@@ -33,9 +33,9 @@ AKGCharacter::AKGCharacter(const FObjectInitializer& ObjectInitializer)
 	Camera->SetupAttachment(CameraArm, USpringArmComponent::SocketName);
 }
 
-void AKGCharacter::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutProps) const
+void AKGCharacter::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const
 {
-	Super::GetLifetimeReplicatedProps(OutProps);
+	Super::GetLifetimeReplicatedProps(OutLifetimeProps);
 	DOREPLIFETIME(AKGCharacter, Car);
 }
 

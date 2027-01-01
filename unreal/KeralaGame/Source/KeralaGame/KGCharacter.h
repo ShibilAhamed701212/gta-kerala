@@ -24,7 +24,7 @@ public:
 
 	virtual void Tick(float DeltaTime) override;
 	virtual void FellOutOfWorld(const UDamageType& DamageType) override;
-	virtual void GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutProps) const override;
+	virtual void GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const override;
 
 	/** Server only. Null means on foot. */
 	void SetCar(AKGCar* NewCar);

@@ -18,4 +18,13 @@ else:
 print(subprocess.run("tail -n 15 /content/out/{name}.txt; uptime; df -h /content | tail -1; free -g | sed -n 2p", shell=True, text=True, capture_output=True).stdout)""")
 P
 )
-printf '%s\n' "$code" | colab exec -s "$session" --timeout 60
+[ "$1" = start ] && tries=1 || tries=4   # looking again is safe, starting twice is not
+for ((i = 1; i <= tries; i++)); do
+	if reply=$(printf '%s\n' "$code" | timeout 45 colab exec -s "$session" --timeout 40 2>&1); then
+		printf '%s\n' "$reply"
+		exit 0
+	fi
+	sleep 2
+done
+printf '%s\n' "$reply" | tail -n 2
+exit 1

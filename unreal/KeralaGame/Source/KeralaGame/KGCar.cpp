@@ -49,9 +49,9 @@ AKGCar::AKGCar()
 	Camera->SetupAttachment(CameraArm, USpringArmComponent::SocketName);
 }
 
-void AKGCar::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutProps) const
+void AKGCar::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const
 {
-	Super::GetLifetimeReplicatedProps(OutProps);
+	Super::GetLifetimeReplicatedProps(OutLifetimeProps);
 	DOREPLIFETIME_CONDITION(AKGCar, ModelId, COND_InitialOnly);
 	DOREPLIFETIME(AKGCar, Driver);
 	DOREPLIFETIME(AKGCar, State);

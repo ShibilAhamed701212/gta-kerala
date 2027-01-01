@@ -51,7 +51,7 @@ public:
 	virtual void UnPossessed() override;
 	virtual void FellOutOfWorld(const UDamageType& DamageType) override;
 	virtual FVector GetVelocity() const override;
-	virtual void GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutProps) const override;
+	virtual void GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const override;
 
 	// Server only.
 	bool TryEnter(AKGPlayerController* Player);

@@ -37,7 +37,7 @@ def make(name, roughness, patches):
         link(place, scaled, "A")
         noise = node(material, unreal.MaterialExpressionNoise, -1000, 250 + 250 * step, scale=1.0, quality=1, levels=2,
                      output_min=low, output_max=high, turbulence=False)
-        link(scaled, noise, "Position")
+        link(scaled, noise, "")  # the first pin, its name differs between versions
         both = node(material, unreal.MaterialExpressionMultiply, -600 + 200 * step, 0)
         link(last, both, "A")
         link(noise, both, "B")

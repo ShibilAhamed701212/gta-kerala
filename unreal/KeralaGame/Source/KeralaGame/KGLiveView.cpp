@@ -157,9 +157,10 @@ void UKGLiveView::Tick(AKGPlayerController& Player, float DeltaTime)
 		return;
 	}
 	SincePicture += DeltaTime;
-	if (SincePicture >= 0.9f / PicturesPerSecond)
+	if (SincePicture >= 1.f / PicturesPerSecond)
 	{
-		SincePicture = 0.f;
+		// Keep what is left over, so that 40 game pictures a second do not turn into 20 here instead of 30
+		SincePicture = FMath::Fmod(SincePicture, 1.f / PicturesPerSecond);
 		Grabber->CaptureThisFrame(FFramePayloadPtr());
 	}
 	TArray<FCapturedFrameData> Pictures = Grabber->GetCapturedFrames();

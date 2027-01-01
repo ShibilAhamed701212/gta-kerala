@@ -8,3 +8,6 @@ straight after the export (environment value `QUICK`), and `row.py` made the lib
 - `fill.py`: stocked shop rooms, baskets, hanging goods.
 - `row.py`, `go.sh`: build, move into the library layout, draw through the photo's camera.
 - `tiledshop/`: the gabled shop beside Cycle Company, complete on its own.
+- `ikkas/`, `monarch/`, `kg2/`, `juice/`: edited scripts for these blocks. Their base (`arch.py`, textures, sign pictures) is the Blender
+  pack from the Mac, `buildings/mac-packs/2-blender.tar.gz` in the project files. `kit.py` is that pack's copy with one fix: stain
+  flecks no longer share one plane, which drew them black.

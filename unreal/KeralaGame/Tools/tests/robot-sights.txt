@@ -9,15 +9,21 @@
 1 go 6051.1 5062.2 13.9
 0.2 look -174.2 3
 6 picture 04-bus-stand
-1 go 6602.0 4574.5 13.8
-0.2 look -77.0 10
+1 go 6616.0 4563.0 13.8
+0.2 look -105.0 24
 6 picture 05-church
 1 go 1492.8 2670.0 17.7
 0.2 look -169.3 16
 6 picture 06-lighthouse
-1 go 1536.6 5077.0 15.5
-0.2 look -171.8 5
+1 go 1533.0 5046.0 20.0
+0.2 look 160.0 4
 6 picture 07-fort
+1 go 1478.0 5080.0 20.9
+0.2 look -158.0 8
+6 picture 07-fort-tower
+1 go 1400.0 5053.0 20.9
+0.2 look 14.0 5
+6 picture 07-fort-inside
 1 go 2821.5 8461.5 -1.5
 0.2 look 18.1 0
 6 picture 08-houseboats
@@ -27,9 +33,15 @@
 1 go 6625.8 5139.1 13.8
 0.2 look -43.5 10
 6 picture 10-bismi
-1 go 6668.4 5164.2 13.8
-0.2 look -50.4 10
-6 picture 11-silver-arcade
+1 go 6549.0 5098.0 13.8
+0.2 look -68.0 8
+6 picture 11-kannan
+1 go 6462.0 5040.0 13.8
+0.2 look 80.0 8
+6 picture 11-juice
+1 go 6590.0 5113.0 13.8
+0.2 look -80.0 14
+6 picture 11-city-tower
 1 go 5953.1 4730.6 13.8
 0.2 look 132.9 10
 6 picture 12-malabar

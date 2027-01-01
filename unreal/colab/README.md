@@ -8,4 +8,4 @@ For a Colab machine with an L4 graphics card, driven by Google's `colab` command
 
 Colab wipes the machine when it stops, so copy `/content/out` off it and push code fixes as you go.
 
-**Tested so far:** steps 1 and 2 on a small public image and a made-up one. `check.py` ran on a Colab T4: 3D graphics work there, also for a normal user. It needs the pointer to NVIDIA's EGL driver that `game.sh prepare` adds. `game.sh` has not run yet, and nothing here has met Unreal. The engine's folder inside the image is from memory.
+**Tested so far (1 January 2027, Colab T4 with 50 GB of memory):** everything here. The engine unpacked from Epic's `dev-slim-5.9` image, the game built, all 145 models came in (about 50 minutes) and the robot walked, drove off and took 12 pictures at 45 to 49 frames a second in full HD. To bring in only some models, start `game.sh import` with `KERALA_MODELS="juice kannan"`. The robot's steps are in `KeralaGame/Tools/tests`; choose a file with `ROBOT=`. Not tested yet: two players, and the changes made after the T4 was switched off (Bekal Fort from its real pieces, 21 newer shops, the longer drive).

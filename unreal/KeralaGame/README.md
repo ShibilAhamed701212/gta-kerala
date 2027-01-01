@@ -24,11 +24,11 @@ Not started: missions, money, police, passengers, traffic, people on the street,
 - `Tools/tests/world_test.cpp` builds the real world with the game's own shapes. It checks that the ground has no gaps, that roads are on top of it, that bridges clear the water, that the tunnel is open and that no tree stands on a road. The shapes were also drawn in another 3D viewer.
 - The loading code in `KGLand` was compiled against a small stand-in for Unreal and driven along Coconut Highway at 144 km/h with a second player waiting in the town. Both always had ground under them. This says nothing about how it looks or how fast it runs in Unreal.
 - `Tools/check_layout.py` checks the layout files for overlaps and mistakes.
-- `Tools/prepare_models.py` was run on all 79 buildings in `Models/Buildings`, and every size matches the map.
+- `Tools/prepare_models.py` was run on all 83 buildings in `Models/Buildings`. The map takes their sizes from those files.
 
 ## The world
 
-`Content/KeralaData/kerala.json` and the files in `Content/KeralaData/world` are the whole map, 13 by 10 km. They are made by `Tools/build_world.py` from the world design files, so change the design and run that again instead of editing them.
+`Content/KeralaData/kerala.json` and the files in `Content/KeralaData/world` are the whole map, 13 by 10 km. They are made by `Tools/build_world.py` from the world design files, so change the design and run that again instead of editing them. Smaller changes, like the pieces of Bekal Fort and shops moved a little to make room, are in `Tools/world-changes.json`.
 
 - Every machine builds its own copy, so none of it is sent over the internet. Host and players need the same files.
 - The ground is finest near each player and coarser far away. Buildings appear within about 1.1 km, walls and poles within 300 m, plants within 1.5 km.

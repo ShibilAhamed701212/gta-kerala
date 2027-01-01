@@ -11,7 +11,7 @@ EDITOR="$ENGINE/Engine/Binaries/Linux/UnrealEditor-Cmd"
 
 as_player() { # Unreal will not start as root
 	# A clean start, because Colab's own settings (a preloaded memory library) crash Unreal's build tool
-	env -i PATH=/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin LANG=C.UTF-8 HOME=/home/kerala USER=kerala XDG_RUNTIME_DIR=/tmp/kerala-run \
+	env -i PATH=/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin LANG=C.UTF-8 HOME=/home/kerala USER=kerala XDG_RUNTIME_DIR=/tmp/kerala-run KERALA_MODELS="${KERALA_MODELS:-}" \
 		runuser -u kerala -- "$@"
 }
 
@@ -62,7 +62,7 @@ look() { # a robot plays the steps in $ROBOT and takes the pictures
 	local shots="$GAME/Saved/Screenshots/Robot"
 	rm -rf -- "$shots"
 	as_player timeout 1200 "$EDITOR" "$GAME/KeralaGame.uproject" -game -RenderOffscreen -vulkan -unattended -nosplash \
-		-nosound -ResX=1920 -ResY=1080 -ForceRes -stdout -FullStdOutLogOutput \
+		-nosound -ExecCmds="DisableAllScreenMessages" -ResX=1920 -ResY=1080 -ForceRes -stdout -FullStdOutLogOutput \
 		-KGRobot="${ROBOT:-$GAME/Tools/tests/robot-tour.txt}"
 	local code=$?
 	rm -rf -- "$OUT/pictures"

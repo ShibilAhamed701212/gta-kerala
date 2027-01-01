@@ -4,9 +4,11 @@
 
 It makes /Game/Kerala/Buildings and /Game/Kerala/World from the files in the
 Models folder. Running it again replaces them. It takes some minutes.
+To bring in only some of them, put their names in KERALA_MODELS before starting Unreal: KERALA_MODELS="juice kannan"
 Run with Unreal 5.9 on Linux, without a window, on 1 January 2027.
 """
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -24,6 +26,10 @@ def bring_in(folder, name, path):
     """Import one file and make sure its mesh ends up at /Game/Kerala/<folder>/<name>."""
     wanted = f"/Game/Kerala/{folder}/{name}"
     parts = f"/Game/Kerala/{folder}/Parts/{name}"
+    library = unreal.EditorAssetLibrary
+    for old in (wanted, *(library.list_assets(parts, recursive=True) if library.does_directory_exist(parts) else [])):
+        if library.does_asset_exist(old):
+            library.delete_asset(old)
     task = unreal.AssetImportTask()
     task.set_editor_property("filename", str(path))
     task.set_editor_property("destination_path", parts)
@@ -33,7 +39,6 @@ def bring_in(folder, name, path):
     unreal.AssetToolsHelpers.get_asset_tools().import_asset_tasks([task])
 
     # Look in the folder instead of asking the task, because the importer may add folders of its own.
-    library = unreal.EditorAssetLibrary
     meshes = [asset for asset in map(library.load_asset, library.list_assets(parts, recursive=True))
               if isinstance(asset, unreal.StaticMesh)]
     if len(meshes) != 1:
@@ -50,8 +55,6 @@ def bring_in(folder, name, path):
         nanite.set_editor_property("enabled", False)
         mesh.set_editor_property("nanite_settings", nanite)
 
-    if library.does_asset_exist(wanted):
-        library.delete_asset(wanted)
     if not library.rename_loaded_asset(mesh, wanted):
         raise RuntimeError(f"could not move the mesh to {wanted}")
 
@@ -68,7 +71,9 @@ def check_size(folder, name, size):
 def find_models():
     models = [("Buildings", name, path, [b - a for a, b in zip(low, high)]) for name, path, low, high in prepare_models.prepare()]
     index = json.loads((MODELS / "index.json").read_text(encoding="utf-8"))["models"]
-    return models + [("World", name, MODELS / f"{name}.glb", model["size"]) for name, model in index.items()]
+    models += [("World", name, MODELS / f"{name}.glb", model["size"]) for name, model in index.items()]
+    only = os.environ.get("KERALA_MODELS", "").split()
+    return [model for model in models if not only or model[1].removesuffix("_glass") in only]
 
 
 def main():

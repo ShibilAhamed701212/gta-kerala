@@ -3,6 +3,7 @@
     python3 build_world.py /path/to/world-design
 
 Reads world.json, highways.csv, the heightmap, layers/, areas/, nature.json and the list of models.
+Then makes the changes in world-changes.json, and takes the sizes of the shops and forts from Models/Buildings.
 Writes Content/KeralaData/kerala.json, the layout with every building at its real height, and Content/KeralaData/world/:
     ground.png   height of the ground every 2 m, 16 bit: metres = (value - 32768) / 64
     kind.png     what the ground is made of, see KINDS. 32 more means no plants there. 255 is a hole, for the tunnel
@@ -20,6 +21,9 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 from scipy import ndimage
+
+from check_layout import place
+from prepare_models import join, read_glb, walk
 
 Image.MAX_IMAGE_PIXELS = None
 OUT = Path(__file__).resolve().parent.parent / "Content" / "KeralaData" / "world"
@@ -81,6 +85,7 @@ class World:
         with open(source / "highways.csv", encoding="utf-8") as file:
             self.rows = list(csv.DictReader(file))
         self.roads = []
+        self.changes = json.loads(Path(__file__).with_name("world-changes.json").read_text(encoding="utf-8"))
 
     def height_at(self, x, y):
         return ndimage.map_coordinates(self.ground, [np.asarray(y) / CELL, np.asarray(x) / CELL], order=1, mode="nearest")
@@ -209,6 +214,30 @@ class World:
                             g[j[k]:j[k] + 2, i[k]:i[k] + 2] -= high[k]
         self.kind[(nearest < 2.5) & (self.kind != 0) & (self.kind != 6)] = VERGE
 
+    def level_forts(self):
+        """Flat ground with a bank around it for each fort, lower where the fort has a ditch, and no plants on it."""
+        for fort in self.changes["forts"]:
+            (x, y, level), f = fort["at"], math.radians(fort["faces"])
+            left, back, right, front = fort["ground"]
+            reach = int((max(-left, -back, right, front) * 1.5 + fort["slope"]) / CELL)
+            i, j = int(x / CELL), int(y / CELL)
+            box = np.s_[j - reach:j + reach + 1, i - reach:i + reach + 1]
+            yy, xx = np.mgrid[box] * CELL - np.array([y, x])[:, None, None]
+            aside, ahead = -math.cos(f) * xx - math.sin(f) * yy, math.sin(f) * xx - math.cos(f) * yy
+
+            def outside(x0, z0, x1, z1):
+                return np.hypot(np.maximum(0, np.maximum(x0 - aside, aside - x1)), np.maximum(0, np.maximum(z0 - ahead, ahead - z1)))
+
+            away = outside(left, back, right, front)
+            t = np.clip(away / fort["slope"], 0, 1)
+            t = t * t * (3 - 2 * t)
+            # A little under the floor that some pieces bring along.
+            ground = (level - UNDER) * (1 - t) + self.ground[box] * t
+            for *dip, depth in fort["dips"]:
+                ground -= np.where(outside(*dip) == 0, depth, 0)
+            self.ground[box] = ground
+            self.no_trees[box] |= away < 3
+
     def open_tunnels(self):
         h, w = self.ground.shape
         for road in self.roads:
@@ -312,6 +341,9 @@ class World:
                 models[model["id"]] = {key: model[key] for key in ("id", "asset", "min", "max")}
             for item in area["buildings"]:
                 x, y, up = item["at"]
+                right, front = self.changes["move"].get(item["id"], (0, 0))
+                if right or front:
+                    x, y = (round(v, 2) for v in place((x, y), item["faces"], right, front))
                 model = models[item["model"]]
                 before = float(ndimage.map_coordinates(self.first_ground, [[y / CELL], [x / CELL]], order=1, mode="nearest")[0]) + up
                 z = before
@@ -324,6 +356,19 @@ class World:
                 if abs(z - before) > 1.5:
                     self.moved.append((round(z - before, 1), item["id"]))
                 buildings.append({**item, "at": [x, y, round(z, 2)]})
+        gone = set(self.changes["remove"])
+        buildings = [item for item in buildings if item["id"] not in gone]
+        models = {name: model for name, model in models.items() if name in {item["model"] for item in buildings}}
+        for fort in self.changes["forts"]:
+            x, y, z = fort["at"]
+            for k, (name, right, front, up, turned) in enumerate(fort["pieces"], 1):
+                models[name] = {"id": name, "asset": f"/Game/Kerala/Buildings/{name}.{name}"}
+                buildings.append({"id": f'{fort["id"]}-{k}', "model": name,
+                                  "at": [*(round(v, 2) for v in place((x, y), fort["faces"], right, front)), round(z + up, 2)],
+                                  "faces": (fort["faces"] + turned) % 360})
+        for model in models.values():
+            if model["asset"].startswith("/Game/Kerala/Buildings/"):
+                model["min"], model["max"] = self.size_of(model["asset"].split(".")[-1])
         test = json.loads((OUT.parent / "test-street.json").read_text(encoding="utf-8"))
         starts = {area["name"]: area["player_spawns"][0]["at"][:2] for area in self.areas}
         town = next(at for name, at in starts.items() if "town" in name and "hill" not in name)
@@ -339,6 +384,11 @@ class World:
         rows = [f'"{key}": {json.dumps(value)}' for key, value in head.items()]
         rows += [f'"{key}": [\n' + ",\n".join(json.dumps(item, separators=(",", ":")) for item in items) + "\n]" for key, items in lists.items()]
         (OUT.parent / "kerala.json").write_text("{\n" + ",\n".join(rows) + "\n}\n", encoding="utf-8")
+
+    def size_of(self, name):
+        doc, blob = read_glb(OUT.parent.parent.parent / "Models" / "Buildings" / f"{name}.glb")
+        corners = [join(doc, blob, name, glass)[1:] for glass in {is_glass for _, _, is_glass in walk(doc)}]
+        return ([round(min(low[k] for low, _ in corners), 2) for k in range(3)], [round(max(high[k] for _, high in corners), 2) for k in range(3)])
 
     def write_nature(self):
         plants, grows = [], []
@@ -405,6 +455,7 @@ if __name__ == "__main__":
     world = World(Path(sys.argv[1]))
     world.read_roads()
     world.shape_ground_to_roads()
+    world.level_forts()
     world.open_tunnels()
     world.add_water()
     world.save()

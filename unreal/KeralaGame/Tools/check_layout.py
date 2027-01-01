@@ -48,6 +48,11 @@ def square(at, half):
     return [(x - half, y - half), (x + half, y - half), (x + half, y + half), (x - half, y + half)]
 
 
+def same_fort(a, b):
+    """The pieces of a fort are made to run into each other at the corners."""
+    return "-fort-" in a and a.rpartition("-")[0] == b.rpartition("-")[0]
+
+
 def check(path):
     problems = []
     data = json.loads(Path(path).read_text(encoding="utf-8"))
@@ -102,7 +107,7 @@ def check(path):
             for y in range(min(ys), max(ys) + 1):
                 squares.setdefault((x, y), []).append(name)
     pairs = {(a, b) for names in squares.values() for i, a in enumerate(names) for b in names[i + 1:]}
-    problems += [f"{a} and {b} overlap" for a, b in sorted(pairs) if overlap(shapes[a], shapes[b])]
+    problems += [f"{a} and {b} overlap" for a, b in sorted(pairs) if overlap(shapes[a], shapes[b]) and not same_fort(a, b)]
 
     buildings = [item["id"] for item in data["buildings"] if item["id"] in shapes]
     for road in data["roads"]:

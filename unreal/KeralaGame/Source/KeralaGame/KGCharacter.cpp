@@ -112,6 +112,8 @@ bool AKGCharacter::Dress()
 		return false;
 	}
 	GetMesh()->SetSkeletalMesh(Figure);
+	// The capsule is what bumps into things. The figure would stop the camera of the car its owner sits in.
+	GetMesh()->SetCollisionEnabled(ECollisionEnabled::NoCollision);
 	GetMesh()->SetRelativeLocationAndRotation(FVector(0.0, 0.0, -88.0), FRotator(0.0, -90.0, 0.0));
 	// The base class noted where the figure stood before this moved it, and smooths online movement around that place.
 	CacheInitialMeshOffset(GetMesh()->GetRelativeLocation(), GetMesh()->GetRelativeRotation());

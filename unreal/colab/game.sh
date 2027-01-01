@@ -44,6 +44,16 @@ build() {
 }
 
 import() {
+	# Start from nothing. If Unreal replaces a model itself, the new one comes out without its colours.
+	local made="$GAME/Content/Kerala" name
+	if [ -z "${KERALA_MODELS:-}" ]; then
+		rm -rf -- "$made"/{Buildings,World,Vehicles,People}
+	else
+		for name in $KERALA_MODELS; do
+			find "$made"/{Buildings,World,Vehicles,People} -maxdepth 2 \( -name "$name" -o -name "${name}_glass" -o -name "${name}_wheel_*" \
+				-o -name "$name.uasset" -o -name "${name}_glass.uasset" -o -name "${name}_[IWRS]*.uasset" \) -prune -exec rm -rf -- {} + 2>/dev/null
+		done
+	fi
 	as_player "$EDITOR" "$GAME/KeralaGame.uproject" -run=pythonscript -script="$GAME/Tools/import_models.py" \
 		-unattended -nosplash -stdout -FullStdOutLogOutput
 }

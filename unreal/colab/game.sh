@@ -1,5 +1,5 @@
 #!/bin/bash
-# Builds and runs the game on the Colab machine. Steps: prepare, build, import, look.
+# Builds and runs the game on the Colab machine. Steps: prepare, build, import, paint, look.
 #   bash game.sh build
 # Every step writes its log to $OUT, so a new machine or person can see where it stopped.
 set -uo pipefail
@@ -48,22 +48,36 @@ import() {
 		-unattended -nosplash -stdout -FullStdOutLogOutput
 }
 
-look() { # plays by itself for some seconds and keeps the pictures
-	local shots="$GAME/Saved/Screenshots"
+paint() {
+	as_player "$EDITOR" "$GAME/KeralaGame.uproject" -run=pythonscript -script="$GAME/Tools/make_materials.py" \
+		-unattended -nosplash -stdout -FullStdOutLogOutput
+}
+
+look() { # a robot plays the steps in $ROBOT and takes the pictures
+	local shots="$GAME/Saved/Screenshots/Robot"
 	rm -rf -- "$shots"
-	as_player timeout 1800 "$EDITOR" "$GAME/KeralaGame.uproject" -game -RenderOffscreen -vulkan -unattended -nosplash -nosound \
-		-ResX=1920 -ResY=1080 -ForceRes -benchmark -fps=10 -benchmarkseconds="${SECONDS_TO_PLAY:-30}" -dumpmovie \
-		-stdout -FullStdOutLogOutput
+	as_player timeout 1200 "$EDITOR" "$GAME/KeralaGame.uproject" -game -RenderOffscreen -vulkan -unattended -nosplash \
+		-nosound -ResX=1920 -ResY=1080 -ForceRes -stdout -FullStdOutLogOutput \
+		-KGRobot="${ROBOT:-$GAME/Tools/tests/robot-tour.txt}"
 	local code=$?
+	rm -rf -- "$OUT/pictures"
 	mkdir -p "$OUT/pictures"
-	find "$shots" -type f 2>/dev/null | sort | tail -n 3 | while read -r f; do cp -- "$f" "$OUT/pictures/"; done
-	[ -n "$(ls -A "$OUT/pictures")" ] || { echo "No picture was made"; return 1; }
+	python3 - "$shots" "$OUT/pictures" <<'P' || return 1
+import sys
+from pathlib import Path
+from PIL import Image
+made = sorted(Path(sys.argv[1]).glob("*.png"))
+for path in made:
+    Image.open(path).convert("RGB").save(Path(sys.argv[2], path.stem + ".jpg"), quality=88)
+print(len(made), "pictures")
+sys.exit(not made)
+P
 	return $code
 }
 
 case "${1:-}" in
-	prepare | build | import | look) ;;
-	*) echo "Use: game.sh prepare|build|import|look"; exit 2 ;;
+	prepare | build | import | paint | look) ;;
+	*) echo "Use: game.sh prepare|build|import|paint|look"; exit 2 ;;
 esac
 "$1" >"$OUT/$1.log" 2>&1
 code=$?

@@ -287,7 +287,7 @@ FString AKGLand::Build(const FKGLayout& Layout, const FString& Folder)
 	static_assert(UE_ARRAY_COUNT(Colors) == KGWorld::KindCount);
 	for (const FLinearColor& Color : Colors)
 	{
-		Paints.Add(Shapes->MakePaint(Color));
+		Paints.Add(Shapes->MakePaint(Color, Paints.Num() == KGWorld::Water));
 	}
 	WallPaint = Shapes->MakePaint(FLinearColor(0.55f, 0.5f, 0.42f));
 	TrunkPaint = Shapes->MakePaint(FLinearColor(0.13f, 0.09f, 0.05f));

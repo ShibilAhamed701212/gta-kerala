@@ -12,6 +12,16 @@
 #include "KeralaGame.h"
 #include "KGCar.h"
 #include "KGCharacter.h"
+#include "KGRobot.h"
+
+void AKGPlayerController::BeginPlay()
+{
+	Super::BeginPlay();
+	if (IsLocalController())
+	{
+		Robot = UKGRobot::Make(this);
+	}
+}
 
 void AKGPlayerController::SetupInputComponent()
 {
@@ -83,7 +93,7 @@ void AKGPlayerController::SetupInputComponent()
 
 void AKGPlayerController::OnMove(const FInputActionValue& Value)
 {
-	MoveKeys = Value.Get<FVector2D>();
+	PressMove(Value.Get<FVector2D>());
 }
 
 void AKGPlayerController::OnLook(const FInputActionValue& Value)
@@ -96,18 +106,38 @@ void AKGPlayerController::OnLook(const FInputActionValue& Value)
 
 void AKGPlayerController::OnRun(const FInputActionValue& Value)
 {
-	if (AKGCharacter* Person = GetPawn<AKGCharacter>())
-	{
-		Person->SetWantsToRun(Value.Get<bool>());
-	}
+	PressRun(Value.Get<bool>());
 }
 
 void AKGPlayerController::OnSpace(const FInputActionValue& Value)
 {
-	bSpaceHeld = Value.Get<bool>();
+	PressSpace(Value.Get<bool>());
+}
+
+void AKGPlayerController::OnUse()
+{
+	PressUse();
+}
+
+void AKGPlayerController::OnReset()
+{
+	PressReset();
+}
+
+void AKGPlayerController::PressRun(bool bHeld)
+{
 	if (AKGCharacter* Person = GetPawn<AKGCharacter>())
 	{
-		if (bSpaceHeld)
+		Person->SetWantsToRun(bHeld);
+	}
+}
+
+void AKGPlayerController::PressSpace(bool bHeld)
+{
+	bSpaceHeld = bHeld;
+	if (AKGCharacter* Person = GetPawn<AKGCharacter>())
+	{
+		if (bHeld)
 		{
 			Person->Jump();
 		}
@@ -118,19 +148,13 @@ void AKGPlayerController::OnSpace(const FInputActionValue& Value)
 	}
 }
 
-void AKGPlayerController::OnUse()
-{
-	ServerUse();
-}
-
-void AKGPlayerController::OnReset()
-{
-	ServerReset();
-}
-
 void AKGPlayerController::PlayerTick(float DeltaTime)
 {
 	Super::PlayerTick(DeltaTime);
+	if (Robot)
+	{
+		Robot->Tick(*this, DeltaTime);
+	}
 
 	SinceLook += DeltaTime;
 	SinceDriveSent += DeltaTime;

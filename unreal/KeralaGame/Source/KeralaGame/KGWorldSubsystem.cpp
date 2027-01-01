@@ -64,12 +64,22 @@ UStaticMesh* UKGWorldSubsystem::FindModel(const FString& Path)
 
 void UKGWorldSubsystem::Paint(UPrimitiveComponent* Shape, const FLinearColor& Color) const
 {
-	Shape->SetMaterial(0, MakePaint(Color));
+	// Not MakePaint: its patches stay where they are in the world, so they would slide over a moving car.
+	UMaterialInstanceDynamic* Material = UMaterialInstanceDynamic::Create(ShapeMaterial, GetTransientPackage());
+	Material->SetVectorParameterValue(TEXT("Color"), Color);
+	Shape->SetMaterial(0, Material);
 }
 
-UMaterialInterface* UKGWorldSubsystem::MakePaint(const FLinearColor& Color) const
+UMaterialInterface* UKGWorldSubsystem::MakePaint(const FLinearColor& Color, bool bWater) const
 {
-	UMaterialInstanceDynamic* Material = UMaterialInstanceDynamic::Create(ShapeMaterial, GetTransientPackage());
+	// Made by Tools/make_materials.py. Until then Unreal's own shiny paint stands in, which makes sunny roads look white.
+	const FString Path = bWater ? TEXT("/Game/Kerala/Water.Water") : TEXT("/Game/Kerala/Paint.Paint");
+	UMaterialInterface* Base = nullptr;
+	if (FPackageName::DoesPackageExist(FPackageName::ObjectPathToPackageName(Path)))
+	{
+		Base = LoadObject<UMaterialInterface>(nullptr, *Path);
+	}
+	UMaterialInstanceDynamic* Material = UMaterialInstanceDynamic::Create(Base ? Base : ShapeMaterial.Get(), GetTransientPackage());
 	Material->SetVectorParameterValue(TEXT("Color"), Color);
 	return Material;
 }

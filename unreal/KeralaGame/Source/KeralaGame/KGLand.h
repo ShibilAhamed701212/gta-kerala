@@ -74,6 +74,9 @@ public:
 	/** Makes the ground and buildings round a place at once, before someone is put there. */
 	void Prepare(const FVector& Place);
 
+	/** From metres on the map to Unreal's centimetres. */
+	FVector ToWorld(const KGWorld::FVec& Point) const;
+
 	/** Is there solid ground to stand on at this place yet? */
 	bool IsReady(const FVector& Place) const;
 
@@ -108,7 +111,6 @@ private:
 	void AddPlantInstances(FKGBlock& Block, int32 Plant, const TArray<FTransform>& Places, double SeenFrom);
 
 	/** Between the map in metres and Unreal's centimetres. */
-	FVector ToWorld(const KGWorld::FVec& Point) const;
 	KGWorld::FVec ToMap(const FVector& Place) const;
 
 	TArray64<uint8> HeightData;

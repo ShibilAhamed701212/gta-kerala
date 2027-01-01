@@ -1,0 +1,22 @@
+# Walk, get in a car, drive, get out. See KGRobot.h for the words.
+12 picture 1-start
+0 keys 1 0
+2 run 1
+1 picture 2-running
+1 run 0
+0 space 1
+0.3 picture 3-jump
+0.2 space 0
+1 find_car
+12 use
+1 picture 4-in-car
+0.5 keys 1 0
+3 picture 5-driving
+5 keys 1 0.3
+1 keys 1 0
+4 picture 6-far
+0 keys -1 0
+4 keys 0 0
+1 use
+1.5 picture 7-out
+0 quit

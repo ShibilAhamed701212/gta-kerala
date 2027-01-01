@@ -39,7 +39,7 @@ public:
 	void Paint(UPrimitiveComponent* Shape, const FLinearColor& Color) const;
 
 	/** A plain colour that many shapes can share. */
-	UMaterialInterface* MakePaint(const FLinearColor& Color) const;
+	UMaterialInterface* MakePaint(const FLinearColor& Color, bool bWater = false) const;
 
 	UPROPERTY()
 	TObjectPtr<UStaticMesh> Cube;

@@ -7,6 +7,7 @@
 class AKGCar;
 class UInputAction;
 class UInputMappingContext;
+class UKGRobot;
 struct FInputActionValue;
 
 /** Keyboard and mouse. The keys are set up here in code, so nothing has to be made in the editor. */
@@ -21,7 +22,15 @@ public:
 	/** The car a press of the E key would get into, or null. */
 	AKGCar* FindCarInReach() const;
 
+	// What the keys do. The test robot presses them too.
+	void PressMove(const FVector2D& Direction) { MoveKeys = Direction; }
+	void PressRun(bool bHeld);
+	void PressSpace(bool bHeld);
+	void PressUse() { ServerUse(); }
+	void PressReset() { ServerReset(); }
+
 protected:
+	virtual void BeginPlay() override;
 	virtual void SetupInputComponent() override;
 	virtual void PawnLeavingGame() override;
 
@@ -46,6 +55,9 @@ private:
 
 	UPROPERTY()
 	TObjectPtr<UInputMappingContext> Keys;
+
+	UPROPERTY()
+	TObjectPtr<UKGRobot> Robot;
 
 	FVector2D MoveKeys = FVector2D::ZeroVector;
 	bool bSpaceHeld = false;

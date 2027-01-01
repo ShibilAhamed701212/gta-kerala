@@ -1,16 +1,20 @@
 #include "KGCharacter.h"
-#include "Animation/AnimInstance.h"
+#include "Animation/AnimSequence.h"
 #include "Camera/CameraComponent.h"
 #include "Components/CapsuleComponent.h"
 #include "Components/SkeletalMeshComponent.h"
 #include "Components/StaticMeshComponent.h"
 #include "Engine/SkeletalMesh.h"
 #include "Engine/World.h"
+#include "GameFramework/GameStateBase.h"
 #include "GameFramework/SpringArmComponent.h"
+#include "KeralaGame.h"
 #include "KGCar.h"
 #include "KGCharacterMovement.h"
 #include "KGLand.h"
+#include "KGWalkAnimation.h"
 #include "KGWorldSubsystem.h"
+#include "Misc/PackageName.h"
 #include "Net/UnrealNetwork.h"
 
 AKGCharacter::AKGCharacter(const FObjectInitializer& ObjectInitializer)
@@ -37,6 +41,7 @@ void AKGCharacter::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLife
 {
 	Super::GetLifetimeReplicatedProps(OutLifetimeProps);
 	DOREPLIFETIME(AKGCharacter, Car);
+	DOREPLIFETIME_CONDITION(AKGCharacter, Who, COND_InitialOnly);
 }
 
 UStaticMeshComponent* AKGCharacter::AddPart(UStaticMesh* Mesh, const FVector& Place, const FVector& Size, const FLinearColor& Color)
@@ -57,16 +62,13 @@ void AKGCharacter::BeginPlay()
 {
 	Super::BeginPlay();
 
-	if (USkeletalMesh* Figure = BodyMesh.LoadSynchronous())
+	if (const AGameStateBase* Game = GetWorld()->GetGameState(); Game && HasAuthority())
 	{
-		GetMesh()->SetSkeletalMesh(Figure);
-		GetMesh()->SetRelativeLocationAndRotation(FVector(0.0, 0.0, -88.0), FRotator(0.0, -90.0, 0.0));
-		// The base class noted where the figure stood before this moved it, and smooths online movement around that place.
-		CacheInitialMeshOffset(GetMesh()->GetRelativeLocation(), GetMesh()->GetRelativeRotation());
-		if (UClass* Animation = BodyAnimation.LoadSynchronous())
-		{
-			GetMesh()->SetAnimInstanceClass(Animation);
-		}
+		Who = FMath::Max(Game->PlayerArray.Num() - 1, 0);
+	}
+	if (Dress())
+	{
+		UE_LOG(LogKerala, Log, TEXT("A player is %s"), *People[Who % People.Num()]);
 	}
 	else if (const UKGWorldSubsystem* Shapes = GetWorld()->GetSubsystem<UKGWorldSubsystem>())
 	{
@@ -88,6 +90,38 @@ void AKGCharacter::BeginPlay()
 	{
 		OnRep_Car();
 	}
+}
+
+bool AKGCharacter::Dress()
+{
+	if (People.IsEmpty())
+	{
+		return false;
+	}
+	const FString& Name = People[Who % People.Num()];
+	auto Find = [&Name]<typename T>(const TCHAR* End, T*& Out)
+	{
+		const FString Package = TEXT("/Game/Kerala/People/") + Name + End;
+		Out = FPackageName::DoesPackageExist(Package) ? LoadObject<T>(nullptr, *(Package + TEXT(".") + Name + End)) : nullptr;
+		return Out != nullptr;
+	};
+	USkeletalMesh* Figure;
+	UAnimSequence* Moves[UKGWalkAnimation::MoveCount];
+	if (!Find(TEXT(""), Figure) || !Find(TEXT("_Idle"), Moves[0]) || !Find(TEXT("_Walk"), Moves[1]) || !Find(TEXT("_Run"), Moves[2]))
+	{
+		return false;
+	}
+	GetMesh()->SetSkeletalMesh(Figure);
+	GetMesh()->SetRelativeLocationAndRotation(FVector(0.0, 0.0, -88.0), FRotator(0.0, -90.0, 0.0));
+	// The base class noted where the figure stood before this moved it, and smooths online movement around that place.
+	CacheInitialMeshOffset(GetMesh()->GetRelativeLocation(), GetMesh()->GetRelativeRotation());
+	GetMesh()->SetAnimInstanceClass(UKGWalkAnimation::StaticClass());
+	UKGWalkAnimation* Walk = CastChecked<UKGWalkAnimation>(GetMesh()->GetAnimInstance());
+	for (int32 Index = 0; Index < UKGWalkAnimation::MoveCount; ++Index)
+	{
+		Walk->Moves[Index] = Moves[Index];
+	}
+	return true;
 }
 
 void AKGCharacter::Tick(float DeltaTime)

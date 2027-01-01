@@ -118,9 +118,10 @@ void AKGCar::Build()
 		return Part;
 	};
 
-	if (UStaticMesh* Mesh = UKGWorldSubsystem::FindModel(Model.Asset))
+	UStaticMesh* const ShellMesh = UKGWorldSubsystem::FindModel(Model.Asset);
+	if (ShellMesh)
 	{
-		UStaticMeshComponent* Shell = AddMesh(Mesh);
+		UStaticMeshComponent* Shell = AddMesh(ShellMesh);
 		Shell->SetRelativeLocationAndRotation(-Middle, ModelTurn);
 		Shell->RegisterComponent();
 	}
@@ -144,6 +145,12 @@ void AKGCar::Build()
 	for (int32 Index = 0; Index < Hubs.Num(); ++Index)
 	{
 		UStaticMesh* Mesh = UKGWorldSubsystem::FindModel(Model.Wheels[Index].Asset);
+		if (ShellMesh && Model.Wheels[Index].Asset.IsEmpty())
+		{
+			// This wheel is part of the body's model.
+			WheelMeshes.Add(nullptr);
+			continue;
+		}
 		UStaticMeshComponent* Wheel = AddMesh(Mesh ? Mesh : World->Cylinder.Get());
 		if (!Mesh)
 		{
@@ -357,6 +364,10 @@ void AKGCar::MoveWheels(float DeltaTime)
 
 	for (int32 Index = 0; Index < WheelMeshes.Num(); ++Index)
 	{
+		if (!WheelMeshes[Index])
+		{
+			continue;
+		}
 		FVector Point;
 		FVector Normal;
 		const float Compression = FindGround(Index, Point, Normal);

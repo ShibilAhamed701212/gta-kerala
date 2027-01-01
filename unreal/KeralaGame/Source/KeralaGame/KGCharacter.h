@@ -5,15 +5,13 @@
 #include "KGCharacter.generated.h"
 
 class AKGCar;
-class UAnimInstance;
 class UCameraComponent;
 class UKGCharacterMovement;
-class USkeletalMesh;
 class USpringArmComponent;
 class UStaticMesh;
 class UStaticMeshComponent;
 
-/** The player on foot. Drawn from simple shapes until a figure is set in Config/DefaultGame.ini. */
+/** The player on foot. Drawn from simple shapes until the people are imported, see Config/DefaultGame.ini. */
 UCLASS(Config = Game)
 class AKGCharacter : public ACharacter
 {
@@ -48,11 +46,16 @@ private:
 	UPROPERTY(ReplicatedUsing = OnRep_Car)
 	TObjectPtr<AKGCar> Car;
 
-	UPROPERTY(Config)
-	TSoftObjectPtr<USkeletalMesh> BodyMesh;
+	/** Puts on one of the People. Returns false when they are not imported yet. */
+	bool Dress();
 
+	/** Names from /Game/Kerala/People. Each player gets the next one. */
 	UPROPERTY(Config)
-	TSoftClassPtr<UAnimInstance> BodyAnimation;
+	TArray<FString> People;
+
+	/** Which of the People this is. The server chooses, so everyone sees the same person. */
+	UPROPERTY(Replicated)
+	int32 Who = 0;
 
 	/** Left leg, right leg, left arm, right arm. */
 	UPROPERTY()

@@ -27,7 +27,7 @@ static Vec Turn(Vec A, Vec Axis, double Angle)
 
 constexpr double CentreHeight = 0.55;
 
-/** The same vehicles as in Content/KeralaData/test-street.json. */
+/** The same vehicles as in test-street.json and kerala.json in Content/KeralaData. */
 struct Vehicle
 {
 	const char* Name;
@@ -38,6 +38,16 @@ struct Vehicle
 static const Vehicle Vehicles[] = {
 	{"car", 1150, 115, 0.32, 0.68, 1.3, -1.25, false, {4.3, 1.7, 1.28}},
 	{"auto", 400, 60, 0.22, 0.55, 1.0, -0.85, true, {2.6, 1.3, 1.43}},
+	{"ambassador_mk4", 1180, 115, 0.32, 0.68, 1.42, -1.15, false, {4.4, 1.7, 1.30}},
+	{"bajaj_re", 380, 58, 0.22, 0.59, 1.01, -0.82, true, {2.7, 1.4, 1.46}},
+	{"maruti_800", 650, 115, 0.27, 0.57, 0.99, -1.03, false, {3.4, 1.4, 0.95}},
+	{"maruti_omni", 785, 115, 0.24, 0.55, 1.09, -1.17, false, {3.4, 1.5, 1.36}},
+	{"hyundai_santro", 860, 148, 0.30, 0.60, 1.10, -1.27, false, {3.6, 1.6, 1.32}},
+	{"mahindra_scorpio", 1820, 145, 0.43, 0.71, 1.39, -1.25, false, {4.5, 1.8, 1.65}},
+	{"tata_indica", 990, 148, 0.30, 0.60, 1.10, -1.24, false, {3.7, 1.7, 1.20}},
+	{"tata_nexon", 1240, 145, 0.36, 0.69, 1.18, -1.25, false, {4.0, 1.8, 1.27}},
+	{"fiat_1100", 920, 115, 0.33, 0.65, 1.33, -1.02, false, {4.0, 1.6, 1.20}},
+	{"kerala_police_suv", 1850, 155, 0.37, 0.70, 1.27, -1.39, false, {4.6, 1.9, 1.63}},
 };
 
 struct Car

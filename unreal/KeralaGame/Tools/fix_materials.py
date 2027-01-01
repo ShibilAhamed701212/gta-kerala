@@ -8,7 +8,8 @@ import unreal
 
 LIBRARY = unreal.EditorAssetLibrary
 EDITING = unreal.MaterialEditingLibrary
-USES = [unreal.MaterialUsage.MATUSAGE_INSTANCED_STATIC_MESHES, unreal.MaterialUsage.MATUSAGE_NANITE]
+USES = [unreal.MaterialUsage.MATUSAGE_INSTANCED_STATIC_MESHES, unreal.MaterialUsage.MATUSAGE_NANITE,
+        unreal.MaterialUsage.MATUSAGE_SKELETAL_MESH]
 
 
 def mark(material):
@@ -41,7 +42,7 @@ def ours(material, copies):
 def main():
     copies, marked, moved = {}, 0, 0
     for path in LIBRARY.list_assets("/Game/Kerala", recursive=True):
-        if "/Materials/" not in path:
+        if "/Materials/" not in path and "/Parents/" not in path:
             continue
         asset = LIBRARY.load_asset(path)
         if isinstance(asset, unreal.Material):

@@ -24,6 +24,7 @@ from scipy import ndimage
 
 from check_layout import place
 from prepare_models import join, read_glb, walk
+from prepare_vehicles import prepare as prepare_vehicles
 
 Image.MAX_IMAGE_PIXELS = None
 OUT = Path(__file__).resolve().parent.parent / "Content" / "KeralaData" / "world"
@@ -369,17 +370,17 @@ class World:
         for model in models.values():
             if model["asset"].startswith("/Game/Kerala/Buildings/"):
                 model["min"], model["max"] = self.size_of(model["asset"].split(".")[-1])
-        test = json.loads((OUT.parent / "test-street.json").read_text(encoding="utf-8"))
+        vehicles = prepare_vehicles()[1]
         starts = {area["name"]: area["player_spawns"][0]["at"][:2] for area in self.areas}
         town = next(at for name, at in starts.items() if "town" in name and "hill" not in name)
         # Everyone starts together in the town, with cars there and a few in every other place.
         spawns = [self.road_place(town, 16 + 2.0 * k, 6.0) for k in range(8)]
         cars = [(town, 38 + 9 * k) for k in range(6)] + [(at, 9 * k) for at in starts.values() if at != town for k in range(2)]
-        cars = [{"id": f"car-{k + 1}", "model": "auto" if k % 2 else "car", **self.road_place(at, ahead, 5.6)} for k, (at, ahead) in enumerate(cars)]
+        cars = [{"id": f"car-{k + 1}", "model": vehicles[k % len(vehicles)]["id"], **self.road_place(at, ahead, 5.6)} for k, (at, ahead) in enumerate(cars)]
         head = {"version": 1, "name": "Kerala", "about": "Made by Tools/build_world.py from the world design. Heights are metres above the sea.",
                 "world": "world", "origin": self.areas[0]["origin"], "ground_from": [0, 0],
                 "ground_to": [(self.ground.shape[1] - 1) * CELL, (self.ground.shape[0] - 1) * CELL]}
-        lists = {"building_models": list(models.values()), "car_models": test["car_models"], "buildings": buildings,
+        lists = {"building_models": list(models.values()), "car_models": vehicles, "buildings": buildings,
                  "cars": cars, "player_spawns": spawns, "roads": []}
         rows = [f'"{key}": {json.dumps(value)}' for key, value in head.items()]
         rows += [f'"{key}": [\n' + ",\n".join(json.dumps(item, separators=(",", ":")) for item in items) + "\n]" for key, items in lists.items()]

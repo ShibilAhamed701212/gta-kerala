@@ -1,0 +1,21 @@
+{
+ "title": "Bekal Fort, sea bastion with wall",
+ "kind": "landmark",
+ "origin": "on the ground at the foot of the outer wall face, in the middle; joins bekal-fort-wall every 24.8 m",
+ "photos": "Wikimedia Commons, used for measuring only, never as textures: TP Radhakrishnan CC BY-SA 4.0; Vinayaraj CC BY-SA 3.0",
+ "measured": "Gun ports, loopholes and parapet from TP Radhakrishnan's photographs 14 to 17; outside from Vinayaraj's beach photograph; sizes estimated",
+ "designed": "Inner face below the wall walk",
+ "name": "bekal-fort-bastion",
+ "size_m": {
+  "x": 24.8,
+  "y": 7.45,
+  "z": 9.56
+ },
+ "width_m": 24.8,
+ "triangles": 4482,
+ "triangles_far": 3552,
+ "bytes": {
+  "near": 7474304,
+  "-far": 7392936
+ }
+}

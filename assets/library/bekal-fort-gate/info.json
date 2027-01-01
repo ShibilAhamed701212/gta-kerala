@@ -1,0 +1,21 @@
+{
+ "title": "Bekal Fort, main gate",
+ "kind": "landmark",
+ "origin": "road level under the middle of the gatehouse front; the ditch goes 2.1 m below, so cut the terrain there or leave it covered",
+ "photos": "Wikimedia Commons, used for measuring only, never as textures: Pgsdas CC BY-SA 3.0; TP Radhakrishnan, Pragathi BH, Phadke09 CC BY-SA 4.0",
+ "measured": "Shape and proportions of the front from Pgsdas's panorama and TP Radhakrishnan's photographs 36, 38, 40; metres estimated from the people in them",
+ "designed": "Ditch beyond the photographs, stairs to the far bastion",
+ "name": "bekal-fort-gate",
+ "size_m": {
+  "x": 69.0,
+  "y": 11.4,
+  "z": 35.5
+ },
+ "width_m": 69.0,
+ "triangles": 9264,
+ "triangles_far": 6080,
+ "bytes": {
+  "near": 10858400,
+  "-far": 10577104
+ }
+}

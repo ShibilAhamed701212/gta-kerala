@@ -1,0 +1,21 @@
+{
+ "title": "Bekal Fort, observation tower",
+ "kind": "landmark",
+ "origin": "on the ground under the middle of tower and ramp",
+ "photos": "Wikimedia Commons, used for measuring only, never as textures: Adilakv, Prathvi Acharya, TP Radhakrishnan, Ajeeshkumar4u, Ranjithsiji, Vijayanrajapuram CC BY-SA 4.0; Sivahari CC BY-SA 3.0",
+ "measured": "Shape, slopes, ledge, gaps and ramp from Adilakv's and Prathvi Acharya's photographs; height about 12 m, estimated from visitors on the ramp",
+ "designed": "Number of gaps on the side away from the cameras",
+ "name": "bekal-fort-tower",
+ "size_m": {
+  "x": 48.26,
+  "y": 12.35,
+  "z": 20.42
+ },
+ "width_m": 48.26,
+ "triangles": 6005,
+ "triangles_far": 2106,
+ "bytes": {
+  "near": 7610272,
+  "-far": 7295124
+ }
+}

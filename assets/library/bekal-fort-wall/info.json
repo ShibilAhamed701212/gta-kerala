@@ -1,0 +1,21 @@
+{
+ "title": "Bekal Fort, 24.8 m of wall",
+ "kind": "landmark",
+ "origin": "on the ground at the foot of the outer face, in the middle; copies join every 24.8 m",
+ "photos": "Wikimedia Commons, used for measuring only, never as textures: TP Radhakrishnan, Kondephy, Phadke09 CC BY-SA 4.0; Vinayaraj CC BY-SA 3.0",
+ "measured": "Battlements, loopholes and wall walk from TP Radhakrishnan's photographs 4, 5, 10, 11, 13; height about 6.5 m, estimated",
+ "designed": "Inner face and stairs",
+ "name": "bekal-fort-wall",
+ "size_m": {
+  "x": 24.8,
+  "y": 6.96,
+  "z": 9.73
+ },
+ "width_m": 24.8,
+ "triangles": 3776,
+ "triangles_far": 2996,
+ "bytes": {
+  "near": 7407272,
+  "-far": 7341204
+ }
+}

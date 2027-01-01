@@ -70,14 +70,17 @@ void UKGWorldSubsystem::Paint(UPrimitiveComponent* Shape, const FLinearColor& Co
 	Shape->SetMaterial(0, Material);
 }
 
-UMaterialInterface* UKGWorldSubsystem::MakePaint(const FLinearColor& Color, bool bWater) const
+UMaterialInterface* UKGWorldSubsystem::MakePaint(const FLinearColor& Color, const TCHAR* Surface) const
 {
-	// Made by Tools/make_materials.py. Until then Unreal's own shiny paint stands in, which makes sunny roads look white.
-	const FString Path = bWater ? TEXT("/Game/Kerala/Water.Water") : TEXT("/Game/Kerala/Paint.Paint");
+	// Until the surfaces are made Unreal's own shiny paint stands in, which makes sunny roads look white.
 	UMaterialInterface* Base = nullptr;
-	if (FPackageName::DoesPackageExist(FPackageName::ObjectPathToPackageName(Path)))
+	for (const TCHAR* Name : {Surface, TEXT("Paint")})
 	{
-		Base = LoadObject<UMaterialInterface>(nullptr, *Path);
+		const FString Package = FString(TEXT("/Game/Kerala/")) + Name;
+		if (!Base && FPackageName::DoesPackageExist(Package))
+		{
+			Base = LoadObject<UMaterialInterface>(nullptr, *(Package + TEXT(".") + Name));
+		}
 	}
 	UMaterialInstanceDynamic* Material = UMaterialInstanceDynamic::Create(Base ? Base : ShapeMaterial.Get(), GetTransientPackage());
 	Material->SetVectorParameterValue(TEXT("Color"), Color);

@@ -279,15 +279,26 @@ FString AKGLand::Build(const FKGLayout& Layout, const FString& Folder)
 
 	const UKGWorldSubsystem* Shapes = GetWorld()->GetSubsystem<UKGWorldSubsystem>();
 	// The same order as KGWorld::EKind.
-	const FLinearColor Colors[] = {
-		FLinearColor(0.42f, 0.36f, 0.22f), FLinearColor(0.62f, 0.50f, 0.30f), FLinearColor(0.11f, 0.21f, 0.05f), FLinearColor(0.33f, 0.25f, 0.16f),
-		FLinearColor(0.08f, 0.15f, 0.04f), FLinearColor(0.20f, 0.36f, 0.06f), FLinearColor(0.14f, 0.13f, 0.07f), FLinearColor(0.08f, 0.26f, 0.06f),
-		FLinearColor(0.04f, 0.10f, 0.03f), FLinearColor(0.15f, 0.22f, 0.06f), FLinearColor(0.24f, 0.18f, 0.10f), FLinearColor(0.02f, 0.13f, 0.17f),
-		FLinearColor(0.03f, 0.03f, 0.033f), FLinearColor(0.8f, 0.8f, 0.76f), FLinearColor(0.42f, 0.40f, 0.36f) };
-	static_assert(UE_ARRAY_COUNT(Colors) == KGWorld::KindCount);
-	for (const FLinearColor& Color : Colors)
+	const struct { const TCHAR* Surface; FLinearColor Color; } Looks[] = {
+		{TEXT("Sand"), FLinearColor(0.30f, 0.25f, 0.16f)},     // under the sea
+		{TEXT("Sand"), FLinearColor(0.45f, 0.36f, 0.23f)},     // beach
+		{TEXT("Grass"), FLinearColor(0.10f, 0.13f, 0.035f)},   // coconut
+		{TEXT("Soil"), FLinearColor(0.27f, 0.17f, 0.105f)},    // town
+		{TEXT("Grass"), FLinearColor(0.075f, 0.10f, 0.03f)},   // rubber
+		{TEXT("Grass"), FLinearColor(0.13f, 0.21f, 0.04f)},    // paddy
+		{TEXT("Soil"), FLinearColor(0.13f, 0.11f, 0.065f)},    // under rivers and lakes
+		{TEXT("Grass"), FLinearColor(0.07f, 0.14f, 0.035f)},   // tea
+		{TEXT("Grass"), FLinearColor(0.045f, 0.075f, 0.025f)}, // forest
+		{TEXT("Grass"), FLinearColor(0.12f, 0.14f, 0.045f)},   // gardens
+		{TEXT("Soil"), FLinearColor(0.24f, 0.165f, 0.10f)},    // beside roads
+		{TEXT("Water"), FLinearColor(0.02f, 0.13f, 0.17f)},
+		{TEXT("Tar"), FLinearColor(0.045f, 0.044f, 0.043f)},
+		{TEXT("Paint"), FLinearColor(0.8f, 0.8f, 0.76f)},      // lines on the road
+		{TEXT("Paint"), FLinearColor(0.42f, 0.40f, 0.36f)} };  // concrete
+	static_assert(UE_ARRAY_COUNT(Looks) == KGWorld::KindCount);
+	for (const auto& Look : Looks)
 	{
-		Paints.Add(Shapes->MakePaint(Color, Paints.Num() == KGWorld::Water));
+		Paints.Add(Shapes->MakePaint(Look.Color, Look.Surface));
 	}
 	WallPaint = Shapes->MakePaint(FLinearColor(0.55f, 0.5f, 0.42f));
 	TrunkPaint = Shapes->MakePaint(FLinearColor(0.13f, 0.09f, 0.05f));

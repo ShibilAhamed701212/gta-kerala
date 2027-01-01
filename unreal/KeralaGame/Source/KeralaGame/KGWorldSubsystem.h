@@ -38,8 +38,8 @@ public:
 	/** Paints one of the simple shapes below in a plain colour. */
 	void Paint(UPrimitiveComponent* Shape, const FLinearColor& Color) const;
 
-	/** A plain colour that many shapes can share. */
-	UMaterialInterface* MakePaint(const FLinearColor& Color, bool bWater = false) const;
+	/** A colour that many shapes can share, on one of the surfaces from Tools/make_materials.py: Paint, Water, Grass, Sand, Tar or Soil. */
+	UMaterialInterface* MakePaint(const FLinearColor& Color, const TCHAR* Surface = TEXT("Paint")) const;
 
 	UPROPERTY()
 	TObjectPtr<UStaticMesh> Cube;

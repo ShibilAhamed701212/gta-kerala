@@ -8,4 +8,4 @@ For a Colab machine with an L4 graphics card, driven by Google's `colab` command
 
 Colab wipes the machine when it stops, so copy `/content/out` off it and push code fixes as you go.
 
-**Tested so far:** steps 1 and 2 on a small public image and a made-up one. `game.sh` has never run, and nothing here has run on Colab or with Unreal. The engine's folder inside the image is from memory.
+**Tested so far:** steps 1 and 2 on a small public image and a made-up one. `check.py` ran on a Colab T4: 3D graphics work there, also for a normal user. It needs the pointer to NVIDIA's EGL driver that `game.sh prepare` adds. `game.sh` has not run yet, and nothing here has met Unreal. The engine's folder inside the image is from memory.

@@ -17,6 +17,11 @@ prepare() {
 	apt-get update -qq
 	DEBIAN_FRONTEND=noninteractive apt-get install -y -qq vulkan-tools libvulkan1 libgl1 libegl1 libxext6 libx11-6 \
 		libnss3 libasound2-dev libxkbcommon0 zstd >/dev/null || return 1
+	# Colab has the driver but has not told Vulkan about it. Only the EGL file works without a screen.
+	echo /usr/lib64-nvidia >/etc/ld.so.conf.d/zz-nvidia.conf && ldconfig
+	mkdir -p /etc/vulkan/icd.d
+	echo '{"file_format_version":"1.0.0","ICD":{"library_path":"/usr/lib64-nvidia/libEGL_nvidia.so.0","api_version":"1.3.0"}}' \
+		>/etc/vulkan/icd.d/nvidia_icd.json
 	id kerala >/dev/null 2>&1 || useradd -m kerala
 	install -d -o kerala -m 700 /tmp/kerala-run
 	chown -R kerala "$ENGINE" "$GAME" "$OUT"

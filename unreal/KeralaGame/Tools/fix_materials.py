@@ -12,43 +12,48 @@ USES = [unreal.MaterialUsage.MATUSAGE_INSTANCED_STATIC_MESHES, unreal.MaterialUs
 
 
 def mark(material):
-    """See-through materials cannot be used by Nanite, and nothing see-through uses it here."""
-    solid = material.get_editor_property("blend_mode") in (unreal.BlendMode.BLEND_OPAQUE, unreal.BlendMode.BLEND_MASKED)
-    for use in USES if solid else USES[:1]:
+    for use in USES:
         EDITING.set_material_usage(material, use)
     LIBRARY.save_loaded_asset(material, only_if_is_dirty=False)
 
 
+def ours(material, copies):
+    """Our own copy of one of Unreal's materials, and of the parents above it, with the uses marked."""
+    old = material.get_path_name()
+    if old.startswith("/Game/Kerala/"):
+        return material
+    if old not in copies:
+        wanted = f"/Game/Kerala/Parents/{material.get_name()}"
+        if LIBRARY.does_asset_exist(wanted):
+            LIBRARY.delete_asset(wanted)
+        if not LIBRARY.duplicate_asset(old.split(".")[0], wanted):
+            raise RuntimeError(f"could not copy {old}")
+        copy = copies[old] = LIBRARY.load_asset(wanted)
+        if isinstance(copy, unreal.Material):
+            mark(copy)
+        else:
+            EDITING.set_material_instance_parent(copy, ours(copy.get_editor_property("parent"), copies))
+            LIBRARY.save_loaded_asset(copy, only_if_is_dirty=False)
+        unreal.log(f"Kerala colours: copied {old}")
+    return copies[old]
+
+
 def main():
-    parents, counts = {}, {"materials": 0, "children": 0, "parents": 0}
+    copies, marked, moved = {}, 0, 0
     for path in LIBRARY.list_assets("/Game/Kerala", recursive=True):
         if "/Materials/" not in path:
             continue
         asset = LIBRARY.load_asset(path)
         if isinstance(asset, unreal.Material):
             mark(asset)
-            counts["materials"] += 1
+            marked += 1
         elif isinstance(asset, unreal.MaterialInstanceConstant):
             parent = asset.get_editor_property("parent")
-            # A child of a child: what has to be marked is the material at the top.
-            if not isinstance(parent, unreal.Material):
-                unreal.log_warning(f"Kerala colours: {path} has the parent {parent and parent.get_path_name()}")
-                parent = asset.get_base_material()
-            old = parent.get_path_name()
-            if old.startswith("/Game/Kerala/"):
-                continue
-            if old not in parents:
-                wanted = f"/Game/Kerala/Parents/{parent.get_name()}"
-                if not LIBRARY.does_asset_exist(wanted) and not LIBRARY.duplicate_asset(old.split(".")[0], wanted):
-                    raise RuntimeError(f"could not copy {old}")
-                parents[old] = LIBRARY.load_asset(wanted)
-                mark(parents[old])
-                counts["parents"] += 1
-                unreal.log(f"Kerala colours: copied {old}")
-            EDITING.set_material_instance_parent(asset, parents[old])
-            LIBRARY.save_loaded_asset(asset, only_if_is_dirty=False)
-            counts["children"] += 1
-    unreal.log(f"Kerala colours: finished, {counts}")
+            if ours(parent, copies) != parent:
+                EDITING.set_material_instance_parent(asset, copies[parent.get_path_name()])
+                LIBRARY.save_loaded_asset(asset, only_if_is_dirty=False)
+                moved += 1
+    unreal.log(f"Kerala colours: finished, {marked} marked, {moved} moved to {len(copies)} parents of our own")
 
 
 if __name__ == "__main__":

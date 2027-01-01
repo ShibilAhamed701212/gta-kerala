@@ -50,7 +50,7 @@ import() {
 
 paint() {
 	as_player "$EDITOR" "$GAME/KeralaGame.uproject" -run=pythonscript -script="$GAME/Tools/make_materials.py" \
-		-unattended -nosplash -stdout -FullStdOutLogOutput
+		-AllowCommandletRendering -RenderOffscreen -vulkan -unattended -nosplash -stdout -FullStdOutLogOutput
 }
 
 look() { # a robot plays the steps in $ROBOT and takes the pictures

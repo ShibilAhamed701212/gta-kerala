@@ -77,6 +77,9 @@ public:
 	/** From metres on the map to Unreal's centimetres. */
 	FVector ToWorld(const KGWorld::FVec& Point) const;
 
+	/** The height of the ground at a place on the map, all in metres. */
+	double GroundHeight(double X, double Y) const { return Ground.HeightAt(X, Y); }
+
 	/** Is there solid ground to stand on at this place yet? */
 	bool IsReady(const FVector& Place) const;
 

@@ -11,7 +11,7 @@ class AKGPlayerController;
  *   keys <forward> <right>     hold the movement keys, from -1 to 1
  *   run <0 or 1>, space <0 or 1>, use, reset
  *   look <yaw> <pitch>         turn the view
- *   go <x> <y> <z>             jump to a place, in metres on the map
+ *   go <x> <y> <z>             jump to a place, in metres on the map, never below the ground
  *   find_car                   walk to the nearest free car
  *   picture <name>             save a picture in Saved/Screenshots/Robot
  *   quit

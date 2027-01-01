@@ -133,7 +133,7 @@ void UKGRobot::Do(AKGPlayerController& Player, const FString& Line)
 	{
 		if (AKGLand* Land = Player.GetWorld()->GetSubsystem<UKGWorldSubsystem>()->GetLand())
 		{
-			const FVector Place = Land->ToWorld({Number(1), Number(2), Number(3)});
+			const FVector Place = Land->ToWorld({Number(1), Number(2), FMath::Max(Number(3), Land->GroundHeight(Number(1), Number(2)))});
 			Land->Prepare(Place);
 			Player.GetPawn()->TeleportTo(Place + FVector(0.0, 0.0, 120.0), Player.GetPawn()->GetActorRotation());
 		}

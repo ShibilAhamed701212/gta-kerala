@@ -1,0 +1,36 @@
+# Stand in front of well known places and take a picture of each. See KGRobot.h for the words.
+12 picture 01-main-road
+1 go 6434.9 5008.5 13.9
+0.2 look -104.9 12
+6 picture 02-clock-tower
+1 go 6490.0 5478.9 13.9
+0.2 look 103.1 8
+6 picture 03-temple
+1 go 6051.1 5062.2 13.9
+0.2 look -174.2 3
+6 picture 04-bus-stand
+1 go 6602.0 4574.5 13.8
+0.2 look -77.0 10
+6 picture 05-church
+1 go 1492.8 2670.0 17.7
+0.2 look -169.3 16
+6 picture 06-lighthouse
+1 go 1536.6 5077.0 15.5
+0.2 look -171.8 5
+6 picture 07-fort
+1 go 2821.5 8461.5 -1.5
+0.2 look 18.1 0
+6 picture 08-houseboats
+1 go 6095.5 4814.5 13.8
+0.2 look 131.4 10
+6 picture 09-city-mall
+1 go 6625.8 5139.1 13.8
+0.2 look -43.5 10
+6 picture 10-bismi
+1 go 6668.4 5164.2 13.8
+0.2 look -50.4 10
+6 picture 11-silver-arcade
+1 go 5953.1 4730.6 13.8
+0.2 look 132.9 10
+6 picture 12-malabar
+1 quit

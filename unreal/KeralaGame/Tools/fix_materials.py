@@ -25,9 +25,8 @@ def ours(material, copies):
         return material
     if old not in copies:
         wanted = f"/Game/Kerala/Parents/{material.get_name()}"
-        if LIBRARY.does_asset_exist(wanted):
-            LIBRARY.delete_asset(wanted)
-        if not LIBRARY.duplicate_asset(old.split(".")[0], wanted):
+        # Keep a copy from an earlier run. Deleting it would leave the models that use it without colours.
+        if not LIBRARY.does_asset_exist(wanted) and not LIBRARY.duplicate_asset(old.split(".")[0], wanted):
             raise RuntimeError(f"could not copy {old}")
         copy = copies[old] = LIBRARY.load_asset(wanted)
         if isinstance(copy, unreal.Material):
@@ -50,6 +49,8 @@ def main():
             marked += 1
         elif isinstance(asset, unreal.MaterialInstanceConstant):
             parent = asset.get_editor_property("parent")
+            if parent is None:
+                raise RuntimeError(f"{path} has lost its parent")
             if ours(parent, copies) != parent:
                 EDITING.set_material_instance_parent(asset, copies[parent.get_path_name()])
                 LIBRARY.save_loaded_asset(asset, only_if_is_dirty=False)

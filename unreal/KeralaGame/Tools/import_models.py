@@ -13,6 +13,7 @@ from pathlib import Path
 import unreal
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import fix_materials  # noqa: E402
 import prepare_models  # noqa: E402
 
 
@@ -87,6 +88,7 @@ def main():
                 failed.append(name)
                 unreal.log_error(f"Kerala import: {name}: {error}")
     unreal.EditorAssetLibrary.save_directory("/Game/Kerala", only_if_is_dirty=False, recursive=True)
+    fix_materials.main()
     if failed:
         unreal.log_error(f"Kerala import: {len(failed)} of {len(models)} did not work: {', '.join(failed)}")
     else:

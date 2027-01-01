@@ -48,6 +48,11 @@ import() {
 		-unattended -nosplash -stdout -FullStdOutLogOutput
 }
 
+colours() { # only needed again after fix_materials.py changes, import runs it too
+	as_player "$EDITOR" "$GAME/KeralaGame.uproject" -run=pythonscript -script="$GAME/Tools/fix_materials.py" \
+		-unattended -nosplash -stdout -FullStdOutLogOutput
+}
+
 paint() {
 	as_player "$EDITOR" "$GAME/KeralaGame.uproject" -run=pythonscript -script="$GAME/Tools/make_materials.py" \
 		-unattended -nosplash -stdout -FullStdOutLogOutput
@@ -76,8 +81,8 @@ P
 }
 
 case "${1:-}" in
-	prepare | build | import | paint | look) ;;
-	*) echo "Use: game.sh prepare|build|import|paint|look"; exit 2 ;;
+	prepare | build | import | colours | paint | look) ;;
+	*) echo "Use: game.sh prepare|build|import|colours|paint|look"; exit 2 ;;
 esac
 "$1" >"$OUT/$1.log" 2>&1
 code=$?

@@ -7,6 +7,7 @@
 class AKGCar;
 class UInputAction;
 class UInputMappingContext;
+class UKGLiveView;
 class UKGRobot;
 struct FInputActionValue;
 
@@ -22,12 +23,14 @@ public:
 	/** The car a press of the E key would get into, or null. */
 	AKGCar* FindCarInReach() const;
 
-	// What the keys do. The test robot presses them too.
+	// What the keys do. The test robot and the live view press them too.
 	void PressMove(const FVector2D& Direction) { MoveKeys = Direction; }
 	void PressRun(bool bHeld);
 	void PressSpace(bool bHeld);
 	void PressUse() { ServerUse(); }
 	void PressReset() { ServerReset(); }
+	/** Turns the view by this many degrees. */
+	void Turn(double Right, double Up);
 
 protected:
 	virtual void BeginPlay() override;
@@ -58,6 +61,9 @@ private:
 
 	UPROPERTY()
 	TObjectPtr<UKGRobot> Robot;
+
+	UPROPERTY()
+	TObjectPtr<UKGLiveView> LiveView;
 
 	FVector2D MoveKeys = FVector2D::ZeroVector;
 	bool bSpaceHeld = false;

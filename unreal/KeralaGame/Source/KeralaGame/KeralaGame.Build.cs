@@ -6,6 +6,6 @@ public class KeralaGame : ModuleRules
 	{
 		PCHUsage = PCHUsageMode.UseExplicitOrSharedPCHs;
 		PublicDependencyModuleNames.AddRange(new string[] { "Core", "CoreUObject", "Engine", "InputCore", "EnhancedInput" });
-		PrivateDependencyModuleNames.AddRange(new string[] { "ImageWrapper", "Json", "ProceduralMeshComponent" });
+		PrivateDependencyModuleNames.AddRange(new string[] { "ImageWrapper", "Json", "MovieSceneCapture", "Networking", "ProceduralMeshComponent", "Slate", "SlateCore", "Sockets" });
 	}
 }

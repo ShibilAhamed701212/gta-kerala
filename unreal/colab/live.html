@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>GTA Kerala</title>
+<style>
+html, body { margin: 0; height: 100%; background: #10140f; color: #f4f1e6; font: 15px/1.5 system-ui, sans-serif; overflow: hidden; user-select: none; }
+canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+#cover { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; background: #10140fb8; cursor: pointer; }
+#cover h1 { margin: 0 0 8px; font-size: 26px; }
+#cover p { margin: 2px 0; }
+#cover[hidden] { display: none; }
+kbd { padding: 1px 7px; border: 1px solid #f4f1e680; border-radius: 4px; font: inherit; }
+#bar { position: absolute; top: 8px; right: 8px; display: flex; gap: 8px; align-items: center; }
+button { padding: 6px 12px; border: 0; border-radius: 6px; background: #f4f1e6; color: #10140f; font: inherit; cursor: pointer; }
+#speed { padding: 4px 8px; border-radius: 6px; background: #10140f99; font-variant-numeric: tabular-nums; }
+</style>
+<canvas id="view" width="1280" height="720"></canvas>
+<div id="cover"><div>
+	<h1 id="title">Connecting to the game</h1>
+	<div id="help">
+		<p><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> or arrows: walk and drive</p>
+		<p>Mouse: look around</p>
+		<p><kbd>Shift</kbd> run &nbsp; <kbd>Space</kbd> jump or handbrake &nbsp; <kbd>E</kbd> get in or out &nbsp; <kbd>R</kbd> reset car</p>
+		<p><kbd>Esc</kbd> gives the mouse back</p>
+	</div>
+</div></div>
+<div id="bar"><span id="speed"></span><button id="full">Full screen</button><button id="finish">Finished, switch off</button></div>
+<script>
+const $ = id => document.getElementById(id);
+const view = $("view"), pen = view.getContext("2d", { alpha: false, desynchronized: true });
+let ws, decoder, count = 0, seen = false, trip = 0, playing = false, over = false, sure = 0, stamp = 0;
+const held = new Set();
+
+function say(text) { $("title").textContent = text; $("cover").hidden = false; }
+function send(line) { if (ws && ws.readyState === 1) ws.send(line); }
+
+function connect() {
+	const here = new URL("play", location.href);
+	here.protocol = here.protocol.replace("http", "ws");
+	ws = new WebSocket(here);
+	ws.binaryType = "arraybuffer";
+	ws.onmessage = ({ data }) => {
+		if (typeof data === "string") { trip = performance.now() - Number(data.slice(5)); return; }
+		const kind = new Uint8Array(data, 0, 1)[0], body = new Uint8Array(data, 1);
+		if (kind === 0) start(body);
+		else if (decoder && decoder.state === "configured" && (kind === 1 || !decoder.waiting)) {
+			decoder.waiting = false;
+			decoder.decode(new EncodedVideoChunk({ type: kind === 1 ? "key" : "delta", timestamp: stamp += 33333, data: body }));
+		}
+	};
+	ws.onclose = () => {
+		stop();
+		seen = false;
+		if (over) return;
+		say("The game is not answering. Trying again");
+		setTimeout(connect, 2000);
+	};
+}
+
+function start(description) {
+	if (!window.VideoDecoder) { over = true; say("This browser cannot play the live picture. Please use Chrome."); return; }
+	if (decoder && decoder.state !== "closed") decoder.close();
+	const hex = n => n.toString(16).padStart(2, "0");
+	decoder = new VideoDecoder({
+		output(frame) {
+			if (view.width !== frame.displayWidth) { view.width = frame.displayWidth; view.height = frame.displayHeight; }
+			pen.drawImage(frame, 0, 0);
+			frame.close();
+			count++;
+			if (!seen) { seen = true; if (!playing) say("Click here to play"); }
+		},
+		error(problem) { console.log("video", problem.message); ws.close(); },
+	});
+	decoder.waiting = true;
+	decoder.configure({ codec: "avc1." + [1, 2, 3].map(i => hex(description[i])).join(""), description, optimizeForLatency: true });
+}
+
+// Keys
+
+const names = { KeyW: "up", ArrowUp: "up", KeyS: "down", ArrowDown: "down", KeyA: "left", ArrowLeft: "left", KeyD: "right", ArrowRight: "right",
+	ShiftLeft: "run", ShiftRight: "run", Space: "space", KeyE: "use", KeyR: "reset" };
+
+function press(name, down) {
+	if (held.has(name) === down) return;
+	down ? held.add(name) : held.delete(name);
+	if (name === "run" || name === "space") send(name + (down ? " 1" : " 0"));
+	else if (name === "use" || name === "reset") { if (down) send(name); }
+	else send(`keys ${held.has("up") - held.has("down")} ${held.has("right") - held.has("left")}`);
+}
+function stop() {
+	for (const name of [...held]) press(name, false);
+	playing = false;
+}
+function pause() { stop(); if (!over && seen) say("Click here to play"); }
+
+for (const type of ["keydown", "keyup"]) addEventListener(type, event => {
+	if (!playing || !names[event.code] || event.metaKey || event.ctrlKey) return;
+	event.preventDefault();
+	press(names[event.code], type === "keydown");
+});
+addEventListener("blur", pause);
+
+// The mouse turns the view. Where a page may not hold the mouse, dragging does the same.
+
+let right = 0, up = 0;
+$("cover").onclick = async () => {
+	if (over || !seen) return;
+	$("cover").hidden = true;
+	playing = true;
+	window.focus();
+	try { await view.requestPointerLock(); } catch (problem) { console.log("mouse", problem.message); }
+};
+document.addEventListener("pointerlockchange", () => { if (!document.pointerLockElement) pause(); });
+addEventListener("mousemove", event => {
+	if (!playing || !(document.pointerLockElement || event.buttons)) return;
+	right += event.movementX * 0.12;
+	up -= event.movementY * 0.12;
+});
+view.onpointerdown = event => view.setPointerCapture(event.pointerId);
+setInterval(() => {
+	if (right || up) send(`look ${right.toFixed(2)} ${up.toFixed(2)}`);
+	right = up = 0;
+}, 16);
+
+setInterval(() => {
+	$("speed").textContent = `${count} pictures a second, ${Math.round(trip)} ms`;
+	count = 0;
+	send("ping " + performance.now());
+}, 1000);
+
+$("full").onclick = () => document.documentElement.requestFullscreen().catch(problem => console.log("full screen", problem.message));
+$("finish").onclick = () => {
+	if (Date.now() - sure > 5000) { sure = Date.now(); $("finish").textContent = "Press again to switch off"; setTimeout(() => $("finish").textContent = "Finished, switch off", 5000); return; }
+	send("finish");
+	over = true;
+	say("The machine is switching off. You can close this page.");
+};
+connect();
+</script>
+</html>

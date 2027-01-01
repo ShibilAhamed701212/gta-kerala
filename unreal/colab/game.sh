@@ -1,5 +1,5 @@
 #!/bin/bash
-# Builds and runs the game on the Colab machine. Steps: prepare, build, import, paint, look.
+# Builds and runs the game on the Colab machine. Steps: prepare, build, import, paint, look, live.
 #   bash game.sh build
 # Every step writes its log to $OUT, so a new machine or person can see where it stopped.
 set -uo pipefail
@@ -80,9 +80,19 @@ P
 	return $code
 }
 
+live() { # somebody plays it in the notebook. IDLE is the minutes without a key before the machine goes off
+	python3 -u "$(dirname "$0")/live.py" --idle "${IDLE:-20}" ${STAY_ON:+--stay-on} &
+	local page=$!
+	as_player "$EDITOR" "$GAME/KeralaGame.uproject" -game -RenderOffscreen -vulkan -unattended -nosplash -nosound \
+		-ExecCmds="DisableAllScreenMessages, t.MaxFPS 60" -ResX=1280 -ResY=720 -ForceRes -stdout -FullStdOutLogOutput -KGLive=9001
+	local code=$?
+	kill "$page"
+	return $code
+}
+
 case "${1:-}" in
-	prepare | build | import | colours | paint | look) ;;
-	*) echo "Use: game.sh prepare|build|import|colours|paint|look"; exit 2 ;;
+	prepare | build | import | colours | paint | look | live) ;;
+	*) echo "Use: game.sh prepare|build|import|colours|paint|look|live"; exit 2 ;;
 esac
 "$1" >"$OUT/$1.log" 2>&1
 code=$?

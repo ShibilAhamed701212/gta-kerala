@@ -12,6 +12,7 @@
 #include "KeralaGame.h"
 #include "KGCar.h"
 #include "KGCharacter.h"
+#include "KGLiveView.h"
 #include "KGRobot.h"
 
 void AKGPlayerController::BeginPlay()
@@ -20,6 +21,7 @@ void AKGPlayerController::BeginPlay()
 	if (IsLocalController())
 	{
 		Robot = UKGRobot::Make(this);
+		LiveView = UKGLiveView::Make(this);
 	}
 }
 
@@ -104,6 +106,15 @@ void AKGPlayerController::OnLook(const FInputActionValue& Value)
 	SinceLook = 0.f;
 }
 
+void AKGPlayerController::Turn(double Right, double Up)
+{
+	FRotator Look = GetControlRotation();
+	Look.Yaw += Right;
+	Look.Pitch = FMath::Clamp(FRotator::NormalizeAxis(Look.Pitch + Up), -80.0, 80.0);
+	SetControlRotation(Look);
+	SinceLook = 0.f;
+}
+
 void AKGPlayerController::OnRun(const FInputActionValue& Value)
 {
 	PressRun(Value.Get<bool>());
@@ -154,6 +165,10 @@ void AKGPlayerController::PlayerTick(float DeltaTime)
 	if (Robot)
 	{
 		Robot->Tick(*this, DeltaTime);
+	}
+	if (LiveView)
+	{
+		LiveView->Tick(*this, DeltaTime);
 	}
 
 	SinceLook += DeltaTime;

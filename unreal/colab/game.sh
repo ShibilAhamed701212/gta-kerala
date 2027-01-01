@@ -18,7 +18,9 @@ as_player() { # Unreal will not start as root
 prepare() {
 	apt-get update -qq
 	DEBIAN_FRONTEND=noninteractive apt-get install -y -qq vulkan-tools libvulkan1 libgl1 libegl1 libxext6 libx11-6 \
-		libnss3 libasound2-dev libxkbcommon0 zstd >/dev/null || return 1
+		libnss3 libasound2-dev libxkbcommon0 zstd \
+		libatk1.0-0t64 libatk-bridge2.0-0t64 libcups2t64 libdbus-1-3 libdrm2 libgbm1 libpango-1.0-0 libcairo2 \
+		libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libxcursor1 libxi6 libxss1 libxtst6 libatspi2.0-0t64 >/dev/null || return 1
 	# Unreal 5.9's own .NET 10.0.7 crashes on the way Colab limits its programs. Ubuntu's newer 10.0.16 does not.
 	DEBIAN_FRONTEND=noninteractive apt-get install -y -qq dotnet-runtime-10.0 >/dev/null || return 1
 	local net

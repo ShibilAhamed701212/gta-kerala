@@ -48,7 +48,7 @@ def make(name, roughness, patches):
         if not LIBRARY.connect_material_property(source, "", target):
             raise RuntimeError(f"could not connect {target}")
     LIBRARY.set_material_usage(material, unreal.MaterialUsage.MATUSAGE_INSTANCED_STATIC_MESHES)
-    LIBRARY.recompile_material(material)
+    # Not compiled here: that prepares every possible use and takes over 20 minutes. The game compiles what it needs.
     unreal.EditorAssetLibrary.save_asset(path, only_if_is_dirty=False)
     unreal.log(f"Kerala paint: {name} is in")
 

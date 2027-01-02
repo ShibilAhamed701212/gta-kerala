@@ -133,11 +133,10 @@ def main():
             asset = ASSETS.load_asset(path)
             if not isinstance(asset, unreal.MaterialInstanceConstant):
                 continue
-            base = asset.get_base_material()
-            if base.get_editor_property("blend_mode") not in (unreal.BlendMode.BLEND_OPAQUE, unreal.BlendMode.BLEND_MASKED):
+            parent = asset.get_editor_property("parent")
+            if "Blend" in parent.get_name():
                 left += 1
                 continue
-            parent = asset.get_editor_property("parent")
             EDITING.set_material_instance_parent(asset, worn(parent, done))
             # The shops of Main Road stand in few places and carry real signs, so they keep their own colours.
             EDITING.set_material_instance_scalar_parameter_value(asset, "Repaint", 0.85 if folder == "World" else 0.0)

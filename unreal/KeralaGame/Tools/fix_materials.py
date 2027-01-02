@@ -47,7 +47,7 @@ def dress_plants():
             continue
         changed = False
         for index, slot in enumerate(mesh.static_materials):
-            names = {str(slot.material_slot_name), str(slot.imported_material_slot_name)}
+            names = {str(slot.material_slot_name), slot.material_interface.get_name() if slot.material_interface else ""}
             wanted = next((ours_now[name] for name in names if name in ours_now), None)
             if wanted and LIBRARY.does_asset_exist(f"/Game/Kerala/{wanted}"):
                 mesh.set_material(index, LIBRARY.load_asset(f"/Game/Kerala/{wanted}"))

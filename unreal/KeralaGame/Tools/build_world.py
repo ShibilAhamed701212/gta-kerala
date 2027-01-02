@@ -41,7 +41,7 @@ STEEPEST_LANE = 0.2
 AFLOAT = ("vallam_blue", "vallam_red", "trawler", "houseboat", "jetty", "rock")
 # What stands in for a plant until its model is imported.
 SHAPES = {"coconut_a": "palm", "coconut_b": "palm", "coconut_c": "palm", "areca": "palm", "banana": "bush", "bush": "bush",
-          "paddy_tuft": "tuft", "tea_row": "tuft", "mango": "round", "jungle": "round", "rubber": "tall"}
+          "paddy_tuft": "tuft", "tea_row": "tuft", "grass_green": "tuft", "grass_dry": "tuft", "mango": "round", "jungle": "round", "rubber": "tall"}
 
 
 def smooth_line(points):

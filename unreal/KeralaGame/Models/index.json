@@ -824,75 +824,75 @@
   },
   "mango": {
    "size": [
-    15.77,
-    10.83,
-    13.46
+    15.76,
+    11.02,
+    13.59
    ],
    "source": "made for this game",
    "licence": "own work",
    "tris": [
-    44680,
-    44680
+    95440,
+    95440
    ],
    "kb": [
-    2703,
-    2703
+    5975,
+    5975
    ],
-   "below_ground": 0.53
+   "below_ground": 0.72
   },
   "rubber": {
    "size": [
-    13.92,
-    15.7,
-    12.79
+    14.1,
+    15.69,
+    13.12
    ],
    "source": "made for this game",
    "licence": "own work",
    "tris": [
-    33610,
-    33610
+    68440,
+    68440
    ],
    "kb": [
-    2090,
-    2090
+    4334,
+    4334
    ],
-   "below_ground": 0.4
+   "below_ground": 0.39
   },
   "jungle": {
    "size": [
-    20.11,
-    22.04,
-    25.14
+    20.43,
+    22.03,
+    25.75
    ],
    "source": "made for this game",
    "licence": "own work",
    "tris": [
-    56560,
-    56560
+    107320,
+    107320
    ],
    "kb": [
-    3469,
-    3469
+    6741,
+    6741
    ],
-   "below_ground": 0.44
+   "below_ground": 0.43
   },
   "banyan": {
    "size": [
-    20.66,
-    17.83,
-    22.04
+    20.74,
+    18.07,
+    21.96
    ],
    "source": "made for this game",
    "licence": "own work",
    "tris": [
-    77080,
-    77080
+    125680,
+    125680
    ],
    "kb": [
-    4792,
-    4792
+    7924,
+    7924
    ],
-   "below_ground": 1.83
+   "below_ground": 2.07
   },
   "bush": {
    "size": [

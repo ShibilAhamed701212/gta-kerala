@@ -30,6 +30,7 @@ namespace
 	constexpr double SomePlants = 0.35;         // how many of the plants are drawn far away
 	constexpr double NearPlantsWithin = 70.0;
 	constexpr double RoadsSeenFrom = 2500.0;
+	constexpr double WiresSeenFrom = 260.0;
 	constexpr int32 RoadPiece = 40;             // road points in one mesh
 
 	FIntPoint SquareOf(const FVector& Place, double Size)
@@ -302,7 +303,8 @@ FString AKGLand::Build(const FKGLayout& Layout, const FString& Folder)
 		{TEXT("Paint"), FLinearColor(0.8f, 0.8f, 0.76f)},      // lines on the road
 		{TEXT("Concrete"), FLinearColor(0.42f, 0.40f, 0.36f)},
 		{TEXT("Paving"), FLinearColor(0.30f, 0.26f, 0.23f)},
-		{TEXT("Kerb"), FLinearColor(0.5f, 0.48f, 0.43f)} };
+		{TEXT("Kerb"), FLinearColor(0.5f, 0.48f, 0.43f)},
+		{TEXT("Paint"), FLinearColor(0.012f, 0.012f, 0.013f)} };  // wires
 	static_assert(UE_ARRAY_COUNT(Looks) == KGWorld::KindCount);
 	for (const auto& Look : Looks)
 	{
@@ -315,6 +317,7 @@ FString AKGLand::Build(const FKGLayout& Layout, const FString& Folder)
 
 	SortBuildings(Layout);
 	BuildRoads();
+	HangWires(Layout);
 	AddWalls();
 	bBuilt = true;
 	FirstPlace = Layout.Spawns[0].GetLocation();
@@ -415,6 +418,96 @@ void AKGLand::BuildRoads()
 			Mesh->SetCullDistance(static_cast<float>(RoadsSeenFrom * 100.0));
 		}
 	}
+}
+
+void AKGLand::HangWires(const FKGLayout& Layout)
+{
+	// Where the wires sit on the pole, in metres from its foot: across, forwards and up. Tools/make_plants.py makes the pole.
+	const FVector Holds[] = { FVector(-0.79, 0.12, 8.49), FVector(0.0, 0.12, 8.49), FVector(0.79, 0.12, 8.49), FVector(-0.54, 0.12, 7.89), FVector(0.54, 0.12, 7.89) };
+	constexpr double Longest = 62.0;
+
+	TArray<FTransform> Poles;
+	TMap<FIntPoint, TArray<int32>> Near;
+	for (const FKGPlacement& Thing : Layout.Buildings)
+	{
+		if (Thing.Model == TEXT("electric_pole"))
+		{
+			Near.FindOrAdd(SquareOf(Thing.Transform.GetLocation() / 100.0, Longest)).Add(Poles.Num());
+			Poles.Add(Thing.Transform);
+		}
+	}
+
+	// Each pole takes the nearest pole ahead of its arms and the nearest behind them.
+	TSet<FIntPoint> Pairs;
+	for (int32 Own = 0; Own < Poles.Num(); ++Own)
+	{
+		const FVector Place = Poles[Own].GetLocation() / 100.0;
+		int32 Best[2] = {INDEX_NONE, INDEX_NONE};
+		double Distance[2] = {Longest, Longest};
+		const FIntPoint Square = SquareOf(Place, Longest);
+		for (int32 Index = 0; Index < 9; ++Index)
+		{
+			const TArray<int32>* Others = Near.Find(Square + FIntPoint(Index % 3 - 1, Index / 3 - 1));
+			if (!Others)
+			{
+				continue;
+			}
+			for (const int32 Other : *Others)
+			{
+				const FVector Way = Poles[Other].GetLocation() / 100.0 - Place;
+				const double Ahead = FVector::DotProduct(Way, Poles[Own].GetUnitAxis(EAxis::Y));
+				const double Far = Way.Size2D();
+				const int32 Half = Ahead > 0.0 ? 1 : 0;
+				if (Other != Own && Far > 8.0 && Far < Distance[Half] && FMath::Abs(Ahead) > Far * 0.5)
+				{
+					Distance[Half] = Far;
+					Best[Half] = Other;
+				}
+			}
+		}
+		for (const int32 Other : Best)
+		{
+			if (Other != INDEX_NONE)
+			{
+				Pairs.Add(FIntPoint(FMath::Min(Own, Other), FMath::Max(Own, Other)));
+			}
+		}
+	}
+
+	struct FBundle
+	{
+		FVector Corner = FVector::ZeroVector;
+		KGWorld::FSurface Wires;
+	};
+	TMap<FIntPoint, FBundle> Bundles;
+	for (const FIntPoint& Pair : Pairs)
+	{
+		const FTransform& A = Poles[Pair.X];
+		const FTransform& B = Poles[Pair.Y];
+		FBundle& Bundle = Bundles.FindOrAdd(SquareOf(A.GetLocation() / 100.0, LotSize / 2.0));
+		if (Bundle.Wires.Points.empty())
+		{
+			Bundle.Corner = A.GetLocation();
+			Bundle.Wires.Kind = KGWorld::Wire;
+		}
+		// Two poles may face opposite ways. The wires still run side by side.
+		const bool bTurned = FVector::DotProduct(A.GetUnitAxis(EAxis::X), B.GetUnitAxis(EAxis::X)) < 0.0;
+		for (int32 Index = 0; Index < UE_ARRAY_COUNT(Holds); ++Index)
+		{
+			FVector End = Holds[Index];
+			End.X *= bTurned ? -1.0 : 1.0;
+			const FVector From = (A.TransformPosition(Holds[Index] * 100.0) - Bundle.Corner) / 100.0;
+			const FVector To = (B.TransformPosition(End * 100.0) - Bundle.Corner) / 100.0;
+			const double Sag = FVector::Dist(From, To) * (0.018 + 0.004 * ((Pair.X * 7 + Index * 3) % 5));
+			KGWorld::BuildWire({From.X, From.Y, From.Z}, {To.X, To.Y, To.Z}, Sag, Index < 3 ? 0.009 : 0.014, Bundle.Wires);
+		}
+	}
+	for (const TPair<FIntPoint, FBundle>& Each : Bundles)
+	{
+		UProceduralMeshComponent* Mesh = AddMesh({Each.Value.Wires}, Each.Value.Corner, false, false);
+		Mesh->SetCullDistance(static_cast<float>(WiresSeenFrom * 100.0));
+	}
+	UE_LOG(LogKerala, Display, TEXT("Wires between %d pairs of %d poles"), Pairs.Num(), Poles.Num());
 }
 
 void AKGLand::AddWalls()

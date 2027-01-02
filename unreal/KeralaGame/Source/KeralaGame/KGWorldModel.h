@@ -41,7 +41,7 @@ namespace KGWorld
 	enum EKind : int
 	{
 		Sea, Beach, Coconut, Town, Rubber, Paddy, InlandWater, Tea, Forest, Homestead, Verge,
-		Water, Tar, Paint, Concrete, Paving, Kerb, KindCount,
+		Water, Tar, Paint, Concrete, Paving, Kerb, Wire, KindCount,
 		Hole = 255
 	};
 
@@ -617,6 +617,32 @@ namespace KGWorld
 			}
 		}
 		return Out;
+	}
+
+	// ---------------------------------------------------------------- wires
+
+	/** A wire that hangs between two points, as a thin three-sided tube. Sag is how far its middle hangs down. */
+	inline void BuildWire(const FVec& From, const FVec& To, double Sag, double Radius, FSurface& Out)
+	{
+		constexpr int Steps = 10;
+		FVec Way = To - From;
+		Way.Z = 0.0;
+		const FVec Side = Unit({-Way.Y, Way.X, 0.0});
+		const FVec Ring[] = {Side * Radius + FVec{0, 0, -Radius * 0.6}, FVec{0, 0, Radius}, Side * -Radius + FVec{0, 0, -Radius * 0.6}};
+		auto At = [&](int I)
+		{
+			const double T = static_cast<double>(I) / Steps;
+			return From + (To - From) * T - FVec{0.0, 0.0, 4.0 * Sag * T * (1.0 - T)};
+		};
+		for (int I = 0; I < Steps; ++I)
+		{
+			for (int K = 0; K < 3; ++K)
+			{
+				const FVec& A = Ring[K];
+				const FVec& B = Ring[(K + 1) % 3];
+				Out.AddFace(At(I) + A, At(I) + B, At(I + 1) + B, At(I + 1) + A, A + B);
+			}
+		}
 	}
 
 	// ---------------------------------------------------------------- trees

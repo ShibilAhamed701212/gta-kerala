@@ -94,6 +94,7 @@ private:
 
 	void MakeCover();
 	void BuildRoads();
+	void HangWires(const FKGLayout& Layout);
 	void AddWalls();
 	void SortBuildings(const FKGLayout& Layout);
 

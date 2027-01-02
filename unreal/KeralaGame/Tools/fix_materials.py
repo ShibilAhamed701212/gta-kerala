@@ -38,7 +38,33 @@ def ours(material, copies):
     return copies[old]
 
 
+def dress_plants():
+    """The plants and poles from make_plants.py get the surfaces from make_materials.py."""
+    ours_now = {"KGLeaf": "Leaf", "KGBark": "Bark", "KGConcrete": "Concrete"}
+    for path in LIBRARY.list_assets("/Game/Kerala/World", recursive=False):
+        mesh = LIBRARY.load_asset(path)
+        if not isinstance(mesh, unreal.StaticMesh):
+            continue
+        changed = False
+        for index, slot in enumerate(mesh.static_materials):
+            names = {str(slot.material_slot_name), str(slot.imported_material_slot_name)}
+            wanted = next((ours_now[name] for name in names if name in ours_now), None)
+            if wanted and LIBRARY.does_asset_exist(f"/Game/Kerala/{wanted}"):
+                mesh.set_material(index, LIBRARY.load_asset(f"/Game/Kerala/{wanted}"))
+                changed = True
+                if wanted == "Leaf":
+                    # Far away, leaves that become too small to draw are made wider instead of vanishing.
+                    nanite = mesh.get_editor_property("nanite_settings")
+                    nanite.set_editor_property("enabled", True)
+                    nanite.set_editor_property("shape_preservation", unreal.NaniteShapePreservation.PRESERVE_AREA)
+                    mesh.set_editor_property("nanite_settings", nanite)
+        if changed:
+            LIBRARY.save_loaded_asset(mesh, only_if_is_dirty=False)
+            unreal.log(f"Kerala colours: dressed {mesh.get_name()}")
+
+
 def main():
+    dress_plants()
     copies, marked, moved = {}, 0, 0
     for path in LIBRARY.list_assets("/Game/Kerala", recursive=True):
         if "/Materials/" not in path and "/Parents/" not in path:

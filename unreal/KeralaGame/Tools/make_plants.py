@@ -37,6 +37,11 @@ class Shape:
         self.parts, self.any = {}, np.random.default_rng(seed)
 
     def add(self, material, points, normals, colors, corners):
+        points, normals, corners = np.asarray(points), np.asarray(normals), np.asarray(corners)
+        # The corners of every triangle run round the way its surface faces.
+        one, two, three = (points[corners[:, k]] for k in range(3))
+        wrong = (np.cross(two - one, three - one) * normals[corners].sum(1)).sum(1) < 0
+        corners = np.where(wrong[:, None], corners[:, ::-1], corners)
         part = self.parts.setdefault(material, [[], [], [], [], 0])
         for store, rows in zip(part, (points, normals, colors)):
             store.append(np.asarray(rows, np.float32))
@@ -374,8 +379,8 @@ COLORS = {"Leaf": (0.10, 0.16, 0.04), "Bark": (0.22, 0.17, 0.12), "Nut": (0.16, 
 MAKE = {
     "coconut_a": lambda: coconut(11, 11.6, 1.6), "coconut_b": lambda: coconut(12, 14.8, 2.6), "coconut_c": lambda: coconut(13, 7.6, 0.6),
     "areca": lambda: areca(21), "banana": lambda: banana(31), "bush": lambda: bush(41),
-    "mango": lambda: tree(51, 10.3, 6.5, 0.34, 6500, 0.21, 2.3), "rubber": lambda: tree(52, 15.3, 6.0, 0.17, 5200, 0.17, 5.5),
-    "jungle": lambda: tree(53, 21.6, 9.5, 0.45, 8500, 0.30, 7.5), "banyan": lambda: tree(54, 16.0, 11.0, 0.95, 12000, 0.19, 3.0),
+    "mango": lambda: tree(51, 10.3, 6.5, 0.34, 15000, 0.26, 2.3), "rubber": lambda: tree(52, 15.3, 6.0, 0.17, 11000, 0.24, 5.5),
+    "jungle": lambda: tree(53, 21.6, 9.5, 0.45, 17000, 0.42, 7.5), "banyan": lambda: tree(54, 16.0, 11.0, 0.95, 20000, 0.28, 3.0),
     "grass_green": lambda: grass(61, 420, 0.42, 0.55, 0.12), "grass_dry": lambda: grass(62, 300, 0.55, 0.5, 0.62), "paddy_tuft": lambda: grass(63, 420, 0.75, 0.75, 0.05),
     "electric_pole": lambda: electric_pole(71), "street_light": lambda: street_light(72),
 }

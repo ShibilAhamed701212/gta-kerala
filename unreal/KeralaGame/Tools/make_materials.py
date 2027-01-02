@@ -6,6 +6,8 @@
 /Game/Kerala/Kerb       kerbstones with worn black and white paint
 /Game/Kerala/Concrete   bridges and the tunnel
 /Game/Kerala/Water      a smooth surface with small waves
+/Game/Kerala/Leaf       leaves and grass that let the light through, coloured by make_plants.py's vertex colours
+/Game/Kerala/Bark       stems and trunks
 /Game/Kerala/Paint      a dull plain colour, for simple shapes
 
 The patterns are short programs in Unreal's shader language, because as single nodes they would be hundreds of steps.
@@ -84,11 +86,15 @@ def bring_picture(name, part, done={}):
     return picture
 
 
-def program(name, code, pictures=(), extra=(), cover=False):
+def program(name, code, pictures=(), extra=(), cover=False, leaf=False):
     """A material from one program. It gives Color, and sets Normal, Rough and Open.
     pictures are (short name, surface): the program reads them as <short>C, <short>N and <short>R."""
     path, material = start(name)
-    material.set_editor_property("tangent_space_normal", False)
+    if leaf:
+        material.set_editor_property("shading_model", unreal.MaterialShadingModel.MSM_TWO_SIDED_FOLIAGE)
+        material.set_editor_property("two_sided", True)
+    else:
+        material.set_editor_property("tangent_space_normal", False)
     place = node(material, unreal.MaterialExpressionWorldPosition, -1400, -200)
     near = node(material, unreal.MaterialExpressionTruncateLWC, -1200, -200)
     link(place, near, "")
@@ -115,7 +121,10 @@ def program(name, code, pictures=(), extra=(), cover=False):
         pins.append(item)
     custom.set_editor_property("inputs", pins)
     more = []
-    for pin, kind in (("Normal", "CMOT_FLOAT3"), ("Rough", "CMOT_FLOAT1"), ("Open", "CMOT_FLOAT1")):
+    outputs = [("Glow", "CMOT_FLOAT3", PROPERTY.MP_SUBSURFACE_COLOR)] if leaf else [
+        ("Normal", "CMOT_FLOAT3", PROPERTY.MP_NORMAL), ("Open", "CMOT_FLOAT1", PROPERTY.MP_AMBIENT_OCCLUSION)]
+    outputs.append(("Rough", "CMOT_FLOAT1", PROPERTY.MP_ROUGHNESS))
+    for pin, kind, _ in outputs:
         item = unreal.CustomOutput()
         item.set_editor_property("output_name", pin)
         item.set_editor_property("output_type", getattr(unreal.CustomMaterialOutputType, kind))
@@ -123,15 +132,15 @@ def program(name, code, pictures=(), extra=(), cover=False):
     custom.set_editor_property("additional_outputs", more)
     for pin, source in inputs:
         link(source, custom, pin)
-    for pin, target in (("return", PROPERTY.MP_BASE_COLOR), ("Normal", PROPERTY.MP_NORMAL), ("Rough", PROPERTY.MP_ROUGHNESS),
-                        ("Open", PROPERTY.MP_AMBIENT_OCCLUSION)):
+    for pin, target in [("return", PROPERTY.MP_BASE_COLOR)] + [(pin, target) for pin, _, target in outputs]:
         if not LIBRARY.connect_material_property(custom, pin, target):
             raise RuntimeError(f"{name}: could not connect {pin}")
     finish(material, path)
 
 
 def finish(material, path):
-    LIBRARY.set_material_usage(material, unreal.MaterialUsage.MATUSAGE_INSTANCED_STATIC_MESHES)
+    for use in (unreal.MaterialUsage.MATUSAGE_INSTANCED_STATIC_MESHES, unreal.MaterialUsage.MATUSAGE_NANITE):
+        LIBRARY.set_material_usage(material, use)
     # Not compiled here: that prepares every possible use and takes over 20 minutes. The game compiles what it needs.
     ASSETS.save_asset(path, only_if_is_dirty=False)
     unreal.log(f"Kerala paint: {path} is in")
@@ -326,6 +335,41 @@ return Tint.rgb * lerp(0.8, 1.2, Big) * lerp(0.85, 1.15, Small);
 """
 
 
+LEAF = """
+// Tint: how old the leaf is, how far along it this is, and a number of its own. Own: a number for each plant.
+float Shift = Tint.b * 0.6 + Own * 0.4;
+float3 Young = lerp(float3(0.050, 0.095, 0.018), float3(0.105, 0.150, 0.030), Shift);
+float3 Color = lerp(Young * 0.75, Young * 1.15, Tint.g);
+Color = lerp(Color, float3(0.23, 0.155, 0.065) * lerp(0.7, 1.2, Shift), smoothstep(0.15, 0.75, Tint.r + (Shift - 0.5) * 0.25));
+Color *= lerp(0.8, 1.15, Own);
+Glow = Color * float3(1.5, 1.9, 0.7) * (1.0 - 0.6 * Tint.r);
+Rough = lerp(0.42, 0.8, Tint.r);
+return Color;
+"""
+
+BARK = """
+float2 W = float2(atan2(Up.y, Up.x) * 0.5, P.z);
+float Long = T.Cloud(float2(W.x * 6.0 + Q.x * 0.3, P.z * 1.1)), Small = T.Cloud(float2(W.x * 14.0, P.z * 9.0) + Q * 0.5);
+float3 Color = lerp(float3(0.085, 0.066, 0.05), float3(0.235, 0.20, 0.165), Long * 0.6 + Small * 0.4);
+Color *= lerp(0.62, 1.1, Tint.r);
+// Pale and green growth on the shaded side.
+Color = lerp(Color, float3(0.16, 0.18, 0.12), smoothstep(0.55, 0.75, T.Cloud(W * float2(3.0, 1.7) + Q)) * 0.5);
+float Cut = T.Cloud(float2(W.x * 14.0, P.z * 9.0 + 0.1) + Q * 0.5) - Small;
+Normal = normalize(Up + float3(0, 0, Cut * 1.2));
+Rough = 0.92;
+Open = lerp(0.6, 1.0, Small);
+return Color;
+"""
+
+
+def own_number(material):
+    return node(material, unreal.MaterialExpressionPerInstanceRandom, -1200, 300)
+
+
+def vertex_color(material):
+    return node(material, unreal.MaterialExpressionVertexColor, -1200, 200)
+
+
 def tint(material):
     return node(material, unreal.MaterialExpressionVectorParameter, -1200, 100, parameter_name="Color")
 
@@ -339,3 +383,5 @@ program("Concrete", CONCRETE, [("A", "concrete_wall_008")])
 program("Kerb", KERB, [("A", "concrete_wall_008")], WHERE)
 program("Water", WATER, extra=[("Seconds", seconds)])
 program("Paint", PLAIN, extra=[("Tint", tint)])
+program("Leaf", LEAF, extra=[("Tint", vertex_color), ("Own", own_number)], leaf=True)
+program("Bark", BARK, extra=[("Tint", vertex_color)])

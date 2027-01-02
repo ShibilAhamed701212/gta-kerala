@@ -1,5 +1,5 @@
 #!/bin/bash
-# Builds and runs the game on the Colab machine. Steps: prepare, build, import, paint, look, live.
+# Builds and runs the game on the Colab machine. Steps: prepare, build, paint, import, weather, look, live.
 #   bash game.sh build
 # Every step writes its log to $OUT, so a new machine or person can see where it stopped.
 set -uo pipefail
@@ -68,6 +68,11 @@ paint() {
 		-unattended -nosplash -stdout -FullStdOutLogOutput
 }
 
+weather() { # rain marks, dust and other wall colours, after an import
+	as_player "$EDITOR" "$GAME/KeralaGame.uproject" -run=pythonscript -script="$GAME/Tools/weather.py" \
+		-unattended -nosplash -stdout -FullStdOutLogOutput
+}
+
 look() { # a robot plays the steps in $ROBOT and takes the pictures
 	local shots="$GAME/Saved/Screenshots/Robot"
 	rm -rf -- "$shots"
@@ -103,8 +108,8 @@ live() { # somebody plays it in the notebook. IDLE is the minutes without a key 
 }
 
 case "${1:-}" in
-	prepare | build | import | colours | paint | look | live) ;;
-	*) echo "Use: game.sh prepare|build|import|colours|paint|look|live"; exit 2 ;;
+	prepare | build | import | colours | paint | weather | look | live) ;;
+	*) echo "Use: game.sh prepare|build|import|colours|paint|weather|look|live"; exit 2 ;;
 esac
 "$1" >"$OUT/$1.log" 2>&1
 code=$?

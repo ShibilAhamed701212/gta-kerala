@@ -13,9 +13,13 @@
 The patterns are short programs in Unreal's shader language, because as single nodes they would be hundreds of steps.
 Without these the game uses Unreal's own shiny grey paint.
 """
+import sys
 from pathlib import Path
 
 import unreal
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from make_programs import START  # noqa: E402
 
 PICTURES = Path(__file__).resolve().parents[1] / "Intermediate" / "Surfaces"
 LIBRARY = unreal.MaterialEditingLibrary
@@ -23,24 +27,6 @@ PROPERTY = unreal.MaterialProperty
 ASSETS = unreal.EditorAssetLibrary
 KINDS = {"color": unreal.MaterialSamplerType.SAMPLERTYPE_COLOR, "bumps": unreal.MaterialSamplerType.SAMPLERTYPE_NORMAL,
          "rough": unreal.MaterialSamplerType.SAMPLERTYPE_LINEAR_COLOR}
-
-# Every program starts with these. P is the place in the world in metres, Up the direction the surface faces.
-START = """
-struct FTools
-{
-	float Hash(float2 A) { float3 B = frac(float3(A.xyx) * 0.1031); B += dot(B, B.yzx + 33.33); return frac((B.x + B.y) * B.z); }
-	float Noise(float2 A)
-	{
-		float2 I = floor(A), F = frac(A);
-		F = F * F * (3.0 - 2.0 * F);
-		return lerp(lerp(Hash(I), Hash(I + float2(1, 0)), F.x), lerp(Hash(I + float2(0, 1)), Hash(I + float2(1, 1)), F.x), F.y);
-	}
-	float Cloud(float2 A) { return Noise(A) * 0.5 + Noise(A * 2.13 + 17.1) * 0.27 + Noise(A * 4.31 + 5.7) * 0.15 + Noise(A * 9.1 + 31.3) * 0.08; }
-	float Grey(float3 C) { return dot(C, float3(0.3, 0.59, 0.11)); }
-} T;
-float3 P = Place / 100.0;
-float2 Q = P.xy;
-"""
 
 
 def node(material, kind, x, y, **values):

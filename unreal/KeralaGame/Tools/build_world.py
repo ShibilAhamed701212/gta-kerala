@@ -16,6 +16,7 @@ import csv
 import json
 import math
 import sys
+import zlib
 from pathlib import Path
 
 import numpy as np
@@ -86,6 +87,7 @@ class World:
         with open(source / "highways.csv", encoding="utf-8") as file:
             self.rows = list(csv.DictReader(file))
         self.roads = []
+        self.ours = json.loads((Path(__file__).resolve().parent.parent / "Models" / "index.json").read_text(encoding="utf-8"))["models"]
         self.changes = json.loads(Path(__file__).with_name("world-changes.json").read_text(encoding="utf-8"))
 
     def height_at(self, x, y):
@@ -345,7 +347,7 @@ class World:
                 right, front = self.changes["move"].get(item["id"], (0, 0))
                 if right or front:
                     x, y = (round(v, 2) for v in place((x, y), item["faces"], right, front))
-                model = models[item["model"]]
+                model = self.swapped(item, models)
                 before = float(ndimage.map_coordinates(self.first_ground, [[y / CELL], [x / CELL]], order=1, mode="nearest")[0]) + up
                 z = before
                 if item["model"] not in AFLOAT:
@@ -385,6 +387,17 @@ class World:
         rows = [f'"{key}": {json.dumps(value)}' for key, value in head.items()]
         rows += [f'"{key}": [\n' + ",\n".join(json.dumps(item, separators=(",", ":")) for item in items) + "\n]" for key, items in lists.items()]
         (OUT.parent / "kerala.json").write_text("{\n" + ",\n".join(rows) + "\n}\n", encoding="utf-8")
+
+    def swapped(self, item, models):
+        """The model of a building. A share of the most repeated ones becomes another model, always the same ones."""
+        other, share = self.changes["swap"].get(item["model"], (None, 0))
+        if zlib.crc32(item["id"].encode()) % 1000 < share * 1000:
+            if other not in models:
+                size, low = (self.ours[other][key] for key in ("size", "below_ground"))
+                models[other] = {"id": other, "asset": f"/Game/Kerala/World/{other}.{other}", "min": [-size[0] / 2, -low, -size[2] / 2],
+                                 "max": [size[0] / 2, round(size[1] - low, 2), size[2] / 2]}
+            item["model"] = other
+        return models[item["model"]]
 
     def size_of(self, name):
         doc, blob = read_glb(OUT.parent.parent.parent / "Models" / "Buildings" / f"{name}.glb")

@@ -1181,6 +1181,82 @@
     163
    ],
    "below_ground": 0.03
+  },
+  "indian_old_house": {
+   "size": [
+    10.61,
+    6.18,
+    10.6
+   ],
+   "source": "https://sketchfab.com/3d-models/indian-house-old-3beb064c1ae841c5beb556b5aa267036",
+   "licence": "CC BY",
+   "maker": "bhagathartworks",
+   "tris": [
+    35565,
+    35565
+   ],
+   "kb": [
+    3991,
+    3991
+   ],
+   "below_ground": 0.12
+  },
+  "indian_yellow_house": {
+   "size": [
+    11.04,
+    7.29,
+    11.49
+   ],
+   "source": "https://sketchfab.com/3d-models/indian-house-555f84a459d84c6783603d3d78b847c9",
+   "licence": "CC BY",
+   "maker": "saksham12x",
+   "tris": [
+    29200,
+    29200
+   ],
+   "kb": [
+    1110,
+    1110
+   ],
+   "below_ground": 0.25
+  },
+  "indian_worn_block": {
+   "size": [
+    11.71,
+    10.05,
+    12.0
+   ],
+   "source": "https://sketchfab.com/3d-models/indian-house-5c7c785ea35c4edd842fcd8686a40eb6",
+   "licence": "CC BY",
+   "maker": "anshswami",
+   "tris": [
+    49995,
+    49995
+   ],
+   "kb": [
+    1804,
+    1804
+   ],
+   "below_ground": 0.25
+  },
+  "indian_teal_house": {
+   "size": [
+    7.97,
+    10.37,
+    6.22
+   ],
+   "source": "https://sketchfab.com/3d-models/indian-house-7ddf7d6d748445849bcde5a5300c571d",
+   "licence": "CC BY",
+   "maker": "anshswami",
+   "tris": [
+    50000,
+    50000
+   ],
+   "kb": [
+    1790,
+    1790
+   ],
+   "below_ground": 0.25
   }
  }
 }

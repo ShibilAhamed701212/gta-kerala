@@ -21,7 +21,7 @@ import zlib
 from pathlib import Path
 
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageDraw
 from scipy import ndimage, spatial
 
 from check_layout import corners, overlap, place
@@ -371,6 +371,7 @@ class World:
                 buildings.append({"id": f'{fort["id"]}-{k}', "model": name,
                                   "at": [*(round(v, 2) for v in place((x, y), fort["faces"], right, front)), round(z + up, 2)],
                                   "faces": (fort["faces"] + turned) % 360})
+        self.rework(models, buildings)
         for model in models.values():
             if model["asset"].startswith("/Game/Kerala/Buildings/"):
                 model["min"], model["max"] = self.size_of(model["asset"].split(".")[-1])
@@ -470,12 +471,165 @@ class World:
         """The model of a building. A share of the most repeated ones becomes another model, always the same ones."""
         other, share = self.changes["swap"].get(item["model"], (None, 0))
         if zlib.crc32(item["id"].encode()) % 1000 < share * 1000:
-            if other not in models:
-                size, low = (self.ours[other][key] for key in ("size", "below_ground"))
-                models[other] = {"id": other, "asset": f"/Game/Kerala/World/{other}.{other}", "min": [-size[0] / 2, -low, -size[2] / 2],
-                                 "max": [size[0] / 2, round(size[1] - low, 2), size[2] / 2]}
+            self.our_model(other, models)
             item["model"] = other
         return models[item["model"]]
+
+    def our_model(self, name, models):
+        if name not in models:
+            size, low = (self.ours[name][key] for key in ("size", "below_ground"))
+            models[name] = {"id": name, "asset": f"/Game/Kerala/World/{name}.{name}", "min": [-size[0] / 2, -low, -size[2] / 2],
+                            "max": [size[0] / 2, round(size[1] - low, 2), size[2] / 2]}
+            if "box" in self.ours[name]:
+                x0, z0, x1, z1 = self.ours[name]["box"]
+                models[name].update(min=[x0, -low, z0], max=[x1, models[name]["max"][1], z1])
+        return models[name]
+
+    def rework(self, models, buildings):
+        """Put our own houses in place of the weak models. Around Main Road the plots get uneven as well: some houses stand
+        farther back or a little askew, others fill the land behind them, trees grow in the yards, and a few grounds stay open."""
+        town = self.changes["town"]
+        middle, reach, weak = np.array(town["at"], float), town["reach"], set(self.changes["replace"])
+        homes = ["town_house_" + k for k in "abcdefghi"] + ["town_old_a", "town_old_a", "town_old_b", "town_flats_a"]
+        shops = ["town_shops_" + k for k in "abcde"]
+        for name in homes + shops:
+            self.our_model(name, models)
+        lines = spatial.cKDTree(np.vstack([road["line"][:, :2] for road in self.roads]))
+        width = np.concatenate([np.full(len(road["line"]), road["width"]) for road in self.roads])
+        squares, shapes = {}, {}
+
+        def keys(shape):
+            xs, ys = [int(x // 25) for x, _ in shape], [int(y // 25) for _, y in shape]
+            return [(x, y) for x in range(min(xs), max(xs) + 1) for y in range(min(ys), max(ys) + 1)]
+
+        def put(item):
+            # The shops of Main Road get their sizes later.
+            model = models[item["model"]]
+            if "min" not in model:
+                model = {**model, **dict(zip(("min", "max"), self.size_of(item["model"])))}
+            shapes[item["id"]] = corners(item, model)
+            for key in keys(shapes[item["id"]]):
+                squares.setdefault(key, set()).add(item["id"])
+
+        def take(item):
+            for key in keys(shapes.pop(item["id"])):
+                squares[key].discard(item["id"])
+
+        def fits(at, faces, model, room, clear):
+            grown = {"min": [model["min"][0] - room, 0, model["min"][2] - room], "max": [model["max"][0] + room, 0, model["max"][2] + room]}
+            shape = corners({"at": at, "faces": faces}, grown)
+            for x, y in shape + [((a[0] + b[0]) / 2, (a[1] + b[1]) / 2) for a, b in zip(shape, shape[1:] + shape[:1])]:
+                far, near = lines.query((x, y), k=6)
+                if (far < width[near] / 2 + clear).any():
+                    return False
+            return not any(overlap(shape, shapes[other]) for other in {o for key in keys(shape) for o in squares.get(key, ())})
+
+        def high(at, faces, model):
+            points = corners({"at": at, "faces": faces}, model)
+            heights = self.height_at([p[0] for p in points], [p[1] for p in points])
+            return float(min(heights)) - 0.05, float(max(heights) - min(heights))
+
+        def ahead(at, faces, front, right=0.0):
+            f = math.radians(faces)
+            return [at[0] + math.sin(f) * front - math.cos(f) * right, at[1] - math.cos(f) * front - math.sin(f) * right]
+
+        for item in buildings:
+            put(item)
+        changed, count, order = 0, 0, sorted(range(len(buildings)), key=lambda k: zlib.crc32(buildings[k]["id"].encode()))
+        rows = []
+        for k in order:
+            item = buildings[k]
+            name, old = item["model"], models[item["model"]]
+            if not name.startswith(("house_", "indian_", "flats_", "shop_", "shops_")) or name == "houseboat":
+                continue
+            dice, near = random.Random("plot " + item["id"]), math.dist(item["at"][:2], middle) < reach
+            is_shop = name.startswith("shop")
+            if near and not is_shop:
+                rows.append(item)
+            new = name in weak or (near and dice.random() < town["share"])
+            if not new and (not near or is_shop):
+                continue
+            choices = [name] if not new else dice.sample(shops if is_shop else homes, 5 if is_shop else 10)
+            front = ahead(item["at"], item["faces"], old["max"][2])
+            take(item)
+            for turn in range(3 * len(choices)):
+                model = models[choices[turn % len(choices)]]
+                back = dice.uniform(0, 4.5) if near and not is_shop and turn < 2 * len(choices) else 0.0
+                faces = (item["faces"] + (dice.uniform(-5, 5) if near and not is_shop else 0)) % 360
+                at = ahead(front, item["faces"], -model["max"][2] - back, dice.uniform(-0.8, 0.8) if near and not is_shop else 0)
+                if fits(at, faces, model, 0.1, 0.4):
+                    z, slope = high(at, faces, model)
+                    # A house with a foundation can stand on a slope of its depth.
+                    if slope < 0.9 or model is old:
+                        item.update(model=model["id"], at=[round(at[0], 2), round(at[1], 2), round(z + (min(slope, 0.5) if model is not old else 0), 2)],
+                                    faces=round(faces, 1))
+                        changed += model is not old
+                        break
+            put(item)
+        # The widest empty places stay open, as grounds where children play.
+        x0, y0 = (int((v - reach) / CELL) for v in middle)
+        n = int(2 * reach / CELL)
+        empty = Image.new("L", (n, n), 1)
+        draw = ImageDraw.Draw(empty)
+        for shape in shapes.values():
+            draw.polygon([(x / CELL - x0, y / CELL - y0) for x, y in shape], fill=0)
+        for road in self.roads:
+            draw.line([(x / CELL - x0, y / CELL - y0) for x, y in road["line"][:, :2]], fill=0, width=max(2, int(road["width"] / CELL)))
+        room = ndimage.distance_transform_edt(np.pad(np.array(empty), 1)[1:-1, 1:-1]) * CELL
+        room *= np.hypot(*(np.indices(room.shape) - n / 2)) * CELL < reach - 40
+        self.grounds = []
+        for _ in range(4):
+            j, i = np.unravel_index(room.argmax(), room.shape)
+            size = min(float(room[j, i]) - 4, 30.0)
+            if size < 14:
+                break
+            self.grounds.append(((i + x0) * CELL, (j + y0) * CELL, size))
+            room[np.hypot(np.arange(n)[:, None] - j, np.arange(n)[None] - i) * CELL < 130] = 0
+        # Houses behind the houses.
+        while rows:
+            front = rows.pop(0)
+            dice = random.Random("behind " + front["id"])
+            if dice.random() > 0.72 or math.dist(front["at"][:2], middle) > reach:
+                continue
+            for name in dice.sample(homes[:-1], 6):
+                model, turned = models[name], dice.choice((0, 0, 0, 90, -90, 180))
+                faces = (front["faces"] + turned + dice.uniform(-7, 7)) % 360
+                deep = model["max"][2] if turned in (0, 180) else model["max"][0]
+                at = ahead(front["at"], front["faces"], models[front["model"]]["min"][2] - dice.uniform(2.5, 8) - deep, dice.uniform(-5, 5))
+                if any(math.dist(at, (x, y)) < size + 8 for x, y, size in self.grounds) or not fits(at, faces, model, 1.3, 3.0):
+                    continue
+                z, slope = high(at, faces, model)
+                if slope > 0.9 or self.kind[int(at[1] / CELL), int(at[0] / CELL)] % BARE != KINDS.index("town"):
+                    continue
+                count += 1
+                item = {"id": f"behind-{count}", "model": name, "at": [round(at[0], 2), round(at[1], 2), round(z + min(slope, 0.5), 2)], "faces": round(faces, 1)}
+                buildings.append(item)
+                put(item)
+                rows.append(item)
+                break
+        # Yards with trees behind the streets, and no plants inside the houses or on the open grounds.
+        j, i = np.indices((n, n)) + np.array([y0, x0])[:, None, None]
+        x, y = i * CELL, j * CELL
+        part = self.kind[y0:y0 + n, x0:x0 + n]
+        wide = spatial.cKDTree(np.vstack([road["line"][:, :2] for road in self.roads if road["width"] >= 10]))
+        yard = (np.hypot(x - middle[0], y - middle[1]) < reach) & (part % BARE == KINDS.index("town")) & (part < HOLE)
+        yard &= (wide.query(np.stack([x, y], -1).reshape(-1, 2))[0].reshape(n, n) > 15)
+        taken = Image.new("L", (n, n), 0)
+        draw = ImageDraw.Draw(taken)
+        for item in buildings:
+            if item["id"] in shapes and not item["model"].startswith(("wall_", "electric", "street_l")) and math.dist(item["at"][:2], middle) < reach + 20:
+                draw.polygon([(u / CELL - x0, v / CELL - y0) for u, v in shapes[item["id"]]], fill=1, outline=1)
+        taken = np.array(taken, bool)
+        for u, v, size in self.grounds:
+            circle = np.hypot(x - u, y - v) < size
+            yard &= ~circle
+            taken |= circle
+        part[yard] += np.uint8(KINDS.index("homestead") - KINDS.index("town"))
+        part[taken & (part < len(KINDS))] += BARE
+        left = sum(item["model"] in weak for item in buildings)
+        print(f"{changed} houses replaced, {left} weak ones had no room for another, {count} houses behind others, open grounds {[tuple(round(v) for v in g) for g in self.grounds]}")
+        for name in [name for name in models if name not in {item["model"] for item in buildings} and name != "electric_pole"]:
+            del models[name]
 
     def size_of(self, name):
         doc, blob = read_glb(OUT.parent.parent.parent / "Models" / "Buildings" / f"{name}.glb")

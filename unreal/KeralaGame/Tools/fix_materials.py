@@ -39,8 +39,9 @@ def ours(material, copies):
 
 
 def dress_plants():
-    """The plants and poles from make_plants.py get the surfaces from make_materials.py."""
-    ours_now = {"KGLeaf": "Leaf", "KGBark": "Bark", "KGConcrete": "Concrete"}
+    """The plants, poles and houses from make_plants.py and make_houses.py get the surfaces from make_materials.py."""
+    ours_now = {"KGLeaf": "Leaf", "KGBark": "Bark", "KGConcrete": "Concrete", "KGWall": "Wall", "KGTile": "Tile",
+                "KGJoinery": "Joinery", "KGGlass": "Glass"}
     for path in LIBRARY.list_assets("/Game/Kerala/World", recursive=False):
         mesh = LIBRARY.load_asset(path)
         if not isinstance(mesh, unreal.StaticMesh):

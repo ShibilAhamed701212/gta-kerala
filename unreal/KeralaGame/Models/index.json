@@ -1257,6 +1257,414 @@
     1790
    ],
    "below_ground": 0.25
+  },
+  "town_house_a": {
+   "size": [
+    10.56,
+    11.78,
+    11.3
+   ],
+   "source": "made by Tools/make_houses.py",
+   "licence": "made for this game",
+   "tris": [
+    8536,
+    8536
+   ],
+   "kb": [
+    547,
+    547
+   ],
+   "below_ground": 0.6,
+   "box": [
+    -5.28,
+    -5.23,
+    5.28,
+    5.65
+   ]
+  },
+  "town_house_b": {
+   "size": [
+    9.36,
+    11.78,
+    10.8
+   ],
+   "source": "made by Tools/make_houses.py",
+   "licence": "made for this game",
+   "tris": [
+    6856,
+    6856
+   ],
+   "kb": [
+    511,
+    511
+   ],
+   "below_ground": 0.6,
+   "box": [
+    -4.68,
+    -4.98,
+    4.68,
+    5.4
+   ]
+  },
+  "town_house_c": {
+   "size": [
+    11.96,
+    8.63,
+    11.8
+   ],
+   "source": "made by Tools/make_houses.py",
+   "licence": "made for this game",
+   "tris": [
+    4844,
+    4844
+   ],
+   "kb": [
+    313,
+    313
+   ],
+   "below_ground": 0.6,
+   "box": [
+    -5.98,
+    -5.48,
+    5.98,
+    5.9
+   ]
+  },
+  "town_house_d": {
+   "size": [
+    12.08,
+    9.7,
+    11.8
+   ],
+   "source": "made by Tools/make_houses.py",
+   "licence": "made for this game",
+   "tris": [
+    35316,
+    35316
+   ],
+   "kb": [
+    2095,
+    2095
+   ],
+   "below_ground": 0.6,
+   "box": [
+    -6.04,
+    -5.79,
+    6.04,
+    5.9
+   ]
+  },
+  "town_house_e": {
+   "size": [
+    9.96,
+    14.93,
+    11.3
+   ],
+   "source": "made by Tools/make_houses.py",
+   "licence": "made for this game",
+   "tris": [
+    7832,
+    7832
+   ],
+   "kb": [
+    591,
+    591
+   ],
+   "below_ground": 0.6,
+   "box": [
+    -4.98,
+    -5.23,
+    4.98,
+    5.65
+   ]
+  },
+  "town_house_f": {
+   "size": [
+    11.44,
+    6.68,
+    12.3
+   ],
+   "source": "made by Tools/make_houses.py",
+   "licence": "made for this game",
+   "tris": [
+    28350,
+    28350
+   ],
+   "kb": [
+    1675,
+    1675
+   ],
+   "below_ground": 0.6,
+   "box": [
+    -5.72,
+    -6.03,
+    5.72,
+    6.15
+   ]
+  },
+  "town_house_g": {
+   "size": [
+    8.96,
+    9.22,
+    9.96
+   ],
+   "source": "made by Tools/make_houses.py",
+   "licence": "made for this game",
+   "tris": [
+    3792,
+    3792
+   ],
+   "kb": [
+    287,
+    287
+   ],
+   "below_ground": 0.6,
+   "box": [
+    -4.48,
+    -4.98,
+    4.48,
+    4.98
+   ]
+  },
+  "town_house_h": {
+   "size": [
+    9.56,
+    11.78,
+    10.56
+   ],
+   "source": "made by Tools/make_houses.py",
+   "licence": "made for this game",
+   "tris": [
+    7344,
+    7344
+   ],
+   "kb": [
+    515,
+    515
+   ],
+   "below_ground": 0.6,
+   "box": [
+    -4.78,
+    -5.28,
+    4.78,
+    5.28
+   ]
+  },
+  "town_shops_a": {
+   "size": [
+    10.56,
+    11.58,
+    11.7
+   ],
+   "source": "made by Tools/make_houses.py",
+   "licence": "made for this game",
+   "tris": [
+    8614,
+    8614
+   ],
+   "kb": [
+    602,
+    602
+   ],
+   "below_ground": 0.6,
+   "box": [
+    -5.28,
+    -4.98,
+    5.28,
+    5.85
+   ]
+  },
+  "town_shops_b": {
+   "size": [
+    13.36,
+    8.43,
+    11.7
+   ],
+   "source": "made by Tools/make_houses.py",
+   "licence": "made for this game",
+   "tris": [
+    6376,
+    6376
+   ],
+   "kb": [
+    426,
+    426
+   ],
+   "below_ground": 0.6,
+   "box": [
+    -6.68,
+    -4.98,
+    6.68,
+    5.85
+   ]
+  },
+  "town_shops_c": {
+   "size": [
+    7.96,
+    14.73,
+    12.2
+   ],
+   "source": "made by Tools/make_houses.py",
+   "licence": "made for this game",
+   "tris": [
+    9688,
+    9688
+   ],
+   "kb": [
+    718,
+    718
+   ],
+   "below_ground": 0.6,
+   "box": [
+    -3.98,
+    -5.23,
+    3.98,
+    6.1
+   ]
+  },
+  "town_old_a": {
+   "size": [
+    12.68,
+    6.94,
+    11.3
+   ],
+   "source": "made by Tools/make_houses.py",
+   "licence": "made for this game",
+   "tris": [
+    27178,
+    27178
+   ],
+   "kb": [
+    1619,
+    1619
+   ],
+   "below_ground": 0.6,
+   "box": [
+    -6.34,
+    -5.59,
+    6.34,
+    5.65
+   ]
+  },
+  "town_old_b": {
+   "size": [
+    14.18,
+    9.08,
+    12.8
+   ],
+   "source": "made by Tools/make_houses.py",
+   "licence": "made for this game",
+   "tris": [
+    38002,
+    38002
+   ],
+   "kb": [
+    2313,
+    2313
+   ],
+   "below_ground": 0.6,
+   "box": [
+    -7.09,
+    -6.34,
+    7.09,
+    6.4
+   ]
+  },
+  "town_flats_a": {
+   "size": [
+    13.96,
+    19.97,
+    12.96
+   ],
+   "source": "made by Tools/make_houses.py",
+   "licence": "made for this game",
+   "tris": [
+    24964,
+    24964
+   ],
+   "kb": [
+    1842,
+    1842
+   ],
+   "below_ground": 0.6,
+   "box": [
+    -6.98,
+    -6.48,
+    6.98,
+    5.96
+   ]
+  },
+  "town_shops_d": {
+   "size": [
+    6.56,
+    11.58,
+    10.7
+   ],
+   "source": "made by Tools/make_houses.py",
+   "licence": "made for this game",
+   "tris": [
+    7016,
+    7016
+   ],
+   "kb": [
+    468,
+    468
+   ],
+   "below_ground": 0.6,
+   "box": [
+    -3.28,
+    -4.48,
+    3.28,
+    5.35
+   ]
+  },
+  "town_house_i": {
+   "size": [
+    7.96,
+    11.78,
+    9.8
+   ],
+   "source": "made by Tools/make_houses.py",
+   "licence": "made for this game",
+   "tris": [
+    6548,
+    6548
+   ],
+   "kb": [
+    442,
+    442
+   ],
+   "below_ground": 0.6,
+   "box": [
+    -3.98,
+    -4.48,
+    3.98,
+    4.9
+   ]
+  },
+  "town_shops_e": {
+   "size": [
+    7.16,
+    8.43,
+    7.5
+   ],
+   "source": "made by Tools/make_houses.py",
+   "licence": "made for this game",
+   "tris": [
+    4192,
+    4192
+   ],
+   "kb": [
+    288,
+    288
+   ],
+   "below_ground": 0.6,
+   "box": [
+    -3.58,
+    -2.88,
+    3.58,
+    3.75
+   ]
   }
  }
 }

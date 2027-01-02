@@ -352,6 +352,101 @@ return Color;
 """
 
 
+# The parts that make_houses.py puts together. Red in the corners says which paint a wall gets, see there.
+WALL = FLAT + """
+float High = Inside.z / 100.0;
+float Stands = saturate(1.0 - Lean.z * 1.4);
+float Grey = T.Grey(Color) / 0.30;
+float3 Paints[14] = {float3(0.62, 0.55, 0.40), float3(0.60, 0.42, 0.17), float3(0.30, 0.47, 0.43), float3(0.56, 0.32, 0.22), float3(0.40, 0.48, 0.28),
+	float3(0.34, 0.44, 0.54), float3(0.66, 0.62, 0.52), float3(0.58, 0.49, 0.27), float3(0.55, 0.40, 0.38), float3(0.63, 0.60, 0.55), float3(0.48, 0.46, 0.42),
+	float3(0.64, 0.56, 0.44), float3(0.24, 0.40, 0.44), float3(0.60, 0.51, 0.45)};
+float3 Seconds[6] = {float3(0.58, 0.55, 0.48), float3(0.30, 0.10, 0.06), float3(0.28, 0.27, 0.25), float3(0.34, 0.20, 0.10), float3(0.62, 0.60, 0.54), float3(0.13, 0.20, 0.22)};
+float3 First = Paints[min(int(Own * 14.0), 13)], Second = Seconds[min(int(frac(Own * 9.7) * 6.0), 5)];
+float Role = Tint.r;
+float3 Paint = Role < 0.25 ? First : (Role < 0.62 ? Second : float3(0.63, 0.61, 0.55));
+Color = Paint * lerp(0.72, 1.12, saturate(Grey * 0.75)) * lerp(0.86, 1.06, Big) * lerp(0.94, 1.04, Small);
+
+// Old paint has come off in places, and the plaster shows.
+float Age = frac(Own * 5.31);
+float Off = smoothstep(0.66, 0.72, Small * 0.55 + Big * 0.45 + 0.10 * Age);
+Color = lerp(Color, float3(0.34, 0.32, 0.28) * lerp(0.7, 1.1, Grey), Off * 0.8 * Stands);
+
+if (Role > 0.62 && Role < 0.88)
+{
+	// Bare laterite: blocks of red stone with cement between them.
+	float2 Cell = float2(W.x / 0.40, W.y / 0.20);
+	Cell.x += 0.5 * fmod(abs(floor(Cell.y)), 2.0);
+	float2 In = abs(frac(Cell) - 0.5);
+	float Joint = smoothstep(0.455, 0.485, max(In.x + 0.018, In.y - 0.01 + (Small - 0.5) * 0.03));
+	float3 Block = lerp(float3(0.30, 0.115, 0.055), float3(0.40, 0.20, 0.095), T.Hash(floor(Cell))) * lerp(0.6, 1.15, T.Cloud(W * 7.0));
+	Color = lerp(Block, float3(0.30, 0.28, 0.25), Joint * Stands);
+	B *= 2.0;
+}
+
+// Mould runs down from every ledge, more on the old houses. Red soil splashes up at the foot.
+float Mould = smoothstep(0.60 - 0.13 * Age, 0.85 - 0.10 * Age, Streak * 0.62 + Big * 0.38) * Stands;
+Color *= 1.0 - 0.62 * Mould * (0.55 + 0.45 * Small);
+float Flat = smoothstep(0.7, 0.95, Up.z);
+Color = lerp(Color, float3(0.055, 0.055, 0.042), Flat * (0.35 + 0.5 * smoothstep(0.4, 0.7, Small)));
+float Reach = 0.35 + 0.8 * T.Cloud(float2(W.x * 0.8, 4.0));
+float Mud = smoothstep(Reach, 0.0, High) * Stands * (0.4 + 0.6 * Small);
+Color = lerp(Color, float3(0.235, 0.125, 0.072), Mud * 0.75);
+
+Normal = normalize(Up + (AlongU * B.x + AlongV * B.y) * 0.55);
+Rough = clamp(lerp(0.78, R.g, 0.5) + 0.12 * (Mould + Mud), 0.6, 1.0);
+Open = R.r;
+return Color;
+"""
+
+TILE = """
+float Big = T.Cloud(Q * 0.35), Small = T.Cloud(Q * 3.1 + P.z);
+// Every tile has its own burn, and some are new. Tint: age, nothing, a number for each tile.
+float3 Color = lerp(float3(0.21, 0.066, 0.030), float3(0.37, 0.135, 0.062), Tint.b);
+Color = lerp(Color, float3(0.115, 0.062, 0.042), Tint.r * 0.75);
+Color *= lerp(0.75, 1.15, Small);
+float Moss = smoothstep(0.50, 0.72, Big * 0.6 + Small * 0.4 + 0.18 * (frac(Own * 3.7) - 0.5));
+Color = lerp(Color, lerp(float3(0.045, 0.045, 0.035), float3(0.085, 0.095, 0.035), Small), Moss * 0.75);
+Normal = normalize(Up + (float3(T.Noise(Q * 23.0), T.Noise(Q * 23.0 + 9.0), T.Noise(Q * 23.0 + 21.0)) - 0.5) * 0.28);
+Rough = lerp(0.72, 0.95, Moss);
+Open = 1.0;
+return Color;
+"""
+
+JOINERY = """
+float Small = T.Cloud(float2(Q.x + Q.y, P.z) * 2.7), Fine = T.Noise(float2((Q.x + Q.y) * 31.0, P.z * 5.0));
+float3 Color = Tint.rgb * lerp(0.72, 1.12, Small) * lerp(0.86, 1.08, Fine);
+float Dust = smoothstep(0.55, 0.8, Small) * 0.3 + smoothstep(0.6, 1.0, Up.z) * 0.45;
+Color = lerp(Color, float3(0.22, 0.16, 0.11), Dust);
+Normal = Up;
+Rough = lerp(0.42, 0.9, saturate(Dust * 1.5 + Small * 0.35));
+Open = 1.0;
+return Color;
+"""
+
+GLASS = """
+// Dark rooms behind dusty panes, some with a curtain.
+float Small = T.Cloud(float2(Q.x + Q.y, P.z) * 1.6);
+float Fold = 0.75 + 0.25 * sin((Q.x + Q.y) * 42.0 + 3.0 * Small);
+float3 Cloth = lerp(float3(0.34, 0.27, 0.18), float3(0.16, 0.22, 0.24), frac(Tint.r * 7.0 + Own * 5.0));
+float3 Color = lerp(float3(0.012, 0.016, 0.018), Cloth * Fold * 0.5, step(0.55, frac(Tint.r * 3.3 + Own)));
+Color = lerp(Color, float3(0.20, 0.17, 0.13), smoothstep(0.5, 0.8, Small) * 0.25);
+Normal = normalize(Up + (float3(T.Noise(Q * 1.3 + P.z), T.Noise(Q * 1.3 + P.z + 7.0), 0.5) - 0.5) * 0.02);
+Rough = lerp(0.07, 0.35, smoothstep(0.45, 0.8, Small));
+Open = 1.0;
+return Color;
+"""
+
+
+def inside(material):
+    """The place on the model, measured from its foot."""
+    place = node(material, unreal.MaterialExpressionWorldPosition, -1600, 400)
+    turned = node(material, unreal.MaterialExpressionTransformPosition, -1400, 400,
+                  transform_source_type=unreal.MaterialPositionTransformSource.TRANSFORMPOSSOURCE_WORLD,
+                  transform_type=unreal.MaterialPositionTransformSource.TRANSFORMPOSSOURCE_INSTANCE)
+    link(place, turned, "")
+    return turned
+
+
 def own_number(material):
     return node(material, unreal.MaterialExpressionPerInstanceRandom, -1200, 300)
 
@@ -375,3 +470,8 @@ program("Water", WATER, extra=[("Seconds", seconds)])
 program("Paint", PLAIN, extra=[("Tint", tint)])
 program("Leaf", LEAF, extra=[("Tint", vertex_color), ("Own", own_number)], leaf=True)
 program("Bark", BARK, extra=[("Tint", vertex_color)])
+HOUSE = [("Tint", vertex_color), ("Own", own_number)]
+program("Wall", WALL, [("A", "concrete_wall_008")], HOUSE + [("Inside", inside)])
+program("Tile", TILE, extra=HOUSE)
+program("Joinery", JOINERY, extra=HOUSE)
+program("Glass", GLASS, extra=HOUSE)

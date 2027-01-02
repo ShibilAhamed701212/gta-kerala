@@ -4,9 +4,6 @@
 1 go 6434.9 5008.5 14.0
 0.2 look -104.9 12
 8 picture clock-tower
-1 go 6625.8 5139.1 13.9
-0.2 look -43.5 10
-8 picture bismi
 1 go 6549.0 5098.0 13.9
 0.2 look -68.0 8
 8 picture kannan
@@ -31,4 +28,25 @@
 1 go 5340.1 4630.7 23.8
 0.2 look -145.8 4
 8 picture highway
+1 go 6450.9 5121.3 14.5
+0.2 look 8.8 7
+8 picture new-house_d
+1 go 6373.0 4905.2 14.5
+0.2 look -29.1 7
+8 picture new-house_a
+1 go 6396.8 5106.1 14.5
+0.2 look 56.3 7
+8 picture new-old_b
+1 go 6081.7 4977.0 14.5
+0.2 look -142.9 7
+8 picture new-shops_a
+1 go 6416.8 5049.7 14.5
+0.2 look 51.7 12
+8 picture new-flats_a
+1 go 6392.8 5116.9 14.5
+0.2 look -125.9 7
+8 picture new-house_g
+1 go 6506.0 4982.0 14.6
+0.2 look 100.0 5
+8 picture open-ground
 0 quit

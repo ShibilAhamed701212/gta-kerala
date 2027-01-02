@@ -1,8 +1,10 @@
 {
-"about": "Changes that Tools/build_world.py makes to the world design. remove takes things off the map. move shifts things by metres right and forward, for someone who looks at their front. forts puts pieces together on flat ground: pieces are [model, right, front, up, turned], in metres and degrees from the middle of the gate, for someone who looks at the gate. ground is the flat part, as [left, back, right, front]. dips are lower parts of it, with the depth last. slope is how wide the bank around it is. swap puts another model in place of a share of the many copies of one: [new model, share].",
+"about": "Changes that Tools/build_world.py makes to the world design. remove takes things off the map. move shifts things by metres right and forward, for someone who looks at their front. forts puts pieces together on flat ground: pieces are [model, right, front, up, turned], in metres and degrees from the middle of the gate, for someone who looks at the gate. ground is the flat part, as [left, back, right, front]. dips are lower parts of it, with the depth last. slope is how wide the bank around it is. swap puts another model in place of a share of the many copies of one: [new model, share]. replace names the models that always make way for one of ours. town is the part of the map where the plots are reworked too: its middle, how far it reaches, and the share of its other houses that make way.",
 "remove": ["fort-1"],
 "move": {"mg_citytower-1": [2.9, 0], "mg_setharam-1": [2.9, 0], "mg_amstore-3": [0, 1.0], "mg_stocks-1": [0, 0.6], "mg_stocks-2": [0, 1.2], "mg_stocks-3": [0, 1.4]},
-"swap": {"house_town": ["indian_worn_block", 0.4], "house_flat": ["indian_teal_house", 0.3], "house_modern_c": ["indian_teal_house", 0.3], "house_tiled": ["indian_old_house", 0.35], "house_building": ["indian_yellow_house", 0.4], "house_modern_a": ["indian_yellow_house", 0.35]},
+"swap": {"house_tiled": ["indian_old_house", 0.35], "house_modern_a": ["indian_yellow_house", 0.35]},
+"replace": ["house_flat", "house_building", "house_tharavad", "shop_small"],
+"town": {"at": [6434, 5008], "reach": 430, "share": 0.5},
 "forts": [
 {"id": "bekal-fort", "at": [1490.0, 5062.0, 20.85], "faces": 90, "ground": [-52, -101, 52, 15], "slope": 16,
 "dips": [[-29, 1, -4, 11, 2.3], [4, 1, 29, 11, 2.3]],

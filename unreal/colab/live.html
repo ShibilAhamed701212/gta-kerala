@@ -24,11 +24,11 @@ button { padding: 6px 12px; border: 0; border-radius: 6px; background: #f4f1e6; 
 		<p><kbd>Esc</kbd> gives the mouse back</p>
 	</div>
 </div></div>
-<div id="bar"><span id="speed"></span><button id="full">Full screen</button><button id="finish">Finished, switch off</button></div>
+<div id="bar"><span id="speed"></span><button id="quality" title="Changes how sharp the picture is">Picture</button><button id="full">Full screen</button><button id="finish">Finished, switch off</button></div>
 <script>
 const $ = id => document.getElementById(id);
 const view = $("view"), pen = view.getContext("2d", { alpha: false, desynchronized: true });
-let ws, decoder, count = 0, seen = false, trip = 0, playing = false, over = false, sure = 0, stamp = 0;
+let ws, decoder, count = 0, seen = false, trip = 0, playing = false, over = false, sure = 0, stamp = 0, slow = 0, asked = 0;
 const held = new Set();
 
 function say(text) { $("title").textContent = text; $("cover").hidden = false; }
@@ -40,7 +40,11 @@ function connect() {
 	ws = new WebSocket(here);
 	ws.binaryType = "arraybuffer";
 	ws.onmessage = ({ data }) => {
-		if (typeof data === "string") { trip = performance.now() - Number(data.slice(5)); return; }
+		if (typeof data === "string") {
+			if (data.startsWith("level ")) { $("quality").textContent = "Picture: " + data.split(" ")[2].replace("x", " x "); slow = -5; }
+			else { trip = performance.now() - Number(data.slice(5)); asked = 0; }
+			return;
+		}
 		const kind = new Uint8Array(data, 0, 1)[0], body = new Uint8Array(data, 1);
 		if (kind === 0) start(body);
 		else if (decoder && decoder.state === "configured" && (kind === 1 || !decoder.waiting)) {
@@ -49,6 +53,7 @@ function connect() {
 		}
 	};
 	ws.onclose = () => {
+		asked = 0;
 		stop();
 		seen = false;
 		if (over) return;
@@ -124,10 +129,15 @@ setInterval(() => {
 
 setInterval(() => {
 	$("speed").textContent = `${count} pictures a second, ${Math.round(trip)} ms`;
+	// A late answer means that pictures are piling up on the way, so ask for a lighter one
+	const late = ws && ws.readyState === 1 && seen && !document.hidden && Math.max(trip, asked ? performance.now() - asked : 0) > 900;
+	slow = late ? slow + 1 : Math.min(slow, 0) + (slow < 0);
+	if (slow >= 4) { slow = -5; send("slower"); }
 	count = 0;
-	send("ping " + performance.now());
+	if (!asked) { asked = performance.now(); send("ping " + asked); }
 }, 1000);
 
+$("quality").onclick = event => { event.target.blur(); send("quality"); };
 $("full").onclick = () => document.documentElement.requestFullscreen().catch(problem => console.log("full screen", problem.message));
 $("finish").onclick = () => {
 	if (Date.now() - sure > 5000) { sure = Date.now(); $("finish").textContent = "Press again to switch off"; setTimeout(() => $("finish").textContent = "Finished, switch off", 5000); return; }

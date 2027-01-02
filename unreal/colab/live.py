@@ -30,28 +30,50 @@ class Live:
         self.game = None
         self.last_key = time.monotonic()
         self.skipped = self.sent = self.size = 0
+        # From sharp to light, for slower and slower lines: width and height, pictures a second, rate
+        self.levels = [(options.size, options.pictures, options.rate)] + [
+            level for level in (("1280x720", 30, "5M"), ("960x540", 30, "2500k"), ("640x360", 24, "1M"))
+            if int(level[0].split("x")[0]) < int(options.size.split("x")[0])]
+        self.level = 0
+        self.maker = None
+        self.changed = 0.0
 
     # Video: game -> ffmpeg -> page
 
     async def video(self):
         o = self.options
         while True:
-            maker = await asyncio.create_subprocess_exec(
+            size, pictures, rate = self.levels[self.level]
+            smaller = ["-vf", f"fps={pictures},scale={size.replace('x', ':')}"] if self.level else []
+            maker = self.maker = await asyncio.create_subprocess_exec(
                 "ffmpeg", "-hide_banner", "-loglevel", "warning", "-fflags", "nobuffer", "-f", "rawvideo", "-pix_fmt", "nv12",
                 "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-color_range", "tv",
                 "-s", o.size, "-framerate", str(o.pictures), "-i", f"tcp://127.0.0.1:{o.game_port}?listen=1",
+                *smaller,
                 "-c:v", "h264_nvenc", "-preset", "p2", "-tune", "ull", "-zerolatency", "1", "-delay", "0", "-bf", "0",
-                "-rc", "cbr", "-b:v", o.rate, "-bufsize", o.rate, "-g", str(o.pictures * 3 // 2), "-flush_packets", "1", "-f", "flv", "-",
+                "-rc", "cbr", "-b:v", rate, "-bufsize", rate, "-g", str(pictures * 3 // 2), "-flush_packets", "1", "-f", "flv", "-",
                 stdout=asyncio.subprocess.PIPE)
             try:
                 await self.read_video(maker.stdout)
             except asyncio.IncompleteReadError:
-                print("The game stopped sending pictures", flush=True)
+                print("The video ended, starting it again", flush=True)
             finally:
                 if maker.returncode is None:
                     maker.kill()
                 await maker.wait()
-            await asyncio.sleep(1)
+            await asyncio.sleep(0.1)
+
+    async def set_level(self, level):
+        """Changes how sharp the picture is, by starting ffmpeg again. The game connects again by itself."""
+        level = max(0, min(level, len(self.levels) - 1))
+        if level == self.level or time.monotonic() - self.changed < 5:
+            return
+        self.level, self.changed = level, time.monotonic()
+        print("Picture now", *self.levels[level], flush=True)
+        if self.maker and self.maker.returncode is None:
+            self.maker.kill()
+        if self.viewer:
+            await self.viewer.send_str(f"level {level} {self.levels[level][0]}")
 
     async def read_video(self, stream):
         """FLV is a short header, then one tag for each picture, so each one can go out the moment it is ready."""
@@ -112,6 +134,7 @@ class Live:
         self.viewer, self.queue = ws, queue
         self.last_key = time.monotonic()
         print("Somebody opened the page", flush=True)
+        await ws.send_str(f"level {self.level} {self.levels[self.level][0]}")
         if self.header:
             await ws.send_bytes(self.header)
         sender = asyncio.create_task(self.send(ws, queue))
@@ -122,6 +145,11 @@ class Live:
                 for line in message.data.split("\n"):
                     if line.startswith("ping "):
                         await ws.send_str(line[:40])
+                    elif line == "slower":
+                        await self.set_level(self.level + 1)
+                    elif line == "quality":
+                        self.changed = 0.0
+                        await self.set_level((self.level + 1) % len(self.levels))
                     elif line == "finish":
                         print("Finished", flush=True)
                         asyncio.create_task(self.switch_off())

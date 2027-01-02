@@ -633,9 +633,9 @@ def main():
         points = np.concatenate([np.concatenate(part[0]) for part in house.parts.values()])
         low, high, tris = points.min(0), points.max(0), sum(len(np.concatenate(part[3])) for part in house.parts.values())
         kb = (MODELS / f"{name}.glb").stat().st_size // 1024
-        # The box for the map leaves out the foundation. It is as wide as the farthest point on either side of the middle.
-        half = [round(float(max(-low[k], high[k])), 2) for k in (0, 2)]
-        models[name] = {"size": [round(2 * half[0], 2), round(float(high[1] + 0.6), 2), round(2 * half[1], 2)], "source": "made by Tools/make_houses.py",
+        # box is where it stands round its middle, without the height.
+        size = [round(float(high[k] - low[k]), 2) for k in range(3)]
+        models[name] = {"size": size, "source": "made by Tools/make_houses.py",
                         "licence": "made for this game", "tris": [tris, tris], "kb": [kb, kb], "below_ground": 0.6,
                         "box": [round(float(v), 2) for v in (low[0], low[2], high[0], high[2])]}
         print(f"{name}: {tris} triangles, {kb} KB, {models[name]['size']}")

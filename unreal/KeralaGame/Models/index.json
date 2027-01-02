@@ -1224,7 +1224,7 @@
    "size": [
     10.56,
     11.78,
-    11.3
+    10.88
    ],
    "source": "made by Tools/make_houses.py",
    "licence": "made for this game",
@@ -1248,7 +1248,7 @@
    "size": [
     9.36,
     11.78,
-    10.8
+    10.38
    ],
    "source": "made by Tools/make_houses.py",
    "licence": "made for this game",
@@ -1272,7 +1272,7 @@
    "size": [
     11.96,
     8.63,
-    11.8
+    11.38
    ],
    "source": "made by Tools/make_houses.py",
    "licence": "made for this game",
@@ -1294,9 +1294,9 @@
   },
   "town_house_d": {
    "size": [
-    12.08,
+    12.09,
     9.7,
-    11.8
+    11.69
    ],
    "source": "made by Tools/make_houses.py",
    "licence": "made for this game",
@@ -1320,7 +1320,7 @@
    "size": [
     9.96,
     14.93,
-    11.3
+    10.88
    ],
    "source": "made by Tools/make_houses.py",
    "licence": "made for this game",
@@ -1342,9 +1342,9 @@
   },
   "town_house_f": {
    "size": [
-    11.44,
+    11.45,
     6.68,
-    12.3
+    12.18
    ],
    "source": "made by Tools/make_houses.py",
    "licence": "made for this game",
@@ -1416,7 +1416,7 @@
    "size": [
     10.56,
     11.58,
-    11.7
+    10.83
    ],
    "source": "made by Tools/make_houses.py",
    "licence": "made for this game",
@@ -1440,7 +1440,7 @@
    "size": [
     13.36,
     8.43,
-    11.7
+    10.83
    ],
    "source": "made by Tools/make_houses.py",
    "licence": "made for this game",
@@ -1464,7 +1464,7 @@
    "size": [
     7.96,
     14.73,
-    12.2
+    11.33
    ],
    "source": "made by Tools/make_houses.py",
    "licence": "made for this game",
@@ -1486,9 +1486,9 @@
   },
   "town_old_a": {
    "size": [
-    12.68,
+    12.69,
     6.94,
-    11.3
+    11.24
    ],
    "source": "made by Tools/make_houses.py",
    "licence": "made for this game",
@@ -1512,7 +1512,7 @@
    "size": [
     14.18,
     9.08,
-    12.8
+    12.74
    ],
    "source": "made by Tools/make_houses.py",
    "licence": "made for this game",
@@ -1536,7 +1536,7 @@
    "size": [
     13.96,
     19.97,
-    12.96
+    12.44
    ],
    "source": "made by Tools/make_houses.py",
    "licence": "made for this game",
@@ -1560,7 +1560,7 @@
    "size": [
     6.56,
     11.58,
-    10.7
+    9.83
    ],
    "source": "made by Tools/make_houses.py",
    "licence": "made for this game",
@@ -1584,7 +1584,7 @@
    "size": [
     7.96,
     11.78,
-    9.8
+    9.38
    ],
    "source": "made by Tools/make_houses.py",
    "licence": "made for this game",
@@ -1608,7 +1608,7 @@
    "size": [
     7.16,
     8.43,
-    7.5
+    6.63
    ],
    "source": "made by Tools/make_houses.py",
    "licence": "made for this game",

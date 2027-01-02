@@ -195,10 +195,11 @@ float2 A1 = Q / 2.7, A2 = Q / 1.7, D1 = Q / 2.1;
 float3 Old = Texture2DSample(AC, ACSampler, A1).rgb;
 float3 Fresh = Texture2DSample(FC, FCSampler, A2).rgb;
 // Newer tar in patches with fairly straight sides, as repairs leave them.
-float2 Cell = float2(Across / 2.6, Along / 7.5);
-float2 Box = abs(frac(Cell) - 0.5);
-float Patch = step(0.82, T.Hash(floor(Cell) + floor(Q / 90.0))) * smoothstep(0.46, 0.42, max(Box.x, Box.y) + (Small - 0.5) * 0.05);
-float Mixed = saturate(Patch + smoothstep(0.56, 0.7, Big) * 0.55);
+float2 Cell = float2(Across / 1.9 + 0.5, Along / 5.3);
+float Chance = T.Hash(floor(Cell) + 3.0);
+float2 Box = abs(frac(Cell) - 0.5) + float2(0.16, 0.22) * T.Hash(floor(Cell) + 11.0);
+float Patch = step(0.9, Chance) * smoothstep(0.46, 0.40, max(Box.x, Box.y) + (Small - 0.5) * 0.10) * 0.6;
+float Mixed = saturate(Patch + smoothstep(0.56, 0.7, Big) * 0.45);
 float3 Color = lerp(Old * 1.05, Fresh * 0.62, Mixed);
 
 // Wheels polish two tracks in each lane, and drip oil between them.
@@ -229,7 +230,7 @@ Rough = lerp(clamp(R.g, 0.6, 1.0) - 0.16 * Track - 0.15 * Oil - 0.1 * Line, 0.95
 
 // A few shallow puddles left from the rain, near the edges, with a wider damp rim.
 float Low = T.Cloud(Q * 0.23 + 40.0) + smoothstep(2.5, 0.3, Edge) * 0.10;
-float Damp = smoothstep(0.70, 0.76, Low), Pool = smoothstep(0.755, 0.775, Low);
+float Damp = smoothstep(0.72, 0.78, Low), Pool = smoothstep(0.775, 0.795, Low);
 Color *= 1.0 - 0.45 * Damp;
 Rough = lerp(Rough, lerp(0.45, 0.04, Pool), Damp);
 B *= lerp(0.8, 0.0, Pool);

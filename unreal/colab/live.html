@@ -52,11 +52,12 @@ function connect() {
 			decoder.decode(new EncodedVideoChunk({ type: kind === 1 ? "key" : "delta", timestamp: stamp += 33333, data: body }));
 		}
 	};
-	ws.onclose = () => {
+	ws.onclose = event => {
 		asked = 0;
 		stop();
 		seen = false;
 		if (over) return;
+		if (event.reason === "opened again") { over = true; say("The game is open in another window. Press ▶ again to play here."); return; }
 		say("The game is not answering. Trying again");
 		setTimeout(connect, 2000);
 	};

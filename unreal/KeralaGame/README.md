@@ -36,6 +36,16 @@ Not started: missions, money, police, passengers, traffic, people on the street,
 - The tunnel is only where the hill is high enough to cover it, about 300 m.
 - `Models` holds 66 models for the whole map, with their sources in `Models/index.json`. `Models/Buildings` holds the project's own 78 Main Road shops and the Vypin lighthouse. Their windows become a second mesh called `<name>_glass`. A model that is not imported yet is a plain box or simple tree of the right size.
 
+### How it looks
+
+1. `Tools/get_surfaces.py` downloads 11 photographed surfaces from Poly Haven (CC0): asphalt, soil, grass, sand, paving and plaster.
+2. `Tools/make_materials.py` makes the materials from them, each one a short program: the road with its worn paint, the ground, footpaths, water, leaves and bark.
+3. `Tools/make_plants.py` makes the palms, trees, grass, poles and lamps as GLB files. Every leaf is real geometry, because that is what Unreal's Nanite draws fastest.
+4. `Tools/weather.py` adds rain marks, mould and red dust to the buildings, and paints the houses that repeat in different colours. Run it after every import.
+5. The sun, clouds, haze and camera settings are in `AddLight` in `KGWorldSubsystem.cpp`.
+
+`Tools/tests/robot-look.txt` takes pictures from the same places each time, to compare.
+
 ## The layout files
 
 `Content/KeralaData/test-street.json` is one small, flat, made-up street that starts faster.
@@ -50,7 +60,7 @@ To add a building to the test street, put its GLB in `Models/Buildings`, run `py
 
 ## Done by hand in the editor
 
-1. Run `Tools/import_models.py` once, to bring in the buildings.
+1. Run `Tools/get_surfaces.py` outside the editor, then `Tools/make_materials.py`, `Tools/import_models.py` and `Tools/weather.py` inside it, once each.
 2. Optional: add Unreal's own mannequin, then switch it on in `Config/DefaultGame.ini`.
 
 Nothing else. The map, keys, light and settings all come from text files.
@@ -59,4 +69,13 @@ Nothing else. The map, keys, light and settings all come from text files.
 
 - **Cars run on the host only.** That stops cheating and keeps everyone's view the same. A player far from the host will feel the steering a moment late. If that is annoying in the online test, the next step is to predict the car on the driver's own PC.
 - **The cars do not use Unreal's own vehicle system.** That one needs a rigged model and several files made by hand in the editor for every vehicle. Here a vehicle is one line in the street file.
-- **No code or files from Unreal are in this folder**, and no other outside code. The files in `Models/Buildings` are the project's own Kerala buildings. The other models are free ones (CC0) or made for this game, as listed in `Models/index.json`. Their signs show real shop names, which should be settled before the game is released.
+- **No code or files from Unreal are in this folder**, and no other outside code. The files in `Models/Buildings` are the project's own Kerala buildings. The other models are free ones (CC0) or made for this game, as listed in `Models/index.json`, except for four houses that need their makers credited. Their signs show real shop names, which should be settled before the game is released.
+
+## Credits that must be shown with the game
+
+These four houses come from Sketchfab under CC BY 4.0. They were made smaller and put on a common scale.
+
+- [Indian house old](https://sketchfab.com/3d-models/indian-house-old-3beb064c1ae841c5beb556b5aa267036) by bhagathartworks
+- [Indian house](https://sketchfab.com/3d-models/indian-house-555f84a459d84c6783603d3d78b847c9) by saksham12x
+- [Indian house](https://sketchfab.com/3d-models/indian-house-5c7c785ea35c4edd842fcd8686a40eb6) by anshswami
+- [Indian house](https://sketchfab.com/3d-models/indian-house-7ddf7d6d748445849bcde5a5300c571d) by anshswami

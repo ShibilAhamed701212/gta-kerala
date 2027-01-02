@@ -41,7 +41,7 @@ namespace KGWorld
 	enum EKind : int
 	{
 		Sea, Beach, Coconut, Town, Rubber, Paddy, InlandWater, Tea, Forest, Homestead, Verge,
-		Water, Tar, Paint, Concrete, KindCount,
+		Water, Tar, Paint, Concrete, Paving, Kerb, KindCount,
 		Hole = 255
 	};
 
@@ -53,14 +53,26 @@ namespace KGWorld
 		std::vector<FVec> Normals;
 		std::vector<int> Corners;       // three for each triangle
 
+		/** For roads: metres right of the middle, metres along it, and half its width. Empty, or one for each point. */
+		std::vector<FVec> Coords;
+
 		/** A flat four-sided face, given in order round its edge. It is turned to be seen from the side Out points to. */
-		void AddFace(FVec A, FVec B, FVec C, FVec D, const FVec& Out)
+		void AddFace(FVec A, FVec B, FVec C, FVec D, const FVec& Out, const FVec* Where = nullptr)
 		{
 			FVec Normal = Unit(Cross(C - A, D - B));
-			if (Dot(Normal, Out) < 0.0)
+			const bool bTurned = Dot(Normal, Out) < 0.0;
+			if (bTurned)
 			{
 				Normal = Normal * -1.0;
 				std::swap(B, D);
+			}
+			if (Where)
+			{
+				Coords.resize(Points.size());
+				for (const int I : {0, bTurned ? 3 : 1, 2, bTurned ? 1 : 3})
+				{
+					Coords.push_back(Where[I]);
+				}
 			}
 			const int First = static_cast<int>(Points.size());
 			for (const FVec& P : {A, B, C, D})
@@ -72,6 +84,10 @@ namespace KGWorld
 			for (const int I : {0, 2, 1, 0, 3, 2})
 			{
 				Corners.push_back(First + I);
+			}
+			if (!Coords.empty())
+			{
+				Coords.resize(Points.size());
 			}
 		}
 	};
@@ -361,15 +377,75 @@ namespace KGWorld
 		double Width = 10.0;
 		std::vector<FVec> Points;
 		std::vector<FSpan> Spans;
+
+		/** For each piece between two points: 1 when there is a footpath on the left, 2 on the right. Empty means none. */
+		std::vector<unsigned char> Paths;
 	};
+
+	constexpr double PathWidth = 1.5;
+
+	/** Gives the wider roads of the town their footpaths, with gaps where another road comes in. */
+	inline void MarkFootpaths(const FGround& Ground, std::vector<FRoad>& Roads)
+	{
+		auto Near = [&Roads](const FRoad& Own, const FVec& P)
+		{
+			for (const FRoad& Other : Roads)
+			{
+				const double Reach = Other.Width / 2.0 + 0.9;
+				for (size_t I = 0; &Other != &Own && I + 1 < Other.Points.size(); ++I)
+				{
+					const FVec& A = Other.Points[I];
+					if (std::abs(A.X - P.X) > 25.0 || std::abs(A.Y - P.Y) > 25.0)
+					{
+						continue;
+					}
+					const double X = Other.Points[I + 1].X - A.X, Y = Other.Points[I + 1].Y - A.Y;
+					const double T = std::clamp(((P.X - A.X) * X + (P.Y - A.Y) * Y) / std::max(X * X + Y * Y, 1e-9), 0.0, 1.0);
+					if (std::hypot(A.X + X * T - P.X, A.Y + Y * T - P.Y) < Reach)
+					{
+						return true;
+					}
+				}
+			}
+			return false;
+		};
+		for (FRoad& Road : Roads)
+		{
+			if (Road.Width < 7.5)
+			{
+				continue;
+			}
+			const double Half = Road.Width / 2.0;
+			Road.Paths.assign(Road.Points.size(), 0);
+			for (size_t I = 0; I + 1 < Road.Points.size(); ++I)
+			{
+				const FVec& A = Road.Points[I];
+				FVec Way = Road.Points[I + 1] - A;
+				Way.Z = 0.0;
+				const FVec Right{-Unit(Way).Y, Unit(Way).X, 0.0};
+				for (const int Side : {1, 2})
+				{
+					const FVec Out = Right * (Side == 1 ? -1.0 : 1.0);
+					const FVec Far = A + Way * 0.5 + Out * (Half + 10.0);
+					bool bFree = Ground.KindAt(Far.X, Far.Y) == Town;
+					for (const double T : {0.0, 0.5, 1.0})
+					{
+						bFree = bFree && !Near(Road, A + Way * T + Out * (Half + 0.7));
+					}
+					Road.Paths[I] |= bFree ? Side : 0;
+				}
+			}
+		}
+	}
 
 	/** The road from one of its points to another, with its line, and the bridges and tunnel on the way. */
 	inline std::vector<FSurface> BuildRoad(const FGround& Ground, const FRoad& Road, int From, int To, const FVec& Corner)
 	{
-		FSurface Top, Line, Stone;
+		FSurface Top, Stone, Walk, Edge;
 		Top.Kind = Tar;
-		Line.Kind = Paint;
 		Stone.Kind = Concrete;
+		Walk.Kind = Paving;
+		Edge.Kind = Kerb;
 		const int Last = static_cast<int>(Road.Points.size()) - 1;
 		const double Half = Road.Width / 2.0;
 
@@ -402,8 +478,19 @@ namespace KGWorld
 			}
 		};
 
+		// The pattern on the road repeats after this many metres. Small numbers, because Unreal keeps few digits of them.
+		constexpr double Repeat = 90.0;
+		double Far = 0.0;
+		for (int I = 0; I < From; ++I)
+		{
+			const FVec Way = Road.Points[I + 1] - Road.Points[I];
+			Far += std::hypot(Way.X, Way.Y);
+		}
 		for (int I = From; I < To; ++I)
 		{
+			const FVec Step = Road.Points[I + 1] - Road.Points[I];
+			const double Start = std::fmod(Far, Repeat), End = Start + std::hypot(Step.X, Step.Y);
+			Far += End - Start;
 			const FSpan* Span = nullptr;
 			for (const FSpan& Each : Road.Spans)
 			{
@@ -416,10 +503,55 @@ namespace KGWorld
 			const bool bTunnel = Span && Span->Type == ESpan::Tunnel;
 
 			// Thick enough that no gap shows between the road and the ground beside it.
-			Beam(Top, I, -Half, Half, bBridge ? -0.3 : -0.6, 0.0, false);
-			if (Road.Width >= 7.0 && I % 3 != 2)
+			const double Low = bBridge ? -0.3 : -0.6;
+			const FVec Up{0.0, 0.0, 1.0};
+			const FVec Where[] = {{-Half, Start, Half}, {Half, Start, Half}, {Half, End, Half}, {-Half, End, Half}};
+			Top.AddFace(At(I, -Half, 0.0), At(I, Half, 0.0), At(I + 1, Half, 0.0), At(I + 1, -Half, 0.0), Up, Where);
+			for (const double Across : {-Half, Half})
 			{
-				Line.AddFace(At(I, -0.08, 0.012), At(I, 0.08, 0.012), At(I + 1, 0.08, 0.012), At(I + 1, -0.08, 0.012), {0.0, 0.0, 1.0});
+				Top.AddFace(At(I, Across, Low), At(I, Across, 0.0), At(I + 1, Across, 0.0), At(I + 1, Across, Low), Side(I) * Across);
+			}
+			if (bBridge)
+			{
+				Top.AddFace(At(I, -Half, Low), At(I, Half, Low), At(I + 1, Half, Low), At(I + 1, -Half, Low), Up * -1.0);
+			}
+
+			for (const int On : {1, 2})
+			{
+				if (Span || Road.Paths.empty() || !(Road.Paths[I] & On))
+				{
+					continue;
+				}
+				const double Out = On == 1 ? -1.0 : 1.0;
+				constexpr double Stones = 0.16, High = 0.16;
+				const auto Strip = [&](FSurface& Into, double Inner, double Outer, double Height)
+				{
+					const FVec Coord[] = {{Inner, Start, Half}, {Outer, Start, Half}, {Outer, End, Half}, {Inner, End, Half}};
+					Into.AddFace(At(I, Out * (Half + Inner), Height), At(I, Out * (Half + Outer), Height),
+						At(I + 1, Out * (Half + Outer), Height), At(I + 1, Out * (Half + Inner), Height), Up, Coord);
+				};
+				const auto Front = [&](FSurface& Into, double Across, double From, double To, const FVec& Way)
+				{
+					const FVec Coord[] = {{From, Start, Half}, {To, Start, Half}, {To, End, Half}, {From, End, Half}};
+					Into.AddFace(At(I, Out * (Half + Across), From), At(I, Out * (Half + Across), To),
+						At(I + 1, Out * (Half + Across), To), At(I + 1, Out * (Half + Across), From), Way, Coord);
+				};
+				Front(Edge, 0.0, -0.1, High, Side(I) * -Out);
+				Strip(Edge, 0.0, Stones, High);
+				Strip(Walk, Stones, PathWidth, High - 0.015);
+				Front(Edge, PathWidth, -0.6, High - 0.015, Side(I) * Out);
+				// Close the ends, where another road or a gap begins.
+				for (const int End : {0, 1})
+				{
+					const int Next = End ? I + 1 : I - 1;
+					if (Next >= 0 && Next < Last && (Road.Paths[Next] & On))
+					{
+						continue;
+					}
+					const int At0 = I + End;
+					Edge.AddFace(At(At0, Out * Half, -0.6), At(At0, Out * (Half + PathWidth), -0.6), At(At0, Out * (Half + PathWidth), High),
+						At(At0, Out * Half, High), (Road.Points[I + End] - Road.Points[I + 1 - End]));
+				}
 			}
 
 			if (bBridge)
@@ -477,7 +609,7 @@ namespace KGWorld
 		}
 
 		std::vector<FSurface> Out;
-		for (FSurface* Surface : {&Top, &Line, &Stone})
+		for (FSurface* Surface : {&Top, &Stone, &Walk, &Edge})
 		{
 			if (!Surface->Corners.empty())
 			{

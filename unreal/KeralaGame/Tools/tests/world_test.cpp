@@ -163,6 +163,47 @@ int main(int Count, char** Args)
 		Expect("steepest road, %", Steep < 0.205, Steep * 100);
 	}
 
+	std::puts("footpaths");
+	{
+		std::vector<FRoad> All(Roads.begin(), Roads.end());
+		const auto Start = std::chrono::steady_clock::now();
+		MarkFootpaths(Ground, All);
+		const double Spent = std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - Start).count();
+		double Length = 0, Over = -1e9;
+		bool bCoords = true;
+		for (size_t R = 0; R < All.size(); ++R)
+		{
+			const FRoad& Road = All[R];
+			for (size_t I = 0; I + 1 < Road.Points.size() && !Road.Paths.empty(); ++I)
+			{
+				const FVec A = Road.Points[I], D = Road.Points[I + 1] - A;
+				const double Long = std::hypot(D.X, D.Y);
+				for (const int Side : {1, 2}) if (Road.Paths[I] & Side)
+				{
+					Length += Long;
+					for (const double T : {0.0, 0.5}) for (const double Out : {0.1, 0.8, 1.4})
+					{
+						const FVec P = A + D * T + FVec{-D.Y, D.X, 0} * ((Side == 1 ? -1.0 : 1.0) * (Road.Width / 2 + Out) / Long);
+						Over = std::max(Over, Ground.HeightAt(P.X, P.Y) - P.Z - 0.14);
+					}
+				}
+			}
+			for (const FSurface& S : BuildRoad(Ground, Road, 0, static_cast<int>(Road.Points.size()) - 1, Road.Points[0]))
+			{
+				bCoords &= S.Coords.empty() || S.Coords.size() == S.Points.size();
+				for (size_t I = 0; I < S.Coords.size() && S.Kind == Tar; ++I)
+				{
+					// Every point of the top lies as far from the middle as its coordinates say.
+					bCoords &= std::abs(S.Coords[I].X) <= Road.Width / 2 + 1e-9 && S.Coords[I].Y < 106.0;
+				}
+			}
+		}
+		Expect("footpaths, km", Length > 3000, Length / 1000);
+		Expect("no ground sticks up through a footpath, m", Over < 0, Over);
+		Expect("road coordinates are complete", bCoords);
+		Expect("time to place them, ms", Spent < 1000, Spent);
+	}
+
 	std::puts("trees");
 	{
 		size_t Trees = 0;

@@ -1,7 +1,9 @@
 #include "KGLand.h"
 #include "Components/BoxComponent.h"
 #include "Components/InstancedStaticMeshComponent.h"
+#include "Async/ParallelFor.h"
 #include "Engine/StaticMesh.h"
+#include "Engine/Texture2D.h"
 #include "Engine/World.h"
 #include "GameFramework/Pawn.h"
 #include "GameFramework/PlayerController.h"
@@ -11,6 +13,8 @@
 #include "KGLayout.h"
 #include "KGWorldSubsystem.h"
 #include "KeralaGame.h"
+#include "Materials/Material.h"
+#include "Materials/MaterialInstanceDynamic.h"
 #include "Misc/FileHelper.h"
 #include "Modules/ModuleManager.h"
 #include "ProceduralMeshComponent.h"
@@ -277,29 +281,34 @@ FString AKGLand::Build(const FKGLayout& Layout, const FString& Folder)
 		return Problem;
 	}
 
+	KGWorld::MarkFootpaths(Ground, Roads);
+
 	const UKGWorldSubsystem* Shapes = GetWorld()->GetSubsystem<UKGWorldSubsystem>();
-	// The same order as KGWorld::EKind.
+	// The same order as KGWorld::EKind. The colours are for when Tools/make_materials.py has not been run.
 	const struct { const TCHAR* Surface; FLinearColor Color; } Looks[] = {
-		{TEXT("Sand"), FLinearColor(0.30f, 0.25f, 0.16f)},     // under the sea
-		{TEXT("Sand"), FLinearColor(0.45f, 0.36f, 0.23f)},     // beach
-		{TEXT("Grass"), FLinearColor(0.10f, 0.13f, 0.035f)},   // coconut
-		{TEXT("Soil"), FLinearColor(0.27f, 0.17f, 0.105f)},    // town
-		{TEXT("Grass"), FLinearColor(0.075f, 0.10f, 0.03f)},   // rubber
-		{TEXT("Grass"), FLinearColor(0.13f, 0.21f, 0.04f)},    // paddy
-		{TEXT("Soil"), FLinearColor(0.13f, 0.11f, 0.065f)},    // under rivers and lakes
-		{TEXT("Grass"), FLinearColor(0.07f, 0.14f, 0.035f)},   // tea
-		{TEXT("Grass"), FLinearColor(0.045f, 0.075f, 0.025f)}, // forest
-		{TEXT("Grass"), FLinearColor(0.12f, 0.14f, 0.045f)},   // gardens
-		{TEXT("Soil"), FLinearColor(0.24f, 0.165f, 0.10f)},    // beside roads
+		{TEXT("Ground"), FLinearColor(0.30f, 0.25f, 0.16f)},     // under the sea
+		{TEXT("Ground"), FLinearColor(0.45f, 0.36f, 0.23f)},     // beach
+		{TEXT("Ground"), FLinearColor(0.10f, 0.13f, 0.035f)},   // coconut
+		{TEXT("Ground"), FLinearColor(0.27f, 0.17f, 0.105f)},    // town
+		{TEXT("Ground"), FLinearColor(0.075f, 0.10f, 0.03f)},   // rubber
+		{TEXT("Ground"), FLinearColor(0.13f, 0.21f, 0.04f)},    // paddy
+		{TEXT("Ground"), FLinearColor(0.13f, 0.11f, 0.065f)},    // under rivers and lakes
+		{TEXT("Ground"), FLinearColor(0.07f, 0.14f, 0.035f)},   // tea
+		{TEXT("Ground"), FLinearColor(0.045f, 0.075f, 0.025f)}, // forest
+		{TEXT("Ground"), FLinearColor(0.12f, 0.14f, 0.045f)},   // gardens
+		{TEXT("Ground"), FLinearColor(0.24f, 0.165f, 0.10f)},    // beside roads
 		{TEXT("Water"), FLinearColor(0.02f, 0.13f, 0.17f)},
-		{TEXT("Tar"), FLinearColor(0.045f, 0.044f, 0.043f)},
+		{TEXT("Road"), FLinearColor(0.045f, 0.044f, 0.043f)},
 		{TEXT("Paint"), FLinearColor(0.8f, 0.8f, 0.76f)},      // lines on the road
-		{TEXT("Paint"), FLinearColor(0.42f, 0.40f, 0.36f)} };  // concrete
+		{TEXT("Concrete"), FLinearColor(0.42f, 0.40f, 0.36f)},
+		{TEXT("Paving"), FLinearColor(0.30f, 0.26f, 0.23f)},
+		{TEXT("Kerb"), FLinearColor(0.5f, 0.48f, 0.43f)} };
 	static_assert(UE_ARRAY_COUNT(Looks) == KGWorld::KindCount);
 	for (const auto& Look : Looks)
 	{
 		Paints.Add(Shapes->MakePaint(Look.Color, Look.Surface));
 	}
+	MakeCover();
 	WallPaint = Shapes->MakePaint(FLinearColor(0.55f, 0.5f, 0.42f));
 	TrunkPaint = Shapes->MakePaint(FLinearColor(0.13f, 0.09f, 0.05f));
 	LeafPaint = Shapes->MakePaint(FLinearColor(0.05f, 0.17f, 0.03f));
@@ -313,6 +322,45 @@ FString AKGLand::Build(const FKGLayout& Layout, const FString& Folder)
 	UE_LOG(LogKerala, Display, TEXT("World: %d by %d heights, %d roads, %d buildings, ready in %.1f s"),
 		Ground.Width, Ground.Height, static_cast<int32>(Roads.size()), Layout.Buildings.Num(), FPlatformTime::Seconds() - Start);
 	return FString();
+}
+
+void AKGLand::MakeCover()
+{
+	// One dot for each square of ground: how much grass, soil and sand, and how green the grass is. The ground's
+	// material reads it, so that one kind of ground runs over into the next instead of ending in a row of squares.
+	const FColor Covers[] = {
+		FColor(0, 0, 255, 90), FColor(0, 0, 255, 200),      // under the sea, beach
+		FColor(215, 60, 0, 130), FColor(70, 225, 0, 120),   // coconut, town
+		FColor(200, 90, 0, 80), FColor(255, 10, 0, 245),    // rubber, paddy
+		FColor(40, 220, 0, 40), FColor(235, 40, 0, 170),    // under rivers and lakes, tea
+		FColor(240, 40, 0, 20), FColor(190, 90, 0, 140),    // forest, gardens
+		FColor(70, 230, 0, 90) };                           // beside roads
+	static_assert(UE_ARRAY_COUNT(Covers) == KGWorld::Water);
+	Cover = UTexture2D::CreateTransient(Ground.Width, Ground.Height, PF_B8G8R8A8, TEXT("KeralaCover"), MakeArrayView(static_cast<const uint8*>(nullptr), 0));
+	Cover->SRGB = false;
+	Cover->Filter = TF_Bilinear;
+	Cover->AddressX = TA_Clamp;
+	Cover->AddressY = TA_Clamp;
+	FTexture2DMipMap& Mip = Cover->GetPlatformData()->Mips[0];
+	FColor* Dots = static_cast<FColor*>(Mip.BulkData.Lock(LOCK_READ_WRITE));
+	ParallelFor(Ground.Height, [this, Dots, &Covers](int32 Y)
+	{
+		for (int32 X = 0; X < Ground.Width; ++X)
+		{
+			const int Kind = Ground.Kind(X, Y);
+			Dots[static_cast<int64>(Y) * Ground.Width + X] = Covers[Kind < KGWorld::Water ? Kind : static_cast<int>(KGWorld::Verge)];
+		}
+	});
+	Mip.BulkData.Unlock();
+	Cover->UpdateResource();
+	for (int32 Kind = 0; Kind < KGWorld::Water; ++Kind)
+	{
+		// They only differ in their plain colour, which the real material does not use, so share one.
+		Paints[Kind] = Kind == 0 || Paints[0]->GetBaseMaterial()->GetName() != TEXT("Ground") ? Paints[Kind] : Paints[0];
+	}
+	UMaterialInstanceDynamic* Look = CastChecked<UMaterialInstanceDynamic>(Paints[0]);
+	Look->SetTextureParameterValue(TEXT("Cover"), Cover);
+	Look->SetVectorParameterValue(TEXT("Map"), FLinearColor(Origin.X, Origin.Y, 1.0 / (Ground.Width * Ground.Cell), 1.0 / (Ground.Height * Ground.Cell)));
 }
 
 void AKGLand::SortBuildings(const FKGLayout& Layout)
@@ -406,6 +454,8 @@ UProceduralMeshComponent* AKGLand::AddMesh(const std::vector<KGWorld::FSurface>&
 	TArray<FVector> Points;
 	TArray<FVector> Normals;
 	TArray<int32> Corners;
+	TArray<FVector2D> Coords;
+	TArray<FVector2D> Halves;
 	for (int32 Section = 0; Section < static_cast<int32>(Surfaces.size()); ++Section)
 	{
 		const KGWorld::FSurface& Surface = Surfaces[Section];
@@ -418,10 +468,17 @@ UProceduralMeshComponent* AKGLand::AddMesh(const std::vector<KGWorld::FSurface>&
 			Points.Add(FVector(P.X, P.Y, P.Z) * 100.0);
 			Normals.Add(FVector(N.X, N.Y, N.Z));
 		}
+		Coords.Reset();
+		Halves.Reset();
+		for (const KGWorld::FVec& Where : Surface.Coords)
+		{
+			Coords.Add(FVector2D(Where.X, Where.Y));
+			Halves.Add(FVector2D(Where.Z, 0.0));
+		}
 		Corners.Reset(static_cast<int32>(Surface.Corners.size()));
 		Corners.Append(Surface.Corners.data(), static_cast<int32>(Surface.Corners.size()));
 		const bool bSectionSolid = bSolid && Surface.Kind != KGWorld::Water && Surface.Kind != KGWorld::Paint;
-		Mesh->CreateMeshSection_LinearColor(Section, Points, Corners, Normals, TArray<FVector2D>(), TArray<FLinearColor>(), TArray<FProcMeshTangent>(), bSectionSolid);
+		Mesh->CreateMeshSection_LinearColor(Section, Points, Corners, Normals, Coords, Halves, TArray<FVector2D>(), TArray<FVector2D>(), TArray<FLinearColor>(), TArray<FProcMeshTangent>(), bSectionSolid);
 		Mesh->SetMaterial(Section, Paints[Surface.Kind]);
 	}
 	return Mesh;

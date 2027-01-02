@@ -1,9 +1,11 @@
 #include "KGWorldSubsystem.h"
 #include "Components/DirectionalLightComponent.h"
 #include "Components/ExponentialHeightFogComponent.h"
+#include "Components/PostProcessComponent.h"
 #include "Components/SkyAtmosphereComponent.h"
 #include "Components/SkyLightComponent.h"
 #include "Components/StaticMeshComponent.h"
+#include "Components/VolumetricCloudComponent.h"
 #include "Engine/StaticMesh.h"
 #include "Engine/World.h"
 #include "GameFramework/Actor.h"
@@ -113,16 +115,32 @@ void UKGWorldSubsystem::AddLight(AActor* Owner) const
 		Owner->AddInstanceComponent(Component);
 	};
 
+	// Late afternoon, with the sun low over the sea side of the town, so that walls and trees throw long shadows.
 	UDirectionalLightComponent* Sun = NewObject<UDirectionalLightComponent>(Owner);
 	Add(Sun);
-	Sun->SetRelativeRotation(FRotator(-48.0, 215.0, 0.0));
+	Sun->SetRelativeRotation(FRotator(-27.0, 152.0, 0.0));
 	Sun->SetIntensity(10.f);
+	Sun->SetUseTemperature(true);
+	Sun->SetTemperature(5200.f);
+	Sun->SetLightSourceAngle(0.9f);
 	Sun->SetAtmosphereSunLight(true);
+	Sun->SetVolumetricScatteringIntensity(1.6f);
+	// Small things such as grass and wires touch the ground with a shadow too.
+	Sun->ContactShadowLength = 0.02f;
 	Sun->RegisterComponent();
 
 	USkyAtmosphereComponent* Sky = NewObject<USkyAtmosphereComponent>(Owner);
 	Add(Sky);
 	Sky->RegisterComponent();
+
+	if (UMaterialInterface* Clouds = LoadObject<UMaterialInterface>(nullptr,
+		TEXT("/Engine/EngineSky/VolumetricClouds/m_SimpleVolumetricCloud_Inst.m_SimpleVolumetricCloud_Inst")))
+	{
+		UVolumetricCloudComponent* Cloud = NewObject<UVolumetricCloudComponent>(Owner);
+		Add(Cloud);
+		Cloud->SetMaterial(Clouds);
+		Cloud->RegisterComponent();
+	}
 
 	USkyLightComponent* SkyLight = NewObject<USkyLightComponent>(Owner);
 	Add(SkyLight);
@@ -131,9 +149,43 @@ void UKGWorldSubsystem::AddLight(AActor* Owner) const
 
 	UExponentialHeightFogComponent* Haze = NewObject<UExponentialHeightFogComponent>(Owner);
 	Add(Haze);
-	// Thin enough to see the hills from the town, which are kilometres away.
-	Haze->SetFogDensity(Layout.World.IsEmpty() ? 0.012f : 0.003f);
+	// The damp air of the coast: thin enough to see the hills from the town, thick enough to part near from far.
+	Haze->SetFogDensity(Layout.World.IsEmpty() ? 0.012f : 0.007f);
+	Haze->SetFogHeightFalloff(0.10f);
+	Haze->SetVolumetricFog(true);
+	Haze->SetVolumetricFogScatteringDistribution(0.55f);
+	Haze->SetVolumetricFogDistance(9000.f);
 	Haze->RegisterComponent();
+
+	// The camera: how it takes the light, and the colours of a film instead of a screen.
+	UPostProcessComponent* Film = NewObject<UPostProcessComponent>(Owner);
+	Add(Film);
+	Film->bUnbound = true;
+	FPostProcessSettings& Look = Film->Settings;
+	auto Set = [](auto& Value, auto To, auto&& Mark) { Value = To; Mark(); };
+#define KG_LOOK(Name, Value) Set(Look.Name, Value, [&Look]() { Look.bOverride_##Name = true; })
+	KG_LOOK(AutoExposureBias, 0.3f);
+	KG_LOOK(AutoExposureMinBrightness, -1.f);
+	KG_LOOK(AutoExposureMaxBrightness, 5.f);
+	KG_LOOK(AutoExposureSpeedUp, 2.f);
+	KG_LOOK(AutoExposureSpeedDown, 1.2f);
+	KG_LOOK(BloomIntensity, 0.45f);
+	KG_LOOK(VignetteIntensity, 0.45f);
+	KG_LOOK(FilmGrainIntensity, 0.12f);
+	KG_LOOK(SceneFringeIntensity, 0.12f);
+	KG_LOOK(MotionBlurAmount, 0.3f);
+	KG_LOOK(LocalExposureHighlightContrastScale, 0.8f);
+	KG_LOOK(LocalExposureShadowContrastScale, 0.85f);
+	KG_LOOK(LumenSceneLightingQuality, 1.5f);
+	KG_LOOK(LumenFinalGatherQuality, 1.5f);
+	KG_LOOK(LumenReflectionQuality, 1.5f);
+	// Cool shadows against warm light, a little less colour than a game usually has, and deeper darks.
+	KG_LOOK(ColorSaturation, FVector4(1.0, 1.0, 1.0, 0.94));
+	KG_LOOK(ColorContrast, FVector4(1.0, 1.0, 1.0, 1.07));
+	KG_LOOK(ColorGainShadows, FVector4(0.95, 1.0, 1.06, 1.0));
+	KG_LOOK(ColorGainHighlights, FVector4(1.05, 1.0, 0.94, 1.0));
+#undef KG_LOOK
+	Film->RegisterComponent();
 }
 
 void UKGWorldSubsystem::OnWorldBeginPlay(UWorld& InWorld)

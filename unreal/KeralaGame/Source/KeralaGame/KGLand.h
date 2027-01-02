@@ -10,6 +10,7 @@ class UInstancedStaticMeshComponent;
 class UMaterialInterface;
 class UProceduralMeshComponent;
 class UStaticMesh;
+class UTexture2D;
 struct FKGLayout;
 
 /** The simple shape that stands in for a plant until its model is imported. */
@@ -91,6 +92,7 @@ private:
 	FString LoadRoads(const FString& Folder);
 	FString LoadPlants(const FString& Folder);
 
+	void MakeCover();
 	void BuildRoads();
 	void AddWalls();
 	void SortBuildings(const FKGLayout& Layout);
@@ -159,6 +161,10 @@ private:
 	/** One plain colour for each kind of ground, then for the stand-ins. */
 	UPROPERTY()
 	TArray<TObjectPtr<UMaterialInterface>> Paints;
+
+	/** What grows where, for the ground's material. */
+	UPROPERTY()
+	TObjectPtr<UTexture2D> Cover;
 
 	UPROPERTY()
 	TObjectPtr<UMaterialInterface> WallPaint;

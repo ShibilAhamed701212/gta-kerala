@@ -163,7 +163,8 @@ float Bare = smoothstep(0.52, 0.72, Mid * 0.6 + Small * 0.4 + (0.45 - Lush) * 0.
 float Litter = smoothstep(0.45, 0.1, Lush) * smoothstep(0.35, 0.6, Small * 0.5 + Big * 0.5);
 float3 Grass = lerp(lerp(Green, Dry * float3(0.95, 1.0, 0.8), Bare), Leaf, Litter);
 float RedShare = smoothstep(0.3, 0.62, Big * 0.55 + Small * 0.45);
-float3 Soil = lerp(Sandy * float3(0.9, 0.78, 0.64), Red * float3(1.35, 1.1, 0.95), 0.35 + 0.6 * RedShare);
+float3 Soil = lerp(Sandy * float3(0.9, 0.78, 0.64), Red * float3(1.22, 1.16, 1.06), 0.12 + 0.62 * RedShare);
+Soil = lerp(Soil, T.Grey(Soil) * float3(1.12, 1.0, 0.84), 0.28);
 
 // The higher spots of the one stick out of the other, so the join is not a soft smear.
 float Grow = What.r + (Mid - 0.5) * 0.9 + (Small - 0.5) * 0.7 + (T.Grey(Grass) - T.Grey(Soil)) * 0.5;
@@ -173,7 +174,7 @@ float3 Color = lerp(lerp(Soil, Grass, IsGrass), Beach, IsSand);
 Color *= lerp(0.78, 1.2, Big) * lerp(0.9, 1.1, Small);
 
 float3 Ng = lerp(lerp(Texture2DSample(GN, GNSampler, G1).xyz, Texture2DSample(DN, DNSampler, G2).xyz, Bare), Texture2DSample(LN, LNSampler, G2).xyz, Litter);
-float3 Ns = lerp(Texture2DSample(EN, ENSampler, S2).xyz, Texture2DSample(RN, RNSampler, S1).xyz, 0.35 + 0.6 * RedShare);
+float3 Ns = lerp(Texture2DSample(EN, ENSampler, S2).xyz, Texture2DSample(RN, RNSampler, S1).xyz, 0.12 + 0.62 * RedShare);
 float3 N = lerp(lerp(Ns, Ng, IsGrass), Texture2DSample(BN, BNSampler, B1).xyz, IsSand);
 N.xy = N.xy * 2.0 - 1.0;
 Normal = normalize(Up + float3(N.xy * 0.85, 0));
@@ -332,6 +333,7 @@ Color = lerp(Color, float3(0.23, 0.155, 0.065) * lerp(0.7, 1.2, Shift), smoothst
 Color *= lerp(0.8, 1.15, Own);
 Glow = Color * float3(1.5, 1.9, 0.7) * (1.0 - 0.6 * Tint.r);
 Rough = lerp(0.42, 0.8, Tint.r);
+Color = lerp(Color, T.Grey(Color) * float3(1.0, 1.02, 0.80), 0.22) * 0.88;
 return Color;
 """
 

@@ -24,7 +24,7 @@ import numpy as np
 from PIL import Image
 from scipy import ndimage, spatial
 
-from check_layout import place
+from check_layout import corners, overlap, place
 from prepare_models import join, read_glb, walk
 from prepare_vehicles import prepare as prepare_vehicles
 
@@ -89,6 +89,7 @@ class World:
             self.rows = list(csv.DictReader(file))
         self.roads = []
         self.ours = json.loads((Path(__file__).resolve().parent.parent / "Models" / "index.json").read_text(encoding="utf-8"))["models"]
+        self.poles = []
         self.changes = json.loads(Path(__file__).with_name("world-changes.json").read_text(encoding="utf-8"))
 
     def height_at(self, x, y):
@@ -380,6 +381,7 @@ class World:
         spawns = [self.road_place(town, 16 + 2.0 * k, 6.0) for k in range(8)]
         cars = [(town, 38 + 9 * k) for k in range(6)] + [(at, 9 * k) for at in starts.values() if at != town for k in range(2)]
         cars = [{"id": f"car-{k + 1}", "model": vehicles[k % len(vehicles)]["id"], **self.road_place(at, ahead, 5.6)} for k, (at, ahead) in enumerate(cars)]
+        self.raise_poles(models, buildings)
         self.park(vehicles, models, buildings, [item["at"][:2] for item in cars + spawns])
         head = {"version": 1, "name": "Kerala", "about": "Made by Tools/build_world.py from the world design. Heights are metres above the sea.",
                 "world": "world", "origin": self.areas[0]["origin"], "ground_from": [0, 0],
@@ -389,6 +391,38 @@ class World:
         rows = [f'"{key}": {json.dumps(value)}' for key, value in head.items()]
         rows += [f'"{key}": [\n' + ",\n".join(json.dumps(item, separators=(",", ":")) for item in items) + "\n]" for key, items in lists.items()]
         (OUT.parent / "kerala.json").write_text("{\n" + ",\n".join(rows) + "\n}\n", encoding="utf-8")
+
+    def raise_poles(self, models, buildings):
+        """A power line along one side of the wide streets of the town. The game hangs the wires."""
+        middles = spatial.cKDTree([item["at"][:2] for item in buildings])
+        lines = spatial.cKDTree(np.vstack([road["line"][:, :2] for road in self.roads]))
+        owner = np.concatenate([np.full(len(road["line"]), k) for k, road in enumerate(self.roads)])
+        shapes, count, pole = {}, 0, models["electric_pole"]
+        arms = {**pole, "min": [-0.9, 0, -0.3], "max": [0.9, 9, 0.3]}
+        for k, road in enumerate(self.roads):
+            if not road["id"].startswith("town-") or road["width"] < 10:
+                continue
+            line, far = road["line"], along(road["line"])
+            at = 14.0
+            while at < far[-1] - 10:
+                (x, y, z), (x1, y1, _) = ([np.interp(m, far, line[:, c]) for c in range(3)] for m in (at, at + 0.5))
+                dx, dy = (x1 - x) / math.hypot(x1 - x, y1 - y), (y1 - y) / math.hypot(x1 - x, y1 - y)
+                x, y = float(x + dy * (road["width"] / 2 + 0.55)), float(y - dx * (road["width"] / 2 + 0.55))
+                item = {"id": f"line-{count + 1}", "model": "electric_pole", "at": [round(x, 2), round(y, 2), round(float(z), 2)],
+                        "faces": round(math.degrees(math.atan2(dx, -dy)) % 360, 1)}
+                near = middles.query_ball_point((x, y), 40)
+                for n in near:
+                    if n not in shapes:
+                        shapes[n] = corners(buildings[n], models[buildings[n]["model"]])
+                free = not any(overlap(corners(item, arms), shapes[n]) for n in near) and all(
+                    owner[n] == k or math.dist(lines.data[n], (x, y)) > self.roads[owner[n]]["width"] / 2 + 1.5 for n in lines.query_ball_point((x, y), 12))
+                if free:
+                    self.poles.append(item)
+                    count += 1
+                    at += 36
+                else:
+                    at += 1.5
+        buildings.extend(self.poles)
 
     def park(self, vehicles, models, buildings, free):
         """Cars and autos that stand along the wide streets of the town. They are part of the street, so nobody can drive them."""
@@ -504,7 +538,7 @@ class World:
         print(len(self.moved), "things moved more than 1.5 m up or down with the ground:", self.moved[:6], self.moved[-6:])
         for name, area in self.wet.items():
             print(f"{name}: {area.sum() * CELL * CELL / 1e6:.2f} km2")
-        print(self.parked, "parked vehicles")
+        print(self.parked, "parked vehicles,", len(self.poles), "poles along the wide streets")
         print("tunnel opening cells:", int((self.kind == HOLE).sum()))
         for path in sorted(OUT.iterdir()):
             print(f"{path.name}: {path.stat().st_size / 1e6:.1f} MB")

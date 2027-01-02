@@ -146,7 +146,7 @@ void UKGWorldSubsystem::AddLight(AActor* Owner) const
 	Add(SkyLight);
 	SkyLight->bRealTimeCapture = true;
 	// The open sky fills the shade a little more than it would in life, so that shop fronts away from the sun can be read.
-	SkyLight->SetIntensity(1.7f);
+	SkyLight->SetIntensity(1.4f);
 	SkyLight->RegisterComponent();
 
 	UExponentialHeightFogComponent* Haze = NewObject<UExponentialHeightFogComponent>(Owner);
@@ -166,7 +166,7 @@ void UKGWorldSubsystem::AddLight(AActor* Owner) const
 	FPostProcessSettings& Look = Film->Settings;
 	auto Set = [](auto& Value, auto To, auto&& Mark) { Value = To; Mark(); };
 #define KG_LOOK(Name, Value) Set(Look.Name, Value, [&Look]() { Look.bOverride_##Name = true; })
-	KG_LOOK(AutoExposureBias, 0.55f);
+	KG_LOOK(AutoExposureBias, 0.4f);
 	KG_LOOK(AutoExposureMinBrightness, -1.f);
 	KG_LOOK(AutoExposureMaxBrightness, 5.f);
 	KG_LOOK(AutoExposureSpeedUp, 2.f);
@@ -177,13 +177,13 @@ void UKGWorldSubsystem::AddLight(AActor* Owner) const
 	KG_LOOK(SceneFringeIntensity, 0.12f);
 	KG_LOOK(MotionBlurAmount, 0.3f);
 	KG_LOOK(LocalExposureHighlightContrastScale, 0.8f);
-	KG_LOOK(LocalExposureShadowContrastScale, 0.65f);
+	KG_LOOK(LocalExposureShadowContrastScale, 0.75f);
 	KG_LOOK(LumenSceneLightingQuality, 1.5f);
 	KG_LOOK(LumenFinalGatherQuality, 1.5f);
 	KG_LOOK(LumenReflectionQuality, 1.5f);
 	// Cool shadows against warm light, a little less colour than a game usually has, and deeper darks.
 	KG_LOOK(ColorSaturation, FVector4(1.0, 1.0, 1.0, 0.94));
-	KG_LOOK(ColorContrast, FVector4(1.0, 1.0, 1.0, 1.03));
+	KG_LOOK(ColorContrast, FVector4(1.0, 1.0, 1.0, 1.08));
 	KG_LOOK(ColorGainShadows, FVector4(0.95, 1.0, 1.06, 1.0));
 	KG_LOOK(ColorGainHighlights, FVector4(1.05, 1.0, 0.94, 1.0));
 #undef KG_LOOK

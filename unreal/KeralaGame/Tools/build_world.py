@@ -611,9 +611,9 @@ class World:
         j, i = np.indices((n, n)) + np.array([y0, x0])[:, None, None]
         x, y = i * CELL, j * CELL
         part = self.kind[y0:y0 + n, x0:x0 + n]
-        wide = spatial.cKDTree(np.vstack([road["line"][:, :2] for road in self.roads if road["width"] >= 10]))
+        wide = spatial.cKDTree(np.vstack([road["line"][:, :2] for road in self.roads if road["width"] >= 7.5]))
         yard = (np.hypot(x - middle[0], y - middle[1]) < reach) & (part % BARE == KINDS.index("town")) & (part < HOLE)
-        yard &= (wide.query(np.stack([x, y], -1).reshape(-1, 2))[0].reshape(n, n) > 15)
+        yard &= (wide.query(np.stack([x, y], -1).reshape(-1, 2))[0].reshape(n, n) > 20)   # the game looks for the town 10 m beside a street before it makes a footpath
         taken = Image.new("L", (n, n), 0)
         draw = ImageDraw.Draw(taken)
         for item in buildings:
@@ -625,6 +625,9 @@ class World:
             yard &= ~circle
             taken |= circle
         part[yard] += np.uint8(KINDS.index("homestead") - KINDS.index("town"))
+        # Plants may come closer to the houses than the design allows, but not onto the lanes.
+        far, near = lines.query(np.stack([x, y], -1).reshape(-1, 2))
+        part[yard & (part >= BARE) & ((far - width[near] / 2).reshape(n, n) > 3.5) & ~ndimage.binary_dilation(taken)] -= BARE
         part[taken & (part < len(KINDS))] += BARE
         left = sum(item["model"] in weak for item in buildings)
         print(f"{changed} houses replaced, {left} weak ones had no room for another, {count} houses behind others, open grounds {[tuple(round(v) for v in g) for g in self.grounds]}")

@@ -378,7 +378,7 @@ if (Role > 0.62 && Role < 0.88)
 	Cell.x += 0.5 * fmod(abs(floor(Cell.y)), 2.0);
 	float2 In = abs(frac(Cell) - 0.5);
 	float Joint = smoothstep(0.455, 0.485, max(In.x + 0.018, In.y - 0.01 + (Small - 0.5) * 0.03));
-	float3 Block = lerp(float3(0.30, 0.115, 0.055), float3(0.40, 0.20, 0.095), T.Hash(floor(Cell))) * lerp(0.6, 1.15, T.Cloud(W * 7.0));
+	float3 Block = lerp(float3(0.27, 0.125, 0.068), float3(0.33, 0.175, 0.10), T.Hash(floor(Cell))) * lerp(0.6, 1.15, T.Cloud(W * 7.0));
 	Color = lerp(Block, float3(0.30, 0.28, 0.25), Joint * Stands);
 	B *= 2.0;
 }

@@ -15,13 +15,14 @@ It takes about a minute. Needs numpy, scipy and Pillow. Unreal does not run this
 import csv
 import json
 import math
+import random
 import sys
 import zlib
 from pathlib import Path
 
 import numpy as np
 from PIL import Image
-from scipy import ndimage
+from scipy import ndimage, spatial
 
 from check_layout import place
 from prepare_models import join, read_glb, walk
@@ -379,6 +380,7 @@ class World:
         spawns = [self.road_place(town, 16 + 2.0 * k, 6.0) for k in range(8)]
         cars = [(town, 38 + 9 * k) for k in range(6)] + [(at, 9 * k) for at in starts.values() if at != town for k in range(2)]
         cars = [{"id": f"car-{k + 1}", "model": vehicles[k % len(vehicles)]["id"], **self.road_place(at, ahead, 5.6)} for k, (at, ahead) in enumerate(cars)]
+        self.park(vehicles, models, buildings, [item["at"][:2] for item in cars + spawns])
         head = {"version": 1, "name": "Kerala", "about": "Made by Tools/build_world.py from the world design. Heights are metres above the sea.",
                 "world": "world", "origin": self.areas[0]["origin"], "ground_from": [0, 0],
                 "ground_to": [(self.ground.shape[1] - 1) * CELL, (self.ground.shape[0] - 1) * CELL]}
@@ -387,6 +389,48 @@ class World:
         rows = [f'"{key}": {json.dumps(value)}' for key, value in head.items()]
         rows += [f'"{key}": [\n' + ",\n".join(json.dumps(item, separators=(",", ":")) for item in items) + "\n]" for key, items in lists.items()]
         (OUT.parent / "kerala.json").write_text("{\n" + ",\n".join(rows) + "\n}\n", encoding="utf-8")
+
+    def park(self, vehicles, models, buildings, free):
+        """Cars and autos that stand along the wide streets of the town. They are part of the street, so nobody can drive them."""
+        kinds = [v for v in vehicles for _ in range({"auto_bajaj_re": 7, "emerg_kerala_police_suv": 0}.get(v["id"], 2))]
+        nearby = spatial.cKDTree(np.vstack([road["line"][:, :2] for road in self.roads]))
+        owner = np.concatenate([np.full(len(road["line"]), k) for k, road in enumerate(self.roads)])
+        count = 0
+        for k, road in enumerate(self.roads):
+            if not road["id"].startswith("town-") or road["width"] < 10:
+                continue
+            line, far = road["line"], along(road["line"])
+            for side in (1, -1):
+                for step in range(3, int(far[-1] / 5.5) - 3):
+                    dice = random.Random(f"{road['id']} {side} {step}")
+                    # They come in groups with gaps between, as in front of shops.
+                    group = random.Random(f"{road['id']} {side} {step // 5}").random()
+                    if dice.random() > (0.75 if group < 0.45 else 0.12):
+                        continue
+                    m = step * 5.5 + dice.uniform(-0.35, 0.35)
+                    (x, y, z), (x1, y1, z1) = ([np.interp(far_m, far, line[:, c]) for c in range(3)] for far_m in (m, m + 0.5))
+                    dx, dy = (x1 - x) / math.hypot(x1 - x, y1 - y), (y1 - y) / math.hypot(x1 - x, y1 - y)
+                    if any(owner[n] != k for n in nearby.query_ball_point((x, y), road["width"] / 2 + 9)):
+                        continue
+                    car = dice.choice([v for v in kinds if (v["id"] == "auto_bajaj_re") == (group < 0.16)] if group < 0.45 else kinds)
+                    aside = side * (road["width"] / 2 - 0.35 - car["max"][0] - dice.uniform(0, 0.25))
+                    x, y = x + dy * aside, y - dx * aside
+                    if min(math.hypot(x - a, y - b) for a, b in free) < 7:
+                        continue
+                    faces = (math.degrees(math.atan2(dx, -dy)) + (0 if side > 0 else 180) + dice.uniform(-2.5, 2.5)) % 360
+                    count += 1
+                    f = math.radians(faces)
+                    parts = [(car["id"], car["asset"], car["min"], car["max"], (0, 0, 0))]
+                    for wheel in car["wheels"]:
+                        if wheel["asset"]:
+                            r = wheel["radius"]
+                            parts.append((wheel["asset"].split(".")[-1], wheel["asset"], [-0.1, -r, -r], [0.1, r, r], wheel["hub"]))
+                    for part, (name, asset, low, high, (right, up, front)) in enumerate(parts):
+                        models.setdefault(name, {"id": name, "asset": asset, "min": low, "max": high})
+                        buildings.append({"id": f"parked-{count}-{part}", "model": name, "faces": round(faces, 1),
+                                          "at": [round(float(x + math.sin(f) * front - math.cos(f) * right), 2),
+                                                 round(float(y - math.cos(f) * front - math.sin(f) * right), 2), round(float(z + up), 2)]})
+        self.parked = count
 
     def swapped(self, item, models):
         """The model of a building. A share of the most repeated ones becomes another model, always the same ones."""
@@ -460,6 +504,7 @@ class World:
         print(len(self.moved), "things moved more than 1.5 m up or down with the ground:", self.moved[:6], self.moved[-6:])
         for name, area in self.wet.items():
             print(f"{name}: {area.sum() * CELL * CELL / 1e6:.2f} km2")
+        print(self.parked, "parked vehicles")
         print("tunnel opening cells:", int((self.kind == HOLE).sum()))
         for path in sorted(OUT.iterdir()):
             print(f"{path.name}: {path.stat().st_size / 1e6:.1f} MB")

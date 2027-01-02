@@ -1220,44 +1220,6 @@
    ],
    "below_ground": 0.25
   },
-  "indian_worn_block": {
-   "size": [
-    10.31,
-    8.85,
-    10.56
-   ],
-   "source": "https://sketchfab.com/3d-models/indian-house-5c7c785ea35c4edd842fcd8686a40eb6",
-   "licence": "CC BY",
-   "maker": "anshswami",
-   "tris": [
-    49995,
-    49995
-   ],
-   "kb": [
-    1804,
-    1804
-   ],
-   "below_ground": 0.25
-  },
-  "indian_teal_house": {
-   "size": [
-    7.97,
-    10.37,
-    6.22
-   ],
-   "source": "https://sketchfab.com/3d-models/indian-house-7ddf7d6d748445849bcde5a5300c571d",
-   "licence": "CC BY",
-   "maker": "anshswami",
-   "tris": [
-    50000,
-    50000
-   ],
-   "kb": [
-    1790,
-    1790
-   ],
-   "below_ground": 0.25
-  },
   "town_house_a": {
    "size": [
     10.56,

@@ -1,7 +1,7 @@
 #include "KGLiveView.h"
 #include "Async/ParallelFor.h"
 #include "Engine/GameEngine.h"
-#include "FrameGrabber.h"
+#include "Framework/Application/SlateApplication.h"
 #include "HAL/Event.h"
 #include "HAL/Runnable.h"
 #include "HAL/RunnableThread.h"
@@ -12,7 +12,10 @@
 #include "Misc/CommandLine.h"
 #include "Misc/Parse.h"
 #include "Misc/ScopeLock.h"
+#include "RHIGPUReadback.h"
+#include "RenderingThread.h"
 #include "Slate/SceneViewport.h"
+#include "Slate/SlateViewportProvider.h"
 #include "SocketSubsystem.h"
 #include "Sockets.h"
 
@@ -165,6 +168,121 @@ private:
 	std::atomic<bool> bStop = false;
 };
 
+/**
+ * Copies the finished picture from the graphics card without waiting for it. Unreal's own FFrameGrabber makes the game wait
+ * for the card each time, which cut 60 pictures a second to 35. Here each copy is picked up one or two pictures later.
+ */
+class FKGFrameTaker
+{
+public:
+	FKGFrameTaker(FKGFrameSender& InSender, const SWindow* InWindow, float PicturesPerSecond)
+		: Sender(InSender), Window(InWindow), Interval(1.0 / PicturesPerSecond)
+	{
+		for (FCopy& Copy : Copies)
+		{
+			Copy.Readback = MakeUnique<FRHIGPUTextureReadback>(TEXT("KGLive"));
+		}
+		Handle = FSlateApplication::Get().GetRenderer()->OnBackBufferReadyToPresent().AddRaw(this, &FKGFrameTaker::OnPicture);
+	}
+
+	~FKGFrameTaker()
+	{
+		if (FSlateApplication::IsInitialized())
+		{
+			FSlateApplication::Get().GetRenderer()->OnBackBufferReadyToPresent().Remove(Handle);
+		}
+		FlushRenderingCommands();
+	}
+
+private:
+	struct FCopy
+	{
+		TUniquePtr<FRHIGPUTextureReadback> Readback;
+		FIntPoint Size;
+		EPixelFormat Format = PF_Unknown;
+		bool bOnItsWay = false;
+	};
+
+	/** On the render thread, once for each picture of the game. */
+	void OnPicture(SWindow& InWindow, ISlateViewportProvider& Viewport)
+	{
+		if (&InWindow != Window)
+		{
+			return;
+		}
+		// They come back in the order they were asked for.
+		while (Copies[Oldest].bOnItsWay && Copies[Oldest].Readback->IsReady())
+		{
+			PickUp(Copies[Oldest]);
+			Oldest = (Oldest + 1) % UE_ARRAY_COUNT(Copies);
+		}
+
+		const double Now = FPlatformTime::Seconds();
+		FRHITexture* const Source = Viewport.GetBackBufferResource();
+		FCopy& Copy = Copies[Next];
+		if (Now < Due || !Source || Copy.bOnItsWay)
+		{
+			return;
+		}
+		Due = FMath::Max(Due + Interval, Now - Interval);
+		Copy.Size = FIntPoint(Source->GetSizeX() & ~1, Source->GetSizeY() & ~1);
+		Copy.Format = Source->GetFormat();
+		Copy.bOnItsWay = true;
+		FRHICommandListImmediate& Commands = FRHICommandListImmediate::Get();
+		Commands.Transition(FRHITransitionInfo(Source, ERHIAccess::Unknown, ERHIAccess::CopySrc));
+		Copy.Readback->EnqueueCopy(Commands, Source);
+		Commands.Transition(FRHITransitionInfo(Source, ERHIAccess::CopySrc, ERHIAccess::SRVMask));
+		Next = (Next + 1) % UE_ARRAY_COUNT(Copies);
+	}
+
+	void PickUp(FCopy& Copy)
+	{
+		Copy.bOnItsWay = false;
+		int32 RowLength = 0;
+		const uint32* const From = static_cast<const uint32*>(Copy.Readback->Lock(RowLength));
+		if (From)
+		{
+			TArray<FColor> Picture;
+			Picture.SetNumUninitialized(Copy.Size.X * Copy.Size.Y);
+			const EPixelFormat Format = Copy.Format;
+			if (Format != PF_B8G8R8A8 && Format != PF_A2B10G10R10 && !bComplained)
+			{
+				bComplained = true;
+				UE_LOG(LogKerala, Error, TEXT("Live: the colours will be wrong, the picture is stored as %s"), GetPixelFormatString(Format));
+			}
+			const FIntPoint Size = Copy.Size;
+			ParallelFor(Size.Y, [&Picture, From, RowLength, Size, Format](int32 Y)
+			{
+				const uint32* const Row = From + Y * RowLength;
+				FColor* const To = Picture.GetData() + Y * Size.X;
+				if (Format == PF_A2B10G10R10)
+				{
+					for (int32 X = 0; X < Size.X; ++X)
+					{
+						To[X] = FColor(uint8(Row[X] >> 2), uint8(Row[X] >> 12), uint8(Row[X] >> 22));
+					}
+				}
+				else
+				{
+					FMemory::Memcpy(To, Row, Size.X * sizeof(FColor));
+				}
+			});
+			Copy.Readback->Unlock();
+			Sender.Send(MoveTemp(Picture), Size);
+		}
+	}
+
+	FKGFrameSender& Sender;
+	const SWindow* const Window; // only compared, never used
+	const double Interval;
+	double Due = 0.0;
+	FCopy Copies[4];
+	int32 Next = 0;
+	int32 Oldest = 0;
+	bool bComplained = false;
+	FDelegateHandle Handle;
+};
+
 UKGLiveView* UKGLiveView::Make(AKGPlayerController* Player)
 {
 #if !UE_BUILD_SHIPPING
@@ -188,32 +306,23 @@ void UKGLiveView::Start()
 	{
 		return;
 	}
+	const TSharedPtr<SWindow> Window = Engine->SceneViewport->FindWindow();
+	if (!Window)
+	{
+		return;
+	}
 	const FIntPoint Size = Engine->SceneViewport->GetSizeXY();
-	Grabber = MakeShared<FFrameGrabber>(Engine->SceneViewport.ToSharedRef(), Size);
-	Grabber->StartCapturingFrames();
 	Sender = MakeShared<FKGFrameSender>(Port);
+	Taker = MakeShared<FKGFrameTaker>(*Sender, Window.Get(), PicturesPerSecond);
 	UE_LOG(LogKerala, Display, TEXT("Live: sending %d x %d"), Size.X, Size.Y);
 }
 
 void UKGLiveView::Tick(AKGPlayerController& Player, float DeltaTime)
 {
-	if (!Grabber)
+	if (!Taker)
 	{
 		Start();
 		return;
-	}
-	SincePicture += DeltaTime;
-	if (SincePicture >= 1.f / PicturesPerSecond)
-	{
-		// Keep what is left over, so that 40 game pictures a second do not turn into 20 here instead of 30
-		SincePicture = FMath::Fmod(SincePicture, 1.f / PicturesPerSecond);
-		Grabber->CaptureThisFrame(FFramePayloadPtr());
-	}
-	TArray<FCapturedFrameData> Pictures = Grabber->GetCapturedFrames();
-	if (!Pictures.IsEmpty())
-	{
-		const FIntPoint Size = Pictures.Last().BufferSize;
-		Sender->Send(MoveTemp(Pictures.Last().ColorBuffer), Size);
 	}
 
 	SinceTry += DeltaTime;
@@ -298,12 +407,8 @@ void UKGLiveView::Do(AKGPlayerController& Player, const FString& Line)
 
 void UKGLiveView::BeginDestroy()
 {
+	Taker.Reset(); // before the sender, which it uses
 	Sender.Reset();
-	if (Grabber)
-	{
-		Grabber->Shutdown();
-		Grabber.Reset();
-	}
 	if (KeySocket)
 	{
 		ISocketSubsystem::Get(PLATFORM_SOCKETSUBSYSTEM)->DestroySocket(KeySocket);

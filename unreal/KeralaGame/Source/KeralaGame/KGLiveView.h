@@ -5,8 +5,8 @@
 #include "KGLiveView.generated.h"
 
 class AKGPlayerController;
-class FFrameGrabber;
 class FKGFrameSender;
+class FKGFrameTaker;
 class FSocket;
 
 /**
@@ -33,10 +33,9 @@ private:
 
 	int32 Port = 0;
 	float PicturesPerSecond = 30.f; // -KGLivePictures=
-	TSharedPtr<FFrameGrabber> Grabber;
 	TSharedPtr<FKGFrameSender> Sender;
+	TSharedPtr<FKGFrameTaker> Taker;
 	FSocket* KeySocket = nullptr;
 	TArray<uint8> Unread;
-	float SincePicture = 0.f;
 	float SinceTry = 10.f;
 };

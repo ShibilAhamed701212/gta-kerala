@@ -1,6 +1,6 @@
 """Shows the running game in a notebook on the same Colab machine, for one person, and sends that person's keys back.
 
-The game (KGLiveView.cpp) sends raw pictures to ffmpeg, which makes a video on the graphics card. The page plays it.
+The game (KGLiveView.cpp) sends raw pictures (NV12) to ffmpeg, which makes a video on the graphics card. The page plays it.
 Nothing here is open to the internet: it only listens on this machine, and Colab shows it to the owner of the notebook.
 
 Run it with "game.sh live", then run this in the notebook:
@@ -37,7 +37,8 @@ class Live:
         o = self.options
         while True:
             maker = await asyncio.create_subprocess_exec(
-                "ffmpeg", "-hide_banner", "-loglevel", "warning", "-fflags", "nobuffer", "-f", "rawvideo", "-pix_fmt", "bgr0",
+                "ffmpeg", "-hide_banner", "-loglevel", "warning", "-fflags", "nobuffer", "-f", "rawvideo", "-pix_fmt", "nv12",
+                "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-color_range", "tv",
                 "-s", o.size, "-framerate", str(o.pictures), "-i", f"tcp://127.0.0.1:{o.game_port}?listen=1",
                 "-c:v", "h264_nvenc", "-preset", "p2", "-tune", "ull", "-zerolatency", "1", "-delay", "0", "-bf", "0",
                 "-rc", "cbr", "-b:v", o.rate, "-bufsize", o.rate, "-g", str(o.pictures * 3 // 2), "-flush_packets", "1", "-f", "flv", "-",

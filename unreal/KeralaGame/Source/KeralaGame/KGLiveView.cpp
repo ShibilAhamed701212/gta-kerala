@@ -1,4 +1,5 @@
 #include "KGLiveView.h"
+#include "Async/ParallelFor.h"
 #include "Engine/GameEngine.h"
 #include "FrameGrabber.h"
 #include "HAL/Event.h"
@@ -28,8 +29,46 @@ static FSocket* ConnectTo(int32 Port)
 	if (Socket)
 	{
 		Socket->SetNoDelay(true);
+		int32 Got = 0;
+		Socket->SetSendBufferSize(8 * 1024 * 1024, Got);
 	}
 	return Socket;
+}
+
+/**
+ * Brightness for each dot, then colour for each two by two dots (NV12, BT.709). The video maker wants it like this anyway,
+ * and it is less than half the size, which matters because sending it is the slowest step on a Colab machine.
+ */
+static void ToVideoColours(const TArray<FColor>& From, FIntPoint Size, TArray<uint8>& To)
+{
+	To.SetNumUninitialized(Size.X * Size.Y * 3 / 2, EAllowShrinking::No);
+	const int32 Strip = 8; // rows done together
+	ParallelFor(FMath::DivideAndRoundUp(Size.Y, Strip), [&From, &To, Size, Strip](int32 Index)
+	{
+		for (int32 Y = Index * Strip; Y < FMath::Min((Index + 1) * Strip, Size.Y); ++Y)
+		{
+			const FColor* const Row = From.GetData() + Y * Size.X;
+			uint8* const Bright = To.GetData() + Y * Size.X;
+			for (int32 X = 0; X < Size.X; ++X)
+			{
+				Bright[X] = uint8((47 * Row[X].R + 157 * Row[X].G + 16 * Row[X].B + 4224) >> 8);
+			}
+			if (Y % 2)
+			{
+				continue;
+			}
+			const FColor* const Below = Row + Size.X;
+			uint8* const Colour = To.GetData() + Size.X * (Size.Y + Y / 2);
+			for (int32 X = 0; X < Size.X; X += 2)
+			{
+				const int32 R = Row[X].R + Row[X + 1].R + Below[X].R + Below[X + 1].R;
+				const int32 G = Row[X].G + Row[X + 1].G + Below[X].G + Below[X + 1].G;
+				const int32 B = Row[X].B + Row[X + 1].B + Below[X].B + Below[X + 1].B;
+				Colour[X] = uint8((-26 * R - 86 * G + 112 * B + 131584) >> 10);
+				Colour[X + 1] = uint8((112 * R - 102 * G - 10 * B + 131584) >> 10);
+			}
+		}
+	});
 }
 
 /** Sends pictures on its own thread, so a slow reader never holds up the game. Only the newest picture waits. */
@@ -47,11 +86,13 @@ public:
 		FPlatformProcess::ReturnSynchEventToPool(Ready);
 	}
 
-	void Send(TArray<FColor>&& Picture)
+	/** Width and height must be even. */
+	void Send(TArray<FColor>&& Picture, FIntPoint PictureSize)
 	{
 		{
 			FScopeLock Hold(&Lock);
 			Newest = MoveTemp(Picture);
+			Size = PictureSize;
 		}
 		Ready->Trigger();
 	}
@@ -60,6 +101,8 @@ public:
 	{
 		FSocket* Socket = nullptr;
 		TArray<FColor> Picture;
+		TArray<uint8> Video;
+		FIntPoint VideoSize;
 		while (!bStop)
 		{
 			Ready->Wait(200);
@@ -67,6 +110,7 @@ public:
 			{
 				FScopeLock Hold(&Lock);
 				Swap(Picture, Newest);
+				VideoSize = Size;
 			}
 			if (Picture.IsEmpty())
 			{
@@ -77,8 +121,9 @@ public:
 				FPlatformProcess::Sleep(0.5f);
 				continue;
 			}
-			const uint8* Data = reinterpret_cast<const uint8*>(Picture.GetData());
-			int32 Left = Picture.Num() * sizeof(FColor);
+			ToVideoColours(Picture, VideoSize, Video);
+			const uint8* Data = Video.GetData();
+			int32 Left = Video.Num();
 			while (Left > 0 && !bStop)
 			{
 				int32 Sent = 0;
@@ -116,6 +161,7 @@ private:
 	FRunnableThread* Thread = nullptr;
 	FCriticalSection Lock;
 	TArray<FColor> Newest;
+	FIntPoint Size = FIntPoint::ZeroValue;
 	std::atomic<bool> bStop = false;
 };
 
@@ -166,7 +212,8 @@ void UKGLiveView::Tick(AKGPlayerController& Player, float DeltaTime)
 	TArray<FCapturedFrameData> Pictures = Grabber->GetCapturedFrames();
 	if (!Pictures.IsEmpty())
 	{
-		Sender->Send(MoveTemp(Pictures.Last().ColorBuffer));
+		const FIntPoint Size = Pictures.Last().BufferSize;
+		Sender->Send(MoveTemp(Pictures.Last().ColorBuffer), Size);
 	}
 
 	SinceTry += DeltaTime;

@@ -34,7 +34,7 @@ class Live:
         self.levels = [(options.size, options.pictures, options.rate)] + [
             level for level in (("1280x720", 30, "5M"), ("960x540", 30, "2500k"), ("640x360", 24, "1M"))
             if int(level[0].split("x")[0]) < int(options.size.split("x")[0])]
-        self.level = 0
+        self.level = min(options.level, len(self.levels) - 1)
         self.maker = None
         self.changed = 0.0
 
@@ -201,6 +201,7 @@ async def main():
     parser.add_argument("--size", default="1280x720")
     parser.add_argument("--pictures", type=int, default=30, help="a second, the same as -KGLivePictures=")
     parser.add_argument("--rate", default="6M")
+    parser.add_argument("--level", type=int, default=0, help="start with a lighter picture: 1 is 1280x720, 2 is 960x540, 3 is 640x360")
     parser.add_argument("--idle", type=float, default=20, help="minutes without a key before the machine goes off, 0 for never")
     parser.add_argument("--stay-on", action="store_true", help="only say when the machine would go off, for tests")
     live = Live(parser.parse_args())

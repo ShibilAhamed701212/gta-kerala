@@ -93,7 +93,7 @@ P
 live() { # somebody plays it in the notebook. IDLE is the minutes without a key before the machine goes off
 	# SIZE, PICTURES and RATE are for a stronger GPU and a fast line: SIZE=1920x1080 PICTURES=60 RATE=14M
 	local size="${SIZE:-1280x720}" pictures="${PICTURES:-30}"
-	python3 -u "$(dirname "$0")/live.py" --size "$size" --pictures "$pictures" --rate "${RATE:-6M}" --idle "${IDLE:-20}" ${STAY_ON:+--stay-on} &
+	python3 -u "$(dirname "$0")/live.py" --size "$size" --pictures "$pictures" --rate "${RATE:-6M}" --level "${LEVEL:-0}" --idle "${IDLE:-20}" ${STAY_ON:+--stay-on} &
 	local page=$!
 	as_player "$EDITOR" "$GAME/KeralaGame.uproject" -game -RenderOffscreen -vulkan -unattended -nosplash -nosound \
 		-ExecCmds="DisableAllScreenMessages, t.MaxFPS 60" -ResX="${size%x*}" -ResY="${size#*x}" -ForceRes -stdout -FullStdOutLogOutput -KGLive=9001 -KGLivePictures="$pictures"

@@ -15,8 +15,6 @@
 #include "SocketSubsystem.h"
 #include "Sockets.h"
 
-static constexpr float PicturesPerSecond = 30.f;
-
 /** Connects to a port on this machine. Null if nobody listens there yet. */
 static FSocket* ConnectTo(int32 Port)
 {
@@ -129,6 +127,8 @@ UKGLiveView* UKGLiveView::Make(AKGPlayerController* Player)
 	{
 		UKGLiveView* Live = NewObject<UKGLiveView>(Player);
 		Live->Port = Port;
+		FParse::Value(FCommandLine::Get(), TEXT("KGLivePictures="), Live->PicturesPerSecond);
+		Live->PicturesPerSecond = FMath::Clamp(Live->PicturesPerSecond, 1.f, 120.f);
 		return Live;
 	}
 #endif

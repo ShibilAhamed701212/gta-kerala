@@ -38,9 +38,9 @@ class Live:
         while True:
             maker = await asyncio.create_subprocess_exec(
                 "ffmpeg", "-hide_banner", "-loglevel", "warning", "-fflags", "nobuffer", "-f", "rawvideo", "-pix_fmt", "bgr0",
-                "-s", o.size, "-framerate", "30", "-i", f"tcp://127.0.0.1:{o.game_port}?listen=1",
+                "-s", o.size, "-framerate", str(o.pictures), "-i", f"tcp://127.0.0.1:{o.game_port}?listen=1",
                 "-c:v", "h264_nvenc", "-preset", "p2", "-tune", "ull", "-zerolatency", "1", "-delay", "0", "-bf", "0",
-                "-rc", "cbr", "-b:v", o.rate, "-bufsize", o.rate, "-g", "45", "-flush_packets", "1", "-f", "flv", "-",
+                "-rc", "cbr", "-b:v", o.rate, "-bufsize", o.rate, "-g", str(o.pictures * 3 // 2), "-flush_packets", "1", "-f", "flv", "-",
                 stdout=asyncio.subprocess.PIPE)
             try:
                 await self.read_video(maker.stdout)
@@ -71,7 +71,7 @@ class Live:
         queue = self.queue
         if queue is None:
             return
-        if queue.qsize() > MOST_WAITING:
+        if queue.qsize() > MOST_WAITING * self.options.pictures // 30:
             while not queue.empty():
                 queue.get_nowait()
                 self.skipped += 1
@@ -170,6 +170,7 @@ async def main():
     parser.add_argument("--port", type=int, default=8000)
     parser.add_argument("--game-port", type=int, default=9001, help="the number after -KGLive=")
     parser.add_argument("--size", default="1280x720")
+    parser.add_argument("--pictures", type=int, default=30, help="a second, the same as -KGLivePictures=")
     parser.add_argument("--rate", default="6M")
     parser.add_argument("--idle", type=float, default=20, help="minutes without a key before the machine goes off, 0 for never")
     parser.add_argument("--stay-on", action="store_true", help="only say when the machine would go off, for tests")

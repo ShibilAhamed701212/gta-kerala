@@ -32,6 +32,7 @@ private:
 	void Do(AKGPlayerController& Player, const FString& Line);
 
 	int32 Port = 0;
+	float PicturesPerSecond = 30.f; // -KGLivePictures=
 	TSharedPtr<FFrameGrabber> Grabber;
 	TSharedPtr<FKGFrameSender> Sender;
 	FSocket* KeySocket = nullptr;

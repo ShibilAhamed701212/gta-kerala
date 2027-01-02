@@ -37,7 +37,8 @@ def node(material, kind, x, y, **values):
 
 
 def link(source, target, pin):
-    if not LIBRARY.connect_material_expressions(source, "", target, pin):
+    out = "RGBA" if pin == "Map" else ""
+    if not LIBRARY.connect_material_expressions(source, out, target, pin):
         raise RuntimeError(f"could not connect {source.get_name()} to {pin} of {target.get_name()}")
 
 

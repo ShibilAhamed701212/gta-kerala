@@ -16,6 +16,8 @@ ASSETS = unreal.EditorAssetLibrary
 EDITING = unreal.MaterialEditingLibrary
 PROPERTY = unreal.MaterialProperty
 FOLDER = "/Game/Kerala/Weathered"
+# These stand in many places. The shops of Main Road, the temples and the churches keep their own colours.
+REPEATED = ("house_", "indian_", "flats_", "shop_", "shops_", "wall_white")
 
 CODE = START + """
 float High = Inside.z / 100.0;                  // above the foot of the building
@@ -138,8 +140,9 @@ def main():
                 left += 1
                 continue
             EDITING.set_material_instance_parent(asset, worn(parent, done))
-            # The shops of Main Road stand in few places and carry real signs, so they keep their own colours.
-            EDITING.set_material_instance_scalar_parameter_value(asset, "Repaint", 0.85 if folder == "World" else 0.0)
+            name = path.split("/Parts/")[1].split("/")[0]
+            EDITING.set_material_instance_scalar_parameter_value(
+                asset, "Repaint", 0.85 if folder == "World" and name.startswith(REPEATED) else 0.0)
             ASSETS.save_loaded_asset(asset, only_if_is_dirty=False)
             changed += 1
     unreal.log(f"Kerala weather: finished, {changed} changed, {left} see-through ones left alone")

@@ -441,11 +441,11 @@ namespace KGWorld
 	/** The road from one of its points to another, with its line, and the bridges and tunnel on the way. */
 	inline std::vector<FSurface> BuildRoad(const FGround& Ground, const FRoad& Road, int From, int To, const FVec& Corner)
 	{
-		FSurface Top, Stone, Walk, Edge;
+		FSurface Top, Stone, Walk, Curb;
 		Top.Kind = Tar;
 		Stone.Kind = Concrete;
 		Walk.Kind = Paving;
-		Edge.Kind = Kerb;
+		Curb.Kind = Kerb;
 		const int Last = static_cast<int>(Road.Points.size()) - 1;
 		const double Half = Road.Width / 2.0;
 
@@ -530,27 +530,27 @@ namespace KGWorld
 					Into.AddFace(At(I, Out * (Half + Inner), Height), At(I, Out * (Half + Outer), Height),
 						At(I + 1, Out * (Half + Outer), Height), At(I + 1, Out * (Half + Inner), Height), Up, Coord);
 				};
-				const auto Front = [&](FSurface& Into, double Across, double From, double To, const FVec& Way)
+				const auto Front = [&](FSurface& Into, double Across, double Under, double Over, const FVec& Way)
 				{
-					const FVec Coord[] = {{From, Start, Half}, {To, Start, Half}, {To, End, Half}, {From, End, Half}};
-					Into.AddFace(At(I, Out * (Half + Across), From), At(I, Out * (Half + Across), To),
-						At(I + 1, Out * (Half + Across), To), At(I + 1, Out * (Half + Across), From), Way, Coord);
+					const FVec Coord[] = {{Under, Start, Half}, {Over, Start, Half}, {Over, End, Half}, {Under, End, Half}};
+					Into.AddFace(At(I, Out * (Half + Across), Under), At(I, Out * (Half + Across), Over),
+						At(I + 1, Out * (Half + Across), Over), At(I + 1, Out * (Half + Across), Under), Way, Coord);
 				};
-				Front(Edge, 0.0, -0.1, High, Side(I) * -Out);
-				Strip(Edge, 0.0, Stones, High);
+				Front(Curb, 0.0, -0.1, High, Side(I) * -Out);
+				Strip(Curb, 0.0, Stones, High);
 				Strip(Walk, Stones, PathWidth, High - 0.015);
-				Front(Edge, PathWidth, -0.6, High - 0.015, Side(I) * Out);
+				Front(Curb, PathWidth, -0.6, High - 0.015, Side(I) * Out);
 				// Close the ends, where another road or a gap begins.
-				for (const int End : {0, 1})
+				for (const int Tail : {0, 1})
 				{
-					const int Next = End ? I + 1 : I - 1;
+					const int Next = Tail ? I + 1 : I - 1;
 					if (Next >= 0 && Next < Last && (Road.Paths[Next] & On))
 					{
 						continue;
 					}
-					const int At0 = I + End;
-					Edge.AddFace(At(At0, Out * Half, -0.6), At(At0, Out * (Half + PathWidth), -0.6), At(At0, Out * (Half + PathWidth), High),
-						At(At0, Out * Half, High), (Road.Points[I + End] - Road.Points[I + 1 - End]));
+					const int At0 = I + Tail;
+					Curb.AddFace(At(At0, Out * Half, -0.6), At(At0, Out * (Half + PathWidth), -0.6), At(At0, Out * (Half + PathWidth), High),
+						At(At0, Out * Half, High), (Road.Points[I + Tail] - Road.Points[I + 1 - Tail]));
 				}
 			}
 
@@ -609,7 +609,7 @@ namespace KGWorld
 		}
 
 		std::vector<FSurface> Out;
-		for (FSurface* Surface : {&Top, &Stone, &Walk, &Edge})
+		for (FSurface* Surface : {&Top, &Stone, &Walk, &Curb})
 		{
 			if (!Surface->Corners.empty())
 			{

@@ -1,0 +1,34 @@
+# The same places again and again, to compare how Main Road and the streets around it look. See KGRobot.h for the words.
+# The long first wait is for the surfaces to be prepared on a new machine.
+25 picture main-road
+1 go 6434.9 5008.5 14.0
+0.2 look -104.9 12
+8 picture clock-tower
+1 go 6625.8 5139.1 13.9
+0.2 look -43.5 10
+8 picture bismi
+1 go 6549.0 5098.0 13.9
+0.2 look -68.0 8
+8 picture kannan
+1 go 6333.4 4955.5 14.0
+0.2 look 30.5 4
+8 picture street-1
+1 go 6544.4 5079.9 14.0
+0.2 look -149.5 4
+8 picture street-2
+1 go 6442.3 4969.2 14.0
+0.2 look -39.4 5
+8 picture temple-street
+1 go 6344.1 4886.8 14.0
+0.2 look 32.2 5
+8 picture homes-1
+1 go 6563.4 4956.5 14.0
+0.2 look 43.9 5
+8 picture homes-2
+1 go 6623.3 5303.3 14.0
+0.2 look -67.7 5
+8 picture pond-road
+1 go 5340.1 4630.7 23.8
+0.2 look -145.8 4
+8 picture highway
+0 quit
